@@ -4,7 +4,6 @@ import csv
 from datetime import date
 import json
 from pathlib import Path
-from tempfile import mkdtemp
 
 import matplotlib
 
@@ -46,14 +45,20 @@ def _comparison(base, stress, modeled, actual):
     ]
 
 
-def write_report(daily_rows, position_rows, metadata, shock):
+def write_report(daily_rows, position_rows, metadata, shock, started_at):
     destination = Path("runs")
     destination.mkdir(exist_ok=True)
-    output = Path(mkdtemp(prefix=metadata["request"]["start_date"] + "-", dir=destination))
+    timestamp = started_at.strftime("%Y-%m-%d_%H-%M-%S")
+    output = destination / timestamp
+    try:
+        output.mkdir()
+    except FileExistsError:
+        output = destination / f"{timestamp}.{started_at.microsecond:06d}"
+        output.mkdir()
     _write_csv(output / "daily.csv", daily_rows)
     _write_csv(output / "positions.csv", position_rows)
     (output / "run.json").write_text(
-        json.dumps(metadata, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
+        json.dumps({**metadata, "started_at": started_at.isoformat()}, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
         encoding="utf-8",
     )
 
@@ -66,14 +71,16 @@ def write_report(daily_rows, position_rows, metadata, shock):
           _comparison(base, stress, "portfolio_rub", "actual_portfolio_rub"), shock)
     _plot(charts / "brent.png", "Brent", "USD за баррель",
           _comparison(base, stress, "brent_usd", "actual_brent_usd"), shock)
-    _plot(charts / "oil_balance.png", "Нефть: предложение и спрос", "млн баррелей в сутки", [
+    _plot(charts / "oil_balance.png", "Нефтяной баланс · факт по месяцам", "млн баррелей в сутки", [
         ("Предложение · база", base, "available_oil_supply", {"color": "#386cb0", "linestyle": ":"}),
         ("Предложение · стресс", stress, "available_oil_supply", {"color": "#386cb0"}),
-        ("Факт · мировое производство (среднее за месяц)", base,
+        ("Предложение · факт (производство)", base,
          "actual_world_production_monthly",
          {"color": "#16836a", "linestyle": "--", "drawstyle": "steps-post"}),
         ("Спрос · база", base, "modeled_oil_demand", {"color": "#d95f02", "linestyle": ":"}),
         ("Спрос · стресс", stress, "modeled_oil_demand", {"color": "#d95f02"}),
+        ("Спрос · факт (потребление)", base, "actual_world_consumption_monthly",
+         {"color": "#7b3294", "linestyle": "--", "drawstyle": "steps-post"}),
     ], shock)
     for ticker in metadata["calibration"]:
         base_prices = [row for row in position_rows if row["ticker"] == ticker and row["branch"] == "base"]

@@ -1,9 +1,10 @@
 """Run the MVP oil shock on the base and stress portfolio paths."""
 
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 from . import asset_response, oil_demand, oil_price, oil_supply, portfolio
-from .data import InvestData, historical_oil_production, oil_reference
+from .contracts import ModulePlan
+from .data import InvestData, historical_oil_balance, oil_reference
 from .report import write_report
 
 
@@ -11,6 +12,7 @@ HISTORY_START = date(2024, 1, 1)
 
 
 def simulate(request):
+    started_at = datetime.now(UTC)
     start = date.fromisoformat(request["start_date"])
     end = date.fromisoformat(request["end_date"])
     acquired = date.fromisoformat(request["portfolio_acquired_on"])
@@ -32,7 +34,7 @@ def simulate(request):
         raise ValueError("Эластичность спроса должна быть положительной и конечной.")
 
     reference = oil_reference(start)
-    actual_production, production_source = historical_oil_production()
+    actual_oil, actual_oil_source = historical_oil_balance()
     invest = InvestData()
     histories = {
         ticker: invest.closes(invest.instrument(ticker), HISTORY_START, end)
@@ -62,6 +64,23 @@ def simulate(request):
 
     starting_value = portfolio.value(positions, starting_prices)
     purchase_value = portfolio.value(positions, purchase_prices)
+    common_inputs = {
+        "world_baseline_supply": reference["world_supply"],
+        "world_baseline_consumption": reference["world_consumption"],
+        "baseline_hormuz_flow": reference["hormuz_flow"],
+        "base_brent_usd": base_brent,
+        "oil_demand_elasticity": elasticity,
+        "calibration": calibration,
+        "positions": positions,
+        "starting_asset_prices": starting_prices,
+        "starting_portfolio_rub": starting_value,
+    }
+    plan = ModulePlan(
+        (oil_supply.MODULE, oil_price.MODULE, oil_demand.MODULE,
+         asset_response.MODULE, portfolio.MODULE),
+        (*common_inputs, "closure_active", "valuation_step", "previous_brent_usd",
+         "last_traded_brent_usd", "previous_asset_prices", "previous_portfolio_rub"),
+    )
     paths = {branch: starting_prices.copy() for branch in ("base", "stress")}
     traded_brent = dict.fromkeys(paths, base_brent)
     previous_brent = dict.fromkeys(paths, base_brent)
@@ -71,6 +90,7 @@ def simulate(request):
 
     for offset in range((end - start).days + 1):
         day = start + timedelta(days=offset)
+        month = day.year * 100 + day.month
         # The model uses a weekday calendar. Actual quotes keep their own dates.
         advance = day > start and day.weekday() < 5
         actual_prices = {
@@ -81,49 +101,45 @@ def simulate(request):
 
         for branch, prices in paths.items():
             closure_active = branch == "stress" and day >= shock
-            supply = oil_supply.evaluate(
-                reference["world_supply"], reference["hormuz_flow"], closure_active
-            )
-            price = oil_price.equilibrium_price(base_brent, supply["supply_ratio"], elasticity)
-            demand = oil_demand.quantity(reference["world_consumption"], price / base_brent, elasticity)
-            stock_oil_return = price / traded_brent[branch] - 1 if advance else 0.0
-
-            for position in positions:
-                ticker, quantity = position["ticker"], position["quantity"]
-                model = calibration[ticker]
-                daily_return = model["alpha"] + model["beta_oil"] * stock_oil_return if advance else 0.0
-                if daily_return <= -1:
-                    raise ValueError(f"Шок выводит линейную модель {ticker} за допустимый диапазон.")
-                prior_value = quantity * prices[ticker]
-                prices[ticker] *= 1 + daily_return
+            state = plan.compute({
+                **common_inputs,
+                "closure_active": closure_active,
+                "valuation_step": advance,
+                "previous_brent_usd": previous_brent[branch],
+                "last_traded_brent_usd": traded_brent[branch],
+                "previous_asset_prices": prices,
+                "previous_portfolio_rub": previous_value[branch],
+            })
+            for valuation in state["position_valuations"]:
                 position_rows.append({
-                    "date": day.isoformat(), "branch": branch, "ticker": ticker,
-                    "quantity": quantity, "price_rub": prices[ticker],
-                    "actual_price_rub": histories[ticker].get(day),
-                    "daily_return": daily_return, "value_rub": quantity * prices[ticker],
-                    "daily_pnl_rub": quantity * prices[ticker] - prior_value,
-                    "pnl_rub": quantity * (prices[ticker] - starting_prices[ticker]),
+                    "date": day.isoformat(), "branch": branch,
+                    "ticker": valuation["ticker"], "quantity": valuation["quantity"],
+                    "price_rub": valuation["price_rub"],
+                    "actual_price_rub": histories[valuation["ticker"]].get(day),
+                    **valuation,
                 })
-
-            value = portfolio.value(positions, prices)
             daily_rows.append({
                 "date": day.isoformat(), "branch": branch, "closure_active": closure_active,
                 "valuation_step": advance,
-                **supply, "world_baseline_supply": reference["world_supply"],
-                "actual_world_production_monthly": actual_production.get(day.year * 100 + day.month),
-                "world_baseline_consumption": reference["world_consumption"],
-                "modeled_oil_demand": demand, "brent_usd": price,
-                "brent_daily_return": price / previous_brent[branch] - 1,
-                "brent_return_applied_to_stocks": stock_oil_return,
+                **{field: state[field] for field in oil_supply.MODULE.provides},
+                "world_baseline_supply": state["world_baseline_supply"],
+                "actual_world_production_monthly": actual_oil["papr_world"].get(month),
+                "actual_world_consumption_monthly": actual_oil["patc_world"].get(month),
+                "world_baseline_consumption": state["world_baseline_consumption"],
+                "modeled_oil_demand": state["modeled_oil_demand"],
+                "brent_usd": state["brent_usd"],
+                "brent_daily_return": state["brent_daily_return"],
+                "brent_return_applied_to_stocks": state["brent_return_applied_to_stocks"],
                 "actual_brent_usd": brent.get(day),
-                "portfolio_rub": value, "actual_portfolio_rub": actual_value,
-                "portfolio_daily_pnl_rub": value - previous_value[branch],
-                "portfolio_pnl_rub": value - starting_value,
+                "portfolio_rub": state["portfolio_rub"], "actual_portfolio_rub": actual_value,
+                "portfolio_daily_pnl_rub": state["portfolio_daily_pnl_rub"],
+                "portfolio_pnl_rub": state["portfolio_pnl_rub"],
             })
+            paths[branch] = state["asset_prices"]
             if advance:
-                traded_brent[branch] = price
-            previous_brent[branch] = price
-            previous_value[branch] = value
+                traded_brent[branch] = state["brent_usd"]
+            previous_brent[branch] = state["brent_usd"]
+            previous_value[branch] = state["portfolio_rub"]
 
     summary = {
         "starting_value_rub": starting_value,
@@ -137,15 +153,16 @@ def simulate(request):
     }
     output = write_report(daily_rows, position_rows, {
         "request": request, "calibration": calibration, "oil_reference": reference,
-        "actual_world_production_source": production_source,
+        "actual_oil_balance_source": actual_oil_source,
         "brent_source": brent_source, "portfolio_prices_source": "T-Invest GetCandles",
         "history_start": HISTORY_START.isoformat(), "base_brent_usd": base_brent,
+        "module_order": [module.name for module in plan.modules],
         "assumptions": [
             "Нулевой объём дополнительной компенсации в стресс-сценарии.",
             "Спрос и предложение уравниваются в долях от собственных базовых объёмов.",
             "Для модельных цен бумаг используются будни. Факт берётся по датам котировок.",
-            "Фактические цены после даты оценки и историческое мировое производство используются для сравнения.",
+            "Фактические цены после даты оценки и исторический нефтяной баланс используются для сравнения.",
         ],
         "summary": summary,
-    }, shock)
+    }, shock, started_at)
     return {**summary, "output_directory": str(output)}

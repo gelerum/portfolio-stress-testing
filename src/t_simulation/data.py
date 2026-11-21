@@ -162,12 +162,12 @@ def _steo_history(url, series_ids):
         workbook.close()
 
 
-def historical_oil_production():
-    _, series = _steo_history(ACTUAL_STEO_URL, ("papr_world",))
-    return series["papr_world"], {
+def historical_oil_balance():
+    _, series = _steo_history(ACTUAL_STEO_URL, ("papr_world", "patc_world"))
+    return series, {
         "source": ACTUAL_STEO_URL,
         "published_at": "2026-11-10",
         "frequency": "monthly",
-        "series": "PAPR_WORLD",
+        "series": {"production": "PAPR_WORLD", "consumption": "PATC_WORLD"},
         "unit": "million barrels per day",
     }

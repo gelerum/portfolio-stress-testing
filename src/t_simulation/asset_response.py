@@ -1,7 +1,9 @@
-"""Calibrate daily equity returns against available Brent observations."""
+"""Calibrate and apply daily asset responses to Brent."""
 
 from bisect import bisect_left, bisect_right
 from statistics import covariance, mean, variance
+
+from .contracts import Fields, SimulationModule
 
 
 def last_close(prices, days, day, *, same_day=True):
@@ -37,3 +39,33 @@ def calibrate(prices, brent, as_of, ticker):
         "beta_oil": beta,
         "observations": len(oil_returns),
     }
+
+
+def _compute(inputs: Fields) -> Fields:
+    advance = inputs["valuation_step"]
+    oil_return = inputs["brent_usd"] / inputs["last_traded_brent_usd"] - 1 if advance else 0.0
+    prices = {}
+    returns = {}
+    for ticker, previous_price in inputs["previous_asset_prices"].items():
+        model = inputs["calibration"][ticker]
+        daily_return = model["alpha"] + model["beta_oil"] * oil_return if advance else 0.0
+        if daily_return <= -1:
+            raise ValueError(f"Шок выводит линейную модель {ticker} за допустимый диапазон.")
+        returns[ticker] = daily_return
+        prices[ticker] = previous_price * (1 + daily_return)
+    return {
+        "asset_prices": prices,
+        "asset_daily_returns": returns,
+        "brent_return_applied_to_stocks": oil_return,
+    }
+
+
+MODULE = SimulationModule(
+    name="asset_response",
+    requires=(
+        "valuation_step", "brent_usd", "last_traded_brent_usd",
+        "previous_asset_prices", "calibration",
+    ),
+    provides=("asset_prices", "asset_daily_returns", "brent_return_applied_to_stocks"),
+    compute=_compute,
+)

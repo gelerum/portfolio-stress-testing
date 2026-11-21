@@ -33,7 +33,7 @@ def main() -> None:
             "supply_flow_series": "eia.hormuz_oil_flow",
             "event": "full_closure",
             # Illustrative demand elasticity magnitude, pending calibration.
-            "oil_demand_elasticity": 0.75,
+            "oil_demand_elasticity": 0.5,
         },
     }
 

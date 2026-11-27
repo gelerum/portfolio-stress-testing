@@ -10,10 +10,10 @@
         <mxCell id="svc-api-gateway" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;API Gateway&lt;/b&gt;&lt;br&gt;services/api-gateway&lt;br&gt;HTTP для фронта, gRPC к бэкендам.&lt;br&gt;Без собственной БД.">
           <mxGeometry x="60" y="145" width="715" height="164" as="geometry" />
         </mxCell>
-        <mxCell id="svc-portfolio" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;Portfolio Service&lt;/b&gt;&lt;br&gt;services/portfolio&lt;br&gt;T-Invest и общий снимок позиций для Search и Simulation.&lt;br&gt;Пока без постоянной БД: снимки временные.">
+        <mxCell id="svc-portfolio" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;Portfolio Service&lt;/b&gt;&lt;br&gt;services/portfolio&lt;br&gt;Общий снимок для Scenario Discovery и Simulation.&lt;br&gt;Пока без постоянной БД: снимки временные.">
           <mxGeometry x="820" y="145" width="715" height="164" as="geometry" />
         </mxCell>
-        <mxCell id="svc-search" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;Search&lt;/b&gt;&lt;br&gt;services/search&lt;br&gt;Ранжирование кандидатов и адаптер Polymarket.&lt;br&gt;Читает новости и профили по gRPC. Пока без БД.">
+        <mxCell id="svc-scenario-discovery" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;Scenario Discovery&lt;/b&gt;&lt;br&gt;services/scenario-discovery&lt;br&gt;Ранжирование кандидатов и адаптер Polymarket.&lt;br&gt;Читает новости и профили по gRPC. Пока без БД.">
           <mxGeometry x="60" y="345" width="715" height="164" as="geometry" />
         </mxCell>
         <mxCell id="svc-company-profiler" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;Company Profiler&lt;/b&gt;&lt;br&gt;services/company-profiler&lt;br&gt;Получение имени бумаги и обогащение контекста.&lt;br&gt;БД: профили компаний, источники и даты.">
@@ -150,7 +150,7 @@
         <mxCell id="risk-report-run-result" edge="1" parent="simulation-service" source="risk-report" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#475569;jumpStyle=arc;jumpSize=10;exitX=0.59701;exitY=1.00000;entryX=0.59701;entryY=0.00000;" target="run-result">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="search" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;fillColor=#F5F3FF;strokeColor=#8B5CF6;strokeWidth=3;strokeColor=#4338CA;" value="&lt;b&gt;Search&lt;/b&gt;&lt;br&gt;Подбирает сценарии по портфелю&lt;br&gt;Запрашивает профили акций" vertex="1">
+        <mxCell id="scenario-discovery" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;fillColor=#F5F3FF;strokeColor=#8B5CF6;strokeWidth=3;strokeColor=#4338CA;" value="&lt;b&gt;Scenario Discovery&lt;/b&gt;&lt;br&gt;Подбирает сценарии по портфелю&lt;br&gt;Запрашивает профили акций" vertex="1">
           <mxGeometry height="120" width="335" x="2200" y="240" as="geometry" />
         </mxCell>
         <mxCell id="news-store" parent="1" style="shape=cylinder3;boundedLbl=1;size=13;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;fillColor=#F5F3FF;strokeColor=#8B5CF6;" value="&lt;b&gt;News Store&lt;/b&gt;&lt;br&gt;Владелец: News Parser&lt;br&gt;Сохранённые публикации" vertex="1">
@@ -168,7 +168,7 @@
         <mxCell id="instrument-metadata" parent="1" vertex="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;fillColor=#F8FAFC;strokeColor=#64748B;" value="&lt;b&gt;Instrument Metadata&lt;/b&gt;&lt;br&gt;ShareBy: UID → имя и тикер&lt;br&gt;Публичные источники о компании">
           <mxGeometry height="110" width="375" x="3080" y="420" as="geometry" />
         </mxCell>
-        <mxCell id="search-company-profiler" edge="1" parent="1" source="search" target="company-profiler" style="edgeStyle=segmentEdgeStyle;html=1;endArrow=block;strokeWidth=1.6;strokeColor=#475569;exitX=1;exitY=0.125;entryX=0.5;entryY=0;">
+        <mxCell id="search-company-profiler" edge="1" parent="1" source="scenario-discovery" target="company-profiler" style="edgeStyle=segmentEdgeStyle;html=1;endArrow=block;strokeWidth=1.6;strokeColor=#475569;exitX=1;exitY=0.125;entryX=0.5;entryY=0;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="2590" y="255" />
@@ -231,7 +231,7 @@
         <mxCell id="gateway-simulation-label" parent="1" style="shape=label;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;" value="&lt;b&gt;gRPC · ID → результат&lt;/b&gt;" vertex="1">
           <mxGeometry height="28" width="300" x="660" y="287" as="geometry" />
         </mxCell>
-        <mxCell id="gateway-search" edge="1" parent="1" source="gateway" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#475569;jumpStyle=arc;jumpSize=10;exitX=1.00000;exitY=0.68182;entryX=0.00000;entryY=0.33333;" target="search">
+        <mxCell id="gateway-search" edge="1" parent="1" source="gateway" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#475569;jumpStyle=arc;jumpSize=10;exitX=1.00000;exitY=0.68182;entryX=0.00000;entryY=0.33333;" target="scenario-discovery">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="900" y="185" />
@@ -242,7 +242,7 @@
         <mxCell id="gateway-search-label" parent="1" style="shape=label;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;" value="&lt;b&gt;gRPC · Рекомендации&lt;/b&gt;" vertex="1">
           <mxGeometry height="28" width="260" x="1810" y="245" as="geometry" />
         </mxCell>
-        <mxCell id="portfolio-snapshot-search" edge="1" parent="1" source="portfolio-snapshot" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#475569;jumpStyle=arc;jumpSize=10;exitX=1.00000;exitY=0.31818;entryX=0.00000;entryY=0.08333;" target="search">
+        <mxCell id="portfolio-snapshot-search" edge="1" parent="1" source="portfolio-snapshot" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#475569;jumpStyle=arc;jumpSize=10;exitX=1.00000;exitY=0.31818;entryX=0.00000;entryY=0.08333;" target="scenario-discovery">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="2100" y="145" />
@@ -277,7 +277,7 @@
         <mxCell id="parser-news-store" edge="1" parent="1" source="parser" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#475569;jumpStyle=arc;jumpSize=10;exitX=0.00000;exitY=0.49524;entryX=1.00000;entryY=0.49524;" target="news-store">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="search-llm" edge="1" parent="1" source="search" style="edgeStyle=segmentEdgeStyle;html=1;endArrow=block;strokeWidth=1.6;strokeColor=#8B5CF6;jumpStyle=arc;jumpSize=10;exitX=0.70149;exitY=1;entryX=0.85417;entryY=0;" target="llm-gateway">
+        <mxCell id="search-llm" edge="1" parent="1" source="scenario-discovery" style="edgeStyle=segmentEdgeStyle;html=1;endArrow=block;strokeWidth=1.6;strokeColor=#8B5CF6;jumpStyle=arc;jumpSize=10;exitX=0.70149;exitY=1;entryX=0.85417;entryY=0;" target="llm-gateway">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="2435" y="465" />
@@ -290,7 +290,7 @@
         <mxCell id="polymarket-adapter" edge="1" parent="1" source="polymarket" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#475569;jumpStyle=arc;jumpSize=10;exitX=0.00000;exitY=0.50000;entryX=1.00000;entryY=0.50000;" target="prediction-market-adapter">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="prediction-market-search" edge="1" parent="1" source="prediction-market-adapter" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#475569;jumpStyle=arc;jumpSize=10;exitX=0.00000;exitY=0.50000;entryX=0.00000;entryY=0.73333;" target="search">
+        <mxCell id="prediction-market-search" edge="1" parent="1" source="prediction-market-adapter" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#475569;jumpStyle=arc;jumpSize=10;exitX=0.00000;exitY=0.50000;entryX=0.00000;entryY=0.73333;" target="scenario-discovery">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="2150" y="635" />
@@ -304,7 +304,7 @@
         <mxCell id="module-builder-db" parent="1" vertex="1" value="&lt;b&gt;Module Library&lt;/b&gt;&lt;br&gt;Владелец: Module Registry&lt;br&gt;Код, контракт и статус версии&lt;br&gt;&lt;br&gt;UNVERIFIED — текущий прогон&lt;br&gt;AUTO_VERIFIED — ревью и тесты&lt;br&gt;DEVELOPER_APPROVED — новые прогоны" style="shape=cylinder3;boundedLbl=1;size=13;fillColor=#F5F3FF;strokeColor=#8B5CF6;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;">
           <mxGeometry as="geometry" x="3115" y="1470" width="390" height="235" />
         </mxCell>
-        <mxCell id="search-news-store" source="search" target="parser" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#475569;jumpStyle=arc;jumpSize=10;exitX=0.92537;exitY=0;entryX=0.5;entryY=0;">
+        <mxCell id="search-news-store" source="scenario-discovery" target="parser" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#475569;jumpStyle=arc;jumpSize=10;exitX=0.92537;exitY=0;entryX=0.5;entryY=0;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="2510" y="38" />

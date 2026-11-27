@@ -1,0 +1,160 @@
+{
+ "summary": {
+  "brent_model_end": 109.33652661569798,
+  "brent_actual_end": 89.84,
+  "brent_model_ret": 0.5206749181599162,
+  "brent_actual_ret": 0.24951321279554928,
+  "portfolio_actual": 0.03672704137799676,
+  "portfolio_stress": 0.0015843998558013883,
+  "portfolio_base": 0.002435721545205327,
+  "oil_and_gas_weight": 0.6060053679417442,
+  "oil_block_error_pp": 27.11617053643669,
+  "mae_ticker_pp": 5.493961356398104,
+  "sign_hits": 6
+ },
+ "tickers": [
+  {
+   "ticker": "SBER",
+   "sector": "банк",
+   "actual": -0.004270124940692566,
+   "base": 0.0014706571382985256,
+   "stress": -0.012460667496186018,
+   "beta_mvp": -0.02672091643548325,
+   "oil_effect_model_brent": -0.013912910978203201,
+   "oil_effect_actual_brent": -0.006667221708658823,
+   "implied_beta": -0.023007928176112576
+  },
+  {
+   "ticker": "T",
+   "sector": "банк",
+   "actual": -0.03320591088035618,
+   "base": -0.0013363766351824902,
+   "stress": -0.029007855043414965,
+   "beta_mvp": -0.05320940439987682,
+   "oil_effect_model_brent": -0.027704802281243748,
+   "oil_effect_actual_brent": -0.013276449442750901,
+   "implied_beta": -0.1277268401464877
+  },
+  {
+   "ticker": "NLMK",
+   "sector": "металлы",
+   "actual": -0.026928675400291202,
+   "base": -0.007396196218752316,
+   "stress": 0.00753295703801693,
+   "beta_mvp": 0.028864907977949102,
+   "oil_effect_model_brent": 0.01502923359911216,
+   "oil_effect_actual_brent": 0.0072021759266259625,
+   "implied_beta": -0.07828234409992456
+  },
+  {
+   "ticker": "SNGS",
+   "sector": "нефть",
+   "actual": 0.0627306273062731,
+   "base": -0.0036043522361688396,
+   "stress": 0.0234958239152101,
+   "beta_mvp": 0.052217589125631673,
+   "oil_effect_model_brent": 0.027188388944496402,
+   "oil_effect_actual_brent": 0.013028978427174296,
+   "implied_beta": 0.26585758244713364
+  },
+  {
+   "ticker": "GAZP",
+   "sector": "газ",
+   "actual": 0.026637244857750986,
+   "base": -0.004102538411501766,
+   "stress": -0.033848477711790004,
+   "beta_mvp": -0.05734134388006873,
+   "oil_effect_model_brent": -0.029856199531934396,
+   "oil_effect_actual_brent": -0.014307422937530356,
+   "implied_beta": 0.12319901990296955
+  },
+  {
+   "ticker": "SIBN",
+   "sector": "нефть",
+   "actual": 0.07706879361914254,
+   "base": -0.009476620180315698,
+   "stress": 0.003595744097041109,
+   "beta_mvp": 0.025322654309219476,
+   "oil_effect_model_brent": 0.0131848709600447,
+   "oil_effect_actual_brent": 0.0063183368332044125,
+   "implied_beta": 0.34685703746828594
+  },
+  {
+   "ticker": "LKOH",
+   "sector": "нефть",
+   "actual": 0.10357487922705322,
+   "base": -0.0016507918088887186,
+   "stress": -0.0052832275486858205,
+   "beta_mvp": -0.006986779745995924,
+   "oil_effect_model_brent": -0.003637840972447788,
+   "oil_effect_actual_brent": -0.0017432938615183147,
+   "implied_beta": 0.4217238432265456
+  },
+  {
+   "ticker": "TATN",
+   "sector": "нефть",
+   "actual": 0.16884792626728107,
+   "base": -0.004004677027683035,
+   "stress": 0.0055633151825587035,
+   "beta_mvp": 0.01844261866348375,
+   "oil_effect_model_brent": 0.009602608963263945,
+   "oil_effect_actual_brent": 0.00460167703508899,
+   "implied_beta": 0.6927593186682232
+  },
+  {
+   "ticker": "MTSS",
+   "sector": "телеком",
+   "actual": -0.02338052338052332,
+   "base": 0.0020369082595863564,
+   "stress": -0.00725937533702381,
+   "beta_mvp": -0.017821627423487904,
+   "oil_effect_model_brent": -0.009279274400201083,
+   "oil_effect_actual_brent": -0.004446731515679734,
+   "implied_beta": -0.10186807886978186
+  },
+  {
+   "ticker": "NVTK",
+   "sector": "газ",
+   "actual": 0.112514738083207,
+   "base": 0.000631862304779407,
+   "stress": -0.012244952906130813,
+   "beta_mvp": -0.02471695182206562,
+   "oil_effect_model_brent": -0.012869496867116609,
+   "oil_effect_actual_brent": -0.006167206059636399,
+   "implied_beta": 0.4484046136270316
+  },
+  {
+   "ticker": "TRNFP",
+   "sector": "нефтетранспорт",
+   "actual": -0.008463817181548872,
+   "base": -0.000615110755570969,
+   "stress": 0.01123191679503055,
+   "beta_mvp": 0.022765816986026095,
+   "oil_effect_model_brent": 0.011853589896042767,
+   "oil_effect_actual_brent": 0.005680372138098859,
+   "implied_beta": -0.03145607536386909
+  },
+  {
+   "ticker": "YDEX",
+   "sector": "IT",
+   "actual": -0.047336662505201854,
+   "base": 0.010917864150558731,
+   "stress": 0.01315607610430769,
+   "beta_mvp": 0.004256868842441334,
+   "oil_effect_model_brent": 0.002216444836155639,
+   "oil_effect_actual_brent": 0.0010621450213268082,
+   "implied_beta": -0.23347271273964257
+  },
+  {
+   "ticker": "SBMM",
+   "sector": "денежный рынок",
+   "actual": 0.005908584169453723,
+   "base": 0.00686772470837127,
+   "stress": 0.00686772470837127,
+   "beta_mvp": 0.0,
+   "oil_effect_model_brent": 0.0,
+   "oil_effect_actual_brent": 0.0,
+   "implied_beta": -0.0038440470874120196
+  }
+ ]
+}

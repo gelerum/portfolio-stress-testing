@@ -1,0 +1,527 @@
+{
+ "created_at": "2026-11-24T13:15:19+00:00",
+ "provenance": {
+  "range": [
+   "2024-01-01",
+   "2026-11-20"
+  ],
+  "tool": "build_snapshot.py"
+ },
+ "series": {
+  "moex.close.SBER": {
+   "spec": {
+    "id": "moex.close.SBER",
+    "unit": "RUB",
+    "frequency": "session",
+    "source": "tinvest",
+    "description": "Дневное закрытие SBER (TQBR), T-Invest GetCandles",
+    "availability": {
+     "lag_days": 0,
+     "published_at": null
+    },
+    "params": [
+     [
+      "ticker",
+      "SBER"
+     ],
+     [
+      "kind",
+      "share"
+     ]
+    ]
+   },
+   "file": "moex.close.SBER.csv",
+   "sha256": "0df14ecaa736c2c3eec7faf9ccbfa0880bb29a553f65e52033bedd53e9d17883",
+   "rows": 873,
+   "first": "2024-01-03",
+   "last": "2026-11-20"
+  },
+  "moex.close.T": {
+   "spec": {
+    "id": "moex.close.T",
+    "unit": "RUB",
+    "frequency": "session",
+    "source": "tinvest",
+    "description": "Дневное закрытие T (TQBR), T-Invest GetCandles",
+    "availability": {
+     "lag_days": 0,
+     "published_at": null
+    },
+    "params": [
+     [
+      "ticker",
+      "T"
+     ],
+     [
+      "kind",
+      "share"
+     ]
+    ]
+   },
+   "file": "moex.close.T.csv",
+   "sha256": "8fa67c8338a9e638ad9513c348bd175119227acd5cac3430a105d54071ade130",
+   "rows": 846,
+   "first": "2024-01-03",
+   "last": "2026-11-20"
+  },
+  "moex.close.NLMK": {
+   "spec": {
+    "id": "moex.close.NLMK",
+    "unit": "RUB",
+    "frequency": "session",
+    "source": "tinvest",
+    "description": "Дневное закрытие NLMK (TQBR), T-Invest GetCandles",
+    "availability": {
+     "lag_days": 0,
+     "published_at": null
+    },
+    "params": [
+     [
+      "ticker",
+      "NLMK"
+     ],
+     [
+      "kind",
+      "share"
+     ]
+    ]
+   },
+   "file": "moex.close.NLMK.csv",
+   "sha256": "d2facdac1ba6a73cee5229edca01b6befae8acebf49649cb4b2f891f7023cdf2",
+   "rows": 873,
+   "first": "2024-01-03",
+   "last": "2026-11-20"
+  },
+  "moex.close.SNGS": {
+   "spec": {
+    "id": "moex.close.SNGS",
+    "unit": "RUB",
+    "frequency": "session",
+    "source": "tinvest",
+    "description": "Дневное закрытие SNGS (TQBR), T-Invest GetCandles",
+    "availability": {
+     "lag_days": 0,
+     "published_at": null
+    },
+    "params": [
+     [
+      "ticker",
+      "SNGS"
+     ],
+     [
+      "kind",
+      "share"
+     ]
+    ]
+   },
+   "file": "moex.close.SNGS.csv",
+   "sha256": "dc1c452581d5e31567547b8caf8550fdc49e01295dfd9e1e523356976e03e5ba",
+   "rows": 873,
+   "first": "2024-01-03",
+   "last": "2026-11-20"
+  },
+  "moex.close.GAZP": {
+   "spec": {
+    "id": "moex.close.GAZP",
+    "unit": "RUB",
+    "frequency": "session",
+    "source": "tinvest",
+    "description": "Дневное закрытие GAZP (TQBR), T-Invest GetCandles",
+    "availability": {
+     "lag_days": 0,
+     "published_at": null
+    },
+    "params": [
+     [
+      "ticker",
+      "GAZP"
+     ],
+     [
+      "kind",
+      "share"
+     ]
+    ]
+   },
+   "file": "moex.close.GAZP.csv",
+   "sha256": "d3f064c4cd189b5060c72724dcd3b4ef60fcdf45b27ad2a23c69bf899fb501ac",
+   "rows": 873,
+   "first": "2024-01-03",
+   "last": "2026-11-20"
+  },
+  "moex.close.SIBN": {
+   "spec": {
+    "id": "moex.close.SIBN",
+    "unit": "RUB",
+    "frequency": "session",
+    "source": "tinvest",
+    "description": "Дневное закрытие SIBN (TQBR), T-Invest GetCandles",
+    "availability": {
+     "lag_days": 0,
+     "published_at": null
+    },
+    "params": [
+     [
+      "ticker",
+      "SIBN"
+     ],
+     [
+      "kind",
+      "share"
+     ]
+    ]
+   },
+   "file": "moex.close.SIBN.csv",
+   "sha256": "68473c73c56e8b8686dfa1a68e5121f202473e4970bf61247ac9923bccd14fb5",
+   "rows": 867,
+   "first": "2024-01-03",
+   "last": "2026-11-20"
+  },
+  "moex.close.LKOH": {
+   "spec": {
+    "id": "moex.close.LKOH",
+    "unit": "RUB",
+    "frequency": "session",
+    "source": "tinvest",
+    "description": "Дневное закрытие LKOH (TQBR), T-Invest GetCandles",
+    "availability": {
+     "lag_days": 0,
+     "published_at": null
+    },
+    "params": [
+     [
+      "ticker",
+      "LKOH"
+     ],
+     [
+      "kind",
+      "share"
+     ]
+    ]
+   },
+   "file": "moex.close.LKOH.csv",
+   "sha256": "50baa9d382142f62b7d5571a989048fe4b96ad6315265ecffe433da192152629",
+   "rows": 873,
+   "first": "2024-01-03",
+   "last": "2026-11-20"
+  },
+  "moex.close.TATN": {
+   "spec": {
+    "id": "moex.close.TATN",
+    "unit": "RUB",
+    "frequency": "session",
+    "source": "tinvest",
+    "description": "Дневное закрытие TATN (TQBR), T-Invest GetCandles",
+    "availability": {
+     "lag_days": 0,
+     "published_at": null
+    },
+    "params": [
+     [
+      "ticker",
+      "TATN"
+     ],
+     [
+      "kind",
+      "share"
+     ]
+    ]
+   },
+   "file": "moex.close.TATN.csv",
+   "sha256": "b1d9c752c387aee60ce5402a2dde562f08a4826745338e0f9dbdaf4a1792b938",
+   "rows": 871,
+   "first": "2024-01-03",
+   "last": "2026-11-20"
+  },
+  "moex.close.MTSS": {
+   "spec": {
+    "id": "moex.close.MTSS",
+    "unit": "RUB",
+    "frequency": "session",
+    "source": "tinvest",
+    "description": "Дневное закрытие MTSS (TQBR), T-Invest GetCandles",
+    "availability": {
+     "lag_days": 0,
+     "published_at": null
+    },
+    "params": [
+     [
+      "ticker",
+      "MTSS"
+     ],
+     [
+      "kind",
+      "share"
+     ]
+    ]
+   },
+   "file": "moex.close.MTSS.csv",
+   "sha256": "73a7eb226c59af5f1063d6d6c1d1e48b7cd892660da0e18cbd0cb79d1c198310",
+   "rows": 872,
+   "first": "2024-01-03",
+   "last": "2026-11-20"
+  },
+  "moex.close.NVTK": {
+   "spec": {
+    "id": "moex.close.NVTK",
+    "unit": "RUB",
+    "frequency": "session",
+    "source": "tinvest",
+    "description": "Дневное закрытие NVTK (TQBR), T-Invest GetCandles",
+    "availability": {
+     "lag_days": 0,
+     "published_at": null
+    },
+    "params": [
+     [
+      "ticker",
+      "NVTK"
+     ],
+     [
+      "kind",
+      "share"
+     ]
+    ]
+   },
+   "file": "moex.close.NVTK.csv",
+   "sha256": "29dfaba1d1a5dc5b2f70bb365d7b5a2d47c30d028f22f21b2a4fb48f57d3ff30",
+   "rows": 869,
+   "first": "2024-01-03",
+   "last": "2026-11-20"
+  },
+  "moex.close.TRNFP": {
+   "spec": {
+    "id": "moex.close.TRNFP",
+    "unit": "RUB",
+    "frequency": "session",
+    "source": "tinvest",
+    "description": "Дневное закрытие TRNFP (TQBR), T-Invest GetCandles",
+    "availability": {
+     "lag_days": 0,
+     "published_at": null
+    },
+    "params": [
+     [
+      "ticker",
+      "TRNFP"
+     ],
+     [
+      "kind",
+      "share"
+     ]
+    ]
+   },
+   "file": "moex.close.TRNFP.csv",
+   "sha256": "f0a040e09faba90d2a02f73b0e7317230230098423c37096fe782523547f981d",
+   "rows": 869,
+   "first": "2024-01-03",
+   "last": "2026-11-20"
+  },
+  "moex.close.YDEX": {
+   "spec": {
+    "id": "moex.close.YDEX",
+    "unit": "RUB",
+    "frequency": "session",
+    "source": "tinvest",
+    "description": "Дневное закрытие YDEX (TQBR), T-Invest GetCandles",
+    "availability": {
+     "lag_days": 0,
+     "published_at": null
+    },
+    "params": [
+     [
+      "ticker",
+      "YDEX"
+     ],
+     [
+      "kind",
+      "share"
+     ]
+    ]
+   },
+   "file": "moex.close.YDEX.csv",
+   "sha256": "e21d687c31710e5c40cea267370d66484a489a18a88952bff84a63055493c73c",
+   "rows": 842,
+   "first": "2024-01-03",
+   "last": "2026-11-20"
+  },
+  "moex.close.SBMM": {
+   "spec": {
+    "id": "moex.close.SBMM",
+    "unit": "RUB",
+    "frequency": "session",
+    "source": "tinvest",
+    "description": "Дневное закрытие SBMM (TQBR), T-Invest GetCandles",
+    "availability": {
+     "lag_days": 0,
+     "published_at": null
+    },
+    "params": [
+     [
+      "ticker",
+      "SBMM"
+     ],
+     [
+      "kind",
+      "etf"
+     ]
+    ]
+   },
+   "file": "moex.close.SBMM.csv",
+   "sha256": "0b0870450c81765b4d695a0bbce5246653669e5900a990f54551af0657ca5d11",
+   "rows": 805,
+   "first": "2024-01-03",
+   "last": "2026-11-20"
+  },
+  "moex.index.IMOEX": {
+   "spec": {
+    "id": "moex.index.IMOEX",
+    "unit": "points",
+    "frequency": "session",
+    "source": "tinvest",
+    "description": "Индекс МосБиржи, T-Invest Indicatives",
+    "availability": {
+     "lag_days": 0,
+     "published_at": null
+    },
+    "params": [
+     [
+      "ticker",
+      "IMOEX"
+     ],
+     [
+      "kind",
+      "indicative"
+     ]
+    ]
+   },
+   "file": "moex.index.IMOEX.csv",
+   "sha256": "3508eed1c255a59bc46c68c972e3ee7325c4c4c81783a143baf6dbe7ff2795ad",
+   "rows": 752,
+   "first": "2024-01-03",
+   "last": "2026-11-20"
+  },
+  "fred.brent_spot": {
+   "spec": {
+    "id": "fred.brent_spot",
+    "unit": "USD/bbl",
+    "frequency": "daily",
+    "source": "fred",
+    "description": "Brent spot FOB Europe, FRED DCOILBRENTEU; дата без времени → известна на следующий день",
+    "availability": {
+     "lag_days": 1,
+     "published_at": null
+    },
+    "params": [
+     [
+      "fred_id",
+      "DCOILBRENTEU"
+     ]
+    ]
+   },
+   "file": "fred.brent_spot.csv",
+   "sha256": "4568f8f4ebe71265583daa12572349e0a63e0507242ff4a26943e87f129c6439",
+   "rows": 730,
+   "first": "2024-01-02",
+   "last": "2026-11-17"
+  },
+  "cbr.usdrub": {
+   "spec": {
+    "id": "cbr.usdrub",
+    "unit": "RUB/USD",
+    "frequency": "daily",
+    "source": "cbr",
+    "description": "Официальный курс ЦБ РФ (R01235); курс на дату d устанавливается накануне",
+    "availability": {
+     "lag_days": -1,
+     "published_at": null
+    },
+    "params": [
+     [
+      "cbr_id",
+      "R01235"
+     ]
+    ]
+   },
+   "file": "cbr.usdrub.csv",
+   "sha256": "d5c08457468e898ea711a494ca4603cd7116cba545ce627b7b484fb61d75420a",
+   "rows": 713,
+   "first": "2024-01-10",
+   "last": "2026-11-20"
+  },
+  "eia.hormuz_flow": {
+   "spec": {
+    "id": "eia.hormuz_flow",
+    "unit": "mb/d",
+    "frequency": "quarterly",
+    "source": "eia_hormuz",
+    "description": "EIA: Total oil flows through Strait of Hormuz (Today in Energy 2025-06-16)",
+    "availability": {
+     "lag_days": 0,
+     "published_at": "2025-06-16"
+    },
+    "params": []
+   },
+   "file": "eia.hormuz_flow.csv",
+   "sha256": "a00294eda4325d21998eeef93fa870bae35cbcd13c08d9350ca6a9e985b9fda2",
+   "rows": 1,
+   "first": "2025-01-01",
+   "last": "2025-01-01"
+  },
+  "eia.steo.world_supply": {
+   "spec": {
+    "id": "eia.steo.world_supply",
+    "unit": "mb/d",
+    "frequency": "monthly",
+    "source": "eia_steo",
+    "description": "EIA STEO feb26: PAPR_WORLD",
+    "availability": {
+     "lag_days": 0,
+     "published_at": "2026-02-10"
+    },
+    "params": [
+     [
+      "edition",
+      "feb26"
+     ],
+     [
+      "series",
+      "papr_world"
+     ]
+    ]
+   },
+   "file": "eia.steo.world_supply.csv",
+   "sha256": "712d9b64dd0f2a7a1e557828d4e3f3460a69a260d41116417aed186639933d53",
+   "rows": 25,
+   "first": "2024-01-01",
+   "last": "2026-01-01"
+  },
+  "eia.steo.world_consumption": {
+   "spec": {
+    "id": "eia.steo.world_consumption",
+    "unit": "mb/d",
+    "frequency": "monthly",
+    "source": "eia_steo",
+    "description": "EIA STEO feb26: PATC_WORLD",
+    "availability": {
+     "lag_days": 0,
+     "published_at": "2026-02-10"
+    },
+    "params": [
+     [
+      "edition",
+      "feb26"
+     ],
+     [
+      "series",
+      "patc_world"
+     ]
+    ]
+   },
+   "file": "eia.steo.world_consumption.csv",
+   "sha256": "e5924f7ae9c4064ba4b9bc352e97da8e5e0d797f840a6cb352e632fcf9410068",
+   "rows": 25,
+   "first": "2024-01-01",
+   "last": "2026-01-01"
+  }
+ }
+}

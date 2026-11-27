@@ -1,0 +1,18 @@
+{
+  "name": "Полное перекрытие Ормузского пролива Ираном",
+  "portfolio": [
+    {"ticker": "SBER", "quantity": 1}, {"ticker": "T", "quantity": 1}, {"ticker": "NLMK", "quantity": 1},
+    {"ticker": "SNGS", "quantity": 1}, {"ticker": "GAZP", "quantity": 1}, {"ticker": "SIBN", "quantity": 1},
+    {"ticker": "LKOH", "quantity": 1}, {"ticker": "TATN", "quantity": 1}, {"ticker": "MTSS", "quantity": 1},
+    {"ticker": "NVTK", "quantity": 1}, {"ticker": "TRNFP", "quantity": 1}, {"ticker": "YDEX", "quantity": 1},
+    {"ticker": "SBMM", "quantity": 1}
+  ],
+  "portfolio_acquired_on": "2026-02-17",
+  "start_date": "2026-02-24",
+  "end_date": "2026-03-10",
+  "parameters": {"oil_demand_elasticity": 0.5},
+  "branches": {
+    "base": [],
+    "stress": [{"type": "strait_closure", "start": "2026-02-28", "closure_fraction": 1.0, "compensation_mbd": 0.0}]
+  }
+}

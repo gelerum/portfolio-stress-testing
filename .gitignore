@@ -1,4 +1,30 @@
+# Local credentials (keep only example configuration)
 .env
+.env.*
+!.env.example
 
+# Local environments, caches and generated reports
 __pycache__/
+.venv/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
 runs/
+
+# Data, database backups and model weights
+*.csv
+*.dump
+*.dump.*
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+*.gguf
+*.safetensors
+legacy/alpha/bank-materials-source/materials/
+
+# Editor backups
+*.bkp
+*.bak

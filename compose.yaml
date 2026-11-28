@@ -1,0 +1,67 @@
+services:
+  frontend:
+    build: ./services/frontend
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8080}:8080"
+    depends_on:
+      - api-gateway
+  api-gateway:
+    build:
+      context: .
+      dockerfile: services/api-gateway/Dockerfile
+      args:
+        DEMO_UID: ${DEMO_UID:-1000}
+        DEMO_GID: ${DEMO_GID:-1000}
+    env_file:
+      - path: ./services/api-gateway/.env
+        required: false
+    environment:
+      SIM_SNAPSHOT_DIR: /snapshot
+    volumes:
+      - "${SIM_SNAPSHOT_HOST_DIR:-./legacy/research_v2/core/snapshots/2026-11-20}:/snapshot:${SIM_SNAPSHOT_MOUNT_MODE:-ro}"
+
+  llm-gateway:
+    profiles: [llm]
+    build: ./services/llm-gateway
+    init: true
+    env_file:
+      - path: ./services/llm-gateway/.env
+        required: false
+    volumes:
+      - llm-codex-home:/codex-home
+
+  module-registry:
+    profiles: [registry]
+    build:
+      context: .
+      dockerfile: services/module-registry/Dockerfile
+    env_file:
+      - path: ./services/module-registry/.env
+        required: false
+    depends_on:
+      module-registry-db:
+        condition: service_healthy
+    networks: [default, registry-db]
+
+  module-registry-db:
+    profiles: [registry]
+    image: postgres:17
+    env_file:
+      - path: ./services/module-registry/.env
+        required: false
+    networks: [registry-db]
+    volumes:
+      - registry-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+networks:
+  registry-db:
+    internal: true
+
+volumes:
+  registry-data:
+  llm-codex-home:

@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package scenario_agent.v1;
+
+// Internal API used by Gateway. The workflow owns modules and data inputs.
+service ScenarioAgent {
+  rpc RunScenario(RunScenarioRequest) returns (ScenarioReport);
+}
+
+message RunScenarioRequest {
+  string scenario_id = 1;
+  string portfolio_snapshot_id = 2;
+}
+
+message ComparisonPoint {
+  string date = 1; // YYYY-MM-DD.
+  double base_rub = 2;
+  double stress_rub = 3;
+  double delta_rub = 4;
+  optional double delta_pct = 5;
+}
+
+message PositionContribution {
+  string ticker = 1;
+  double delta_rub = 2;
+}
+
+message Coverage {
+  uint32 modeled_positions = 1;
+  uint32 total_positions = 2;
+  uint32 comparison_dates = 3;
+}
+
+message ScenarioReport {
+  string scenario_id = 1;
+  string title = 2;
+  // Chronological, nonempty; the first and last points define the report dates.
+  repeated ComparisonPoint series = 3;
+  ComparisonPoint worst = 4; // Absent if there is no negative difference.
+  string contribution_date = 5;
+  repeated PositionContribution positions = 6;
+  Coverage coverage = 7;
+  string source = 8;
+  repeated string limitations = 9;
+}

@@ -53,7 +53,7 @@
     </mxGraphModel>
   </diagram>
   <diagram name="Flow &amp; Components" id="p3q2bN1kdIwxLDaSfc2S">
-    <mxGraphModel dx="3004" dy="1432" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3530" pageHeight="1950" math="0" shadow="0">
+    <mxGraphModel dx="3004" dy="1432" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4100" pageHeight="1950" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -301,7 +301,7 @@
         <mxCell id="scenario-agent" parent="1" vertex="1" value="&lt;b&gt;Scenario Agent&lt;/b&gt;&lt;br&gt;Выбирает версии из Registry&lt;br&gt;Заказывает новый модуль" style="rounded=1;arcSize=12;fillColor=#F5F3FF;strokeColor=#8B5CF6;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=3;strokeColor=#4338CA;">
           <mxGeometry as="geometry" x="2200" y="1300" width="335" height="125" />
         </mxCell>
-        <mxCell id="module-builder-db" parent="1" vertex="1" value="&lt;b&gt;Module Library&lt;/b&gt;&lt;br&gt;Владелец: Module Registry&lt;br&gt;Код, контракт и статус версии&lt;br&gt;&lt;br&gt;UNVERIFIED — текущий прогон&lt;br&gt;AUTO_VERIFIED — ревью и тесты&lt;br&gt;DEVELOPER_APPROVED — новые прогоны" style="shape=cylinder3;boundedLbl=1;size=13;fillColor=#F5F3FF;strokeColor=#8B5CF6;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;">
+        <mxCell id="module-builder-db" parent="1" vertex="1" value="&lt;b&gt;Module Library · PostgreSQL&lt;/b&gt;&lt;br&gt;Владелец: Module Registry" style="shape=cylinder3;boundedLbl=1;size=13;fillColor=#F5F3FF;strokeColor=#8B5CF6;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;">
           <mxGeometry as="geometry" x="3115" y="1470" width="390" height="235" />
         </mxCell>
         <mxCell id="search-news-store" source="scenario-discovery" target="parser" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#475569;jumpStyle=arc;jumpSize=10;exitX=0.92537;exitY=0;entryX=0.5;entryY=0;">
@@ -499,6 +499,30 @@
         <mxCell id="execute-grpc-label" vertex="1" parent="1" style="shape=label;fillColor=none;strokeColor=none;html=1;whiteSpace=wrap;spacing=8;fontSize=16;fontColor=#1D4ED8;" value="&lt;b&gt;gRPC · ExecutePlan&lt;/b&gt;">
           <mxGeometry as="geometry" x="1935" y="1001" width="235" height="30" />
         </mxCell>
+        <mxCell id="registry-table-versions" value="&lt;b&gt;module_versions&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;PK:&lt;/b&gt; (module_id, version)&lt;br&gt;module_id · text&lt;br&gt;version · integer&lt;br&gt;yaml · bytea&lt;br&gt;sha256 · bytea (вычисляется из YAML)&lt;br&gt;origin_run_id · uuid&lt;br&gt;created_at · timestamptz" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=16;fontSize=16;strokeWidth=1.5;fillColor=#F5F3FF;strokeColor=#8B5CF6;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="3655" y="1220" width="395" height="218" as="geometry" />
+        </mxCell>
+
+        <mxCell id="registry-table-reviews" value="&lt;b&gt;module_reviews&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;PK:&lt;/b&gt; review_id&lt;br&gt;&lt;b&gt;FK:&lt;/b&gt; (module_id, version) → module_versions&lt;br&gt;review_id · uuid&lt;br&gt;module_id · text&lt;br&gt;version · integer&lt;br&gt;reviewer · text&lt;br&gt;passed · boolean&lt;br&gt;evidence · jsonb&lt;br&gt;reviewed_at · timestamptz" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=16;fontSize=16;strokeWidth=1.5;fillColor=#F5F3FF;strokeColor=#8B5CF6;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="3655" y="1460" width="395" height="235" as="geometry" />
+        </mxCell>
+
+        <mxCell id="registry-table-approvals" value="&lt;b&gt;module_approvals&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;PK:&lt;/b&gt; (module_id, version)&lt;br&gt;&lt;b&gt;FK:&lt;/b&gt; (module_id, version, review_id, passed)&lt;br&gt;→ module_reviews&lt;br&gt;module_id · text&lt;br&gt;version · integer&lt;br&gt;review_id · uuid&lt;br&gt;passed · boolean (только true)&lt;br&gt;approver · text&lt;br&gt;approved_at · timestamptz" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=16;fontSize=16;strokeWidth=1.5;fillColor=#F5F3FF;strokeColor=#8B5CF6;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="3655" y="1717" width="395" height="218" as="geometry" />
+        </mxCell>
+
+        <mxCell id="registry-has-versions" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#8B5CF6;strokeWidth=1.6;exitX=1;exitY=0.24;entryX=0;entryY=0.5;" edge="1" parent="1" source="module-builder-db" target="registry-table-versions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="registry-has-reviews" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#8B5CF6;strokeWidth=1.6;exitX=1;exitY=0.46;entryX=0;entryY=0.5;" edge="1" parent="1" source="module-builder-db" target="registry-table-reviews">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="registry-has-approvals" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#8B5CF6;strokeWidth=1.6;exitX=1;exitY=0.76;entryX=0;entryY=0.5;" edge="1" parent="1" source="module-builder-db" target="registry-table-approvals">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
       </root>
     </mxGraphModel>
   </diagram>

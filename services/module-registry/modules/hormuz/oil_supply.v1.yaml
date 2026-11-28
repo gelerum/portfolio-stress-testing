@@ -1,0 +1,33 @@
+schema_version: '1'
+id: oil_supply
+version: 1
+definition:
+  inputs:
+    hormuz_flow: {dataset: eia.hormuz_oil_flow, kind: number, unit: million_bbl/day}
+  outputs:
+    hormuz_baseline_flow: {op: observed, name: hormuz_flow, days: 1}
+    hormuz_scenario_flow:
+      op: if
+      args:
+        - {op: current, name: closure_active}
+        - {op: literal, value: 0, unit: million_bbl/day}
+        - {op: current, name: hormuz_baseline_flow}
+    gross_supply_loss:
+      op: subtract
+      args:
+        - {op: current, name: hormuz_baseline_flow}
+        - {op: current, name: hormuz_scenario_flow}
+    supply_compensation: {op: literal, value: 0, unit: million_bbl/day}
+    supply_ratio:
+      op: divide
+      args:
+        - {op: current, name: available_oil_supply}
+        - {op: current, name: world_baseline_supply}
+  contributions:
+    available_oil_supply:
+      kind: absolute
+      value:
+        op: subtract
+        args:
+          - {op: current, name: supply_compensation}
+          - {op: current, name: gross_supply_loss}

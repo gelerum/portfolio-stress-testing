@@ -1,0 +1,24 @@
+schema_version: '1'
+id: oil_price
+version: 1
+definition:
+  outputs:
+    brent_usd:
+      op: multiply
+      args:
+        - {op: current, name: base_brent_usd}
+        - op: power
+          args:
+            - {op: current, name: supply_ratio}
+            - op: divide
+              args:
+                - {op: literal, value: -1}
+                - {op: current, name: oil_demand_elasticity}
+    brent_daily_return:
+      op: subtract
+      args:
+        - op: divide
+          args:
+            - {op: current, name: brent_usd}
+            - {op: lag, name: brent_usd, days: 1}
+        - {op: literal, value: 1}

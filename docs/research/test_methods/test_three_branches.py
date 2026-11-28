@@ -4,7 +4,9 @@
 """
 
 import sys
-sys.path.insert(0, "src")
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "legacy/research_v2/mvp_compat"))
 
 from t_simulation import oil_supply, oil_price, oil_demand
 

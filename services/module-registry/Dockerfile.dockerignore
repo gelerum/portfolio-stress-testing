@@ -1,0 +1,8 @@
+**
+!proto/module_registry/**
+!services/simulation-engine/pyproject.toml
+!services/simulation-engine/src/**
+!services/module-registry/pyproject.toml
+!services/module-registry/uv.lock
+!services/module-registry/src/**
+**/__pycache__

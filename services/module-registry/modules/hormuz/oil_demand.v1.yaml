@@ -1,0 +1,18 @@
+schema_version: '1'
+id: oil_demand
+version: 1
+definition:
+  outputs:
+    modeled_oil_demand:
+      op: multiply
+      args:
+        - {op: current, name: world_baseline_consumption}
+        - op: power
+          args:
+            - op: divide
+              args:
+                - {op: current, name: brent_usd}
+                - {op: current, name: base_brent_usd}
+            - op: negate
+              args:
+                - {op: current, name: oil_demand_elasticity}

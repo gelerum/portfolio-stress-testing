@@ -1,8 +1,8 @@
-"""t-simulation core v2 prototype (research). Imports pure MVP functions from src/."""
+"""Research prototype; reuses archived MVP helpers."""
 
 import sys
 from pathlib import Path
 
-_SRC = Path(__file__).resolve().parents[4] / "services" / "simulation" / "src"
+_SRC = Path(__file__).resolve().parents[2] / "mvp_compat"
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))

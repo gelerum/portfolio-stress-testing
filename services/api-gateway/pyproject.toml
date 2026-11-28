@@ -1,0 +1,17 @@
+[project]
+name = "t-api-gateway"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["grpcio-tools>=1.70,<2"]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+pythonpath = [".", "../../proto"]

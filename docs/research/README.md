@@ -102,7 +102,7 @@
 ## Структура test_methods/
 
 Все тесты в `research/test_methods/` НЕ меняют основной код. Они:
-1. Импортируют модули из `src/t_simulation/`
+1. Используют архивные формулы MVP из `legacy/research_v2/mvp_compat/t_simulation/`
 2. Запускают с синтетическими данными
 3. Проверяют формулы, инварианты, чувствительность
 4. Сохраняют результаты в `research/test_methods/results/`

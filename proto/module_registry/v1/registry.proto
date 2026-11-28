@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package module_registry.v1;
+
+service ModuleRegistry {
+  rpc Register(RegisterRequest) returns (ModuleVersion);
+  rpc GetForReview(GetForReviewRequest) returns (ModuleVersion);
+  rpc RecordReview(RecordReviewRequest) returns (ReviewReceipt);
+  rpc Approve(ApproveRequest) returns (ModuleVersion);
+  rpc Resolve(ResolveRequest) returns (ModuleVersion);
+}
+
+message ModuleRef {
+  string id = 1;
+  uint32 version = 2;
+  bytes sha256 = 3;
+}
+
+enum Status {
+  STATUS_UNSPECIFIED = 0;
+  UNVERIFIED = 1;
+  AUTO_VERIFIED = 2;
+  DEVELOPER_APPROVED = 3;
+}
+
+message ModuleVersion {
+  ModuleRef ref = 1;
+  bytes yaml = 2;
+  Status status = 3;
+}
+
+message RegisterRequest {
+  bytes yaml = 1;
+  string origin_run_id = 2; // UUID allocated by the trusted run workflow.
+}
+
+message GetForReviewRequest {
+  ModuleRef ref = 1;
+}
+
+enum ReviewOutcome {
+  REVIEW_OUTCOME_UNSPECIFIED = 0;
+  PASSED = 1; // The reviewer attests both review and tests passed.
+  FAILED = 2;
+}
+
+message RecordReviewRequest {
+  ModuleRef ref = 1;
+  ReviewOutcome outcome = 2;
+  string evidence_json = 3;
+}
+
+message ReviewReceipt {
+  string review_id = 1;
+}
+
+message ApproveRequest {
+  ModuleRef ref = 1;
+  string review_id = 2;
+}
+
+message ResolveRequest {
+  ModuleRef ref = 1;
+  string run_id = 2;
+}

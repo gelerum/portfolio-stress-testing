@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package simulation_service.v1;
+
+import "module_registry/v1/registry.proto";
+
+// Internal API for a trusted backend caller, not the browser.
+service SimulationService {
+  rpc Run(RunRequest) returns (RunResult);
+}
+
+message RunRequest {
+  string run_id = 1; // UUID known to the workflow and Module Registry.
+  bytes scenario_yaml = 2; // Engine specification without the `modules` key.
+  repeated module_registry.v1.ModuleRef modules = 3; // Exact versions, unique IDs.
+  bytes snapshot_json = 4; // Prepared before the call; no data is fetched during Run.
+}
+
+message Value {
+  oneof value {
+    double number = 1;
+    bool boolean = 2;
+  }
+}
+
+message DayResult {
+  string day = 1; // YYYY-MM-DD.
+  map<string, Value> values = 2;
+}
+
+message RunResult {
+  string run_id = 1;
+  string specification_sha256 = 2; // Hex digest of the assembled specification.
+  string snapshot_sha256 = 3; // Hex digest of the input snapshot.
+  repeated DayResult days = 4;
+}

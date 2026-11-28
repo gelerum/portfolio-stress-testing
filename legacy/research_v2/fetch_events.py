@@ -10,8 +10,7 @@ from datetime import date
 from pathlib import Path
 from urllib.request import urlopen
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "services" / "simulation" / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "mvp_compat"))
 from t_simulation.data import InvestData  # noqa: E402
 
 OUT = Path(__file__).parent / "data" / "events_2019.csv"

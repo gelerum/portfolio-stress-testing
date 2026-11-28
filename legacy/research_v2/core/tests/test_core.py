@@ -14,7 +14,6 @@ from datetime import date
 from pathlib import Path
 
 CORE = Path(__file__).resolve().parents[1]
-ROOT = CORE.parents[2]
 sys.path.insert(0, str(CORE))
 
 from tsim2 import fields  # noqa: E402
@@ -27,7 +26,7 @@ from tsim2.plan import Module, Plan, PlanError  # noqa: E402
 from tsim2.scenario import ScenarioError, parse  # noqa: E402
 
 SNAPSHOT = CORE / "snapshots" / "2026-11-20"
-MVP_RUN = ROOT / "services" / "simulation" / "runs" / "2026-11-21_10-46-15"
+MVP_RUN = CORE.parent / "mvp_compat" / "runs" / "2026-11-21_10-46-15"
 SCENARIO = json.loads((CORE / "scenarios" / "hormuz_mvp.json").read_text())
 
 

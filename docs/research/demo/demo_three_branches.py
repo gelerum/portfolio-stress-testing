@@ -10,7 +10,9 @@
 """
 
 import sys
-sys.path.insert(0, "src")
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "legacy/research_v2/mvp_compat"))
 
 from t_simulation import oil_supply, oil_price, oil_demand
 
@@ -145,7 +147,7 @@ def demo_three_branches():
     print(f"  «Даже при полном перекрытии Ормуза мой портфель потерял только X ₽")
     print(f"  благодаря диверсификации. Но при 'Мир' — ещё меньше.»")
     print(f"\n• ДЛЯ ЖЮРИ:")
-    print(f"  1. Рабочий код (импортирует src/t_simulation/)")
+    print(f"  1. Рабочий код (использует архивные формулы MVP)")
     print(f"  2. Три ветки — демонстрируем range исходов")
     print(f"  3. Честно показываем ограничения: β=0.03, нет FX")
 

@@ -1,13 +1,18 @@
 from datetime import date, timedelta
+from steo_releases import ARCHIVE_URL, get_steo_release
 
 
 T_INVEST_CANDLES = "https://developer.tbank.ru/invest/api/market-data-service-get-candles"
-EIA_STEO_FEB26 = "https://www.eia.gov/outlooks/steo/archives/feb26_base.xlsx"
-EIA_STEO_NOV26 = "https://www.eia.gov/outlooks/steo/archives/nov26_base.xlsx"
-STEO_PUBLISHED_AT = date(2026, 2, 10)
-STEO_NOV26_PUBLISHED_AT = date(2026, 11, 10)
 
 CATALOG = {
+    "cbr.usd_rub": {
+        "provider": "cbr",
+        "source_url": "https://www.cbr.ru/scripts/XML_dynamic.asp",
+        "description": "Официальный курс Банка России, рублей за 1 доллар США, по датам вступления в силу с 1998 года",
+        "unit": "RUB/USD",
+        "frequency": "on_rate_setting",
+        "params": {"currency_id": "R01235", "first_date": "1998-01-01"},
+    },
     "fred.brent_spot": {
         "provider": "fred",
         "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
@@ -31,41 +36,26 @@ CATALOG = {
     },
     "eia.steo.world_supply": {
         "provider": "eia_steo",
-        "source_url": EIA_STEO_FEB26,
+        "source_url": ARCHIVE_URL,
         "description": "Мировое производство нефти и других жидких топлив, исторические наблюдения",
         "unit": "mb/d",
         "frequency": "monthly",
-        "published_at": STEO_PUBLISHED_AT,
-        "params": {"edition": "feb26", "series": "papr_world"},
+        "params": {"series": "papr_world"},
     },
     "eia.steo.world_consumption": {
         "provider": "eia_steo",
-        "source_url": EIA_STEO_FEB26,
+        "source_url": ARCHIVE_URL,
         "description": "Мировое потребление нефти и других жидких топлив, исторические наблюдения",
         "unit": "mb/d",
         "frequency": "monthly",
-        "published_at": STEO_PUBLISHED_AT,
-        "params": {"edition": "feb26", "series": "patc_world"},
-    },
-    "eia.steo.nov26.world_supply": {
-        "provider": "eia_steo",
-        "source_url": EIA_STEO_NOV26,
-        "description": "Мировое производство нефти и других жидких топлив, выпуск для сравнения с фактом",
-        "unit": "mb/d",
-        "frequency": "monthly",
-        "published_at": STEO_NOV26_PUBLISHED_AT,
-        "params": {"edition": "nov26", "series": "papr_world"},
-    },
-    "eia.steo.nov26.world_consumption": {
-        "provider": "eia_steo",
-        "source_url": EIA_STEO_NOV26,
-        "description": "Мировое потребление нефти и других жидких топлив, выпуск для сравнения с фактом",
-        "unit": "mb/d",
-        "frequency": "monthly",
-        "published_at": STEO_NOV26_PUBLISHED_AT,
-        "params": {"edition": "nov26", "series": "patc_world"},
+        "params": {"series": "patc_world"},
     },
 }
+
+# Старые запросы с явным выпуском продолжают ссылаться именно на него.
+for name in ("world_supply", "world_consumption"):
+    spec = CATALOG[f"eia.steo.{name}"]
+    CATALOG[f"eia.steo.nov26.{name}"] = {**spec, "params": {**spec["params"], "edition": "nov26"}}
 
 DEMO_TICKERS = (
     "SBER", "T", "NLMK", "SNGS", "GAZP", "SIBN", "LKOH", "TATN", "MTSS", "NVTK",
@@ -87,16 +77,35 @@ for ticker in DEMO_TICKERS:
     }
 
 
-def get_series(series_id: str) -> dict:
-    """Возвращает описание ряда по его идентификатору в каталоге."""
+def get_series(series_id: str, *, as_of: date | None = None) -> dict:
+    """Возвращает описание ряда. Для STEO с датой оценки выбирает конкретный файл."""
     if series_id not in CATALOG:
         raise KeyError(f"Ряд {series_id!r} не зарегистрирован в Market Data.")
-    return CATALOG[series_id]
+    spec = CATALOG[series_id]
+    if spec["provider"] != "eia_steo" or as_of is None:
+        return spec
+    edition = spec["params"].get("edition")
+    release = get_steo_release(date.max if edition else as_of, edition=edition)
+    return {
+        **spec,
+        "published_at": release["published_at"],
+        "source_url": release["source_url"],
+        "params": {**spec["params"], "edition": release["edition"]},
+    }
 
 
-def available_at(series_id: str, day: date) -> date:
-    """Возвращает дату, с которой модель может использовать наблюдение."""
-    series = get_series(series_id)
+def available_at(series_id: str, day: date, *, as_of: date | None = None) -> date:
+    """Возвращает дату доступности. Для плавающего выпуска STEO передайте дату оценки."""
+    series = get_series(series_id, as_of=as_of)
+    if series["provider"] == "eia_steo" and as_of is None:
+        if "edition" not in series["params"]:
+            raise ValueError("Для даты доступности наблюдения STEO укажите as_of.")
+        series = get_series(series_id, as_of=date.max)
+    return observation_available_at(series, day)
+
+
+def observation_available_at(series: dict, day: date) -> date:
+    """Вычисляет доступность наблюдения по описанию уже выбранного источника."""
     published_at = series.get("published_at")
     if published_at is not None:
         return max(published_at, day)

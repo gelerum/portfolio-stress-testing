@@ -13,12 +13,11 @@ from urllib.request import Request, urlopen
 
 from dotenv import dotenv_values, find_dotenv
 from openpyxl import load_workbook
+from steo_releases import get_steo_release
 
 
 API = "https://invest-public-api.tbank.ru/rest/tinkoff.public.invest.api.contract.v1."
 HORMUZ_URL = "https://www.eia.gov/todayinenergy/images/2025.06.16/fig1.xlsx"
-STEO_URL = "https://www.eia.gov/outlooks/steo/archives/feb26_base.xlsx"
-ACTUAL_STEO_URL = "https://www.eia.gov/outlooks/steo/archives/nov26_base.xlsx"
 FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 
 
@@ -106,9 +105,10 @@ def _workbook(url):
 
 
 def oil_reference(as_of):
-    # These editions were publicly available before the date of the MVP run.
-    if as_of < date(2026, 2, 10):
-        raise ValueError("Для этой даты нужен более ранний архивный выпуск EIA STEO.")
+    """Собирает нефтяные показатели из выпусков, доступных на дату оценки."""
+    if as_of < date(2025, 6, 16):
+        raise ValueError("Данные EIA об Ормузском проливе опубликованы 16 июня 2025 года.")
+    release = get_steo_release(as_of)
 
     with_data = _workbook(HORMUZ_URL)
     try:
@@ -121,7 +121,7 @@ def oil_reference(as_of):
     finally:
         with_data.close()
 
-    last_month, series = _steo_history(STEO_URL, ("papr_world", "patc_world"))
+    last_month, series = _steo_history(release["source_url"], ("papr_world", "patc_world"))
     year, month = divmod(last_month, 100)
     supply, demand = (series[key][last_month] for key in ("papr_world", "patc_world"))
 
@@ -133,8 +133,8 @@ def oil_reference(as_of):
         "world_supply": supply,
         "world_consumption": demand,
         "world_period": f"{year}-{month:02}",
-        "world_source": STEO_URL,
-        "world_published_at": "2026-02-10",
+        "world_source": release["source_url"],
+        "world_published_at": release["published_at"].isoformat(),
     }
 
 
@@ -163,11 +163,13 @@ def _steo_history(url, series_ids):
         workbook.close()
 
 
-def historical_oil_balance():
-    _, series = _steo_history(ACTUAL_STEO_URL, ("papr_world", "patc_world"))
+def historical_oil_balance(as_of=None):
+    """Загружает фактическую историю из последнего выпуска на дату сравнения."""
+    release = get_steo_release(as_of or date.today())
+    _, series = _steo_history(release["source_url"], ("papr_world", "patc_world"))
     return series, {
-        "source": ACTUAL_STEO_URL,
-        "published_at": "2026-11-10",
+        "source": release["source_url"],
+        "published_at": release["published_at"].isoformat(),
         "frequency": "monthly",
         "series": {"production": "PAPR_WORLD", "consumption": "PATC_WORLD"},
         "unit": "million barrels per day",

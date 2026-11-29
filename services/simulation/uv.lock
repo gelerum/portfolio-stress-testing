@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12"
 
 [[package]]
@@ -542,11 +542,28 @@ dependencies = [
     { name = "matplotlib" },
     { name = "openpyxl" },
     { name = "python-dotenv" },
+    { name = "t-simulation-market-data" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "matplotlib", specifier = ">=3.11.2" },
+    { name = "openpyxl", specifier = ">=3.1.5" },
+    { name = "python-dotenv", specifier = ">=1.2.4" },
+    { name = "t-simulation-market-data", directory = "../market-data" },
+]
+
+[[package]]
+name = "t-simulation-market-data"
+version = "0.1.0"
+source = { directory = "../market-data" }
+dependencies = [
+    { name = "openpyxl" },
+    { name = "python-dotenv" },
+]
+
+[package.metadata]
+requires-dist = [
     { name = "openpyxl", specifier = ">=3.1.5" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
 ]

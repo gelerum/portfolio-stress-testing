@@ -5,13 +5,15 @@ import io
 import json
 import os
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+from xml.etree import ElementTree
 
 from catalog import get_series
+from steo_releases import NoSteoRelease
 
 
 FRED_CSV_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
@@ -19,19 +21,33 @@ T_INVEST_API = "https://invest-public-api.tbank.ru/rest/tinkoff.public.invest.ap
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
-def load_series(series_id: str, start: date, end: date) -> list[tuple[date, float]]:
+def load_series(series_id: str, start: date, end: date, *, as_of: date | None = None) -> list[tuple[date, float]]:
     """Возвращает пары (дата, значение) за период включительно, по возрастанию даты.
 
     Для месячных и квартальных наблюдений используется первый день периода.
+    Для STEO выпуск выбирается на as_of, по умолчанию на конец периода.
     """
     if start > end:
         raise ValueError("Дата начала должна быть не позже даты окончания.")
 
-    series = get_series(series_id)
+    cutoff = end if as_of is None else as_of
+    try:
+        series = get_series(series_id, as_of=cutoff)
+    except NoSteoRelease:
+        return []
+    if series["provider"] == "eia_steo" and series["published_at"] > cutoff:
+        return []
+    return load_observations(series_id, series, start, end)
+
+
+def load_observations(series_id, series, start, end):
+    """Загружает наблюдения из выбранного для ряда источника."""
     provider = series["provider"]
     try:
         if provider == "fred":
             points = _load_fred(series["params"]["fred_id"], start, end)
+        elif provider == "cbr":
+            points = _load_cbr(series, start, end)
         elif provider == "eia_hormuz":
             points = _load_hormuz(series)
         elif provider == "eia_steo":
@@ -45,6 +61,33 @@ def load_series(series_id: str, start: date, end: date) -> list[tuple[date, floa
 
     points_in_range = [(day, value) for day, value in points if start <= day <= end]
     return sorted(points_in_range)
+
+
+def _load_cbr(series, start, end):
+    """Читает официальный курс за единицу валюты по датам вступления в силу."""
+    params = series["params"]
+    start = max(start, date.fromisoformat(params["first_date"]))
+    if start > end:
+        return []
+    query = urlencode({
+        "VAL_NM_RQ": params["currency_id"],
+        "date_req1": start.strftime("%d/%m/%Y"),
+        "date_req2": end.strftime("%d/%m/%Y"),
+    }, safe="/")
+    with urlopen(series["source_url"] + "?" + query, timeout=30) as response:
+        root = ElementTree.parse(response).getroot()
+    if root.tag != "ValCurs" or root.get("ID") != params["currency_id"]:
+        raise ValueError("Банк России вернул неожиданный ответ на запрос курса.")
+
+    points = []
+    for row in root.findall("Record"):
+        day = datetime.strptime(row.attrib["Date"], "%d.%m.%Y").date()
+        nominal = int(row.findtext("Nominal", ""))
+        value = float(row.findtext("Value", "").replace(",", "."))
+        if nominal <= 0 or not 0 < value < float("inf"):
+            raise ValueError("В ответе Банка России неверный номинал или курс.")
+        points.append((day, value / nominal))
+    return points
 
 
 def _load_fred(fred_id, start, end):

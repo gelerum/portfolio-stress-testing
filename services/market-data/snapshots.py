@@ -4,15 +4,17 @@ import json
 from datetime import date
 from pathlib import Path
 
-from catalog import available_at, get_series
-from loaders import load_series
+from catalog import get_series, observation_available_at
+from loaders import load_observations
+from steo_releases import NoSteoRelease
 
 
 class NoDataAsOf(ValueError):
     """У ряда нет доступных наблюдений за запрошенный период."""
 
-    def __init__(self, series_id: str, as_of: date):
+    def __init__(self, series_id: str, as_of: date, *, published_at: date | None = None):
         self.series_id = series_id
+        self.published_at = published_at
         super().__init__(f"У ряда {series_id!r} нет наблюдений, доступных на {as_of}.")
 
 
@@ -25,13 +27,16 @@ def build_snapshot(series_ids, start: date, as_of: date, *, through: date | None
 
     series = {}
     for series_id in series_ids:
-        spec = get_series(series_id)
+        try:
+            spec = get_series(series_id, as_of=as_of)
+        except NoSteoRelease:
+            raise NoDataAsOf(series_id, as_of) from None
         published_at = spec.get("published_at")
         if published_at is not None and published_at > as_of:
-            raise NoDataAsOf(series_id, as_of)
+            raise NoDataAsOf(series_id, as_of, published_at=published_at)
         observations = []
-        for day, value in load_series(series_id, start, through):
-            known_on = available_at(series_id, day)
+        for day, value in load_observations(series_id, spec, start, through):
+            known_on = observation_available_at(spec, day)
             if known_on <= as_of:
                 observations.append({"date": day.isoformat(), "value": value, "available_at": known_on.isoformat()})
         if not observations:

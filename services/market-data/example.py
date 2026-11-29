@@ -15,7 +15,7 @@ def print_series(series_id: str, start: date, end: date) -> None:
     print(f"{series_id} — {series['description']}")
     print(f"Дата наблюдения | Значение ({series['unit']}) | Доступно с")
     for day, value in observations:
-        available_day = available_at(series_id, day)
+        available_day = available_at(series_id, day, as_of=end)
         print(f"{day} | {value:.2f} | {available_day}")
     print()
 

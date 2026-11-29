@@ -67,8 +67,11 @@ def comparison_data(snapshot, tickers, end):
 
     histories = {ticker: _series_values(snapshot, f"moex.close.{ticker}", "RUB") for ticker in tickers}
     brent = _series_values(snapshot, "fred.brent_spot", "USD/bbl")
-    supply_id = "eia.steo.nov26.world_supply"
-    demand_id = "eia.steo.nov26.world_consumption"
+    prefix = "eia.steo"
+    if "eia.steo.world_supply" not in snapshot["series"]:
+        prefix = "eia.steo.nov26"  # Имена в ранее сохранённых снимках сравнения.
+    supply_id = f"{prefix}.world_supply"
+    demand_id = f"{prefix}.world_consumption"
     oil = {}
     for code, series_id in (("papr_world", supply_id), ("patc_world", demand_id)):
         values = _series_values(snapshot, series_id, "mb/d")

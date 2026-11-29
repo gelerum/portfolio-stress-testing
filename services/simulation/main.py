@@ -1,11 +1,15 @@
-"""Example of an agent launching a portfolio stress test."""
+"""Демонстрационный запуск стресс-теста портфеля."""
 
+import json
+from argparse import ArgumentParser
+from pathlib import Path
 from pprint import pprint
 
 from t_simulation.simulation import simulate
 
 
-def main() -> None:
+def demo_request() -> dict:
+    """Возвращает запрос для демонстрационного сценария Ормузского пролива."""
     portfolio = [
         {"ticker": "SBER", "quantity": 1},
         {"ticker": "T", "quantity": 1},
@@ -21,7 +25,7 @@ def main() -> None:
         {"ticker": "YDEX", "quantity": 1},
         {"ticker": "SBMM", "quantity": 1},
     ]
-    simulation_request = {
+    return {
         "portfolio": portfolio,
         "portfolio_acquired_on": "2026-02-17",
         "start_date": "2026-02-24",
@@ -37,7 +41,16 @@ def main() -> None:
         },
     }
 
-    pprint(simulate(simulation_request))
+
+def main() -> None:
+    """Запускает демонстрационный сценарий с необязательными снимками."""
+    parser = ArgumentParser(description="Стресс-тест Ормузского пролива.")
+    parser.add_argument("--snapshot", type=Path, help="Исходный снимок Market Data в JSON.")
+    parser.add_argument("--evaluation-snapshot", type=Path, help="Снимок с фактическими данными для сравнения.")
+    args = parser.parse_args()
+    snapshot = json.loads(args.snapshot.read_text(encoding="utf-8")) if args.snapshot else None
+    evaluation = json.loads(args.evaluation_snapshot.read_text(encoding="utf-8")) if args.evaluation_snapshot else None
+    pprint(simulate(demo_request(), snapshot=snapshot, evaluation_snapshot=evaluation))
 
 
 if __name__ == "__main__":

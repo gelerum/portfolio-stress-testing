@@ -6,12 +6,14 @@ from . import asset_response, oil_demand, oil_price, oil_supply, portfolio
 from .contracts import ModulePlan
 from .data import InvestData, historical_oil_balance, oil_reference
 from .report import write_report
+from .snapshot_data import comparison_data, valuation_data
 
 
 HISTORY_START = date(2024, 1, 1)
 
 
-def simulate(request):
+def simulate(request, *, snapshot=None, evaluation_snapshot=None):
+    """Считает сценарий по исходному снимку или загружает данные напрямую."""
     started_at = datetime.now(UTC)
     start = date.fromisoformat(request["start_date"])
     end = date.fromisoformat(request["end_date"])
@@ -33,15 +35,32 @@ def simulate(request):
     if not 0 < elasticity < float("inf"):
         raise ValueError("Эластичность спроса должна быть положительной и конечной.")
 
-    reference = oil_reference(start)
-    actual_oil, actual_oil_source = historical_oil_balance()
-    invest = InvestData()
-    histories = {
-        ticker: invest.closes(invest.instrument(ticker), HISTORY_START, end)
-        for ticker in tickers
-    }
-    brent, brent_source = invest.brent_spot(HISTORY_START, end)
+    snapshot_metadata = {}
+    if snapshot is None:
+        if evaluation_snapshot is not None:
+            raise ValueError("Для снимка фактических данных нужен исходный снимок.")
+        reference = oil_reference(start)
+        actual_oil, actual_oil_source = historical_oil_balance()
+        invest = InvestData()
+        histories = {
+            ticker: invest.closes(invest.instrument(ticker), HISTORY_START, end)
+            for ticker in tickers
+        }
+        brent, brent_source = invest.brent_spot(HISTORY_START, end)
+        actual_histories, actual_brent = histories, brent
+    else:
+        reference, histories, brent = valuation_data(snapshot, tickers, start)
+        actual_histories, actual_brent, actual_oil, actual_oil_source = comparison_data(
+            evaluation_snapshot, tickers, end
+        )
+        brent_source = "FRED DCOILBRENTEU"
+        snapshot_metadata["snapshots"] = {
+            "valuation_as_of": snapshot["as_of"],
+            "evaluation_as_of": evaluation_snapshot["as_of"] if evaluation_snapshot is not None else None,
+            "data_note": snapshot.get("data_note"),
+        }
     market_days = {ticker: sorted(histories[ticker]) for ticker in tickers}
+    actual_market_days = {ticker: sorted(actual_histories[ticker]) for ticker in tickers}
     brent_days = sorted(brent)
     calibration = {
         ticker: asset_response.calibrate(histories[ticker], brent, start, ticker)
@@ -94,10 +113,12 @@ def simulate(request):
         # The model uses a weekday calendar. Actual quotes keep their own dates.
         advance = day > start and day.weekday() < 5
         actual_prices = {
-            ticker: asset_response.last_close(histories[ticker], market_days[ticker], day)
+            ticker: asset_response.last_close(actual_histories[ticker], actual_market_days[ticker], day)
             for ticker in tickers
         }
-        actual_value = portfolio.value(positions, actual_prices)
+        actual_value = None
+        if None not in actual_prices.values():
+            actual_value = portfolio.value(positions, actual_prices)
 
         for branch, prices in paths.items():
             closure_active = branch == "stress" and day >= shock
@@ -115,7 +136,7 @@ def simulate(request):
                     "date": day.isoformat(), "branch": branch,
                     "ticker": valuation["ticker"], "quantity": valuation["quantity"],
                     "price_rub": valuation["price_rub"],
-                    "actual_price_rub": histories[valuation["ticker"]].get(day),
+                    "actual_price_rub": actual_histories[valuation["ticker"]].get(day),
                     **valuation,
                 })
             daily_rows.append({
@@ -130,7 +151,7 @@ def simulate(request):
                 "brent_usd": state["brent_usd"],
                 "brent_daily_return": state["brent_daily_return"],
                 "brent_return_applied_to_stocks": state["brent_return_applied_to_stocks"],
-                "actual_brent_usd": brent.get(day),
+                "actual_brent_usd": actual_brent.get(day),
                 "portfolio_rub": state["portfolio_rub"], "actual_portfolio_rub": actual_value,
                 "portfolio_daily_pnl_rub": state["portfolio_daily_pnl_rub"],
                 "portfolio_pnl_rub": state["portfolio_pnl_rub"],
@@ -149,7 +170,7 @@ def simulate(request):
         "actual_value_rub": actual_value,
         "stress_vs_base_rub": previous_value["stress"] - previous_value["base"],
         "stress_vs_start_pct": (previous_value["stress"] / starting_value - 1) * 100,
-        "actual_vs_start_pct": (actual_value / starting_value - 1) * 100,
+        "actual_vs_start_pct": (actual_value / starting_value - 1) * 100 if actual_value is not None else None,
     }
     output = write_report(daily_rows, position_rows, {
         "request": request, "calibration": calibration, "oil_reference": reference,
@@ -164,5 +185,6 @@ def simulate(request):
             "Фактические цены после даты оценки и исторический нефтяной баланс используются для сравнения.",
         ],
         "summary": summary,
+        **snapshot_metadata,
     }, shock, started_at)
     return {**summary, "output_directory": str(output)}

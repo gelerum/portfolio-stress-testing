@@ -1,5 +1,15 @@
 # API Gateway
 
+## Подключение Scenario Discovery
+
+Из корня репозитория выполните в PowerShell:
+
+```powershell
+services/scenario-discovery/.venv/Scripts/python.exe services/api-gateway/connect_discovery.py
+```
+
+Адаптер подбирает события для тестовой книги `oil_portfolio.xlsx`, сохраняет каталог и запускает Gateway. Список доступен по `GET http://127.0.0.1:8000/api/v1/scenarios`. Параметр `--demo` использует учебные события без сетевых запросов. Параметр `--export-only` обновляет каталог для уже работающего процесса; следующий GET читает новую версию. Чтение каталога не вызывает LLM. Карточки содержат `kind=portfolio` или `kind=global` и `available=false`, пока расчёт для них не подключён. Путь к каталогу переопределяется через `SCENARIO_CATALOG_PATH`.
+
 Браузер выбирает сценарий. Gateway передаёт выбор в Scenario Agent, но сам не выбирает модули, не готовит снимок и не считает результат.
 
 - `GET /api/v1/scenarios` — список сценариев для текущего снимка портфеля.

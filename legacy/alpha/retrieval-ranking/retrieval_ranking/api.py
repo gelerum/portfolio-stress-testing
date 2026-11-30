@@ -9,7 +9,7 @@ from starlette.concurrency import run_in_threadpool
 from .config import MODEL_ID, MODEL_REVISION, SCORE_TYPE, Settings
 from .errors import RankingError
 from .ports import Repository, Reranker
-from .schemas import NewsResponse, RankRequest, RankResponse
+from .schemas import NewsResponse, PortfolioRerankRequest, RankRequest, RankResponse
 from .service import RankingResult, RankingService
 
 logger = logging.getLogger(__name__)
@@ -66,6 +66,10 @@ def create_app(
             "model_revision": MODEL_REVISION,
             "device": "cpu",
         }
+
+    @app.post("/rerank")
+    def rerank(request: PortfolioRerankRequest):
+        return {"scores": app.state.service.rerank_documents(request.query, request.documents)}
 
     @app.post("/rank", response_model=RankResponse)
     def rank(request: RankRequest):

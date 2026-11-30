@@ -154,7 +154,9 @@ def handler_for(client, catalog_path):
                 "positionCount": catalog["positionCount"],
                 "customScenarioSupported": False,
                 "candidates": [
-                    {key: item[key] for key in (*candidate_fields, "available")} for item in candidates
+                    {**{key: item[key] for key in (*candidate_fields, "available")},
+                     **({"kind": item["kind"]} if item.get("kind") in ("portfolio", "global") else {})}
+                    for item in candidates
                 ],
             }
 
@@ -197,7 +199,7 @@ def handler_for(client, catalog_path):
             candidate = next((item for item in catalog["candidates"] if item["id"] == scenario), None)
             if candidate is None:
                 return self._error(422, "unsupported_scenario")
-            if not candidate["available"]:
+            if client is None or not candidate["available"]:
                 return self._error(503, "data_unavailable")
             try:
                 body = _encode(client.run(scenario, portfolio))
@@ -217,6 +219,10 @@ def main():
     address = os.environ.get("GATEWAY_HOST", "127.0.0.1")
     port = int(os.environ.get("GATEWAY_PORT", "8000"))
     mode = os.environ.get("GATEWAY_MODE", "demo")
+    if mode == "catalog":
+        with ThreadingHTTPServer((address, port), handler_for(None, Path(os.environ["SCENARIO_CATALOG_PATH"]))) as server:
+            server.serve_forever()
+        return
     if mode == "demo":
         from demo_gateway import Gateway
 
@@ -224,7 +230,7 @@ def main():
             server.serve_forever()
         return
     if mode != "agent":
-        raise ValueError("GATEWAY_MODE must be demo or agent")
+        raise ValueError("GATEWAY_MODE must be demo, agent or catalog")
     import grpc
 
     with grpc.insecure_channel(os.environ.get("SCENARIO_AGENT_TARGET", "scenario-agent:50053")) as channel:

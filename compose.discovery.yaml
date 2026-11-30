@@ -1,0 +1,62 @@
+services:
+  llm-gateway:
+    ports: ["127.0.0.1:8088:8080"]
+
+  news-db:
+    restart: unless-stopped
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_USER: alfa
+      POSTGRES_DB: alfa_hack
+      POSTGRES_PASSWORD: ${NEWS_DB_PASSWORD:-alfa_dev_password}
+    ports: ["127.0.0.1:55438:5432"]
+    volumes:
+      - discovery-news:/var/lib/postgresql/data
+      - ./legacy/alpha/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alfa -d alfa_hack"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  news-embeddings:
+    restart: unless-stopped
+    build: ./legacy/alpha/embedding-service
+    ports: ["127.0.0.1:8094:8000"]
+    volumes: ["discovery-embeddings:/models"]
+    healthcheck:
+      test: ["CMD", ".venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      start_period: 10m
+      retries: 8
+
+  news-parser:
+    restart: unless-stopped
+    build: ./legacy/alpha/parser
+    environment:
+      DATABASE_URL: postgresql://alfa:${NEWS_DB_PASSWORD:-alfa_dev_password}@news-db:5432/alfa_hack
+      EMBEDDING_BASE_URL: http://news-embeddings:8000
+      PARSE_WINDOW_DAYS: 14
+      PARSE_INTERVAL_MINUTES: 30
+    depends_on:
+      news-db:
+        condition: service_healthy
+      news-embeddings:
+        condition: service_healthy
+
+  news-ranker:
+    restart: unless-stopped
+    build: ./legacy/alpha/retrieval-ranking
+    environment:
+      RETR_RANK_DATABASE_URL: postgresql://alfa:${NEWS_DB_PASSWORD:-alfa_dev_password}@news-db:5432/alfa_hack
+    ports: ["127.0.0.1:8095:8000"]
+    volumes: ["discovery-ranker:/app/.cache/huggingface"]
+    depends_on:
+      news-db:
+        condition: service_healthy
+
+volumes:
+  discovery-news:
+  discovery-embeddings:
+  discovery-ranker:

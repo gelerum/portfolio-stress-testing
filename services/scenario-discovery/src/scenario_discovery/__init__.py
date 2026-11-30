@@ -1,0 +1,1 @@
+"""Scenario Discovery input processing."""

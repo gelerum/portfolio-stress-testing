@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 import psycopg
 from psycopg.types.json import Jsonb
 
-# Каждый проход повторно просматривает 7 дней: догружаем ранее недоступные
+# Каждый проход повторно просматривает окно: догружаем ранее недоступные
 # публикации, даже если у источника уже есть более свежие записи.
 DEFAULT_WINDOW = datetime.timedelta(days=7)
 # Короче этого текст за точный дубль не считаем: «S&P 500 -0.52%» у разных
@@ -38,16 +38,17 @@ INSERT_REVISION = """
 
 
 class Master_Parser:
-    def __init__(self, dsn: str, parsers: list):
+    def __init__(self, dsn: str, parsers: list, window=DEFAULT_WINDOW):
         self.dsn = dsn
         self.parsers = parsers
+        self.window = window
 
     def run(self) -> dict:
         """Опрашивает все источники и пишет новое в БД. -> {'RBC': 12, 'MOEX': 30, ...}"""
         stats = {}
         with psycopg.connect(self.dsn) as conn:
             for parser in self.parsers:
-                floor = datetime.datetime.now(datetime.timezone.utc) - DEFAULT_WINDOW
+                floor = datetime.datetime.now(datetime.timezone.utc) - self.window
                 try:
                     items = parser.fetch(floor)
                     added, changed = self._save(conn, items)

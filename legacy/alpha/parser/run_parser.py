@@ -26,7 +26,10 @@ def run_once(mp: Master_Parser, embedder: Embedder | None):
 def main():
     load_dotenv()
     dsn = os.environ['DATABASE_URL']
-    mp = Master_Parser(dsn, ALL_PARSERS)
+    days = int(os.environ.get('PARSE_WINDOW_DAYS', 7))
+    if days < 1:
+        raise ValueError('PARSE_WINDOW_DAYS must be positive')
+    mp = Master_Parser(dsn, ALL_PARSERS, datetime.timedelta(days=days))
     embedder = None
     if os.environ.get('EMBEDDING_BASE_URL'):
         embedder = Embedder(

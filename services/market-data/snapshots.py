@@ -1,10 +1,11 @@
 """Снимки рыночных данных на дату оценки."""
 
 import json
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
-from catalog import get_series
+from catalog import CATALOG, get_series
 from loaders import load_observations
 from steo_releases import NoSteoRelease
 
@@ -18,6 +19,21 @@ class NoDataAsOf(ValueError):
         super().__init__(f"У ряда {series_id!r} нет наблюдений, доступных на {as_of}.")
 
 
+def map_series(series_ids, read):
+    """Обрабатывает ряды в порядке запроса и параллельно загружает котировки."""
+    ids = list(dict.fromkeys(series_ids))
+    tickers = [series_id for series_id in ids if CATALOG.get(series_id, {}).get("provider") == "tinvest"]
+    if len(tickers) < 2:
+        return {series_id: read(series_id) for series_id in ids}
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        pending = {series_id: pool.submit(read, series_id) for series_id in tickers}
+        return {
+            series_id: pending[series_id].result() if series_id in pending else read(series_id)
+            for series_id in ids
+        }
+
+
 def build_snapshot(series_ids, start: date, as_of: date, *, through: date | None = None) -> dict:
     """Собирает наблюдения, доступные к as_of, и сохраняет сведения об источниках."""
     if through is None:
@@ -25,8 +41,7 @@ def build_snapshot(series_ids, start: date, as_of: date, *, through: date | None
     if not start <= through <= as_of:
         raise ValueError("Даты снимка должны удовлетворять start ≤ through ≤ as_of.")
 
-    series = {}
-    for series_id in series_ids:
+    def read(series_id):
         try:
             spec = get_series(series_id, as_of=as_of)
         except NoSteoRelease:
@@ -41,7 +56,7 @@ def build_snapshot(series_ids, start: date, as_of: date, *, through: date | None
         if not observations:
             raise NoDataAsOf(series_id, as_of)
 
-        series[series_id] = {
+        return {
             "provider": spec["provider"],
             "source_url": spec["source_url"],
             "unit": spec["unit"],
@@ -50,7 +65,13 @@ def build_snapshot(series_ids, start: date, as_of: date, *, through: date | None
             "params": spec["params"].copy(),
             "observations": observations,
         }
-    return {"as_of": as_of.isoformat(), "start": start.isoformat(), "through": through.isoformat(), "series": series}
+
+    return {
+        "as_of": as_of.isoformat(),
+        "start": start.isoformat(),
+        "through": through.isoformat(),
+        "series": map_series(series_ids, read),
+    }
 
 
 def save_snapshot(snapshot: dict, path: Path) -> None:

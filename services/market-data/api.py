@@ -3,7 +3,7 @@
 from datetime import date
 
 from catalog import CATALOG
-from snapshots import NoDataAsOf, build_snapshot
+from snapshots import NoDataAsOf, build_snapshot, map_series
 
 
 def list_series() -> list[dict]:
@@ -65,28 +65,24 @@ def check_coverage(series_ids: list[str], start: str, as_of: str) -> dict:
     except ValueError as error:
         return {"error": {"code": "invalid_request", "message": str(error)}}
 
-    results = {}
-    for series_id in ids:
+    def read(series_id):
         if series_id not in CATALOG:
-            results[series_id] = {"status": "unknown_series"}
-            continue
+            return {"status": "unknown_series"}
         try:
             snapshot = build_snapshot([series_id], first_day, cutoff)
         except NoDataAsOf as error:
             if error.published_at is not None:
-                results[series_id] = {"status": "not_yet_published", "published_at": error.published_at.isoformat()}
-                continue
-            results[series_id] = {"status": "no_data_as_of", "count": 0}
-            continue
+                return {"status": "not_yet_published", "published_at": error.published_at.isoformat()}
+            return {"status": "no_data_as_of", "count": 0}
         except Exception:
             # Ошибка отдельного загрузчика должна позволять проверить остальные ряды.
-            results[series_id] = {"status": "source_error", "provider": CATALOG[series_id]["provider"]}
-            continue
+            return {"status": "source_error", "provider": CATALOG[series_id]["provider"]}
         rows = snapshot["series"][series_id]["observations"]
-        results[series_id] = {
+        return {
             "status": "available",
             "count": len(rows),
             "first_date": rows[0]["date"],
             "last_date": rows[-1]["date"],
         }
-    return {"start": first_day.isoformat(), "as_of": cutoff.isoformat(), "series": results}
+
+    return {"start": first_day.isoformat(), "as_of": cutoff.isoformat(), "series": map_series(ids, read)}

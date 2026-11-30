@@ -1,7 +1,6 @@
 """Загрузка наблюдений для рядов из каталога Market Data."""
 
 import io
-import json
 import os
 import re
 from datetime import date, datetime, timedelta
@@ -9,8 +8,10 @@ from math import isfinite
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from urllib.request import urlopen
 from xml.etree import ElementTree
+
+import requests
 
 from alfred_data import load_alfred
 from catalog import get_series, observation_available_at
@@ -18,6 +19,7 @@ from steo_releases import NoSteoRelease
 
 
 T_INVEST_API = "https://invest-public-api.tbank.ru/rest/tinkoff.public.invest.api.contract.v1."
+T_INVEST_DAILY_MAX_DAYS = 6 * 365
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
@@ -194,52 +196,65 @@ def _load_tinvest(params, start, end):
     """Загружает цены закрытия из дневных свечей Т-Инвестиций за указанный период."""
     from dotenv import dotenv_values
 
-    token = os.environ.get("T_INVEST_TOKEN")
-    if not token:
-        env_path = Path(__file__).with_name(".env")
-        settings = dotenv_values(env_path)
-        token = settings.get("T_INVEST_TOKEN")
+    settings = {**dotenv_values(Path(__file__).with_name(".env")), **os.environ}
+    token = settings.get("T_INVEST_TOKEN")
     if not token:
         raise ValueError("Укажите T_INVEST_TOKEN в services/market-data/.env или в окружении.")
 
-    method = "EtfBy" if params["kind"] == "etf" else "ShareBy"
-    instrument_request = {
-        "idType": "INSTRUMENT_ID_TYPE_TICKER",
-        "id": params["ticker"],
-        "classCode": params["class_code"],
-    }
-    instrument_response = _invest_call(f"InstrumentsService/{method}", instrument_request, token)
-    instrument_uid = instrument_response["instrument"]["uid"]
-
+    verify = (
+        settings.get("REQUESTS_CA_BUNDLE")
+        or settings.get("CURL_CA_BUNDLE")
+        or settings.get("SSL_CERT_FILE")
+        or True
+    )
+    instrument_id = f"{params['ticker']}_{params['class_code']}"
     prices = {}
-    while start <= end:
-        stop = min(start + timedelta(days=180), end + timedelta(days=1))
-        response = _invest_call("MarketDataService/GetCandles", {
-            "instrumentId": instrument_uid,
-            "interval": "CANDLE_INTERVAL_DAY",
-            "from": f"{start}T00:00:00Z",
-            "to": f"{stop}T00:00:00Z",
-        }, token)
-        for candle in response.get("candles", []):
-            day = date.fromisoformat(candle["time"][:10])
-            if not start <= day < stop or not candle.get("isComplete", True):
-                continue
-            close = candle["close"]
-            units = int(close.get("units", 0))
-            nanos = close.get("nano", 0)
-            value = units + nanos / 1e9
-            if value > 0:
-                prices[day] = value
-        start = stop
+    with requests.Session() as session:
+        session.headers["Authorization"] = f"Bearer {token}"
+        while start <= end:
+            stop = min(start + timedelta(days=T_INVEST_DAILY_MAX_DAYS), end + timedelta(days=1))
+            response = _invest_call(session, {
+                "instrumentId": instrument_id,
+                "interval": "CANDLE_INTERVAL_DAY",
+                "from": f"{start}T00:00:00Z",
+                "to": f"{stop}T00:00:00Z",
+            }, verify)
+            for candle in response.get("candles", []):
+                day = date.fromisoformat(candle["time"][:10])
+                if not start <= day < stop or not candle.get("isComplete", True):
+                    continue
+                close = candle["close"]
+                units = int(close.get("units", 0))
+                nanos = close.get("nano", 0)
+                value = units + nanos / 1e9
+                if value > 0:
+                    prices[day] = value
+            start = stop
     return prices.items()
 
 
-def _invest_call(method, payload, token):
-    """Отправляет запрос к API Т-Инвестиций и разбирает ответ JSON."""
-    request = Request(
-        T_INVEST_API + method,
-        data=json.dumps(payload).encode(),
-        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
-    )
-    with urlopen(request, timeout=20) as response:
-        return json.load(response)
+def _invest_call(session, payload, verify):
+    """Получает свечи и повторяет запрос один раз при временной ошибке."""
+    label = f"Т-Инвестиции GetCandles ({payload['instrumentId']})"
+    for attempt in range(2):
+        try:
+            with session.post(
+                T_INVEST_API + "MarketDataService/GetCandles",
+                json=payload,
+                timeout=(4, 6),
+                verify=verify,
+                allow_redirects=False,
+            ) as response:
+                if response.status_code == 200:
+                    return response.json()
+                if attempt == 0 and response.status_code in {502, 503, 504}:
+                    continue
+                raise RuntimeError(f"{label}: HTTP {response.status_code}.")
+        except requests.exceptions.SSLError:
+            raise RuntimeError(f"{label}: не удалось проверить сертификат TLS.") from None
+        except requests.exceptions.Timeout:
+            if attempt:
+                raise TimeoutError(f"{label}: таймаут после двух попыток.") from None
+        except requests.exceptions.ConnectionError:
+            if attempt:
+                raise ConnectionError(f"{label}: не удалось подключиться после двух попыток.") from None

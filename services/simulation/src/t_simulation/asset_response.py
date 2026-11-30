@@ -1,6 +1,7 @@
 """Calibrate and apply daily asset responses to Brent."""
 
 from bisect import bisect_left, bisect_right
+from datetime import date
 from statistics import covariance, mean, variance
 
 from .contracts import Fields, SimulationModule
@@ -13,7 +14,18 @@ def last_close(prices, days, day, *, same_day=True):
     return prices[days[index - 1]]
 
 
-def calibrate(prices, brent, as_of, ticker):
+def brent_by_availability(observations):
+    """На каждую дату публикации выбирает последнее известное наблюдение."""
+    latest_day = date.min
+    prices = {}
+    for day, value, known_on in sorted(observations, key=lambda row: (row[2], row[0])):
+        if day >= latest_day:
+            prices[known_on] = value
+            latest_day = day
+    return prices
+
+
+def calibrate(prices, brent, as_of, ticker, *, use_availability_dates=False):
     sessions = sorted(day for day in prices if day <= as_of)
     if ticker == "SBMM":
         returns = [prices[day] / prices[prior] - 1 for prior, day in zip(sessions, sessions[1:])]
@@ -21,13 +33,13 @@ def calibrate(prices, brent, as_of, ticker):
             raise ValueError("Недостаточно истории для SBMM.")
         return {"alpha": mean(returns), "beta_oil": 0.0, "observations": len(returns)}
 
-    oil_days = sorted(day for day in brent if day < as_of)
+    oil_days = sorted(day for day in brent if day <= as_of)
+    lookup = bisect_right if use_availability_dates else bisect_left
     oil_returns = []
     stock_returns = []
     for prior, day in zip(sessions, sessions[1:]):
-        # A date-only Brent observation may be published after the equity close.
-        previous_oil_index = bisect_left(oil_days, prior)
-        oil_index = bisect_left(oil_days, day)
+        previous_oil_index = lookup(oil_days, prior)
+        oil_index = lookup(oil_days, day)
         if 0 < previous_oil_index < oil_index:
             oil_returns.append(brent[oil_days[oil_index - 1]] / brent[oil_days[previous_oil_index - 1]] - 1)
             stock_returns.append(prices[day] / prices[prior] - 1)

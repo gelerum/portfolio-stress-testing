@@ -1,6 +1,7 @@
 """Чтение исходных и фактических рядов из снимков Market Data."""
 
 from datetime import date
+from math import isfinite
 
 
 def _series_values(snapshot, series_id, unit):
@@ -11,16 +12,24 @@ def _series_values(snapshot, series_id, unit):
         raise ValueError(f"У ряда {series_id!r} в снимке должна быть единица {unit!r}.")
 
     as_of = date.fromisoformat(snapshot["as_of"])
+    start = date.fromisoformat(snapshot["start"])
     through = date.fromisoformat(snapshot["through"])
+    published = series.get("published_at")
+    published_at = date.fromisoformat(published) if published else None
     prices = {}
     for observation in series["observations"]:
         day = date.fromisoformat(observation["date"])
         known_on = date.fromisoformat(observation["available_at"])
-        if day > through or day > as_of or known_on > as_of:
+        if not start <= day <= through or not day <= known_on <= as_of:
             raise ValueError(f"В снимке ряда {series_id!r} есть наблюдение за пределами даты оценки.")
+        if published_at is not None and known_on < published_at:
+            raise ValueError(f"В снимке ряда {series_id!r} наблюдение доступно раньше публикации.")
         if day in prices:
             raise ValueError(f"В снимке ряда {series_id!r} повторяется дата {day}.")
-        prices[day] = observation["value"]
+        value = observation["value"]
+        if type(value) not in (int, float) or not isfinite(value):
+            raise ValueError(f"В снимке ряда {series_id!r} недопустимое значение за {day}.")
+        prices[day] = value
     return prices
 
 
@@ -54,7 +63,16 @@ def valuation_data(snapshot, tickers, start):
         "world_published_at": world_spec["published_at"],
     }
     histories = {ticker: _series_values(snapshot, f"moex.close.{ticker}", "RUB") for ticker in tickers}
-    brent = _series_values(snapshot, "fred.brent_spot", "USD/bbl")
+    brent_id = "fred.brent_spot"
+    values = _series_values(snapshot, brent_id, "USD/bbl")
+    brent_spec = snapshot["series"][brent_id]
+    if brent_spec.get("params", {}).get("vintage_date") != snapshot["as_of"]:
+        raise ValueError("Пересоберите исходный снимок Brent. Нужна версия ALFRED на дату оценки.")
+    brent = []
+    for row in brent_spec["observations"]:
+        day = date.fromisoformat(row["date"])
+        known_on = date.fromisoformat(row["available_at"])
+        brent.append((day, values[day], known_on))
     return reference, histories, brent
 
 

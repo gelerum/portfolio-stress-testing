@@ -3,20 +3,23 @@
 from argparse import ArgumentParser
 from datetime import date
 
-from catalog import available_at, get_series
-from loaders import load_series
+from catalog import get_series
+from snapshots import NoDataAsOf, build_snapshot
 
 
 def print_series(series_id: str, start: date, end: date) -> None:
     """Загружает один ряд и выводит значения с датами их доступности."""
     series = get_series(series_id)
-    observations = load_series(series_id, start, end)
-
     print(f"{series_id} — {series['description']}")
+    try:
+        snapshot = build_snapshot([series_id], start, end)
+    except NoDataAsOf as error:
+        print(error)
+        return
+    observations = snapshot["series"][series_id]["observations"]
     print(f"Дата наблюдения | Значение ({series['unit']}) | Доступно с")
-    for day, value in observations:
-        available_day = available_at(series_id, day, as_of=end)
-        print(f"{day} | {value:.2f} | {available_day}")
+    for row in observations:
+        print(f"{row['date']} | {row['value']:.2f} | {row['available_at']}")
     print()
 
 
@@ -29,10 +32,10 @@ def main() -> None:
     price_start = date(2026, 2, 20)
     price_end = date(2026, 2, 25)
     steo_start = date(2025, 11, 1)
-    steo_end = date(2026, 2, 1)
+    steo_end = date(2026, 2, 24)
 
     print_series("fred.brent_spot", price_start, price_end)
-    print_series("eia.hormuz_oil_flow", date(2024, 1, 1), date(2025, 4, 1))
+    print_series("eia.hormuz_oil_flow", date(2024, 1, 1), date(2025, 6, 16))
     print_series("eia.steo.world_supply", steo_start, steo_end)
     print_series("eia.steo.world_consumption", steo_start, steo_end)
     if args.tinvest:

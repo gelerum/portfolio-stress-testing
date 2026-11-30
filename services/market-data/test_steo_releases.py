@@ -34,7 +34,7 @@ class SteoReleaseTests(unittest.TestCase):
         """Исторический интервал ограничивает наблюдения, а выпуск определяет дата оценки."""
         series_id = "eia.steo.world_supply"
         start, cutoff = date(2026, 11, 1), date(2027, 1, 12)
-        with patch("snapshots.load_observations", return_value=[(start, 100.0)]) as loader:
+        with patch("snapshots.load_observations", return_value=[(start, 100.0, cutoff)]) as loader:
             result = build_snapshot([series_id], start, cutoff, through=start)["series"][series_id]
             coverage = check_coverage([series_id], start.isoformat(), cutoff.isoformat())
         self.assertEqual(loader.call_args_list[0].args[1]["params"]["edition"], "jan27")

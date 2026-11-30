@@ -46,24 +46,24 @@ def simulate(request, *, snapshot=None, evaluation_snapshot=None):
             ticker: invest.closes(invest.instrument(ticker), HISTORY_START, end)
             for ticker in tickers
         }
-        brent, brent_source = invest.brent_spot(HISTORY_START, end)
-        actual_histories, actual_brent = histories, brent
+        brent, actual_brent, brent_source = invest.brent_spot(HISTORY_START, end, as_of=start)
+        actual_histories = histories
     else:
         reference, histories, brent = valuation_data(snapshot, tickers, start)
         actual_histories, actual_brent, actual_oil, actual_oil_source = comparison_data(
             evaluation_snapshot, tickers, end
         )
-        brent_source = "FRED DCOILBRENTEU"
+        brent_source = "ALFRED DCOILBRENTEU"
         snapshot_metadata["snapshots"] = {
             "valuation_as_of": snapshot["as_of"],
             "evaluation_as_of": evaluation_snapshot["as_of"] if evaluation_snapshot is not None else None,
             "data_note": snapshot.get("data_note"),
         }
     market_days = {ticker: sorted(histories[ticker]) for ticker in tickers}
-    actual_market_days = {ticker: sorted(actual_histories[ticker]) for ticker in tickers}
-    brent_days = sorted(brent)
+    known_brent = asset_response.brent_by_availability(brent)
+    brent_days = sorted(known_brent)
     calibration = {
-        ticker: asset_response.calibrate(histories[ticker], brent, start, ticker)
+        ticker: asset_response.calibrate(histories[ticker], known_brent, start, ticker, use_availability_dates=True)
         for ticker in tickers
     }
     starting_prices = {
@@ -74,8 +74,7 @@ def simulate(request, *, snapshot=None, evaluation_snapshot=None):
         ticker: asset_response.last_close(histories[ticker], market_days[ticker], acquired)
         for ticker in tickers
     }
-    # Date-only Brent data is treated as available on the following day.
-    base_brent = asset_response.last_close(brent, brent_days, start, same_day=False)
+    base_brent = asset_response.last_close(known_brent, brent_days, start)
     if base_brent is None:
         raise ValueError("Нет базовой котировки Brent.")
     if None in starting_prices.values() or None in purchase_prices.values():
@@ -113,7 +112,7 @@ def simulate(request, *, snapshot=None, evaluation_snapshot=None):
         # The model uses a weekday calendar. Actual quotes keep their own dates.
         advance = day > start and day.weekday() < 5
         actual_prices = {
-            ticker: asset_response.last_close(actual_histories[ticker], actual_market_days[ticker], day)
+            ticker: actual_histories[ticker].get(day)
             for ticker in tickers
         }
         actual_value = None
@@ -136,7 +135,7 @@ def simulate(request, *, snapshot=None, evaluation_snapshot=None):
                     "date": day.isoformat(), "branch": branch,
                     "ticker": valuation["ticker"], "quantity": valuation["quantity"],
                     "price_rub": valuation["price_rub"],
-                    "actual_price_rub": actual_histories[valuation["ticker"]].get(day),
+                    "actual_price_rub": actual_prices[valuation["ticker"]],
                     **valuation,
                 })
             daily_rows.append({
@@ -181,7 +180,7 @@ def simulate(request, *, snapshot=None, evaluation_snapshot=None):
         "assumptions": [
             "Нулевой объём дополнительной компенсации в стресс-сценарии.",
             "Спрос и предложение уравниваются в долях от собственных базовых объёмов.",
-            "Для модельных цен бумаг используются будни. Факт берётся по датам котировок.",
+            "Модельные цены обновляются по будням. Фактическая стоимость требует котировки каждой бумаги за эту дату.",
             "Фактические цены после даты оценки и исторический нефтяной баланс используются для сравнения.",
         ],
         "summary": summary,

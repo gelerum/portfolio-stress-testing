@@ -1,6 +1,5 @@
 """Load market observations and dated EIA reference data."""
 
-import csv
 import io
 import json
 import os
@@ -8,17 +7,18 @@ import ssl
 from calendar import month_abbr
 from datetime import date, timedelta
 from urllib.error import HTTPError
-from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from dotenv import dotenv_values, find_dotenv
 from openpyxl import load_workbook
+from catalog import get_series
+from loaders import load_observations
 from steo_releases import get_steo_release
 
 
 API = "https://invest-public-api.tbank.ru/rest/tinkoff.public.invest.api.contract.v1."
 HORMUZ_URL = "https://www.eia.gov/todayinenergy/images/2025.06.16/fig1.xlsx"
-FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+BRENT_SERIES = "fred.brent_spot"
 
 
 class InvestData:
@@ -77,7 +77,9 @@ class InvestData:
             start = stop
         return prices
 
-    def brent_spot(self, start, end):
+    def brent_spot(self, start, end, *, as_of=None):
+        """Загружает входы Brent на дату оценки и фактические значения для отчёта."""
+        cutoff = end if as_of is None else as_of
         instruments = self.call("InstrumentsService/Indicatives", {})["instruments"]
         for instrument in instruments:
             label = f"{instrument.get('name', '')} {instrument.get('ticker', '')}".lower()
@@ -85,18 +87,25 @@ class InvestData:
                 prices = self.closes(instrument["uid"], start, end)
                 if prices and min(prices) <= start + timedelta(days=7):
                     if max(prices) >= end - timedelta(days=7):
-                        return prices, f"T-Invest {instrument['ticker']}"
+                        source = f"T-Invest {instrument['ticker']}"
+                        if as_of is None:
+                            return prices, source
+                        dated_prices = [
+                            (day, value, day + timedelta(days=1))
+                            for day, value in prices.items() if day < cutoff
+                        ]
+                        return dated_prices, prices, source
         # LCOc1 is a front-month futures indicator. The oil-price module uses spot.
-        query = urlencode({"id": "DCOILBRENTEU", "cosd": start, "coed": end})
-        with urlopen(f"{FRED_URL}?{query}", timeout=20) as response:
-            reader = csv.DictReader(io.TextIOWrapper(response, encoding="utf-8"))
-            prices = {
-                date.fromisoformat(row["observation_date"]): float(row["DCOILBRENTEU"])
-                for row in reader if row["DCOILBRENTEU"] not in {"", "."}
-            }
-        if not prices:
-            raise ValueError("FRED не вернул историю Brent spot.")
-        return prices, "FRED DCOILBRENTEU"
+        spec = get_series(BRENT_SERIES, as_of=cutoff)
+        dated_prices = load_observations(BRENT_SERIES, spec, start, cutoff)
+        if not dated_prices:
+            raise ValueError("ALFRED не вернул доступную на дату оценки историю Brent spot.")
+        source = "ALFRED DCOILBRENTEU"
+        if as_of is None:
+            return {day: value for day, value, _ in dated_prices}, source
+        fact_spec = get_series(BRENT_SERIES, as_of=date.today())
+        actual = load_observations(BRENT_SERIES, fact_spec, start, end)
+        return dated_prices, {day: value for day, value, _ in actual}, source
 
 
 def _workbook(url):

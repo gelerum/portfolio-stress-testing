@@ -1,22 +1,22 @@
 """Загрузка наблюдений для рядов из каталога Market Data."""
 
-import csv
 import io
 import json
 import os
 import re
 from datetime import date, datetime, timedelta
+from math import isfinite
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
-from catalog import get_series
+from alfred_data import load_alfred
+from catalog import get_series, observation_available_at
 from steo_releases import NoSteoRelease
 
 
-FRED_CSV_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 T_INVEST_API = "https://invest-public-api.tbank.ru/rest/tinkoff.public.invest.api.contract.v1."
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
@@ -25,7 +25,7 @@ def load_series(series_id: str, start: date, end: date, *, as_of: date | None = 
     """Возвращает пары (дата, значение) за период включительно, по возрастанию даты.
 
     Для месячных и квартальных наблюдений используется первый день периода.
-    Для STEO выпуск выбирается на as_of, по умолчанию на конец периода.
+    Для STEO и FRED версия выбирается на as_of, по умолчанию на конец периода.
     """
     if start > end:
         raise ValueError("Дата начала должна быть не позже даты окончания.")
@@ -37,30 +37,49 @@ def load_series(series_id: str, start: date, end: date, *, as_of: date | None = 
         return []
     if series["provider"] == "eia_steo" and series["published_at"] > cutoff:
         return []
-    return load_observations(series_id, series, start, end)
+    return [(day, value) for day, value, _ in load_observations(series_id, series, start, end)]
 
 
 def load_observations(series_id, series, start, end):
-    """Загружает наблюдения из выбранного для ряда источника."""
+    """Загружает тройки (дата, значение, доступно с) и проверяет ряд."""
     provider = series["provider"]
     try:
         if provider == "fred":
-            points = _load_fred(series["params"]["fred_id"], start, end)
-        elif provider == "cbr":
-            points = _load_cbr(series, start, end)
-        elif provider == "eia_hormuz":
-            points = _load_hormuz(series)
-        elif provider == "eia_steo":
-            points = _load_steo(series)
-        elif provider == "tinvest":
-            points = _load_tinvest(series["params"], start, end)
+            params = series["params"]
+            vintage = date.fromisoformat(params["vintage_date"])
+            observations = load_alfred(params["fred_id"], start, end, vintage)
         else:
-            raise ValueError(f"У ряда {series_id!r} неизвестный поставщик {provider!r}.")
+            points = _load_points(series_id, series, start, end)
+            observations = [(day, value, observation_available_at(series, day)) for day, value in points]
     except HTTPError as error:
         raise RuntimeError(f"Ошибка загрузки ряда {series_id!r} ({provider}): HTTP {error.code}.") from None
 
-    points_in_range = [(day, value) for day, value in points if start <= day <= end]
-    return sorted(points_in_range)
+    seen = set()
+    rows = []
+    for day, value, known_on in observations:
+        if not start <= day <= end:
+            continue
+        if day in seen:
+            raise ValueError(f"В ряду {series_id!r} повторяется дата {day}.")
+        if not isfinite(value):
+            raise ValueError(f"В ряду {series_id!r} недопустимое значение за {day}.")
+        seen.add(day)
+        rows.append((day, value, known_on))
+    return sorted(rows)
+
+
+def _load_points(series_id, series, start, end):
+    """Загружает значения, доступность которых определяется каталогом."""
+    provider = series["provider"]
+    if provider == "cbr":
+        return _load_cbr(series, start, end)
+    if provider == "eia_hormuz":
+        return _load_hormuz(series)
+    if provider == "eia_steo":
+        return _load_steo(series)
+    if provider == "tinvest":
+        return _load_tinvest(series["params"], start, end)
+    raise ValueError(f"У ряда {series_id!r} неизвестный поставщик {provider!r}.")
 
 
 def _load_cbr(series, start, end):
@@ -87,30 +106,6 @@ def _load_cbr(series, start, end):
         if nominal <= 0 or not 0 < value < float("inf"):
             raise ValueError("В ответе Банка России неверный номинал или курс.")
         points.append((day, value / nominal))
-    return points
-
-
-def _load_fred(fred_id, start, end):
-    """Загружает наблюдения из FRED за указанный период и пропускает пустые значения."""
-    query = urlencode({"id": fred_id, "cosd": start, "coed": end})
-    with urlopen(f"{FRED_CSV_URL}?{query}", timeout=20) as response:
-        csv_bytes = response.read()
-
-    csv_text = csv_bytes.decode("utf-8-sig")
-    csv_file = io.StringIO(csv_text, newline="")
-    reader = csv.DictReader(csv_file)
-    columns = reader.fieldnames or []
-    if "observation_date" not in columns or fred_id not in columns:
-        raise ValueError(f"В ответе FRED отсутствуют колонки даты и ряда {fred_id!r}.")
-
-    points = []
-    for row in reader:
-        raw_value = row[fred_id]
-        if raw_value in {None, "", "."}:
-            continue
-        day = date.fromisoformat(row["observation_date"])
-        value = float(raw_value)
-        points.append((day, value))
     return points
 
 

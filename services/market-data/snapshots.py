@@ -4,7 +4,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-from catalog import get_series, observation_available_at
+from catalog import get_series
 from loaders import load_observations
 from steo_releases import NoSteoRelease
 
@@ -35,8 +35,7 @@ def build_snapshot(series_ids, start: date, as_of: date, *, through: date | None
         if published_at is not None and published_at > as_of:
             raise NoDataAsOf(series_id, as_of, published_at=published_at)
         observations = []
-        for day, value in load_observations(series_id, spec, start, through):
-            known_on = observation_available_at(spec, day)
+        for day, value, known_on in load_observations(series_id, spec, start, through):
             if known_on <= as_of:
                 observations.append({"date": day.isoformat(), "value": value, "available_at": known_on.isoformat()})
         if not observations:

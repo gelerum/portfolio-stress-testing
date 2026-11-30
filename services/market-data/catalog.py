@@ -1,4 +1,6 @@
 from datetime import date, timedelta
+
+from alfred_data import ALFRED_URL, load_alfred
 from steo_releases import ARCHIVE_URL, get_steo_release
 
 
@@ -15,11 +17,10 @@ CATALOG = {
     },
     "fred.brent_spot": {
         "provider": "fred",
-        "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
+        "source_url": ALFRED_URL + "?seid=DCOILBRENTEU",
         "description": "Спотовая цена Brent FOB Europe",
         "unit": "USD/bbl",
         "frequency": "daily",
-        "lag_days": 1,
         "params": {"fred_id": "DCOILBRENTEU"},
     },
     "eia.hormuz_oil_flow": {
@@ -82,6 +83,8 @@ def get_series(series_id: str, *, as_of: date | None = None) -> dict:
     if series_id not in CATALOG:
         raise KeyError(f"Ряд {series_id!r} не зарегистрирован в Market Data.")
     spec = CATALOG[series_id]
+    if spec["provider"] == "fred" and as_of is not None:
+        return {**spec, "params": {**spec["params"], "vintage_date": as_of.isoformat()}}
     if spec["provider"] != "eia_steo" or as_of is None:
         return spec
     edition = spec["params"].get("edition")
@@ -97,6 +100,11 @@ def get_series(series_id: str, *, as_of: date | None = None) -> dict:
 def available_at(series_id: str, day: date, *, as_of: date | None = None) -> date:
     """Возвращает дату доступности. Для плавающего выпуска STEO передайте дату оценки."""
     series = get_series(series_id, as_of=as_of)
+    if series["provider"] == "fred":
+        points = load_alfred(series["params"]["fred_id"], day, day, as_of or date.today())
+        if not points:
+            raise ValueError(f"Нет опубликованного наблюдения ряда {series_id!r} за {day}.")
+        return points[0][2]
     if series["provider"] == "eia_steo" and as_of is None:
         if "edition" not in series["params"]:
             raise ValueError("Для даты доступности наблюдения STEO укажите as_of.")

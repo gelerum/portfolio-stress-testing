@@ -1,0 +1,15 @@
+[project]
+name = "t-simulation-market-data"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "openpyxl>=3.1.5",
+    "python-dotenv>=1.2.4",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["alfred_data", "api", "catalog", "loaders", "snapshots", "steo_releases"]

@@ -12,6 +12,8 @@ __pycache__/
 .ruff_cache/
 node_modules/
 runs/
+services/market-data/build/
+services/market-data/*.egg-info/
 
 # Data, database backups and model weights
 *.csv

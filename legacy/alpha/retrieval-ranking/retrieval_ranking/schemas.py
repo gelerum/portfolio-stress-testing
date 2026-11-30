@@ -1,9 +1,17 @@
 from datetime import UTC, datetime
 from uuid import UUID
+from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from .domain import RankingQuery
+
+
+class PortfolioRerankRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    query: str = Field(min_length=1, max_length=4000)
+    documents: list[Annotated[str, Field(min_length=1, max_length=4500)]] = Field(min_length=1, max_length=24)
 
 
 class RankRequest(BaseModel):

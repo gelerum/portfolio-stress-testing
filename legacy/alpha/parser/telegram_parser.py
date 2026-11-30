@@ -17,11 +17,11 @@ class TelegramParser:
         self.name = f't.me/{channel}'
         self.language = language
 
-    def fetch(self, since) -> list[dict]:
+    def fetch(self, since, *, max_pages=MAX_PAGES, include_files=True) -> list[dict]:
         since = to_msk(since)
         items = []
         before = None
-        for _ in range(MAX_PAGES):
+        for _ in range(max_pages):
             url = f'https://t.me/s/{self.channel}' + (f'?before={before}' if before else '')
             response = http_get(url)
             if response is None:
@@ -33,7 +33,7 @@ class TelegramParser:
 
             reached_since = False
             for post in posts:
-                item = self._item(post)
+                item = self._item(post, include_files=include_files)
                 if item is None:
                     continue
                 if item['date'] is not None and item['date'] < since:
@@ -47,7 +47,7 @@ class TelegramParser:
             before = oldest_id
         return items
 
-    def _item(self, post) -> Optional[dict]:
+    def _item(self, post, *, include_files=True) -> Optional[dict]:
         text_node = post.select_one('.tgme_widget_message_text')
         text = text_node.get_text('\n', strip=True) if text_node else ''
         # Документ в посте: сам файл без Telegram API не скачать, поэтому
@@ -59,7 +59,7 @@ class TelegramParser:
         # ссылки на файлы в тексте поста (PDF на сайте ЦБ и т. п.) переводим в текст
         file_urls = [a['href'] for a in (text_node.select('a[href]') if text_node else [])
                      if attachments.FILE_LINK_RE.search(a['href'])]
-        files = attachments.files_to_text(file_urls) if file_urls else ''
+        files = attachments.files_to_text(file_urls) if include_files and file_urls else ''
         text = '\n\n'.join(part for part in (text, '\n'.join(documents), files) if part)
         time_tag = post.select_one('a.tgme_widget_message_date time[datetime]')
         return {

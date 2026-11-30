@@ -42,6 +42,16 @@ class RankingService:
         finally:
             self._lock.release()
 
+    def rerank_documents(self, query: str, documents: list[str]) -> list[float]:
+        if not self._lock.acquire(blocking=False):
+            raise BusyError()
+        try:
+            scores = self.reranker.score(query, documents)
+            self._validate_scores(scores, len(documents))
+            return scores.margins
+        finally:
+            self._lock.release()
+
     def _rank(self, query: RankingQuery) -> RankingResult:
         batch = self.repository.retrieve(query)
         self._validate_batch(batch, query)

@@ -23,6 +23,21 @@ def request(**changes):
     return {"company_id": "U_TEST", "as_of": AS_OF.isoformat(), "top_k": 2, **changes}
 
 
+def test_stateless_portfolio_rerank_preserves_document_order():
+    from retrieval_ranking.domain import RerankScores
+    from unittest.mock import Mock
+
+    repo, model = FakeRepository(), Mock()
+    model.score.return_value = RerankScores([-1.0, 2.0], False, [False, False], [5, 4])
+    with TestClient(create_app(settings(), repo, model)) as client:
+        response = client.post("/rerank", json={"query": "Нефть", "documents": ["спорт", "добыча"]})
+        assert response.status_code == 200
+        assert response.json() == {"scores": [-1.0, 2.0]}
+        assert client.post("/rerank", json={"query": " ", "documents": []}).status_code == 422
+    model.score.assert_called_once_with("Нефть", ["спорт", "добыча"])
+    assert repo.retrieved == []
+
+
 def test_corporate_response_exposes_news_and_channel_scores_not_vectors():
     with app_client() as client:
         response = client.post("/rank", json=request())
@@ -157,7 +172,8 @@ def test_busy_http_response_has_retry_header_and_recovers():
 def test_openapi_documents_json_rank_contract():
     with app_client() as client:
         document = client.get("/openapi.json").json()
-    assert set(document["paths"]) == {"/health", "/ready", "/rank"}
+    assert set(document["paths"]) == {"/health", "/ready", "/rank", "/rerank"}
+    assert "post" in document["paths"]["/rerank"]
     assert "application/json" in document["paths"]["/rank"]["post"]["requestBody"]["content"]
     fields = document["components"]["schemas"]["RankRequest"]["properties"]
     assert "company_id" in fields and "top_k" in fields

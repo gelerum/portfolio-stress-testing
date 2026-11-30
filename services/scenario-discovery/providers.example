@@ -1,0 +1,3 @@
+# Оставьте активной одну строку. @env читает ключ из переменной Windows.
+GIGACHAT_CREDENTIALS=@env
+# CODEX=gateway

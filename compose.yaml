@@ -21,7 +21,7 @@ services:
       - "${SIM_SNAPSHOT_HOST_DIR:-./legacy/research_v2/core/snapshots/2026-11-20}:/snapshot:${SIM_SNAPSHOT_MOUNT_MODE:-ro}"
 
   llm-gateway:
-    profiles: [llm]
+    profiles: [llm, builder, review]
     build: ./services/llm-gateway
     init: true
     env_file:
@@ -31,7 +31,7 @@ services:
       - llm-codex-home:/codex-home
 
   module-registry:
-    profiles: [registry]
+    profiles: [registry, builder, review]
     build:
       context: .
       dockerfile: services/module-registry/Dockerfile
@@ -44,7 +44,7 @@ services:
     networks: [default, registry-db]
 
   module-registry-db:
-    profiles: [registry]
+    profiles: [registry, builder, review]
     image: postgres:17
     env_file:
       - path: ./services/module-registry/.env
@@ -57,6 +57,33 @@ services:
       interval: 2s
       timeout: 3s
       retries: 15
+
+  module-builder:
+    profiles: [builder]
+    build:
+      context: .
+      dockerfile: services/module-builder/Dockerfile
+    env_file: ./services/module-builder/.env
+    depends_on: [llm-gateway, module-registry]
+
+  review-agent:
+    profiles: [review]
+    build:
+      context: .
+      dockerfile: services/review-agent/Dockerfile
+    env_file: ./services/review-agent/.env
+    depends_on: [llm-gateway, module-registry]
+
+  module-workflow-example:
+    profiles: [workflow-example]
+    build:
+      context: .
+      dockerfile: services/review-agent/Dockerfile
+    env_file: ./examples/.env
+    volumes:
+      - ./proto:/app/proto:ro
+      - ./examples/module_workflow.py:/app/module_workflow.py:ro
+    command: [".venv/bin/python", "/app/module_workflow.py"]
 
 networks:
   registry-db:

@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package module_builder.v1;
+
+import "module_registry/v1/registry.proto";
+
+service ModuleBuilder {
+  rpc Build(BuildRequest) returns (module_registry.v1.ModuleRef);
+}
+
+message BuildRequest {
+  string origin_run_id = 1;  // UUID allocated by Run Workflow.
+  string module_id = 2;
+  uint32 version = 3;
+  string requirements = 4;  // Rule, available fields, datasets, types and units.
+  repeated string outputs = 5;  // Exact names expected by the scenario.
+  repeated string contributions = 6;  // Reducers to which the module contributes.
+}

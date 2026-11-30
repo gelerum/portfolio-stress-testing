@@ -1,0 +1,48 @@
+{
+  "schema_version": "1",
+  "timeline": {
+    "start": "2026-02-26",
+    "end": "2026-02-26"
+  },
+  "fields": {
+    "base_brent_usd": {
+      "kind": "number",
+      "unit": "USD/bbl",
+      "minimum": 5e-324
+    },
+    "brent_usd": {
+      "kind": "number",
+      "unit": "USD/bbl",
+      "minimum": 5e-324
+    },
+    "oil_demand_elasticity": {
+      "kind": "number",
+      "unit": "1",
+      "minimum": 5e-324
+    },
+    "world_baseline_consumption": {
+      "kind": "number",
+      "unit": "million_bbl/day",
+      "minimum": 5e-324
+    },
+    "modeled_oil_demand": {
+      "kind": "number",
+      "unit": "million_bbl/day",
+      "minimum": 0
+    }
+  },
+  "drivers": {
+    "base_brent_usd": {
+      "default": 1.2676506002282294e+30
+    },
+    "brent_usd": {
+      "default": 1.2676506002282297e+30
+    },
+    "oil_demand_elasticity": {
+      "default": 1e+16
+    },
+    "world_baseline_consumption": {
+      "default": 100
+    }
+  }
+}

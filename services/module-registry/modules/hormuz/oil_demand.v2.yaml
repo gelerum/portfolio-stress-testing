@@ -1,0 +1,28 @@
+schema_version: '1'
+id: oil_demand
+version: 2
+definition:
+  parameters:
+    price_unit: {op: literal, value: 1, unit: USD/bbl}
+    flow_unit: {op: literal, value: 1, unit: million_bbl/day}
+  outputs:
+    modeled_oil_demand:
+      op: if
+      args:
+        - {op: eq, args: [{op: current, name: brent_usd}, {op: current, name: base_brent_usd}]}
+        - {op: current, name: world_baseline_consumption}
+        - op: multiply
+          args:
+            - {op: param, name: flow_unit}
+            - op: exp
+              args:
+                - op: subtract
+                  args:
+                    - {op: log, args: [{op: divide, args: [{op: current, name: world_baseline_consumption}, {op: param, name: flow_unit}]}]}
+                    - op: multiply
+                      args:
+                        - {op: current, name: oil_demand_elasticity}
+                        - op: subtract
+                          args:
+                            - {op: log, args: [{op: divide, args: [{op: current, name: brent_usd}, {op: param, name: price_unit}]}]}
+                            - {op: log, args: [{op: divide, args: [{op: current, name: base_brent_usd}, {op: param, name: price_unit}]}]}

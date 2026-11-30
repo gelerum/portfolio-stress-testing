@@ -1,0 +1,2 @@
+# Registry references identify the exact library YAML bytes on every platform.
+services/module-registry/modules/**/*.yaml text eol=lf

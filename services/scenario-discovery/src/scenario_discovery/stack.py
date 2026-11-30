@@ -16,7 +16,7 @@ def start_stack():
         raise ValueError("Для --full-stack требуется запущенный Docker с Compose. Для локального сбора и поиска запустите без этого параметра.")
     root = Path(__file__).resolve().parents[4]
     cmd = [docker, "compose", "-f", "compose.yaml", "-f", "compose.discovery.yaml"]
-    services = ["news-db", "news-embeddings", "news-ranker", "news-parser"]
+    services = ["news-db", "news-embeddings", "news-ranker", "news-parser", "polymarket-parser"]
     if os.getenv("DISCOVERY_PROVIDER") != "gigachat":
         cmd.extend(["--profile", "llm"])
         services.append("llm-gateway")

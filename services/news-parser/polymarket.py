@@ -3,6 +3,8 @@ import json
 import random
 import re
 import sqlite3
+import sys
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlencode
@@ -29,10 +31,48 @@ def fetch(path, **params):
         return json.load(response)
 
 
+def refresh_markets(history=HISTORY):
+    """Persist full event payloads (including markets) and the latest feed membership."""
+    history.parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(history, timeout=60)
+    try:
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute("CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY, payload TEXT NOT NULL, in_feed INTEGER NOT NULL, last_seen REAL NOT NULL)")
+            db.execute("CREATE TABLE IF NOT EXISTS sync_state (id INTEGER PRIMARY KEY, finished REAL NOT NULL)")
+            state = db.execute("SELECT finished FROM sync_state WHERE id=1").fetchone()
+            if state and 0 <= time.time() - state[0] < 1800:
+                return
+            try:
+                tag = fetch("/tags/slug/geopolitics")
+                events = fetch("/events", tag_id=tag["id"], active="true", closed="false",
+                               order="volume", ascending="false", limit=50)
+                if not isinstance(events, list) or any(not isinstance(e, dict) or not e.get("id")
+                        or not isinstance(e.get("title"), str) or not isinstance(e.get("markets"), list)
+                        for e in events):
+                    raise ValueError("Некорректная лента Polymarket")
+            except (OSError, KeyError, ValueError) as error:
+                if not state:
+                    raise
+                print(f"Polymarket: обновление не удалось ({error}); используется снимок от "
+                      f"{datetime.fromtimestamp(state[0], UTC):%Y-%m-%d %H:%M UTC}.", file=sys.stderr)
+                return
+            now = time.time()
+            db.execute("UPDATE events SET in_feed=0 WHERE in_feed=1")
+            db.executemany("INSERT OR REPLACE INTO events VALUES (?,?,1,?)",
+                           [(str(e["id"]), json.dumps(e, ensure_ascii=False), now) for e in events])
+            db.execute("INSERT OR REPLACE INTO sync_state VALUES (1,?)", (now,))
+    finally:
+        db.close()
+
+
 def global_markets(history=HISTORY):
-    tag = fetch("/tags/slug/geopolitics")
-    events = fetch("/events", tag_id=tag["id"], active="true", closed="false",
-                   order="volume", ascending="false", limit=50)
+    refresh_markets(history)
+    reader = sqlite3.connect(history)
+    try:
+        events = [json.loads(row[0]) for row in reader.execute("SELECT payload FROM events WHERE in_feed=1")]
+    finally:
+        reader.close()
     candidates = []
     for event in events:
         for market in event.get("markets", []):
@@ -53,7 +93,7 @@ def global_markets(history=HISTORY):
     if not candidates:
         return []
     history.parent.mkdir(parents=True, exist_ok=True)
-    db = sqlite3.connect(history, timeout=10)
+    db = sqlite3.connect(history, timeout=60)
     try:
         with db:
             db.execute("CREATE TABLE IF NOT EXISTS rotation (key TEXT PRIMARY KEY, last_round INTEGER NOT NULL)")
@@ -82,3 +122,16 @@ def global_markets(history=HISTORY):
         return selected
     finally:
         db.close()
+
+
+if __name__ == "__main__":
+    while True:
+        try:
+            refresh_markets()
+        except (OSError, ValueError, KeyError, sqlite3.Error) as error:
+            print(f"Polymarket: {error}", file=sys.stderr, flush=True)
+            if "--watch" not in sys.argv:
+                raise SystemExit(1)
+        if "--watch" not in sys.argv:
+            break
+        time.sleep(1800)

@@ -1,4 +1,11 @@
 services:
+  polymarket-parser:
+    image: python:3.12-slim
+    restart: unless-stopped
+    command: ["python", "-B", "/app/polymarket.py", "--watch"]
+    volumes:
+      - ./services/news-parser/polymarket.py:/app/polymarket.py:ro
+      - ./services/news-parser/data:/app/data
   llm-gateway:
     ports: ["127.0.0.1:8088:8080"]
 

@@ -3,6 +3,7 @@ import os
 import subprocess
 import sys
 import time
+from polymarket import refresh_markets
 from pathlib import Path
 
 
@@ -20,6 +21,10 @@ def update_snapshot():
 if __name__ == "__main__":
     if "--local" in sys.argv:
         while True:
+            try:
+                refresh_markets()
+            except (OSError, ValueError, KeyError) as error:
+                print(f"Polymarket: {error}", file=sys.stderr, flush=True)
             try:
                 update_snapshot()
             except (OSError, ValueError) as error:

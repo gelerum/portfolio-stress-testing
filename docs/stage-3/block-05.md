@@ -36,9 +36,10 @@ python examples/local_library.py approve base_coffee_price --review-id <review-i
 python examples/local_library.py resolve base_coffee_price
 ```
 
-[Сквозной пример кофе](../../examples/base_coffee_demo.py) создаёт новый UUID, вызывает настоящий SimulationService.Run и сверяет все показатели с эталоном. Экземпляр SimulationService доступен внутри демонстрационного контейнера и сам разрешает версии через отдельный сервис Registry. Регистрация, ревью и одобрение трёх кофейных модулей должны быть выполнены в том же Registry. Команда использует уже собранный образ Review Agent и настройку `examples/.env`.
+[Сквозной пример кофе](../../examples/base_coffee_demo.py) вызывает `SimulationService.Run` по адресу `simulation-service:50052`. Сервис получает одобренные версии из Registry и выполняет расчёт через gRPC движка. Укажите в `examples/.env` значение `SIMULATION_AGENT_TOKEN` из конфигурации Simulation Service. Для запуска примеров нужны собранный образ Review Agent и допущенные в локальном Registry версии модулей. [Настройка сервисов](../../services/simulation-service/README.md)
 
 ```sh
+docker compose --profile registry --profile simulation up -d module-registry simulation-engine simulation-service
 docker compose --profile workflow-example run --rm --no-deps base-coffee-demo
 ```
 
@@ -52,4 +53,10 @@ docker compose --profile workflow-example run --rm --no-deps base-coffee-demo
 
 ```sh
 docker compose --profile workflow-example run --rm --no-deps base-coffee-demo .venv/bin/python /app/base_coffee_demo.py --scenario hormuz
+```
+
+Для проверки блока 04 на общем синтетическом снимке запустите обе ветки и сборку отчёта. В базовой ветке пролив открыт все пять дней, в стрессовой — закрыт с 27 февраля по 1 марта. Каждая ветка получает отдельный UUID. Пример сверяет обе траектории, худшее отставание и вклады 13 позиций с тестовой оценкой риска и выводит JSON отчёта.
+
+```sh
+docker compose --profile workflow-example run --rm --no-deps base-coffee-demo .venv/bin/python /app/hormuz_report.py
 ```

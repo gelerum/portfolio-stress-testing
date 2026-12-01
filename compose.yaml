@@ -276,6 +276,7 @@ services:
       - ./services/simulation-service/src:/app/simulation-service:ro
       - ./services/module-registry/modules/base/catalog.json:/catalog/base.json:ro
       - ./examples/base_coffee_demo.py:/app/base_coffee_demo.py:ro
+      - ./services/simulation-service/examples/hormuz_report.py:/app/hormuz_report.py:ro
     command: [".venv/bin/python", "/app/base_coffee_demo.py"]
 
 networks:

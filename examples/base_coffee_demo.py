@@ -4,14 +4,15 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import secrets
 from uuid import uuid4
 
 import grpc
 
 from regional_fixture import regional_fixture
 from scenario_runner import LIBRARY, load_suite
-from t_simulation_service import server as simulation
+
+registry_pb = grpc.protos("module_registry/v1/registry.proto")
+simulation_pb, simulation_rpc = grpc.protos_and_services("simulation_service/v1/simulation.proto")
 
 
 def run():
@@ -26,7 +27,7 @@ def run():
             raise ValueError(f"{name} differs from the tested combination")
         if name == suite["target"] and item["version"] != suite["target_version"]:
             raise ValueError("the catalog needs a matching coffee chain suite")
-        refs.append(simulation.registry_pb.ModuleRef(id=name, version=item["version"], sha256=bytes.fromhex(item["sha256"])))
+        refs.append(registry_pb.ModuleRef(id=name, version=item["version"], sha256=bytes.fromhex(item["sha256"])))
     spec, snapshot = regional_fixture(suite)
     result = simulate_registered(spec, snapshot, refs)
     for case in suite["cases"]:
@@ -38,21 +39,13 @@ def run():
 
 
 def simulate_registered(spec, snapshot, refs):
-    request = simulation.pb.RunRequest(run_id=str(uuid4()), modules=refs,
+    request = simulation_pb.RunRequest(run_id=str(uuid4()), modules=refs,
         scenario_yaml=json.dumps(spec).encode(), snapshot_json=json.dumps(snapshot).encode())
-    # Keep the demo endpoint private to this process. The registry is the actual Compose service.
-    token = secrets.token_hex(32)
-    with grpc.insecure_channel("module-registry:50051") as registry_channel:
-        server = simulation.create_server(simulation.registry_rpc.ModuleRegistryStub(registry_channel),
-                                          token, os.environ["REGISTRY_COORDINATOR_TOKEN"])
-        port = server.add_insecure_port("127.0.0.1:0")
-        server.start()
-        try:
-            with grpc.insecure_channel(f"127.0.0.1:{port}") as channel:
-                result = simulation.rpc.SimulationServiceStub(channel).Run(request,
-                    metadata=(("authorization", "Bearer " + token),), timeout=30)
-        finally:
-            server.stop(0).wait()
+    target = os.getenv("SIMULATION_TARGET", "simulation-service:50052")
+    metadata = (("authorization", "Bearer " + os.environ["SIMULATION_AGENT_TOKEN"]),)
+    with grpc.insecure_channel(target) as channel:
+        result = simulation_rpc.SimulationServiceStub(channel).Run(
+            request, metadata=metadata, timeout=30, wait_for_ready=True)
     if result.run_id != request.run_id or result.snapshot_sha256 != hashlib.sha256(request.snapshot_json).hexdigest():
         raise ValueError("response does not match the run and its snapshot")
     return result
@@ -80,11 +73,11 @@ def run_hormuz():
     spec["drivers"].update(demand["specification"]["drivers"])
     refs = []
     for item in portfolio["dependencies"]:
-        refs.append(simulation.registry_pb.ModuleRef(id=item["id"], version=item["version"],
+        refs.append(registry_pb.ModuleRef(id=item["id"], version=item["version"],
                                                     sha256=bytes.fromhex(item["sha256"])))
     for name, version in (("oil_demand", 3), ("portfolio", 3)):
         raw = (LIBRARY / f"{name}.v{version}.yaml").read_bytes()
-        refs.append(simulation.registry_pb.ModuleRef(id=name, version=version, sha256=hashlib.sha256(raw).digest()))
+        refs.append(registry_pb.ModuleRef(id=name, version=version, sha256=hashlib.sha256(raw).digest()))
     result = simulate_registered(spec, snapshot, refs)
     series = {}
     for suite, field in ((demand, "brent_usd"), (demand, "modeled_oil_demand"), (portfolio, "portfolio_rub")):

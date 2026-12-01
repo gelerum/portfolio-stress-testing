@@ -1,5 +1,7 @@
 # Review Agent
 
+[Историческая проверка модели](historical/README.md) содержит девять событий, контрольные котировки и команду для сравнения с прогнозом.
+
 [Устройство блока 05 и его входы и выходы](../../docs/stage-3/block-05.md) · [Каталог базовых модулей с источниками и примерами прогонов](../module-registry/modules/base/README.md)
 
 Внутренний gRPC-сервис принимает только точную ссылку Registry (`id`, `version`, `sha256`). Метод `ReviewAgent.Review` возвращает решение, причину и `review_id` из Registry. [Контракт](../../proto/review_agent/v1/review.proto)

@@ -1,0 +1,74 @@
+schema_version: '1'
+id: base_silver_supply_impact
+version: 1
+definition:
+  inputs:
+    ref_mined_silver_other_regions: {dataset: asof.bgs.mined_silver.other_regions, unit: t/year, kind: number}
+  outputs:
+    silver_world_output:
+      op: add
+      args:
+      - op: add
+        args:
+        - {op: current, name: mined_silver_europe_ex_russia}
+        - op: add
+          args:
+          - {op: current, name: mined_silver_asia}
+          - {op: current, name: mined_silver_americas}
+      - op: add
+        args:
+        - {op: current, name: mined_silver_africa}
+        - op: add
+          args:
+          - {op: current, name: mined_silver_russia}
+          - {op: observed, name: ref_mined_silver_other_regions, days: 1}
+    silver_world_output_delta:
+      op: add
+      args:
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: mined_silver_europe_ex_russia}
+          - {op: current, name: silver_output_change_europe_ex_russia}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: mined_silver_asia}
+            - {op: current, name: silver_output_change_asia}
+          - op: multiply
+            args:
+            - {op: current, name: mined_silver_americas}
+            - {op: current, name: silver_output_change_americas}
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: mined_silver_africa}
+          - {op: current, name: silver_output_change_africa}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: mined_silver_russia}
+            - {op: current, name: silver_output_change_russia}
+          - op: multiply
+            args:
+            - {op: observed, name: ref_mined_silver_other_regions, days: 1}
+            - {op: current, name: silver_output_change_other_regions}
+    silver_world_output_change:
+      op: divide
+      args:
+      - {op: current, name: silver_world_output_delta}
+      - {op: current, name: silver_world_output}
+    silver_usd_per_toz_change:
+      op: max
+      args:
+      - {op: literal, value: -1}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: silver_usd_per_toz_sensitivity}
+          - {op: current, name: silver_world_output_change}

@@ -1,5 +1,7 @@
 # Review Agent
 
+[Устройство блока 05 и его входы и выходы](../../docs/stage-3/block-05.md) · [Каталог базовых модулей с источниками и примерами прогонов](../module-registry/modules/base/README.md)
+
 Внутренний gRPC-сервис принимает точную ссылку Registry (`id`, `version`, `sha256`), исходное задание и версию набора тестов. Метод `ReviewAgent.Review` возвращает решение, причину и `review_id` из Registry. [Контракт](../../proto/review_agent/v1/review.proto)
 
 ## Как принимается решение

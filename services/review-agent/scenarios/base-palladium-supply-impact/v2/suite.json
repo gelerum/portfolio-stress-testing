@@ -1,0 +1,502 @@
+{
+  "id": "base_palladium_supply_impact",
+  "version": 2,
+  "fixture": "regional_asof_v1",
+  "contract": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1.",
+  "dependencies": [
+    {
+      "library": "base",
+      "id": "base_mined_palladium",
+      "version": 1,
+      "sha256": "49a64976cd03a1507bce6344700c677048ea47b6e116fae586f7a49194748b49"
+    },
+    {
+      "library": "base",
+      "id": "base_palladium_price",
+      "version": 1,
+      "sha256": "d59998c24d6487a30e3919b46b2f72cf6d8c2e276882161d37ca24d1452bb220"
+    }
+  ],
+  "test_observations": {
+    "ref_mined_palladium_europe_ex_russia": {
+      "dataset": "asof.usgs.mined_palladium.europe_ex_russia",
+      "unit": "t/year",
+      "value": 60,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_palladium_asia": {
+      "dataset": "asof.usgs.mined_palladium.asia",
+      "unit": "t/year",
+      "value": 250,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_palladium_americas": {
+      "dataset": "asof.usgs.mined_palladium.americas",
+      "unit": "t/year",
+      "value": 300,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_palladium_africa": {
+      "dataset": "asof.usgs.mined_palladium.africa",
+      "unit": "t/year",
+      "value": 150,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_palladium_russia": {
+      "dataset": "asof.usgs.mined_palladium.russia",
+      "unit": "t/year",
+      "value": 200,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_palladium_usd_per_toz": {
+      "dataset": "asof.usgs.palladium",
+      "unit": "USD/toz",
+      "value": 1000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_palladium_other_regions": {
+      "dataset": "asof.usgs.mined_palladium.other_regions",
+      "unit": "t/year",
+      "value": 40,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "palladium_output_change_europe_ex_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "palladium_output_change_asia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "palladium_output_change_americas": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "palladium_output_change_africa": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "palladium_output_change_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "palladium_output_change_other_regions": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "palladium_usd_per_toz_sensitivity": {
+      "field": {
+        "unit": "1",
+        "minimum": 0
+      },
+      "base": 2
+    }
+  },
+  "test_outputs": {
+    "mined_palladium_europe_ex_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_palladium_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_palladium_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_palladium_africa": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_palladium_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "palladium_usd_per_toz": {
+      "unit": "USD/toz",
+      "minimum": 0
+    },
+    "palladium_world_output": {
+      "unit": "t/year",
+      "minimum": 5e-324
+    },
+    "palladium_world_output_delta": {
+      "unit": "t/year"
+    },
+    "palladium_world_output_change": {
+      "unit": "1",
+      "minimum": -1
+    },
+    "palladium_usd_per_toz_change": {
+      "unit": "1",
+      "minimum": -1
+    }
+  },
+  "cases": [
+    {
+      "name": "unchanged_palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1000,
+          "2025-03-02": 1000
+        }
+      }
+    },
+    {
+      "name": "loss_europe_ex_russia_palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1030.0,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_europe_ex_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_europe_ex_russia_palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 970.0,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_europe_ex_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_asia_palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1125.0,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_asia": -0.25
+      }
+    },
+    {
+      "name": "growth_asia_palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 875.0,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_asia": 0.25
+      }
+    },
+    {
+      "name": "loss_americas_palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1150.0,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_americas": -0.25
+      }
+    },
+    {
+      "name": "growth_americas_palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 850.0,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_americas": 0.25
+      }
+    },
+    {
+      "name": "loss_africa_palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1075.0,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_africa": -0.25
+      }
+    },
+    {
+      "name": "growth_africa_palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 925.0,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_africa": 0.25
+      }
+    },
+    {
+      "name": "loss_russia_palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1100.0,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_russia_palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 900.0,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_other_regions_palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1020.0,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_other_regions": -0.25
+      }
+    },
+    {
+      "name": "growth_other_regions_palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 980.0,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_other_regions": 0.25
+      }
+    },
+    {
+      "name": "offset_palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1000,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_russia": -0.25,
+        "palladium_output_change_asia": 0.2
+      }
+    },
+    {
+      "name": "floor_palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_americas": 2
+      }
+    },
+    {
+      "name": "zero_sensitivity_palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1000,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_russia": -0.25,
+        "palladium_usd_per_toz_sensitivity": 0
+      }
+    },
+    {
+      "name": "russian_loss_palladium_world_output",
+      "field": "palladium_world_output",
+      "expected": {
+        "series": {
+          "2025-03-01": 1000,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "russian_loss_palladium_world_output_delta",
+      "field": "palladium_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": -50,
+          "2025-03-02": 0
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "loss_beyond_available_output",
+      "driver_values": {
+        "palladium_output_change_africa": -1.01
+      },
+      "expected": {
+        "error": "out_of_range"
+      }
+    },
+    {
+      "name": "finite_net_after_large_offsetting_changes",
+      "field": "palladium_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": 1.5e+308,
+          "2025-03-02": 0
+        }
+      },
+      "observation_values": {
+        "ref_mined_palladium_europe_ex_russia": 0,
+        "ref_mined_palladium_asia": 5e+307,
+        "ref_mined_palladium_americas": 0,
+        "ref_mined_palladium_africa": 0,
+        "ref_mined_palladium_russia": 1e+308,
+        "ref_mined_palladium_other_regions": 0
+      },
+      "driver_values": {
+        "palladium_output_change_russia": 2,
+        "palladium_output_change_asia": -1
+      }
+    },
+    {
+      "name": "saturated_change_with_large_sensitivity",
+      "field": "palladium_usd_per_toz_change",
+      "expected": {
+        "series": {
+          "2025-03-01": -1,
+          "2025-03-02": 0
+        }
+      },
+      "driver_values": {
+        "palladium_output_change_russia": 20,
+        "palladium_usd_per_toz_sensitivity": 1e+308
+      }
+    },
+    {
+      "name": "subnormal_regional_contributions",
+      "field": "palladium_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": 5e-324,
+          "2025-03-02": 0
+        }
+      },
+      "observation_values": {
+        "ref_mined_palladium_europe_ex_russia": 0,
+        "ref_mined_palladium_asia": 5e-324,
+        "ref_mined_palladium_americas": 0,
+        "ref_mined_palladium_africa": 0,
+        "ref_mined_palladium_russia": 5e-324,
+        "ref_mined_palladium_other_regions": 0
+      },
+      "driver_values": {
+        "palladium_output_change_russia": 0.5,
+        "palladium_output_change_asia": 0.5
+      },
+      "exact": true
+    },
+    {
+      "name": "subnormal_world_fraction",
+      "field": "palladium_world_output_change",
+      "expected": {
+        "series": {
+          "2025-03-01": 0.5,
+          "2025-03-02": 0
+        }
+      },
+      "observation_values": {
+        "ref_mined_palladium_europe_ex_russia": 0,
+        "ref_mined_palladium_asia": 5e-324,
+        "ref_mined_palladium_americas": 0,
+        "ref_mined_palladium_africa": 0,
+        "ref_mined_palladium_russia": 5e-324,
+        "ref_mined_palladium_other_regions": 0
+      },
+      "driver_values": {
+        "palladium_output_change_russia": 0.5,
+        "palladium_output_change_asia": 0.5
+      },
+      "exact": true
+    }
+  ]
+}

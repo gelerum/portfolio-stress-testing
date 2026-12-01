@@ -1,0 +1,12 @@
+schema_version: '1'
+id: base_mined_silver
+version: 1
+definition:
+  inputs:
+    ref_mined_silver_europe: {dataset: asof.bgs.mined_silver.europe, kind: number, unit: t/year}
+    ref_mined_silver_asia: {dataset: asof.bgs.mined_silver.asia, kind: number, unit: t/year}
+    ref_mined_silver_americas: {dataset: asof.bgs.mined_silver.americas, kind: number, unit: t/year}
+  outputs:
+    mined_silver_europe: {op: observed, name: ref_mined_silver_europe, days: 1}
+    mined_silver_asia: {op: observed, name: ref_mined_silver_asia, days: 1}
+    mined_silver_americas: {op: observed, name: ref_mined_silver_americas, days: 1}

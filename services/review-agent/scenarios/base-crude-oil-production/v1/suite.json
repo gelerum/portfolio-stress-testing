@@ -1,0 +1,79 @@
+{
+  "id": "base_crude_oil_production",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Expose the latest published, common reference-year regional crude_oil_production from the as-of snapshot. Keep the same annual statistic on every scenario day, in million_bbl/year.",
+  "test_observations": {
+    "ref_crude_oil_production_europe": {
+      "dataset": "asof.eia.crude_condensate.europe",
+      "unit": "million_bbl/year",
+      "value": 4800,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_crude_oil_production_asia": {
+      "dataset": "asof.eia.crude_condensate.asia",
+      "unit": "million_bbl/year",
+      "value": 9800,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_crude_oil_production_americas": {
+      "dataset": "asof.eia.crude_condensate.americas",
+      "unit": "million_bbl/year",
+      "value": 10500,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "crude_oil_production_europe": {
+      "unit": "million_bbl/year",
+      "minimum": 0
+    },
+    "crude_oil_production_asia": {
+      "unit": "million_bbl/year",
+      "minimum": 0
+    },
+    "crude_oil_production_americas": {
+      "unit": "million_bbl/year",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "crude_oil_production_europe",
+      "field": "crude_oil_production_europe",
+      "expected": {
+        "series": {
+          "2025-03-01": 4800,
+          "2025-03-02": 4800
+        }
+      }
+    },
+    {
+      "name": "crude_oil_production_asia",
+      "field": "crude_oil_production_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 9800,
+          "2025-03-02": 9800
+        }
+      }
+    },
+    {
+      "name": "crude_oil_production_americas",
+      "field": "crude_oil_production_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 10500,
+          "2025-03-02": 10500
+        }
+      }
+    }
+  ]
+}

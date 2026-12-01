@@ -1,0 +1,18 @@
+schema_version: '1'
+id: base_coffee_harvest
+version: 2
+definition:
+  inputs:
+    ref_coffee_harvest_europe_ex_russia: {dataset: asof.fao.green_coffee.europe_ex_russia, kind: number, unit: t/year}
+    ref_coffee_harvest_asia: {dataset: asof.fao.green_coffee.asia, kind: number, unit: t/year}
+    ref_coffee_harvest_americas: {dataset: asof.fao.green_coffee.americas, kind: number, unit: t/year}
+    ref_coffee_harvest_africa: {dataset: asof.fao.green_coffee.africa, kind: number, unit: t/year}
+    ref_coffee_harvest_russia: {dataset: asof.fao.green_coffee.russia, kind: number, unit: t/year}
+    ref_coffee_harvest_other_regions: {dataset: asof.fao.green_coffee.other_regions, kind: number, unit: t/year}
+  outputs:
+    coffee_harvest_europe_ex_russia: {op: observed, name: ref_coffee_harvest_europe_ex_russia, days: 1}
+    coffee_harvest_asia: {op: observed, name: ref_coffee_harvest_asia, days: 1}
+    coffee_harvest_americas: {op: observed, name: ref_coffee_harvest_americas, days: 1}
+    coffee_harvest_africa: {op: observed, name: ref_coffee_harvest_africa, days: 1}
+    coffee_harvest_russia: {op: observed, name: ref_coffee_harvest_russia, days: 1}
+    coffee_harvest_other_regions: {op: observed, name: ref_coffee_harvest_other_regions, days: 1}

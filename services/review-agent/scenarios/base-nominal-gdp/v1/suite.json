@@ -1,0 +1,79 @@
+{
+  "id": "base_nominal_gdp",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Expose the latest published, common reference-year regional nominal_gdp from the as-of snapshot. Keep the same annual statistic on every scenario day, in USD/year.",
+  "test_observations": {
+    "ref_nominal_gdp_europe": {
+      "dataset": "asof.wb.gdp_current_usd.europe",
+      "unit": "USD/year",
+      "value": 15000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    },
+    "ref_nominal_gdp_asia": {
+      "dataset": "asof.wb.gdp_current_usd.asia",
+      "unit": "USD/year",
+      "value": 20000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    },
+    "ref_nominal_gdp_americas": {
+      "dataset": "asof.wb.gdp_current_usd.americas",
+      "unit": "USD/year",
+      "value": 30000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "nominal_gdp_europe": {
+      "unit": "USD/year",
+      "minimum": 5e-324
+    },
+    "nominal_gdp_asia": {
+      "unit": "USD/year",
+      "minimum": 5e-324
+    },
+    "nominal_gdp_americas": {
+      "unit": "USD/year",
+      "minimum": 5e-324
+    }
+  },
+  "cases": [
+    {
+      "name": "nominal_gdp_europe",
+      "field": "nominal_gdp_europe",
+      "expected": {
+        "series": {
+          "2025-03-01": 15000,
+          "2025-03-02": 15000
+        }
+      }
+    },
+    {
+      "name": "nominal_gdp_asia",
+      "field": "nominal_gdp_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 20000,
+          "2025-03-02": 20000
+        }
+      }
+    },
+    {
+      "name": "nominal_gdp_americas",
+      "field": "nominal_gdp_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 30000,
+          "2025-03-02": 30000
+        }
+      }
+    }
+  ]
+}

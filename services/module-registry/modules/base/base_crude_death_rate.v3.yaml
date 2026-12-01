@@ -1,0 +1,122 @@
+schema_version: '1'
+id: base_crude_death_rate
+version: 3
+definition:
+  inputs:
+    ref_deaths_europe_ex_russia: {dataset: asof.unwpp.deaths.europe_ex_russia, kind: number, unit: person}
+    ref_midyear_population_europe_ex_russia: {dataset: asof.unwpp.midyear_population.europe_ex_russia, kind: number,
+      unit: person}
+    ref_deaths_asia: {dataset: asof.unwpp.deaths.asia, kind: number, unit: person}
+    ref_midyear_population_asia: {dataset: asof.unwpp.midyear_population.asia, kind: number, unit: person}
+    ref_deaths_americas: {dataset: asof.unwpp.deaths.americas, kind: number, unit: person}
+    ref_midyear_population_americas: {dataset: asof.unwpp.midyear_population.americas, kind: number, unit: person}
+    ref_deaths_africa: {dataset: asof.unwpp.deaths.africa, kind: number, unit: person}
+    ref_midyear_population_africa: {dataset: asof.unwpp.midyear_population.africa, kind: number, unit: person}
+    ref_deaths_russia: {dataset: asof.unwpp.deaths.russia, kind: number, unit: person}
+    ref_midyear_population_russia: {dataset: asof.unwpp.midyear_population.russia, kind: number, unit: person}
+  outputs:
+    deaths_per_1000_europe_ex_russia:
+      op: if
+      args:
+      - op: le
+        args:
+        - {op: observed, name: ref_deaths_europe_ex_russia, days: 1}
+        - {op: literal, value: 1.0e+304, unit: person}
+      - op: divide
+        args:
+        - op: multiply
+          args:
+          - {op: observed, name: ref_deaths_europe_ex_russia, days: 1}
+          - {op: literal, value: 1000, unit: '1'}
+        - {op: observed, name: ref_midyear_population_europe_ex_russia, days: 1}
+      - op: multiply
+        args:
+        - op: divide
+          args:
+          - {op: observed, name: ref_deaths_europe_ex_russia, days: 1}
+          - {op: observed, name: ref_midyear_population_europe_ex_russia, days: 1}
+        - {op: literal, value: 1000, unit: '1'}
+    deaths_per_1000_asia:
+      op: if
+      args:
+      - op: le
+        args:
+        - {op: observed, name: ref_deaths_asia, days: 1}
+        - {op: literal, value: 1.0e+304, unit: person}
+      - op: divide
+        args:
+        - op: multiply
+          args:
+          - {op: observed, name: ref_deaths_asia, days: 1}
+          - {op: literal, value: 1000, unit: '1'}
+        - {op: observed, name: ref_midyear_population_asia, days: 1}
+      - op: multiply
+        args:
+        - op: divide
+          args:
+          - {op: observed, name: ref_deaths_asia, days: 1}
+          - {op: observed, name: ref_midyear_population_asia, days: 1}
+        - {op: literal, value: 1000, unit: '1'}
+    deaths_per_1000_americas:
+      op: if
+      args:
+      - op: le
+        args:
+        - {op: observed, name: ref_deaths_americas, days: 1}
+        - {op: literal, value: 1.0e+304, unit: person}
+      - op: divide
+        args:
+        - op: multiply
+          args:
+          - {op: observed, name: ref_deaths_americas, days: 1}
+          - {op: literal, value: 1000, unit: '1'}
+        - {op: observed, name: ref_midyear_population_americas, days: 1}
+      - op: multiply
+        args:
+        - op: divide
+          args:
+          - {op: observed, name: ref_deaths_americas, days: 1}
+          - {op: observed, name: ref_midyear_population_americas, days: 1}
+        - {op: literal, value: 1000, unit: '1'}
+    deaths_per_1000_africa:
+      op: if
+      args:
+      - op: le
+        args:
+        - {op: observed, name: ref_deaths_africa, days: 1}
+        - {op: literal, value: 1.0e+304, unit: person}
+      - op: divide
+        args:
+        - op: multiply
+          args:
+          - {op: observed, name: ref_deaths_africa, days: 1}
+          - {op: literal, value: 1000, unit: '1'}
+        - {op: observed, name: ref_midyear_population_africa, days: 1}
+      - op: multiply
+        args:
+        - op: divide
+          args:
+          - {op: observed, name: ref_deaths_africa, days: 1}
+          - {op: observed, name: ref_midyear_population_africa, days: 1}
+        - {op: literal, value: 1000, unit: '1'}
+    deaths_per_1000_russia:
+      op: if
+      args:
+      - op: le
+        args:
+        - {op: observed, name: ref_deaths_russia, days: 1}
+        - {op: literal, value: 1.0e+304, unit: person}
+      - op: divide
+        args:
+        - op: multiply
+          args:
+          - {op: observed, name: ref_deaths_russia, days: 1}
+          - {op: literal, value: 1000, unit: '1'}
+        - {op: observed, name: ref_midyear_population_russia, days: 1}
+      - op: multiply
+        args:
+        - op: divide
+          args:
+          - {op: observed, name: ref_deaths_russia, days: 1}
+          - {op: observed, name: ref_midyear_population_russia, days: 1}
+        - {op: literal, value: 1000, unit: '1'}

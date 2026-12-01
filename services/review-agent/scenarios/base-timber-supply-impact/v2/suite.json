@@ -1,0 +1,502 @@
+{
+  "id": "base_timber_supply_impact",
+  "version": 2,
+  "fixture": "regional_asof_v1",
+  "contract": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1.",
+  "dependencies": [
+    {
+      "library": "base",
+      "id": "base_industrial_roundwood",
+      "version": 1,
+      "sha256": "6011bd0da2ff879305ea55e00aefae68e0a39bc9911d0e0543180d020d63eeb7"
+    },
+    {
+      "library": "base",
+      "id": "base_timber_price",
+      "version": 1,
+      "sha256": "56bd14f3ee12eee4a4cdd87222f3f0fab439ea7fc8b4cf89fad728334d9bbb69"
+    }
+  ],
+  "test_observations": {
+    "ref_industrial_roundwood_europe_ex_russia": {
+      "dataset": "asof.fao.industrial_roundwood.europe_ex_russia",
+      "unit": "m3/year",
+      "value": 60,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_industrial_roundwood_asia": {
+      "dataset": "asof.fao.industrial_roundwood.asia",
+      "unit": "m3/year",
+      "value": 250,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_industrial_roundwood_americas": {
+      "dataset": "asof.fao.industrial_roundwood.americas",
+      "unit": "m3/year",
+      "value": 300,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_industrial_roundwood_africa": {
+      "dataset": "asof.fao.industrial_roundwood.africa",
+      "unit": "m3/year",
+      "value": 150,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_industrial_roundwood_russia": {
+      "dataset": "asof.fao.industrial_roundwood.russia",
+      "unit": "m3/year",
+      "value": 200,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_logs_africa_usd_per_m3": {
+      "dataset": "asof.wb.logs_africa",
+      "unit": "USD/m3",
+      "value": 400,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_industrial_roundwood_other_regions": {
+      "dataset": "asof.fao.industrial_roundwood.other_regions",
+      "unit": "m3/year",
+      "value": 40,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "timber_output_change_europe_ex_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "timber_output_change_asia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "timber_output_change_americas": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "timber_output_change_africa": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "timber_output_change_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "timber_output_change_other_regions": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "logs_africa_usd_per_m3_sensitivity": {
+      "field": {
+        "unit": "1",
+        "minimum": 0
+      },
+      "base": 2
+    }
+  },
+  "test_outputs": {
+    "industrial_roundwood_europe_ex_russia": {
+      "unit": "m3/year",
+      "minimum": 0
+    },
+    "industrial_roundwood_asia": {
+      "unit": "m3/year",
+      "minimum": 0
+    },
+    "industrial_roundwood_americas": {
+      "unit": "m3/year",
+      "minimum": 0
+    },
+    "industrial_roundwood_africa": {
+      "unit": "m3/year",
+      "minimum": 0
+    },
+    "industrial_roundwood_russia": {
+      "unit": "m3/year",
+      "minimum": 0
+    },
+    "logs_africa_usd_per_m3": {
+      "unit": "USD/m3",
+      "minimum": 0
+    },
+    "timber_world_output": {
+      "unit": "m3/year",
+      "minimum": 5e-324
+    },
+    "timber_world_output_delta": {
+      "unit": "m3/year"
+    },
+    "timber_world_output_change": {
+      "unit": "1",
+      "minimum": -1
+    },
+    "logs_africa_usd_per_m3_change": {
+      "unit": "1",
+      "minimum": -1
+    }
+  },
+  "cases": [
+    {
+      "name": "unchanged_logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 400,
+          "2025-03-02": 400
+        }
+      }
+    },
+    {
+      "name": "loss_europe_ex_russia_logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 412.0,
+          "2025-03-02": 400
+        }
+      },
+      "driver_values": {
+        "timber_output_change_europe_ex_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_europe_ex_russia_logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 388.0,
+          "2025-03-02": 400
+        }
+      },
+      "driver_values": {
+        "timber_output_change_europe_ex_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_asia_logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 450.0,
+          "2025-03-02": 400
+        }
+      },
+      "driver_values": {
+        "timber_output_change_asia": -0.25
+      }
+    },
+    {
+      "name": "growth_asia_logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 350.0,
+          "2025-03-02": 400
+        }
+      },
+      "driver_values": {
+        "timber_output_change_asia": 0.25
+      }
+    },
+    {
+      "name": "loss_americas_logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 459.99999999999994,
+          "2025-03-02": 400
+        }
+      },
+      "driver_values": {
+        "timber_output_change_americas": -0.25
+      }
+    },
+    {
+      "name": "growth_americas_logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 340.0,
+          "2025-03-02": 400
+        }
+      },
+      "driver_values": {
+        "timber_output_change_americas": 0.25
+      }
+    },
+    {
+      "name": "loss_africa_logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 430.0,
+          "2025-03-02": 400
+        }
+      },
+      "driver_values": {
+        "timber_output_change_africa": -0.25
+      }
+    },
+    {
+      "name": "growth_africa_logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 370.0,
+          "2025-03-02": 400
+        }
+      },
+      "driver_values": {
+        "timber_output_change_africa": 0.25
+      }
+    },
+    {
+      "name": "loss_russia_logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 440.00000000000006,
+          "2025-03-02": 400
+        }
+      },
+      "driver_values": {
+        "timber_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_russia_logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 360.0,
+          "2025-03-02": 400
+        }
+      },
+      "driver_values": {
+        "timber_output_change_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_other_regions_logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 408.0,
+          "2025-03-02": 400
+        }
+      },
+      "driver_values": {
+        "timber_output_change_other_regions": -0.25
+      }
+    },
+    {
+      "name": "growth_other_regions_logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 392.0,
+          "2025-03-02": 400
+        }
+      },
+      "driver_values": {
+        "timber_output_change_other_regions": 0.25
+      }
+    },
+    {
+      "name": "offset_logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 400,
+          "2025-03-02": 400
+        }
+      },
+      "driver_values": {
+        "timber_output_change_russia": -0.25,
+        "timber_output_change_asia": 0.2
+      }
+    },
+    {
+      "name": "floor_logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 400
+        }
+      },
+      "driver_values": {
+        "timber_output_change_americas": 2
+      }
+    },
+    {
+      "name": "zero_sensitivity_logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 400,
+          "2025-03-02": 400
+        }
+      },
+      "driver_values": {
+        "timber_output_change_russia": -0.25,
+        "logs_africa_usd_per_m3_sensitivity": 0
+      }
+    },
+    {
+      "name": "russian_loss_timber_world_output",
+      "field": "timber_world_output",
+      "expected": {
+        "series": {
+          "2025-03-01": 1000,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "timber_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "russian_loss_timber_world_output_delta",
+      "field": "timber_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": -50,
+          "2025-03-02": 0
+        }
+      },
+      "driver_values": {
+        "timber_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "loss_beyond_available_output",
+      "driver_values": {
+        "timber_output_change_africa": -1.01
+      },
+      "expected": {
+        "error": "out_of_range"
+      }
+    },
+    {
+      "name": "finite_net_after_large_offsetting_changes",
+      "field": "timber_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": 1.5e+308,
+          "2025-03-02": 0
+        }
+      },
+      "observation_values": {
+        "ref_industrial_roundwood_europe_ex_russia": 0,
+        "ref_industrial_roundwood_asia": 5e+307,
+        "ref_industrial_roundwood_americas": 0,
+        "ref_industrial_roundwood_africa": 0,
+        "ref_industrial_roundwood_russia": 1e+308,
+        "ref_industrial_roundwood_other_regions": 0
+      },
+      "driver_values": {
+        "timber_output_change_russia": 2,
+        "timber_output_change_asia": -1
+      }
+    },
+    {
+      "name": "saturated_change_with_large_sensitivity",
+      "field": "logs_africa_usd_per_m3_change",
+      "expected": {
+        "series": {
+          "2025-03-01": -1,
+          "2025-03-02": 0
+        }
+      },
+      "driver_values": {
+        "timber_output_change_russia": 20,
+        "logs_africa_usd_per_m3_sensitivity": 1e+308
+      }
+    },
+    {
+      "name": "subnormal_regional_contributions",
+      "field": "timber_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": 5e-324,
+          "2025-03-02": 0
+        }
+      },
+      "observation_values": {
+        "ref_industrial_roundwood_europe_ex_russia": 0,
+        "ref_industrial_roundwood_asia": 5e-324,
+        "ref_industrial_roundwood_americas": 0,
+        "ref_industrial_roundwood_africa": 0,
+        "ref_industrial_roundwood_russia": 5e-324,
+        "ref_industrial_roundwood_other_regions": 0
+      },
+      "driver_values": {
+        "timber_output_change_russia": 0.5,
+        "timber_output_change_asia": 0.5
+      },
+      "exact": true
+    },
+    {
+      "name": "subnormal_world_fraction",
+      "field": "timber_world_output_change",
+      "expected": {
+        "series": {
+          "2025-03-01": 0.5,
+          "2025-03-02": 0
+        }
+      },
+      "observation_values": {
+        "ref_industrial_roundwood_europe_ex_russia": 0,
+        "ref_industrial_roundwood_asia": 5e-324,
+        "ref_industrial_roundwood_americas": 0,
+        "ref_industrial_roundwood_africa": 0,
+        "ref_industrial_roundwood_russia": 5e-324,
+        "ref_industrial_roundwood_other_regions": 0
+      },
+      "driver_values": {
+        "timber_output_change_russia": 0.5,
+        "timber_output_change_asia": 0.5
+      },
+      "exact": true
+    }
+  ]
+}

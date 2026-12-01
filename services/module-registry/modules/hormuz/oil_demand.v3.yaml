@@ -1,0 +1,66 @@
+schema_version: '1'
+id: oil_demand
+version: 3
+definition:
+  outputs:
+    modeled_oil_demand:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: brent_usd}
+            - {op: literal, value: 1.0e-06, unit: USD/bbl}
+          - op: le
+            args:
+            - {op: current, name: brent_usd}
+            - {op: literal, value: 1000000.0, unit: USD/bbl}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: base_brent_usd}
+            - {op: literal, value: 1.0e-06, unit: USD/bbl}
+          - op: le
+            args:
+            - {op: current, name: base_brent_usd}
+            - {op: literal, value: 1000000.0, unit: USD/bbl}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: world_baseline_consumption}
+            - {op: literal, value: 1.0e-09, unit: million_bbl/day}
+          - op: le
+            args:
+            - {op: current, name: world_baseline_consumption}
+            - {op: literal, value: 1000000.0, unit: million_bbl/day}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: oil_demand_elasticity}
+            - {op: literal, value: 0.1, unit: '1'}
+          - op: le
+            args:
+            - {op: current, name: oil_demand_elasticity}
+            - {op: literal, value: 10, unit: '1'}
+      - op: multiply
+        args:
+        - {op: current, name: world_baseline_consumption}
+        - op: power
+          args:
+          - op: divide
+            args:
+            - {op: current, name: brent_usd}
+            - {op: current, name: base_brent_usd}
+          - op: negate
+            args:
+            - {op: current, name: oil_demand_elasticity}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: million_bbl/day}
+        - {op: literal, value: 0, unit: '1'}

@@ -1,0 +1,123 @@
+{
+  "id": "base_mined_silver",
+  "version": 2,
+  "fixture": "regional_asof_v1",
+  "contract": "Return the published common-year regional mined_silver in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+  "test_observations": {
+    "ref_mined_silver_europe_ex_russia": {
+      "dataset": "asof.bgs.mined_silver.europe_ex_russia",
+      "unit": "t/year",
+      "value": 1500,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_silver_asia": {
+      "dataset": "asof.bgs.mined_silver.asia",
+      "unit": "t/year",
+      "value": 8000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_silver_americas": {
+      "dataset": "asof.bgs.mined_silver.americas",
+      "unit": "t/year",
+      "value": 12500,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_silver_africa": {
+      "dataset": "asof.bgs.mined_silver.africa",
+      "unit": "t/year",
+      "value": 900,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_silver_russia": {
+      "dataset": "asof.bgs.mined_silver.russia",
+      "unit": "t/year",
+      "value": 500,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "mined_silver_europe_ex_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_silver_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_silver_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_silver_africa": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_silver_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "mined_silver_europe_ex_russia",
+      "field": "mined_silver_europe_ex_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 1500,
+          "2025-03-02": 1500
+        }
+      }
+    },
+    {
+      "name": "mined_silver_asia",
+      "field": "mined_silver_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 8000,
+          "2025-03-02": 8000
+        }
+      }
+    },
+    {
+      "name": "mined_silver_americas",
+      "field": "mined_silver_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 12500,
+          "2025-03-02": 12500
+        }
+      }
+    },
+    {
+      "name": "mined_silver_africa",
+      "field": "mined_silver_africa",
+      "expected": {
+        "series": {
+          "2025-03-01": 900,
+          "2025-03-02": 900
+        }
+      }
+    },
+    {
+      "name": "mined_silver_russia",
+      "field": "mined_silver_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 500,
+          "2025-03-02": 500
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+schema_version: '1'
+id: base_wheat_harvest
+version: 1
+definition:
+  inputs:
+    ref_wheat_harvest_europe_ex_russia: {dataset: asof.fao.wheat.europe_ex_russia, kind: number, unit: t/year}
+    ref_wheat_harvest_asia: {dataset: asof.fao.wheat.asia, kind: number, unit: t/year}
+    ref_wheat_harvest_americas: {dataset: asof.fao.wheat.americas, kind: number, unit: t/year}
+    ref_wheat_harvest_africa: {dataset: asof.fao.wheat.africa, kind: number, unit: t/year}
+    ref_wheat_harvest_russia: {dataset: asof.fao.wheat.russia, kind: number, unit: t/year}
+  outputs:
+    wheat_harvest_europe_ex_russia: {op: observed, name: ref_wheat_harvest_europe_ex_russia, days: 1}
+    wheat_harvest_asia: {op: observed, name: ref_wheat_harvest_asia, days: 1}
+    wheat_harvest_americas: {op: observed, name: ref_wheat_harvest_americas, days: 1}
+    wheat_harvest_africa: {op: observed, name: ref_wheat_harvest_africa, days: 1}
+    wheat_harvest_russia: {op: observed, name: ref_wheat_harvest_russia, days: 1}

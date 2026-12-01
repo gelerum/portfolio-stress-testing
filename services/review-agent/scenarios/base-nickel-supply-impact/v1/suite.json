@@ -1,0 +1,61 @@
+{
+  "id": "base_nickel_supply_impact",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1.",
+  "dependencies": [
+    {"library": "base", "id": "base_mined_nickel", "version": 1, "sha256": "c0235f9fd50902715ef14966e64210d849acf0cb14033da3957c3135043ba1ce"},
+    {"library": "base", "id": "base_nickel_price", "version": 1, "sha256": "a58886b6fcf85b75942f1d4e99bdaaff772f2ec209aabecdcb93a632ea624dcc"}
+  ],
+  "test_observations": {
+    "ref_mined_nickel_europe_ex_russia": {"dataset": "asof.usgs.mined_nickel.europe_ex_russia", "unit": "t/year", "value": 60, "bounds": {"minimum": 0}},
+    "ref_mined_nickel_asia": {"dataset": "asof.usgs.mined_nickel.asia", "unit": "t/year", "value": 250, "bounds": {"minimum": 0}},
+    "ref_mined_nickel_americas": {"dataset": "asof.usgs.mined_nickel.americas", "unit": "t/year", "value": 300, "bounds": {"minimum": 0}},
+    "ref_mined_nickel_africa": {"dataset": "asof.usgs.mined_nickel.africa", "unit": "t/year", "value": 150, "bounds": {"minimum": 0}},
+    "ref_mined_nickel_russia": {"dataset": "asof.usgs.mined_nickel.russia", "unit": "t/year", "value": 200, "bounds": {"minimum": 0}},
+    "ref_nickel_usd_per_t": {"dataset": "asof.wb.nickel", "unit": "USD/t", "value": 15000, "bounds": {"minimum": 0}},
+    "ref_mined_nickel_other_regions": {"dataset": "asof.usgs.mined_nickel.other_regions", "unit": "t/year", "value": 40, "bounds": {"minimum": 0}}
+  },
+  "test_drivers": {
+    "nickel_output_change_europe_ex_russia": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "nickel_output_change_asia": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "nickel_output_change_americas": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "nickel_output_change_africa": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "nickel_output_change_russia": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "nickel_output_change_other_regions": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "nickel_usd_per_t_sensitivity": {"field": {"unit": "1", "minimum": 0}, "base": 2}
+  },
+  "test_outputs": {
+    "mined_nickel_europe_ex_russia": {"unit": "t/year", "minimum": 0},
+    "mined_nickel_asia": {"unit": "t/year", "minimum": 0},
+    "mined_nickel_americas": {"unit": "t/year", "minimum": 0},
+    "mined_nickel_africa": {"unit": "t/year", "minimum": 0},
+    "mined_nickel_russia": {"unit": "t/year", "minimum": 0},
+    "nickel_usd_per_t": {"unit": "USD/t", "minimum": 0},
+    "nickel_world_output": {"unit": "t/year", "minimum": 5e-324},
+    "nickel_world_output_delta": {"unit": "t/year"},
+    "nickel_world_output_change": {"unit": "1", "minimum": -1},
+    "nickel_usd_per_t_change": {"unit": "1", "minimum": -1}
+  },
+  "cases": [
+    {"name": "unchanged_nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 15000, "2025-03-02": 15000}}},
+    {"name": "loss_europe_ex_russia_nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 15450.0, "2025-03-02": 15000}}, "driver_values": {"nickel_output_change_europe_ex_russia": -0.25}},
+    {"name": "growth_europe_ex_russia_nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 14550.0, "2025-03-02": 15000}}, "driver_values": {"nickel_output_change_europe_ex_russia": 0.25}},
+    {"name": "loss_asia_nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 16875.0, "2025-03-02": 15000}}, "driver_values": {"nickel_output_change_asia": -0.25}},
+    {"name": "growth_asia_nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 13125.0, "2025-03-02": 15000}}, "driver_values": {"nickel_output_change_asia": 0.25}},
+    {"name": "loss_americas_nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 17250.0, "2025-03-02": 15000}}, "driver_values": {"nickel_output_change_americas": -0.25}},
+    {"name": "growth_americas_nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 12750.0, "2025-03-02": 15000}}, "driver_values": {"nickel_output_change_americas": 0.25}},
+    {"name": "loss_africa_nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 16125.0, "2025-03-02": 15000}}, "driver_values": {"nickel_output_change_africa": -0.25}},
+    {"name": "growth_africa_nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 13875.0, "2025-03-02": 15000}}, "driver_values": {"nickel_output_change_africa": 0.25}},
+    {"name": "loss_russia_nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 16500.0, "2025-03-02": 15000}}, "driver_values": {"nickel_output_change_russia": -0.25}},
+    {"name": "growth_russia_nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 13500.0, "2025-03-02": 15000}}, "driver_values": {"nickel_output_change_russia": 0.25}},
+    {"name": "loss_other_regions_nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 15300.0, "2025-03-02": 15000}}, "driver_values": {"nickel_output_change_other_regions": -0.25}},
+    {"name": "growth_other_regions_nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 14700.0, "2025-03-02": 15000}}, "driver_values": {"nickel_output_change_other_regions": 0.25}},
+    {"name": "offset_nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 15000, "2025-03-02": 15000}}, "driver_values": {"nickel_output_change_russia": -0.25, "nickel_output_change_asia": 0.2}},
+    {"name": "floor_nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 0, "2025-03-02": 15000}}, "driver_values": {"nickel_output_change_americas": 2}},
+    {"name": "zero_sensitivity_nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 15000, "2025-03-02": 15000}}, "driver_values": {"nickel_output_change_russia": -0.25, "nickel_usd_per_t_sensitivity": 0}},
+    {"name": "russian_loss_nickel_world_output", "field": "nickel_world_output", "expected": {"series": {"2025-03-01": 1000, "2025-03-02": 1000}}, "driver_values": {"nickel_output_change_russia": -0.25}},
+    {"name": "russian_loss_nickel_world_output_delta", "field": "nickel_world_output_delta", "expected": {"series": {"2025-03-01": -50, "2025-03-02": 0}}, "driver_values": {"nickel_output_change_russia": -0.25}},
+    {"name": "loss_beyond_available_output", "driver_values": {"nickel_output_change_africa": -1.01}, "expected": {"error": "out_of_range"}}
+  ]
+}

@@ -1,0 +1,682 @@
+{
+  "id": "base_oil_supply_impact",
+  "version": 4,
+  "fixture": "regional_asof_v1",
+  "contract": "Combine six disjoint annual production quantities and their signed regional changes. Output the baseline daily flow and contribute the annual change divided by the reporting year's length (365 or 366) to available_oil_supply; the reducer also applies transit changes. Each annual quantity is zero or [1e-9,1e18] million bbl/year; each fractional change is zero or has magnitude >=1e-9 and lies in [-1,100]. Reject other production inputs. Sum signed products with rounding error relative to gross movements. The baseline must be positive. The composed price scenario uses oil_price@5: the computed binary64 ratio of net available supply to baseline must be in [0.01,100], elasticity in [0.1,10], base Brent in [1e-6,1e6] USD/bbl and previous Brent in [1e-27,1e27] USD/bbl. Reject runs outside the joint domain, including positive net supply below the ratio floor or above the ceiling.",
+  "dependencies": [
+    {
+      "library": "base",
+      "id": "base_crude_oil_production",
+      "version": 2,
+      "sha256": "daa0f9c2458ad3f7f9b1633d85f0bab1116d5d71dcccede317ca3bc91e532f94"
+    },
+    {
+      "library": "base",
+      "id": "base_brent",
+      "version": 1,
+      "sha256": "cfae2d870c84ba8244279d0787a6c2e678a02e4f689bc0c19bd3b0f7b9242b74"
+    },
+    {
+      "library": "hormuz",
+      "id": "oil_supply",
+      "version": 1,
+      "sha256": "fc07d8474abb5907b6dc87c490612c7da2591d312bcd324559fa7e317ee0c7ba"
+    },
+    {
+      "library": "hormuz",
+      "id": "oil_price",
+      "version": 5,
+      "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+    }
+  ],
+  "test_observations": {
+    "ref_crude_oil_production_europe_ex_russia": {
+      "dataset": "asof.eia.crude_condensate.europe_ex_russia",
+      "unit": "million_bbl/year",
+      "value": 60,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_crude_oil_production_asia": {
+      "dataset": "asof.eia.crude_condensate.asia",
+      "unit": "million_bbl/year",
+      "value": 250,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_crude_oil_production_americas": {
+      "dataset": "asof.eia.crude_condensate.americas",
+      "unit": "million_bbl/year",
+      "value": 300,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_crude_oil_production_africa": {
+      "dataset": "asof.eia.crude_condensate.africa",
+      "unit": "million_bbl/year",
+      "value": 150,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_crude_oil_production_russia": {
+      "dataset": "asof.eia.crude_condensate.russia",
+      "unit": "million_bbl/year",
+      "value": 200,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_base_brent_usd": {
+      "dataset": "asof.wb.brent",
+      "unit": "USD/bbl",
+      "value": 80,
+      "bounds": {
+        "minimum": 1e-06,
+        "maximum": 1000000.0
+      }
+    },
+    "ref_crude_oil_production_other_regions": {
+      "dataset": "asof.eia.crude_condensate.other_regions",
+      "unit": "million_bbl/year",
+      "value": 40,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "hormuz_flow": {
+      "dataset": "eia.hormuz_oil_flow",
+      "unit": "million_bbl/day",
+      "value": 0.273972602739726,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "oil_output_change_europe_ex_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "oil_output_change_asia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "oil_output_change_americas": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "oil_output_change_africa": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "oil_output_change_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "oil_output_change_other_regions": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "oil_reference_year_days": {
+      "field": {
+        "unit": "day/year",
+        "minimum": 365,
+        "maximum": 366
+      },
+      "base": 365
+    },
+    "closure_active": {
+      "field": {
+        "kind": "bool"
+      },
+      "base": false,
+      "stress": false
+    },
+    "oil_demand_elasticity": {
+      "field": {
+        "unit": "1",
+        "minimum": 0.1,
+        "maximum": 10
+      },
+      "base": 1
+    }
+  },
+  "test_outputs": {
+    "crude_oil_production_europe_ex_russia": {
+      "unit": "million_bbl/year",
+      "minimum": 0
+    },
+    "crude_oil_production_asia": {
+      "unit": "million_bbl/year",
+      "minimum": 0
+    },
+    "crude_oil_production_americas": {
+      "unit": "million_bbl/year",
+      "minimum": 0
+    },
+    "crude_oil_production_africa": {
+      "unit": "million_bbl/year",
+      "minimum": 0
+    },
+    "crude_oil_production_russia": {
+      "unit": "million_bbl/year",
+      "minimum": 0
+    },
+    "base_brent_usd": {
+      "unit": "USD/bbl",
+      "minimum": 5e-324
+    },
+    "oil_world_output": {
+      "unit": "million_bbl/year",
+      "minimum": 5e-324
+    },
+    "oil_world_output_delta": {
+      "unit": "million_bbl/year"
+    },
+    "world_baseline_supply": {
+      "unit": "million_bbl/day",
+      "minimum": 5e-324
+    },
+    "available_oil_supply": {
+      "unit": "million_bbl/day",
+      "minimum": 5e-324
+    },
+    "hormuz_baseline_flow": {
+      "unit": "million_bbl/day",
+      "minimum": 0
+    },
+    "hormuz_scenario_flow": {
+      "unit": "million_bbl/day",
+      "minimum": 0
+    },
+    "gross_supply_loss": {
+      "unit": "million_bbl/day",
+      "minimum": 0
+    },
+    "supply_compensation": {
+      "unit": "million_bbl/day",
+      "minimum": 0
+    },
+    "supply_ratio": {
+      "unit": "1",
+      "minimum": 0.01,
+      "maximum": 100
+    },
+    "brent_usd": {
+      "unit": "USD/bbl",
+      "minimum": 5e-324
+    },
+    "brent_daily_return": {
+      "unit": "1"
+    },
+    "oil_supply_impact_inputs_valid": {
+      "kind": "bool"
+    },
+    "oil_subtotal_1": {
+      "unit": "million_bbl/year"
+    },
+    "oil_subtotal_2": {
+      "unit": "million_bbl/year"
+    },
+    "oil_subtotal_3": {
+      "unit": "million_bbl/year"
+    },
+    "oil_subtotal_4": {
+      "unit": "million_bbl/year"
+    },
+    "oil_subtotal_5": {
+      "unit": "million_bbl/year"
+    }
+  },
+  "initial": {
+    "brent_usd": [
+      80
+    ]
+  },
+  "reducers": {
+    "available_oil_supply": {
+      "mode": "baseline",
+      "base": {
+        "op": "current",
+        "name": "world_baseline_supply"
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "unchanged_brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 80,
+          "2025-03-02": 80
+        }
+      }
+    },
+    {
+      "name": "loss_europe_ex_russia_brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 81.21827411167513,
+          "2025-03-02": 80
+        }
+      },
+      "driver_values": {
+        "oil_output_change_europe_ex_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_europe_ex_russia_brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 78.81773399014779,
+          "2025-03-02": 80
+        }
+      },
+      "driver_values": {
+        "oil_output_change_europe_ex_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_asia_brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 85.33333333333333,
+          "2025-03-02": 80
+        }
+      },
+      "driver_values": {
+        "oil_output_change_asia": -0.25
+      }
+    },
+    {
+      "name": "growth_asia_brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 75.29411764705883,
+          "2025-03-02": 80
+        }
+      },
+      "driver_values": {
+        "oil_output_change_asia": 0.25
+      }
+    },
+    {
+      "name": "loss_americas_brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 86.48648648648648,
+          "2025-03-02": 80
+        }
+      },
+      "driver_values": {
+        "oil_output_change_americas": -0.25
+      }
+    },
+    {
+      "name": "growth_americas_brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 74.4186046511628,
+          "2025-03-02": 80
+        }
+      },
+      "driver_values": {
+        "oil_output_change_americas": 0.25
+      }
+    },
+    {
+      "name": "loss_africa_brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 83.11688311688312,
+          "2025-03-02": 80
+        }
+      },
+      "driver_values": {
+        "oil_output_change_africa": -0.25
+      }
+    },
+    {
+      "name": "growth_africa_brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 77.10843373493975,
+          "2025-03-02": 80
+        }
+      },
+      "driver_values": {
+        "oil_output_change_africa": 0.25
+      }
+    },
+    {
+      "name": "loss_russia_brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 84.21052631578948,
+          "2025-03-02": 80
+        }
+      },
+      "driver_values": {
+        "oil_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_russia_brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 76.19047619047619,
+          "2025-03-02": 80
+        }
+      },
+      "driver_values": {
+        "oil_output_change_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_other_regions_brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 80.8080808080808,
+          "2025-03-02": 80
+        }
+      },
+      "driver_values": {
+        "oil_output_change_other_regions": -0.25
+      }
+    },
+    {
+      "name": "growth_other_regions_brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 79.20792079207921,
+          "2025-03-02": 80
+        }
+      },
+      "driver_values": {
+        "oil_output_change_other_regions": 0.25
+      }
+    },
+    {
+      "name": "offset_brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 80,
+          "2025-03-02": 80
+        }
+      },
+      "driver_values": {
+        "oil_output_change_russia": -0.25,
+        "oil_output_change_asia": 0.2
+      }
+    },
+    {
+      "name": "russian_loss_oil_world_output",
+      "field": "oil_world_output",
+      "expected": {
+        "series": {
+          "2025-03-01": 1000,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "oil_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "russian_loss_oil_world_output_delta",
+      "field": "oil_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": -50,
+          "2025-03-02": 0
+        }
+      },
+      "driver_values": {
+        "oil_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "loss_beyond_available_output",
+      "driver_values": {
+        "oil_output_change_africa": -1.01
+      },
+      "expected": {
+        "error": "out_of_range"
+      }
+    },
+    {
+      "name": "regional_loss_and_transit_closure",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 94.11764705882354,
+          "2025-03-02": 80
+        }
+      },
+      "driver_values": {
+        "oil_output_change_russia": -0.25,
+        "closure_active": true
+      }
+    },
+    {
+      "name": "leap_year_flow",
+      "field": "world_baseline_supply",
+      "expected": {
+        "series": {
+          "2025-03-01": 2.73224043715847,
+          "2025-03-02": 2.73224043715847
+        }
+      },
+      "driver_values": {
+        "oil_reference_year_days": 366
+      }
+    },
+    {
+      "name": "zero_available_oil",
+      "driver_values": {
+        "oil_output_change_europe_ex_russia": -1,
+        "oil_output_change_asia": -1,
+        "oil_output_change_americas": -1,
+        "oil_output_change_africa": -1,
+        "oil_output_change_russia": -1,
+        "oil_output_change_other_regions": -1
+      },
+      "expected": {
+        "error": "out_of_range"
+      }
+    },
+    {
+      "name": "reject_subnormal_production",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "observation_values": {
+        "ref_crude_oil_production_europe_ex_russia": 5e-324
+      }
+    },
+    {
+      "name": "reject_production_above_domain",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "observation_values": {
+        "ref_crude_oil_production_europe_ex_russia": 1e+308
+      }
+    },
+    {
+      "name": "reject_tiny_signed_change",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "oil_output_change_russia": -1e-12
+      }
+    },
+    {
+      "name": "reject_unbounded_growth",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "oil_output_change_russia": 101
+      }
+    },
+    {
+      "name": "reject_fractional_year",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "oil_reference_year_days": 365.5
+      }
+    },
+    {
+      "name": "at_price_ratio_ceiling",
+      "driver_values": {
+        "oil_output_change_europe_ex_russia": 99,
+        "oil_output_change_asia": 99,
+        "oil_output_change_americas": 99,
+        "oil_output_change_africa": 99,
+        "oil_output_change_russia": 99,
+        "oil_output_change_other_regions": 99
+      },
+      "observation_values": {
+        "ref_crude_oil_production_europe_ex_russia": 36500,
+        "ref_crude_oil_production_asia": 0,
+        "ref_crude_oil_production_americas": 0,
+        "ref_crude_oil_production_africa": 0,
+        "ref_crude_oil_production_russia": 0,
+        "ref_crude_oil_production_other_regions": 0
+      },
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 0.8,
+          "2025-03-02": 80
+        }
+      }
+    },
+    {
+      "name": "at_price_ratio_floor",
+      "driver_values": {
+        "oil_output_change_europe_ex_russia": -0.99,
+        "oil_output_change_asia": -0.99,
+        "oil_output_change_americas": -0.99,
+        "oil_output_change_africa": -0.99,
+        "oil_output_change_russia": -0.99,
+        "oil_output_change_other_regions": -0.99
+      },
+      "observation_values": {
+        "ref_crude_oil_production_europe_ex_russia": 36500,
+        "ref_crude_oil_production_asia": 0,
+        "ref_crude_oil_production_americas": 0,
+        "ref_crude_oil_production_africa": 0,
+        "ref_crude_oil_production_russia": 0,
+        "ref_crude_oil_production_other_regions": 0
+      },
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 8000,
+          "2025-03-02": 80
+        }
+      }
+    },
+    {
+      "name": "above_price_ratio_ceiling",
+      "driver_values": {
+        "oil_output_change_europe_ex_russia": 100,
+        "oil_output_change_asia": 100,
+        "oil_output_change_americas": 100,
+        "oil_output_change_africa": 100,
+        "oil_output_change_russia": 100,
+        "oil_output_change_other_regions": 100
+      },
+      "observation_values": {
+        "ref_crude_oil_production_europe_ex_russia": 36500,
+        "ref_crude_oil_production_asia": 0,
+        "ref_crude_oil_production_americas": 0,
+        "ref_crude_oil_production_africa": 0,
+        "ref_crude_oil_production_russia": 0,
+        "ref_crude_oil_production_other_regions": 0
+      },
+      "expected": {
+        "error": "out_of_range"
+      }
+    },
+    {
+      "name": "below_price_ratio_floor",
+      "driver_values": {
+        "oil_output_change_europe_ex_russia": -0.995,
+        "oil_output_change_asia": -0.995,
+        "oil_output_change_americas": -0.995,
+        "oil_output_change_africa": -0.995,
+        "oil_output_change_russia": -0.995,
+        "oil_output_change_other_regions": -0.995
+      },
+      "observation_values": {
+        "ref_crude_oil_production_europe_ex_russia": 36500,
+        "ref_crude_oil_production_asia": 0,
+        "ref_crude_oil_production_americas": 0,
+        "ref_crude_oil_production_africa": 0,
+        "ref_crude_oil_production_russia": 0,
+        "ref_crude_oil_production_other_regions": 0
+      },
+      "expected": {
+        "error": "out_of_range"
+      }
+    },
+    {
+      "name": "elasticity_outside_price_domain",
+      "driver_values": {
+        "oil_demand_elasticity": 0.01
+      },
+      "expected": {
+        "error": "out_of_range"
+      }
+    }
+  ],
+  "target_version": 3
+}

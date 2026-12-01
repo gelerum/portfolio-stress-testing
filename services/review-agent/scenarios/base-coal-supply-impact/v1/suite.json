@@ -1,0 +1,61 @@
+{
+  "id": "base_coal_supply_impact",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1.",
+  "dependencies": [
+    {"library": "base", "id": "base_coal_production", "version": 1, "sha256": "fe6fb1b6a4450e42ae8d20d72b33f469b19970752d4b636615c89733f36a1b93"},
+    {"library": "base", "id": "base_coal_price", "version": 1, "sha256": "ec7d713a5e26e2287246d267bb1352a80cdc650120f13731fc9b6e60e94d37ad"}
+  ],
+  "test_observations": {
+    "ref_coal_production_europe_ex_russia": {"dataset": "asof.ei.coal_production.europe_ex_russia", "unit": "t/year", "value": 60, "bounds": {"minimum": 0}},
+    "ref_coal_production_asia": {"dataset": "asof.ei.coal_production.asia", "unit": "t/year", "value": 250, "bounds": {"minimum": 0}},
+    "ref_coal_production_americas": {"dataset": "asof.ei.coal_production.americas", "unit": "t/year", "value": 300, "bounds": {"minimum": 0}},
+    "ref_coal_production_africa": {"dataset": "asof.ei.coal_production.africa", "unit": "t/year", "value": 150, "bounds": {"minimum": 0}},
+    "ref_coal_production_russia": {"dataset": "asof.ei.coal_production.russia", "unit": "t/year", "value": 200, "bounds": {"minimum": 0}},
+    "ref_australian_coal_usd_per_t": {"dataset": "asof.wb.australian_coal", "unit": "USD/t", "value": 110, "bounds": {"minimum": 0}},
+    "ref_coal_production_other_regions": {"dataset": "asof.ei.coal_production.other_regions", "unit": "t/year", "value": 40, "bounds": {"minimum": 0}}
+  },
+  "test_drivers": {
+    "coal_output_change_europe_ex_russia": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "coal_output_change_asia": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "coal_output_change_americas": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "coal_output_change_africa": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "coal_output_change_russia": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "coal_output_change_other_regions": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "australian_coal_usd_per_t_sensitivity": {"field": {"unit": "1", "minimum": 0}, "base": 2}
+  },
+  "test_outputs": {
+    "coal_production_europe_ex_russia": {"unit": "t/year", "minimum": 0},
+    "coal_production_asia": {"unit": "t/year", "minimum": 0},
+    "coal_production_americas": {"unit": "t/year", "minimum": 0},
+    "coal_production_africa": {"unit": "t/year", "minimum": 0},
+    "coal_production_russia": {"unit": "t/year", "minimum": 0},
+    "australian_coal_usd_per_t": {"unit": "USD/t", "minimum": 0},
+    "coal_world_output": {"unit": "t/year", "minimum": 5e-324},
+    "coal_world_output_delta": {"unit": "t/year"},
+    "coal_world_output_change": {"unit": "1", "minimum": -1},
+    "australian_coal_usd_per_t_change": {"unit": "1", "minimum": -1}
+  },
+  "cases": [
+    {"name": "unchanged_australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 110, "2025-03-02": 110}}},
+    {"name": "loss_europe_ex_russia_australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 113.3, "2025-03-02": 110}}, "driver_values": {"coal_output_change_europe_ex_russia": -0.25}},
+    {"name": "growth_europe_ex_russia_australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 106.7, "2025-03-02": 110}}, "driver_values": {"coal_output_change_europe_ex_russia": 0.25}},
+    {"name": "loss_asia_australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 123.75, "2025-03-02": 110}}, "driver_values": {"coal_output_change_asia": -0.25}},
+    {"name": "growth_asia_australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 96.25, "2025-03-02": 110}}, "driver_values": {"coal_output_change_asia": 0.25}},
+    {"name": "loss_americas_australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 126.49999999999999, "2025-03-02": 110}}, "driver_values": {"coal_output_change_americas": -0.25}},
+    {"name": "growth_americas_australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 93.5, "2025-03-02": 110}}, "driver_values": {"coal_output_change_americas": 0.25}},
+    {"name": "loss_africa_australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 118.25, "2025-03-02": 110}}, "driver_values": {"coal_output_change_africa": -0.25}},
+    {"name": "growth_africa_australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 101.75, "2025-03-02": 110}}, "driver_values": {"coal_output_change_africa": 0.25}},
+    {"name": "loss_russia_australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 121.00000000000001, "2025-03-02": 110}}, "driver_values": {"coal_output_change_russia": -0.25}},
+    {"name": "growth_russia_australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 99.0, "2025-03-02": 110}}, "driver_values": {"coal_output_change_russia": 0.25}},
+    {"name": "loss_other_regions_australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 112.2, "2025-03-02": 110}}, "driver_values": {"coal_output_change_other_regions": -0.25}},
+    {"name": "growth_other_regions_australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 107.8, "2025-03-02": 110}}, "driver_values": {"coal_output_change_other_regions": 0.25}},
+    {"name": "offset_australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 110, "2025-03-02": 110}}, "driver_values": {"coal_output_change_russia": -0.25, "coal_output_change_asia": 0.2}},
+    {"name": "floor_australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 0, "2025-03-02": 110}}, "driver_values": {"coal_output_change_americas": 2}},
+    {"name": "zero_sensitivity_australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 110, "2025-03-02": 110}}, "driver_values": {"coal_output_change_russia": -0.25, "australian_coal_usd_per_t_sensitivity": 0}},
+    {"name": "russian_loss_coal_world_output", "field": "coal_world_output", "expected": {"series": {"2025-03-01": 1000, "2025-03-02": 1000}}, "driver_values": {"coal_output_change_russia": -0.25}},
+    {"name": "russian_loss_coal_world_output_delta", "field": "coal_world_output_delta", "expected": {"series": {"2025-03-01": -50, "2025-03-02": 0}}, "driver_values": {"coal_output_change_russia": -0.25}},
+    {"name": "loss_beyond_available_output", "driver_values": {"coal_output_change_africa": -1.01}, "expected": {"error": "out_of_range"}}
+  ]
+}

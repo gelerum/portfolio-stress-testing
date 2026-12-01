@@ -1,0 +1,35 @@
+{
+  "id": "base_brent",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Expose the positive cutoff Brent benchmark as base_brent_usd for the Hormuz price module.",
+  "test_observations": {
+    "ref_base_brent_usd": {
+      "dataset": "asof.wb.brent",
+      "unit": "USD/bbl",
+      "value": 80,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "base_brent_usd": {
+      "unit": "USD/bbl",
+      "minimum": 5e-324
+    }
+  },
+  "cases": [
+    {
+      "name": "base_brent_usd",
+      "field": "base_brent_usd",
+      "expected": {
+        "series": {
+          "2025-03-01": 80,
+          "2025-03-02": 80
+        }
+      }
+    }
+  ]
+}

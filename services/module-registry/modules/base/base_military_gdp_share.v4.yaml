@@ -1,0 +1,215 @@
+schema_version: '1'
+id: base_military_gdp_share
+version: 4
+definition:
+  outputs:
+    military_pct_gdp_europe_ex_russia:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: or
+            args:
+            - op: eq
+              args:
+              - {op: current, name: military_spending_europe_ex_russia}
+              - {op: literal, value: 0, unit: USD/year}
+            - op: ge
+              args:
+              - {op: current, name: military_spending_europe_ex_russia}
+              - {op: literal, value: 0.01, unit: USD/year}
+          - op: le
+            args:
+            - {op: current, name: military_spending_europe_ex_russia}
+            - {op: literal, value: 1.0e+20, unit: USD/year}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: nominal_gdp_europe_ex_russia}
+            - {op: literal, value: 0.01, unit: USD/year}
+          - op: le
+            args:
+            - {op: current, name: nominal_gdp_europe_ex_russia}
+            - {op: literal, value: 1.0e+20, unit: USD/year}
+      - op: divide
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: military_spending_europe_ex_russia}
+          - {op: literal, value: 100, unit: '1'}
+        - {op: current, name: nominal_gdp_europe_ex_russia}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: '1'}
+        - {op: literal, value: 0, unit: '1'}
+    military_pct_gdp_asia:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: or
+            args:
+            - op: eq
+              args:
+              - {op: current, name: military_spending_asia}
+              - {op: literal, value: 0, unit: USD/year}
+            - op: ge
+              args:
+              - {op: current, name: military_spending_asia}
+              - {op: literal, value: 0.01, unit: USD/year}
+          - op: le
+            args:
+            - {op: current, name: military_spending_asia}
+            - {op: literal, value: 1.0e+20, unit: USD/year}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: nominal_gdp_asia}
+            - {op: literal, value: 0.01, unit: USD/year}
+          - op: le
+            args:
+            - {op: current, name: nominal_gdp_asia}
+            - {op: literal, value: 1.0e+20, unit: USD/year}
+      - op: divide
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: military_spending_asia}
+          - {op: literal, value: 100, unit: '1'}
+        - {op: current, name: nominal_gdp_asia}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: '1'}
+        - {op: literal, value: 0, unit: '1'}
+    military_pct_gdp_americas:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: or
+            args:
+            - op: eq
+              args:
+              - {op: current, name: military_spending_americas}
+              - {op: literal, value: 0, unit: USD/year}
+            - op: ge
+              args:
+              - {op: current, name: military_spending_americas}
+              - {op: literal, value: 0.01, unit: USD/year}
+          - op: le
+            args:
+            - {op: current, name: military_spending_americas}
+            - {op: literal, value: 1.0e+20, unit: USD/year}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: nominal_gdp_americas}
+            - {op: literal, value: 0.01, unit: USD/year}
+          - op: le
+            args:
+            - {op: current, name: nominal_gdp_americas}
+            - {op: literal, value: 1.0e+20, unit: USD/year}
+      - op: divide
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: military_spending_americas}
+          - {op: literal, value: 100, unit: '1'}
+        - {op: current, name: nominal_gdp_americas}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: '1'}
+        - {op: literal, value: 0, unit: '1'}
+    military_pct_gdp_africa:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: or
+            args:
+            - op: eq
+              args:
+              - {op: current, name: military_spending_africa}
+              - {op: literal, value: 0, unit: USD/year}
+            - op: ge
+              args:
+              - {op: current, name: military_spending_africa}
+              - {op: literal, value: 0.01, unit: USD/year}
+          - op: le
+            args:
+            - {op: current, name: military_spending_africa}
+            - {op: literal, value: 1.0e+20, unit: USD/year}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: nominal_gdp_africa}
+            - {op: literal, value: 0.01, unit: USD/year}
+          - op: le
+            args:
+            - {op: current, name: nominal_gdp_africa}
+            - {op: literal, value: 1.0e+20, unit: USD/year}
+      - op: divide
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: military_spending_africa}
+          - {op: literal, value: 100, unit: '1'}
+        - {op: current, name: nominal_gdp_africa}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: '1'}
+        - {op: literal, value: 0, unit: '1'}
+    military_pct_gdp_russia:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: or
+            args:
+            - op: eq
+              args:
+              - {op: current, name: military_spending_russia}
+              - {op: literal, value: 0, unit: USD/year}
+            - op: ge
+              args:
+              - {op: current, name: military_spending_russia}
+              - {op: literal, value: 0.01, unit: USD/year}
+          - op: le
+            args:
+            - {op: current, name: military_spending_russia}
+            - {op: literal, value: 1.0e+20, unit: USD/year}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: nominal_gdp_russia}
+            - {op: literal, value: 0.01, unit: USD/year}
+          - op: le
+            args:
+            - {op: current, name: nominal_gdp_russia}
+            - {op: literal, value: 1.0e+20, unit: USD/year}
+      - op: divide
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: military_spending_russia}
+          - {op: literal, value: 100, unit: '1'}
+        - {op: current, name: nominal_gdp_russia}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: '1'}
+        - {op: literal, value: 0, unit: '1'}

@@ -1,0 +1,12 @@
+schema_version: '1'
+id: base_military_spending
+version: 1
+definition:
+  inputs:
+    ref_military_spending_europe: {dataset: asof.sipri.milex.europe, kind: number, unit: USD/year}
+    ref_military_spending_asia: {dataset: asof.sipri.milex.asia, kind: number, unit: USD/year}
+    ref_military_spending_americas: {dataset: asof.sipri.milex.americas, kind: number, unit: USD/year}
+  outputs:
+    military_spending_europe: {op: observed, name: ref_military_spending_europe, days: 1}
+    military_spending_asia: {op: observed, name: ref_military_spending_asia, days: 1}
+    military_spending_americas: {op: observed, name: ref_military_spending_americas, days: 1}

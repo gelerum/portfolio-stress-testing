@@ -1,0 +1,123 @@
+{
+  "id": "base_cereal_harvest",
+  "version": 2,
+  "fixture": "regional_asof_v1",
+  "contract": "Return the published common-year regional cereal_harvest in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+  "test_observations": {
+    "ref_cereal_harvest_europe_ex_russia": {
+      "dataset": "asof.fao.cereals_primary.europe_ex_russia",
+      "unit": "t/year",
+      "value": 290000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_cereal_harvest_asia": {
+      "dataset": "asof.fao.cereals_primary.asia",
+      "unit": "t/year",
+      "value": 800000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_cereal_harvest_americas": {
+      "dataset": "asof.fao.cereals_primary.americas",
+      "unit": "t/year",
+      "value": 550000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_cereal_harvest_africa": {
+      "dataset": "asof.fao.cereals_primary.africa",
+      "unit": "t/year",
+      "value": 75000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_cereal_harvest_russia": {
+      "dataset": "asof.fao.cereals_primary.russia",
+      "unit": "t/year",
+      "value": 110000,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "cereal_harvest_europe_ex_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "cereal_harvest_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "cereal_harvest_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "cereal_harvest_africa": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "cereal_harvest_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "cereal_harvest_europe_ex_russia",
+      "field": "cereal_harvest_europe_ex_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 290000,
+          "2025-03-02": 290000
+        }
+      }
+    },
+    {
+      "name": "cereal_harvest_asia",
+      "field": "cereal_harvest_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 800000,
+          "2025-03-02": 800000
+        }
+      }
+    },
+    {
+      "name": "cereal_harvest_americas",
+      "field": "cereal_harvest_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 550000,
+          "2025-03-02": 550000
+        }
+      }
+    },
+    {
+      "name": "cereal_harvest_africa",
+      "field": "cereal_harvest_africa",
+      "expected": {
+        "series": {
+          "2025-03-01": 75000,
+          "2025-03-02": 75000
+        }
+      }
+    },
+    {
+      "name": "cereal_harvest_russia",
+      "field": "cereal_harvest_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 110000,
+          "2025-03-02": 110000
+        }
+      }
+    }
+  ]
+}

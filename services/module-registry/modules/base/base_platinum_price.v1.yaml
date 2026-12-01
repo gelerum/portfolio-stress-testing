@@ -1,0 +1,15 @@
+schema_version: '1'
+id: base_platinum_price
+version: 1
+definition:
+  inputs:
+    ref_platinum_usd_per_toz: {dataset: asof.usgs.platinum, kind: number, unit: USD/toz}
+  outputs:
+    platinum_usd_per_toz:
+      op: multiply
+      args:
+      - {op: observed, name: ref_platinum_usd_per_toz, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1, unit: '1'}
+        - {op: current, name: platinum_usd_per_toz_change}

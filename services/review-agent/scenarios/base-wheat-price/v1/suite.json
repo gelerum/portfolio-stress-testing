@@ -1,0 +1,44 @@
+{
+  "id": "base_wheat_price",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Apply the fractional scenario change to the cutoff World Bank US hard red winter wheat in USD/t. Zero change keeps the benchmark.",
+  "test_observations": {
+    "ref_wheat_us_hrw_usd_per_t": {
+      "dataset": "asof.wb.wheat_us_hrw",
+      "unit": "USD/t",
+      "value": 250,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "wheat_us_hrw_usd_per_t_change": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": -0.125
+    }
+  },
+  "test_outputs": {
+    "wheat_us_hrw_usd_per_t": {
+      "unit": "USD/t",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 250,
+          "2025-03-02": 218.75
+        }
+      }
+    }
+  ]
+}

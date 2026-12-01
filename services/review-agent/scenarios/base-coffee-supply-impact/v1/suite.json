@@ -1,0 +1,140 @@
+{
+  "id": "base_coffee_supply_impact",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Sum regional annual harvests including the rest of world. Expected harvest shortfall is the sum of harvest times regional loss fraction. Divide by positive world harvest, then multiply by the nonnegative scenario sensitivity to obtain fractional coffee price change. This is an explicit scenario assumption.",
+  "test_observations": {},
+  "test_drivers": {
+    "coffee_harvest_europe": {
+      "field": {
+        "unit": "t/year",
+        "minimum": 0
+      },
+      "base": 0
+    },
+    "coffee_loss_fraction_europe": {
+      "field": {
+        "unit": "1",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "coffee_harvest_asia": {
+      "field": {
+        "unit": "t/year",
+        "minimum": 0
+      },
+      "base": 3000000
+    },
+    "coffee_loss_fraction_asia": {
+      "field": {
+        "unit": "1",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "coffee_harvest_americas": {
+      "field": {
+        "unit": "t/year",
+        "minimum": 0
+      },
+      "base": 6000000
+    },
+    "coffee_loss_fraction_americas": {
+      "field": {
+        "unit": "1",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "base": 0,
+      "stress": 0.1
+    },
+    "coffee_harvest_rest": {
+      "field": {
+        "unit": "t/year",
+        "minimum": 0
+      },
+      "base": 1000000
+    },
+    "coffee_loss_fraction_rest": {
+      "field": {
+        "unit": "1",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "coffee_price_sensitivity": {
+      "field": {
+        "unit": "1",
+        "minimum": 0
+      },
+      "base": 2
+    }
+  },
+  "test_outputs": {
+    "coffee_world_harvest": {
+      "unit": "t/year",
+      "minimum": 5e-324
+    },
+    "coffee_harvest_shortfall": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "coffee_world_shortfall_fraction": {
+      "unit": "1",
+      "minimum": 0
+    },
+    "coffee_price_change": {
+      "unit": "1",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "coffee_world_harvest",
+      "field": "coffee_world_harvest",
+      "expected": {
+        "series": {
+          "2025-03-01": 10000000,
+          "2025-03-02": 10000000
+        }
+      }
+    },
+    {
+      "name": "coffee_harvest_shortfall",
+      "field": "coffee_harvest_shortfall",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 600000
+        }
+      }
+    },
+    {
+      "name": "coffee_world_shortfall_fraction",
+      "field": "coffee_world_shortfall_fraction",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 0.06
+        }
+      }
+    },
+    {
+      "name": "coffee_price_change",
+      "field": "coffee_price_change",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 0.12
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "base_palladium_price",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Apply the fractional scenario change to the cutoff USGS annual palladium price in USD/toz. Zero change keeps the benchmark.",
+  "test_observations": {
+    "ref_palladium_usd_per_toz": {
+      "dataset": "asof.usgs.palladium",
+      "unit": "USD/toz",
+      "value": 1000,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "palladium_usd_per_toz_change": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": -0.125
+    }
+  },
+  "test_outputs": {
+    "palladium_usd_per_toz": {
+      "unit": "USD/toz",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "palladium_usd_per_toz",
+      "field": "palladium_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1000,
+          "2025-03-02": 875.0
+        }
+      }
+    }
+  ]
+}

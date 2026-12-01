@@ -1,0 +1,44 @@
+{
+  "id": "base_coffee_price",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "For each named benchmark apply its own fractional scenario price change to its cutoff value: baseline times (1 + change). Keep the original benchmark unit.",
+  "test_observations": {
+    "ref_coffee_composite_cents_per_lb": {
+      "dataset": "asof.ico.ic_ip",
+      "unit": "US_cent/lb",
+      "value": 200,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "coffee_price_change": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0.125
+    }
+  },
+  "test_outputs": {
+    "coffee_composite_cents_per_lb": {
+      "unit": "US_cent/lb",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "coffee_composite_cents_per_lb",
+      "field": "coffee_composite_cents_per_lb",
+      "expected": {
+        "series": {
+          "2025-03-01": 200,
+          "2025-03-02": 225.0
+        }
+      }
+    }
+  ]
+}

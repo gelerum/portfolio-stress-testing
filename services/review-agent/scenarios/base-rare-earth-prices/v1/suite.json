@@ -1,0 +1,74 @@
+{
+  "id": "base_rare_earth_prices",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "For each named benchmark apply its own fractional scenario price change to its cutoff value: baseline times (1 + change). Keep the original benchmark unit.",
+  "test_observations": {
+    "ref_neodymium_oxide_usd_per_kg": {
+      "dataset": "asof.usgs.nd2o3",
+      "unit": "USD/kg",
+      "value": 50,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_dysprosium_oxide_usd_per_kg": {
+      "dataset": "asof.usgs.dy2o3",
+      "unit": "USD/kg",
+      "value": 250,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "neodymium_oxide_usd_per_kg_change": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0.125
+    },
+    "dysprosium_oxide_usd_per_kg_change": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": -0.25
+    }
+  },
+  "test_outputs": {
+    "neodymium_oxide_usd_per_kg": {
+      "unit": "USD/kg",
+      "minimum": 0
+    },
+    "dysprosium_oxide_usd_per_kg": {
+      "unit": "USD/kg",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 50,
+          "2025-03-02": 56.25
+        }
+      }
+    },
+    {
+      "name": "dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 250,
+          "2025-03-02": 187.5
+        }
+      }
+    }
+  ]
+}

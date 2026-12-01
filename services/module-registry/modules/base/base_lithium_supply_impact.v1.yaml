@@ -1,0 +1,74 @@
+schema_version: '1'
+id: base_lithium_supply_impact
+version: 1
+definition:
+  inputs:
+    ref_mined_lithium_other_regions: {dataset: asof.usgs.mined_lithium.other_regions, unit: t/year, kind: number}
+  outputs:
+    lithium_world_output:
+      op: add
+      args:
+      - op: add
+        args:
+        - {op: current, name: mined_lithium_europe_ex_russia}
+        - op: add
+          args:
+          - {op: current, name: mined_lithium_asia}
+          - {op: current, name: mined_lithium_americas}
+      - op: add
+        args:
+        - {op: current, name: mined_lithium_africa}
+        - op: add
+          args:
+          - {op: current, name: mined_lithium_russia}
+          - {op: observed, name: ref_mined_lithium_other_regions, days: 1}
+    lithium_world_output_delta:
+      op: add
+      args:
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: mined_lithium_europe_ex_russia}
+          - {op: current, name: lithium_output_change_europe_ex_russia}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: mined_lithium_asia}
+            - {op: current, name: lithium_output_change_asia}
+          - op: multiply
+            args:
+            - {op: current, name: mined_lithium_americas}
+            - {op: current, name: lithium_output_change_americas}
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: mined_lithium_africa}
+          - {op: current, name: lithium_output_change_africa}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: mined_lithium_russia}
+            - {op: current, name: lithium_output_change_russia}
+          - op: multiply
+            args:
+            - {op: observed, name: ref_mined_lithium_other_regions, days: 1}
+            - {op: current, name: lithium_output_change_other_regions}
+    lithium_world_output_change:
+      op: divide
+      args:
+      - {op: current, name: lithium_world_output_delta}
+      - {op: current, name: lithium_world_output}
+    lithium_carbonate_usd_per_t_change:
+      op: max
+      args:
+      - {op: literal, value: -1}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: lithium_carbonate_usd_per_t_sensitivity}
+          - {op: current, name: lithium_world_output_change}

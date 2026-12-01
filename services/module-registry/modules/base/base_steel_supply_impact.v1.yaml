@@ -1,0 +1,74 @@
+schema_version: '1'
+id: base_steel_supply_impact
+version: 1
+definition:
+  inputs:
+    ref_crude_steel_production_other_regions: {dataset: asof.worldsteel.crude_steel.other_regions, unit: t/year, kind: number}
+  outputs:
+    steel_world_output:
+      op: add
+      args:
+      - op: add
+        args:
+        - {op: current, name: crude_steel_production_europe_ex_russia}
+        - op: add
+          args:
+          - {op: current, name: crude_steel_production_asia}
+          - {op: current, name: crude_steel_production_americas}
+      - op: add
+        args:
+        - {op: current, name: crude_steel_production_africa}
+        - op: add
+          args:
+          - {op: current, name: crude_steel_production_russia}
+          - {op: observed, name: ref_crude_steel_production_other_regions, days: 1}
+    steel_world_output_delta:
+      op: add
+      args:
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: crude_steel_production_europe_ex_russia}
+          - {op: current, name: steel_output_change_europe_ex_russia}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: crude_steel_production_asia}
+            - {op: current, name: steel_output_change_asia}
+          - op: multiply
+            args:
+            - {op: current, name: crude_steel_production_americas}
+            - {op: current, name: steel_output_change_americas}
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: crude_steel_production_africa}
+          - {op: current, name: steel_output_change_africa}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: crude_steel_production_russia}
+            - {op: current, name: steel_output_change_russia}
+          - op: multiply
+            args:
+            - {op: observed, name: ref_crude_steel_production_other_regions, days: 1}
+            - {op: current, name: steel_output_change_other_regions}
+    steel_world_output_change:
+      op: divide
+      args:
+      - {op: current, name: steel_world_output_delta}
+      - {op: current, name: steel_world_output}
+    steel_hrc_china_usd_per_t_change:
+      op: max
+      args:
+      - {op: literal, value: -1}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: steel_hrc_china_usd_per_t_sensitivity}
+          - {op: current, name: steel_world_output_change}

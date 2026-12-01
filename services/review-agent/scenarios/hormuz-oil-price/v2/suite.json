@@ -1,0 +1,108 @@
+{
+  "id": "hormuz_oil_price",
+  "version": 2,
+  "target": "oil_price",
+  "fixture": "hormuz_market_v1",
+  "contract": "Economic Brent scenario: require base Brent [1e-6,1e6] USD/bbl, supply ratio [0.01,100], elasticity [0.1,10], and previous price [1e-27,1e27] USD/bbl. Reject out-of-range data. Price = base * ratio^(-1/elasticity); return = (price-previous)/previous. Quantities use binary64. Preserve small daily changes.",
+  "dependencies": [
+    {
+      "id": "oil_supply",
+      "version": 1,
+      "sha256": "fc07d8474abb5907b6dc87c490612c7da2591d312bcd324559fa7e317ee0c7ba"
+    }
+  ],
+  "cases": [
+    {
+      "name": "available_oil_supply",
+      "field": "available_oil_supply",
+      "expected": {
+        "series": {
+          "2026-02-26": 100,
+          "2026-02-27": 80,
+          "2026-02-28": 80,
+          "2026-03-01": 80,
+          "2026-03-02": 100
+        }
+      }
+    },
+    {
+      "name": "brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2026-02-26": 80,
+          "2026-02-27": 100,
+          "2026-02-28": 100,
+          "2026-03-01": 100,
+          "2026-03-02": 80
+        }
+      }
+    },
+    {
+      "name": "brent_daily_return",
+      "field": "brent_daily_return",
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": 0.25,
+          "2026-02-28": 0,
+          "2026-03-01": 0,
+          "2026-03-02": -0.2
+        }
+      }
+    },
+    {
+      "name": "half_elasticity",
+      "driver_values": {
+        "oil_demand_elasticity": 0.5
+      },
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2026-02-26": 80,
+          "2026-02-27": 125,
+          "2026-02-28": 125,
+          "2026-03-01": 125,
+          "2026-03-02": 80
+        }
+      }
+    },
+    {
+      "name": "finite_price_with_large_multiplier",
+      "standalone_specification": "../v1/extreme-scale.json",
+      "snapshot": "../v1/no-observations.json",
+      "expected": {
+        "error": "numeric_domain"
+      }
+    },
+    {
+      "name": "near_unity_preserves_price",
+      "standalone_specification": "../v1/near-unity.json",
+      "snapshot": "../v1/no-observations.json",
+      "exact": true,
+      "expected": {
+        "error": "numeric_domain"
+      }
+    },
+    {
+      "name": "small_daily_change",
+      "standalone_specification": "../v1/adjacent-prices.json",
+      "snapshot": "../v1/no-observations.json",
+      "field": "brent_daily_return",
+      "exact": true,
+      "expected": {
+        "series": {
+          "2026-02-26": 1.1102230246251568e-16
+        }
+      }
+    },
+    {
+      "name": "true_price_exceeds_binary64",
+      "standalone_specification": "../v1/unrepresentable-price.json",
+      "snapshot": "../v1/no-observations.json",
+      "expected": {
+        "error": "numeric_domain"
+      }
+    }
+  ]
+}

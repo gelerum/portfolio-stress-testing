@@ -1,0 +1,44 @@
+{
+  "id": "base_gold",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "For each named benchmark apply its own fractional scenario price change to its cutoff value: baseline times (1 + change). Keep the original benchmark unit.",
+  "test_observations": {
+    "ref_gold_usd_per_toz": {
+      "dataset": "asof.wb.gold",
+      "unit": "USD/toz",
+      "value": 2000,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "gold_usd_per_toz_change": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0.125
+    }
+  },
+  "test_outputs": {
+    "gold_usd_per_toz": {
+      "unit": "USD/toz",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 2000,
+          "2025-03-02": 2250.0
+        }
+      }
+    }
+  ]
+}

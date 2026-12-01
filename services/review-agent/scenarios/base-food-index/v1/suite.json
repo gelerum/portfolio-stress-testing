@@ -1,0 +1,44 @@
+{
+  "id": "base_food_index",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "For each named benchmark apply its own fractional scenario price change to its cutoff value: baseline times (1 + change). Keep the original benchmark unit.",
+  "test_observations": {
+    "ref_food_price_index": {
+      "dataset": "asof.fao.food_index",
+      "unit": "index_point",
+      "value": 125,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "food_price_index_change": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0.125
+    }
+  },
+  "test_outputs": {
+    "food_price_index": {
+      "unit": "index_point",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 125,
+          "2025-03-02": 140.625
+        }
+      }
+    }
+  ]
+}

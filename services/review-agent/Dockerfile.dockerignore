@@ -10,6 +10,9 @@
 !services/module-registry/modules/hormuz/
 !services/module-registry/modules/hormuz/*.yaml
 !services/module-registry/modules/hormuz/README.md
+!services/module-registry/modules/base/
+!services/module-registry/modules/base/*.yaml
+!services/module-registry/modules/base/README.md
 !services/simulation-engine/
 !services/simulation-engine/pyproject.toml
 !services/simulation-engine/README.md

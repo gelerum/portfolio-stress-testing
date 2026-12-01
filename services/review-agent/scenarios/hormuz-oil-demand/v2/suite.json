@@ -1,0 +1,79 @@
+{
+  "id": "hormuz_oil_demand",
+  "version": 2,
+  "target": "oil_demand",
+  "fixture": "hormuz_market_v2",
+  "contract": "Within the economic input profile, demand = base consumption * (Brent / base Brent)^(-elasticity). Both prices are [1e-6,1e6] USD/bbl, base flow [1e-9,1e6] million_bbl/day and elasticity [0.1,10]. Reject values outside the inclusive bounds before the calculation.",
+  "dependencies": [
+    {
+      "id": "oil_supply",
+      "version": 1,
+      "sha256": "fc07d8474abb5907b6dc87c490612c7da2591d312bcd324559fa7e317ee0c7ba"
+    },
+    {
+      "id": "oil_price",
+      "version": 5,
+      "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+    }
+  ],
+  "cases": [
+    {
+      "name": "brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2026-02-26": 80,
+          "2026-02-27": 100,
+          "2026-02-28": 100,
+          "2026-03-01": 100,
+          "2026-03-02": 80
+        }
+      }
+    },
+    {
+      "name": "modeled_oil_demand",
+      "field": "modeled_oil_demand",
+      "expected": {
+        "series": {
+          "2026-02-26": 100,
+          "2026-02-27": 80,
+          "2026-02-28": 80,
+          "2026-03-01": 80,
+          "2026-03-02": 100
+        }
+      }
+    },
+    {
+      "name": "half_elasticity",
+      "driver_values": {
+        "oil_demand_elasticity": 0.5
+      },
+      "field": "modeled_oil_demand",
+      "expected": {
+        "series": {
+          "2026-02-26": 100,
+          "2026-02-27": 80,
+          "2026-02-28": 80,
+          "2026-03-01": 80,
+          "2026-03-02": 100
+        }
+      }
+    },
+    {
+      "name": "finite_demand_with_extreme_price_ratio",
+      "standalone_specification": "../v1/extreme-prices.json",
+      "snapshot": "../../hormuz-oil-price/v1/no-observations.json",
+      "expected": {
+        "error": "numeric_domain"
+      }
+    },
+    {
+      "name": "nearby_prices_high_elasticity",
+      "standalone_specification": "../v1/close-prices.json",
+      "snapshot": "../../hormuz-oil-price/v1/no-observations.json",
+      "expected": {
+        "error": "numeric_domain"
+      }
+    }
+  ]
+}

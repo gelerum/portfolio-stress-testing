@@ -1,0 +1,251 @@
+{
+  "id": "base_coffee_chain",
+  "version": 2,
+  "target": "base_coffee_price",
+  "target_version": 1,
+  "fixture": "regional_asof_v1",
+  "dependencies": [
+    {
+      "library": "base",
+      "id": "base_coffee_harvest",
+      "version": 2,
+      "sha256": "a95908024bdfaa65c14d6ed33a78f5c5b4f9b549548d2263cced32173805a079"
+    },
+    {
+      "library": "base",
+      "id": "base_coffee_supply_impact",
+      "version": 2,
+      "sha256": "b6b64080da95964a9f220efa50acd30280eda15271db8252fb9143401e81bb7a"
+    }
+  ],
+  "contract": "For each named benchmark apply its own fractional scenario price change to its cutoff value: baseline times (1 + change). Keep the original benchmark unit. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+  "test_observations": {
+    "ref_coffee_harvest_europe_ex_russia": {
+      "dataset": "asof.fao.green_coffee.europe_ex_russia",
+      "unit": "t/year",
+      "value": 0,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_coffee_harvest_asia": {
+      "dataset": "asof.fao.green_coffee.asia",
+      "unit": "t/year",
+      "value": 3000000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_coffee_harvest_americas": {
+      "dataset": "asof.fao.green_coffee.americas",
+      "unit": "t/year",
+      "value": 6000000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_coffee_harvest_africa": {
+      "dataset": "asof.fao.green_coffee.africa",
+      "unit": "t/year",
+      "value": 800000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_coffee_harvest_russia": {
+      "dataset": "asof.fao.green_coffee.russia",
+      "unit": "t/year",
+      "value": 0,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_coffee_harvest_other_regions": {
+      "dataset": "asof.fao.green_coffee.other_regions",
+      "unit": "t/year",
+      "value": 200000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_coffee_composite_cents_per_lb": {
+      "dataset": "asof.ico.ic_ip",
+      "unit": "US_cent/lb",
+      "value": 200,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "coffee_loss_fraction_europe_ex_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "coffee_loss_fraction_asia": {
+      "field": {
+        "unit": "1",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "coffee_loss_fraction_americas": {
+      "field": {
+        "unit": "1",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "coffee_loss_fraction_africa": {
+      "field": {
+        "unit": "1",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "base": 0,
+      "stress": 0.25
+    },
+    "coffee_loss_fraction_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "coffee_loss_fraction_other_regions": {
+      "field": {
+        "unit": "1",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "coffee_price_sensitivity": {
+      "field": {
+        "unit": "1",
+        "minimum": 0
+      },
+      "base": 2
+    }
+  },
+  "test_outputs": {
+    "coffee_harvest_europe_ex_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "coffee_harvest_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "coffee_harvest_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "coffee_harvest_africa": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "coffee_harvest_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "coffee_harvest_other_regions": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "coffee_world_harvest": {
+      "unit": "t/year",
+      "minimum": 5e-324
+    },
+    "coffee_harvest_shortfall": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "coffee_world_shortfall_fraction": {
+      "unit": "1",
+      "minimum": 0
+    },
+    "coffee_price_change": {
+      "unit": "1",
+      "minimum": 0
+    },
+    "coffee_composite_cents_per_lb": {
+      "unit": "US_cent/lb",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "coffee_world_harvest",
+      "field": "coffee_world_harvest",
+      "expected": {
+        "series": {
+          "2025-03-01": 10000000,
+          "2025-03-02": 10000000
+        }
+      }
+    },
+    {
+      "name": "coffee_harvest_shortfall",
+      "field": "coffee_harvest_shortfall",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 200000
+        }
+      }
+    },
+    {
+      "name": "coffee_world_shortfall_fraction",
+      "field": "coffee_world_shortfall_fraction",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 0.02
+        }
+      }
+    },
+    {
+      "name": "coffee_price_change",
+      "field": "coffee_price_change",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 0.04
+        }
+      }
+    },
+    {
+      "name": "coffee_harvest_africa",
+      "field": "coffee_harvest_africa",
+      "expected": {
+        "series": {
+          "2025-03-01": 800000,
+          "2025-03-02": 800000
+        }
+      }
+    },
+    {
+      "name": "coffee_composite_cents_per_lb",
+      "field": "coffee_composite_cents_per_lb",
+      "expected": {
+        "series": {
+          "2025-03-01": 200,
+          "2025-03-02": 208
+        }
+      }
+    }
+  ]
+}

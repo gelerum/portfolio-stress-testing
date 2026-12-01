@@ -1,0 +1,16 @@
+schema_version: '1'
+id: base_mined_lithium
+version: 1
+definition:
+  inputs:
+    ref_mined_lithium_europe_ex_russia: {dataset: asof.usgs.mined_lithium.europe_ex_russia, kind: number, unit: t/year}
+    ref_mined_lithium_asia: {dataset: asof.usgs.mined_lithium.asia, kind: number, unit: t/year}
+    ref_mined_lithium_americas: {dataset: asof.usgs.mined_lithium.americas, kind: number, unit: t/year}
+    ref_mined_lithium_africa: {dataset: asof.usgs.mined_lithium.africa, kind: number, unit: t/year}
+    ref_mined_lithium_russia: {dataset: asof.usgs.mined_lithium.russia, kind: number, unit: t/year}
+  outputs:
+    mined_lithium_europe_ex_russia: {op: observed, name: ref_mined_lithium_europe_ex_russia, days: 1}
+    mined_lithium_asia: {op: observed, name: ref_mined_lithium_asia, days: 1}
+    mined_lithium_americas: {op: observed, name: ref_mined_lithium_americas, days: 1}
+    mined_lithium_africa: {op: observed, name: ref_mined_lithium_africa, days: 1}
+    mined_lithium_russia: {op: observed, name: ref_mined_lithium_russia, days: 1}

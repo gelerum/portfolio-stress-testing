@@ -1,0 +1,79 @@
+{
+  "id": "base_mean_monthly_earnings",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Expose the latest published, common reference-year regional mean_monthly_earnings from the as-of snapshot. Keep the same annual statistic on every scenario day, in USD/month.",
+  "test_observations": {
+    "ref_mean_monthly_earnings_europe": {
+      "dataset": "asof.ilo.gross_earnings.europe",
+      "unit": "USD/month",
+      "value": 2500,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mean_monthly_earnings_asia": {
+      "dataset": "asof.ilo.gross_earnings.asia",
+      "unit": "USD/month",
+      "value": 1600,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mean_monthly_earnings_americas": {
+      "dataset": "asof.ilo.gross_earnings.americas",
+      "unit": "USD/month",
+      "value": 1900,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "mean_monthly_earnings_europe": {
+      "unit": "USD/month",
+      "minimum": 0
+    },
+    "mean_monthly_earnings_asia": {
+      "unit": "USD/month",
+      "minimum": 0
+    },
+    "mean_monthly_earnings_americas": {
+      "unit": "USD/month",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "mean_monthly_earnings_europe",
+      "field": "mean_monthly_earnings_europe",
+      "expected": {
+        "series": {
+          "2025-03-01": 2500,
+          "2025-03-02": 2500
+        }
+      }
+    },
+    {
+      "name": "mean_monthly_earnings_asia",
+      "field": "mean_monthly_earnings_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 1600,
+          "2025-03-02": 1600
+        }
+      }
+    },
+    {
+      "name": "mean_monthly_earnings_americas",
+      "field": "mean_monthly_earnings_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 1900,
+          "2025-03-02": 1900
+        }
+      }
+    }
+  ]
+}

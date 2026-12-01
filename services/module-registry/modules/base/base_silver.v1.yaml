@@ -1,0 +1,15 @@
+schema_version: '1'
+id: base_silver
+version: 1
+definition:
+  inputs:
+    ref_silver_usd_per_toz: {dataset: asof.wb.silver, kind: number, unit: USD/toz}
+  outputs:
+    silver_usd_per_toz:
+      op: multiply
+      args:
+      - {op: observed, name: ref_silver_usd_per_toz, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1, unit: '1'}
+        - {op: current, name: silver_usd_per_toz_change}

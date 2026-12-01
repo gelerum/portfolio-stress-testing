@@ -1,0 +1,534 @@
+{
+  "id": "base_platinum_supply_impact",
+  "version": 4,
+  "fixture": "regional_asof_v1",
+  "contract": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net. The exact weighted mean of changes lies in [-1,100]. Clamp the computed world fraction to this interval after rounding.",
+  "dependencies": [
+    {
+      "library": "base",
+      "id": "base_mined_platinum",
+      "version": 1,
+      "sha256": "7c2904cb76940fe6c7ade4523a91b9c01b7831e7c7af741ab587902935688c91"
+    },
+    {
+      "library": "base",
+      "id": "base_platinum_price",
+      "version": 1,
+      "sha256": "8b6ebab883e992939202b1bce91ec75c8ce24f0156dae178ba40b99ba93723af"
+    }
+  ],
+  "test_observations": {
+    "ref_mined_platinum_europe_ex_russia": {
+      "dataset": "asof.usgs.mined_platinum.europe_ex_russia",
+      "unit": "t/year",
+      "value": 60,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_platinum_asia": {
+      "dataset": "asof.usgs.mined_platinum.asia",
+      "unit": "t/year",
+      "value": 250,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_platinum_americas": {
+      "dataset": "asof.usgs.mined_platinum.americas",
+      "unit": "t/year",
+      "value": 300,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_platinum_africa": {
+      "dataset": "asof.usgs.mined_platinum.africa",
+      "unit": "t/year",
+      "value": 150,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_platinum_russia": {
+      "dataset": "asof.usgs.mined_platinum.russia",
+      "unit": "t/year",
+      "value": 200,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_platinum_usd_per_toz": {
+      "dataset": "asof.usgs.platinum",
+      "unit": "USD/toz",
+      "value": 950,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_platinum_other_regions": {
+      "dataset": "asof.usgs.mined_platinum.other_regions",
+      "unit": "t/year",
+      "value": 40,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "platinum_output_change_europe_ex_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "platinum_output_change_asia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "platinum_output_change_americas": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "platinum_output_change_africa": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "platinum_output_change_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "platinum_output_change_other_regions": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "platinum_usd_per_toz_sensitivity": {
+      "field": {
+        "unit": "1",
+        "minimum": 0
+      },
+      "base": 2
+    }
+  },
+  "test_outputs": {
+    "mined_platinum_europe_ex_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_platinum_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_platinum_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_platinum_africa": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_platinum_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "platinum_usd_per_toz": {
+      "unit": "USD/toz",
+      "minimum": 0
+    },
+    "platinum_world_output": {
+      "unit": "t/year",
+      "minimum": 5e-324
+    },
+    "platinum_world_output_delta": {
+      "unit": "t/year"
+    },
+    "platinum_world_output_change": {
+      "unit": "1",
+      "minimum": -1
+    },
+    "platinum_usd_per_toz_change": {
+      "unit": "1",
+      "minimum": -1
+    },
+    "platinum_supply_impact_inputs_valid": {
+      "kind": "bool"
+    },
+    "platinum_subtotal_1": {
+      "unit": "t/year"
+    },
+    "platinum_subtotal_2": {
+      "unit": "t/year"
+    },
+    "platinum_subtotal_3": {
+      "unit": "t/year"
+    },
+    "platinum_subtotal_4": {
+      "unit": "t/year"
+    },
+    "platinum_subtotal_5": {
+      "unit": "t/year"
+    }
+  },
+  "cases": [
+    {
+      "name": "unchanged_platinum_usd_per_toz",
+      "field": "platinum_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 950,
+          "2025-03-02": 950
+        }
+      }
+    },
+    {
+      "name": "loss_europe_ex_russia_platinum_usd_per_toz",
+      "field": "platinum_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 978.5,
+          "2025-03-02": 950
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_europe_ex_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_europe_ex_russia_platinum_usd_per_toz",
+      "field": "platinum_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 921.5,
+          "2025-03-02": 950
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_europe_ex_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_asia_platinum_usd_per_toz",
+      "field": "platinum_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1068.75,
+          "2025-03-02": 950
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_asia": -0.25
+      }
+    },
+    {
+      "name": "growth_asia_platinum_usd_per_toz",
+      "field": "platinum_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 831.25,
+          "2025-03-02": 950
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_asia": 0.25
+      }
+    },
+    {
+      "name": "loss_americas_platinum_usd_per_toz",
+      "field": "platinum_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1092.5,
+          "2025-03-02": 950
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_americas": -0.25
+      }
+    },
+    {
+      "name": "growth_americas_platinum_usd_per_toz",
+      "field": "platinum_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 807.5,
+          "2025-03-02": 950
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_americas": 0.25
+      }
+    },
+    {
+      "name": "loss_africa_platinum_usd_per_toz",
+      "field": "platinum_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1021.25,
+          "2025-03-02": 950
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_africa": -0.25
+      }
+    },
+    {
+      "name": "growth_africa_platinum_usd_per_toz",
+      "field": "platinum_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 878.75,
+          "2025-03-02": 950
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_africa": 0.25
+      }
+    },
+    {
+      "name": "loss_russia_platinum_usd_per_toz",
+      "field": "platinum_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1045.0,
+          "2025-03-02": 950
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_russia_platinum_usd_per_toz",
+      "field": "platinum_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 855.0,
+          "2025-03-02": 950
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_other_regions_platinum_usd_per_toz",
+      "field": "platinum_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 969.0,
+          "2025-03-02": 950
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_other_regions": -0.25
+      }
+    },
+    {
+      "name": "growth_other_regions_platinum_usd_per_toz",
+      "field": "platinum_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 931.0,
+          "2025-03-02": 950
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_other_regions": 0.25
+      }
+    },
+    {
+      "name": "offset_platinum_usd_per_toz",
+      "field": "platinum_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 950,
+          "2025-03-02": 950
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_russia": -0.25,
+        "platinum_output_change_asia": 0.2
+      }
+    },
+    {
+      "name": "floor_platinum_usd_per_toz",
+      "field": "platinum_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 950
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_americas": 2
+      }
+    },
+    {
+      "name": "zero_sensitivity_platinum_usd_per_toz",
+      "field": "platinum_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 950,
+          "2025-03-02": 950
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_russia": -0.25,
+        "platinum_usd_per_toz_sensitivity": 0
+      }
+    },
+    {
+      "name": "russian_loss_platinum_world_output",
+      "field": "platinum_world_output",
+      "expected": {
+        "series": {
+          "2025-03-01": 1000,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "russian_loss_platinum_world_output_delta",
+      "field": "platinum_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": -50,
+          "2025-03-02": 0
+        }
+      },
+      "driver_values": {
+        "platinum_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "loss_beyond_available_output",
+      "driver_values": {
+        "platinum_output_change_africa": -1.01
+      },
+      "expected": {
+        "error": "out_of_range"
+      }
+    },
+    {
+      "name": "small_change_between_opposite_large_flows",
+      "field": "platinum_world_output_delta",
+      "observation_values": {
+        "ref_mined_platinum_europe_ex_russia": 1e+16,
+        "ref_mined_platinum_asia": 1,
+        "ref_mined_platinum_americas": 1e+16,
+        "ref_mined_platinum_africa": 0,
+        "ref_mined_platinum_russia": 0,
+        "ref_mined_platinum_other_regions": 0
+      },
+      "driver_values": {
+        "platinum_output_change_europe_ex_russia": -1,
+        "platinum_output_change_asia": 1,
+        "platinum_output_change_americas": 1
+      },
+      "exact": true,
+      "expected": {
+        "series": {
+          "2025-03-01": 1,
+          "2025-03-02": 0
+        }
+      }
+    },
+    {
+      "name": "reject_subnormal_production",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "observation_values": {
+        "ref_mined_platinum_europe_ex_russia": 5e-324
+      }
+    },
+    {
+      "name": "reject_production_above_domain",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "observation_values": {
+        "ref_mined_platinum_europe_ex_russia": 1e+308
+      }
+    },
+    {
+      "name": "reject_tiny_signed_change",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "platinum_output_change_russia": -1e-12
+      }
+    },
+    {
+      "name": "reject_unbounded_growth",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "platinum_output_change_russia": 101
+      }
+    },
+    {
+      "name": "reject_unbounded_sensitivity",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "platinum_usd_per_toz_sensitivity": 100000000.0
+      }
+    },
+    {
+      "name": "complete_shutdown_with_unequal_scales",
+      "field": "platinum_world_output_change",
+      "observation_values": {
+        "ref_mined_platinum_europe_ex_russia": 1e+16,
+        "ref_mined_platinum_asia": 1,
+        "ref_mined_platinum_americas": 0,
+        "ref_mined_platinum_africa": 1,
+        "ref_mined_platinum_russia": 0,
+        "ref_mined_platinum_other_regions": 0
+      },
+      "driver_values": {
+        "platinum_output_change_europe_ex_russia": -1,
+        "platinum_output_change_asia": -1,
+        "platinum_output_change_americas": -1,
+        "platinum_output_change_africa": -1,
+        "platinum_output_change_russia": -1,
+        "platinum_output_change_other_regions": -1
+      },
+      "exact": true,
+      "expected": {
+        "series": {
+          "2025-03-01": -1,
+          "2025-03-02": 0
+        }
+      }
+    }
+  ]
+}

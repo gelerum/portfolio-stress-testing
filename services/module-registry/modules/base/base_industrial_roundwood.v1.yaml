@@ -1,0 +1,17 @@
+schema_version: '1'
+id: base_industrial_roundwood
+version: 1
+definition:
+  inputs:
+    ref_industrial_roundwood_europe_ex_russia: {dataset: asof.fao.industrial_roundwood.europe_ex_russia, kind: number,
+      unit: m3/year}
+    ref_industrial_roundwood_asia: {dataset: asof.fao.industrial_roundwood.asia, kind: number, unit: m3/year}
+    ref_industrial_roundwood_americas: {dataset: asof.fao.industrial_roundwood.americas, kind: number, unit: m3/year}
+    ref_industrial_roundwood_africa: {dataset: asof.fao.industrial_roundwood.africa, kind: number, unit: m3/year}
+    ref_industrial_roundwood_russia: {dataset: asof.fao.industrial_roundwood.russia, kind: number, unit: m3/year}
+  outputs:
+    industrial_roundwood_europe_ex_russia: {op: observed, name: ref_industrial_roundwood_europe_ex_russia, days: 1}
+    industrial_roundwood_asia: {op: observed, name: ref_industrial_roundwood_asia, days: 1}
+    industrial_roundwood_americas: {op: observed, name: ref_industrial_roundwood_americas, days: 1}
+    industrial_roundwood_africa: {op: observed, name: ref_industrial_roundwood_africa, days: 1}
+    industrial_roundwood_russia: {op: observed, name: ref_industrial_roundwood_russia, days: 1}

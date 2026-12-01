@@ -1,0 +1,15 @@
+schema_version: '1'
+id: base_timber_price
+version: 1
+definition:
+  inputs:
+    ref_logs_africa_usd_per_m3: {dataset: asof.wb.logs_africa, kind: number, unit: USD/m3}
+  outputs:
+    logs_africa_usd_per_m3:
+      op: multiply
+      args:
+      - {op: observed, name: ref_logs_africa_usd_per_m3, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1, unit: '1'}
+        - {op: current, name: logs_africa_usd_per_m3_change}

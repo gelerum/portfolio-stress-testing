@@ -12,6 +12,8 @@ RUN uv sync --locked --no-dev && useradd --system --no-create-home reviewer
 COPY services/review-agent/*.py ./
 COPY services/review-agent/scenarios scenarios
 COPY services/module-registry/modules/hormuz /app/services/module-registry/modules/hormuz
+COPY services/module-registry/modules/base/*.yaml /app/services/module-registry/modules/base/
+COPY services/module-registry/modules/base/README.md /app/services/module-registry/modules/base/
 ENV PYTHONPATH=/app/proto
 USER reviewer
 CMD [".venv/bin/python", "server.py"]

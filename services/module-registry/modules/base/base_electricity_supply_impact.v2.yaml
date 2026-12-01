@@ -1,0 +1,363 @@
+schema_version: '1'
+id: base_electricity_supply_impact
+version: 2
+definition:
+  outputs:
+    electricity_delta_europe_ex_russia:
+      op: if
+      args:
+      - {op: current, name: electricity_supply_impact_inputs_valid}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: electricity_price_slope_europe_ex_russia}
+          - op: multiply
+            args:
+            - {op: current, name: electricity_generation_europe_ex_russia}
+            - {op: current, name: electricity_output_change_europe_ex_russia}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: USD/MWh}
+        - {op: literal, value: 0, unit: '1'}
+    electricity_delta_asia:
+      op: if
+      args:
+      - {op: current, name: electricity_supply_impact_inputs_valid}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: electricity_price_slope_asia}
+          - op: multiply
+            args:
+            - {op: current, name: electricity_generation_asia}
+            - {op: current, name: electricity_output_change_asia}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: USD/MWh}
+        - {op: literal, value: 0, unit: '1'}
+    electricity_delta_americas:
+      op: if
+      args:
+      - {op: current, name: electricity_supply_impact_inputs_valid}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: electricity_price_slope_americas}
+          - op: multiply
+            args:
+            - {op: current, name: electricity_generation_americas}
+            - {op: current, name: electricity_output_change_americas}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: USD/MWh}
+        - {op: literal, value: 0, unit: '1'}
+    electricity_delta_africa:
+      op: if
+      args:
+      - {op: current, name: electricity_supply_impact_inputs_valid}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: electricity_price_slope_africa}
+          - op: multiply
+            args:
+            - {op: current, name: electricity_generation_africa}
+            - {op: current, name: electricity_output_change_africa}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: USD/MWh}
+        - {op: literal, value: 0, unit: '1'}
+    electricity_delta_russia:
+      op: if
+      args:
+      - {op: current, name: electricity_supply_impact_inputs_valid}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: electricity_price_slope_russia}
+          - op: multiply
+            args:
+            - {op: current, name: electricity_generation_russia}
+            - {op: current, name: electricity_output_change_russia}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: USD/MWh}
+        - {op: literal, value: 0, unit: '1'}
+    electricity_supply_impact_inputs_valid:
+      op: and
+      args:
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: electricity_generation_europe_ex_russia}
+            - {op: literal, value: 0, unit: TWh/year}
+          - op: ge
+            args:
+            - {op: current, name: electricity_generation_europe_ex_russia}
+            - {op: literal, value: 1.0e-09, unit: TWh/year}
+        - op: le
+          args:
+          - {op: current, name: electricity_generation_europe_ex_russia}
+          - {op: literal, value: 1.0e+18, unit: TWh/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: electricity_generation_asia}
+            - {op: literal, value: 0, unit: TWh/year}
+          - op: ge
+            args:
+            - {op: current, name: electricity_generation_asia}
+            - {op: literal, value: 1.0e-09, unit: TWh/year}
+        - op: le
+          args:
+          - {op: current, name: electricity_generation_asia}
+          - {op: literal, value: 1.0e+18, unit: TWh/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: electricity_generation_americas}
+            - {op: literal, value: 0, unit: TWh/year}
+          - op: ge
+            args:
+            - {op: current, name: electricity_generation_americas}
+            - {op: literal, value: 1.0e-09, unit: TWh/year}
+        - op: le
+          args:
+          - {op: current, name: electricity_generation_americas}
+          - {op: literal, value: 1.0e+18, unit: TWh/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: electricity_generation_africa}
+            - {op: literal, value: 0, unit: TWh/year}
+          - op: ge
+            args:
+            - {op: current, name: electricity_generation_africa}
+            - {op: literal, value: 1.0e-09, unit: TWh/year}
+        - op: le
+          args:
+          - {op: current, name: electricity_generation_africa}
+          - {op: literal, value: 1.0e+18, unit: TWh/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: electricity_generation_russia}
+            - {op: literal, value: 0, unit: TWh/year}
+          - op: ge
+            args:
+            - {op: current, name: electricity_generation_russia}
+            - {op: literal, value: 1.0e-09, unit: TWh/year}
+        - op: le
+          args:
+          - {op: current, name: electricity_generation_russia}
+          - {op: literal, value: 1.0e+18, unit: TWh/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: electricity_output_change_europe_ex_russia}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: electricity_output_change_europe_ex_russia}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: electricity_output_change_europe_ex_russia}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: electricity_output_change_europe_ex_russia}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: electricity_output_change_asia}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: electricity_output_change_asia}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: electricity_output_change_asia}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: electricity_output_change_asia}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: electricity_output_change_americas}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: electricity_output_change_americas}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: electricity_output_change_americas}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: electricity_output_change_americas}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: electricity_output_change_africa}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: electricity_output_change_africa}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: electricity_output_change_africa}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: electricity_output_change_africa}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: electricity_output_change_russia}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: electricity_output_change_russia}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: electricity_output_change_russia}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: electricity_output_change_russia}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: electricity_price_slope_europe_ex_russia}
+            - {op: literal, value: 0, unit: USD*year/MWh/TWh}
+          - op: ge
+            args:
+            - {op: current, name: electricity_price_slope_europe_ex_russia}
+            - {op: literal, value: 1.0e-09, unit: USD*year/MWh/TWh}
+        - op: le
+          args:
+          - {op: current, name: electricity_price_slope_europe_ex_russia}
+          - {op: literal, value: 1000000.0, unit: USD*year/MWh/TWh}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: electricity_price_slope_asia}
+            - {op: literal, value: 0, unit: USD*year/MWh/TWh}
+          - op: ge
+            args:
+            - {op: current, name: electricity_price_slope_asia}
+            - {op: literal, value: 1.0e-09, unit: USD*year/MWh/TWh}
+        - op: le
+          args:
+          - {op: current, name: electricity_price_slope_asia}
+          - {op: literal, value: 1000000.0, unit: USD*year/MWh/TWh}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: electricity_price_slope_americas}
+            - {op: literal, value: 0, unit: USD*year/MWh/TWh}
+          - op: ge
+            args:
+            - {op: current, name: electricity_price_slope_americas}
+            - {op: literal, value: 1.0e-09, unit: USD*year/MWh/TWh}
+        - op: le
+          args:
+          - {op: current, name: electricity_price_slope_americas}
+          - {op: literal, value: 1000000.0, unit: USD*year/MWh/TWh}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: electricity_price_slope_africa}
+            - {op: literal, value: 0, unit: USD*year/MWh/TWh}
+          - op: ge
+            args:
+            - {op: current, name: electricity_price_slope_africa}
+            - {op: literal, value: 1.0e-09, unit: USD*year/MWh/TWh}
+        - op: le
+          args:
+          - {op: current, name: electricity_price_slope_africa}
+          - {op: literal, value: 1000000.0, unit: USD*year/MWh/TWh}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: electricity_price_slope_russia}
+            - {op: literal, value: 0, unit: USD*year/MWh/TWh}
+          - op: ge
+            args:
+            - {op: current, name: electricity_price_slope_russia}
+            - {op: literal, value: 1.0e-09, unit: USD*year/MWh/TWh}
+        - op: le
+          args:
+          - {op: current, name: electricity_price_slope_russia}
+          - {op: literal, value: 1000000.0, unit: USD*year/MWh/TWh}

@@ -1,0 +1,12 @@
+schema_version: '1'
+id: base_nominal_gdp
+version: 1
+definition:
+  inputs:
+    ref_nominal_gdp_europe: {dataset: asof.wb.gdp_current_usd.europe, kind: number, unit: USD/year}
+    ref_nominal_gdp_asia: {dataset: asof.wb.gdp_current_usd.asia, kind: number, unit: USD/year}
+    ref_nominal_gdp_americas: {dataset: asof.wb.gdp_current_usd.americas, kind: number, unit: USD/year}
+  outputs:
+    nominal_gdp_europe: {op: observed, name: ref_nominal_gdp_europe, days: 1}
+    nominal_gdp_asia: {op: observed, name: ref_nominal_gdp_asia, days: 1}
+    nominal_gdp_americas: {op: observed, name: ref_nominal_gdp_americas, days: 1}

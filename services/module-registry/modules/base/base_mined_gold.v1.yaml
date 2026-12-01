@@ -1,0 +1,12 @@
+schema_version: '1'
+id: base_mined_gold
+version: 1
+definition:
+  inputs:
+    ref_mined_gold_europe: {dataset: asof.bgs.mined_gold.europe, kind: number, unit: t/year}
+    ref_mined_gold_asia: {dataset: asof.bgs.mined_gold.asia, kind: number, unit: t/year}
+    ref_mined_gold_americas: {dataset: asof.bgs.mined_gold.americas, kind: number, unit: t/year}
+  outputs:
+    mined_gold_europe: {op: observed, name: ref_mined_gold_europe, days: 1}
+    mined_gold_asia: {op: observed, name: ref_mined_gold_asia, days: 1}
+    mined_gold_americas: {op: observed, name: ref_mined_gold_americas, days: 1}

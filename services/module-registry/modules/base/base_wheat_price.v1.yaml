@@ -1,0 +1,15 @@
+schema_version: '1'
+id: base_wheat_price
+version: 1
+definition:
+  inputs:
+    ref_wheat_us_hrw_usd_per_t: {dataset: asof.wb.wheat_us_hrw, kind: number, unit: USD/t}
+  outputs:
+    wheat_us_hrw_usd_per_t:
+      op: multiply
+      args:
+      - {op: observed, name: ref_wheat_us_hrw_usd_per_t, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1, unit: '1'}
+        - {op: current, name: wheat_us_hrw_usd_per_t_change}

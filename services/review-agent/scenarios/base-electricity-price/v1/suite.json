@@ -1,0 +1,89 @@
+{
+  "id": "base_electricity_price",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Return each regional covered-market wholesale power benchmark in USD/MWh plus its own absolute delta. Allow negative prices and independent regional changes.",
+  "test_observations": {
+    "ref_electricity_usd_mwh_europe": {
+      "dataset": "asof.power.day_ahead.europe",
+      "unit": "USD/MWh",
+      "value": 80
+    },
+    "ref_electricity_usd_mwh_asia": {
+      "dataset": "asof.power.day_ahead.asia",
+      "unit": "USD/MWh",
+      "value": -10
+    },
+    "ref_electricity_usd_mwh_americas": {
+      "dataset": "asof.power.day_ahead.americas",
+      "unit": "USD/MWh",
+      "value": 50
+    }
+  },
+  "test_drivers": {
+    "electricity_delta_europe": {
+      "field": {
+        "unit": "USD/MWh"
+      },
+      "base": 0,
+      "stress": 15
+    },
+    "electricity_delta_asia": {
+      "field": {
+        "unit": "USD/MWh"
+      },
+      "base": 0,
+      "stress": -5
+    },
+    "electricity_delta_americas": {
+      "field": {
+        "unit": "USD/MWh"
+      },
+      "base": 0,
+      "stress": 0
+    }
+  },
+  "test_outputs": {
+    "electricity_usd_mwh_europe": {
+      "unit": "USD/MWh"
+    },
+    "electricity_usd_mwh_asia": {
+      "unit": "USD/MWh"
+    },
+    "electricity_usd_mwh_americas": {
+      "unit": "USD/MWh"
+    }
+  },
+  "cases": [
+    {
+      "name": "electricity_usd_mwh_europe",
+      "field": "electricity_usd_mwh_europe",
+      "expected": {
+        "series": {
+          "2025-03-01": 80,
+          "2025-03-02": 95
+        }
+      }
+    },
+    {
+      "name": "electricity_usd_mwh_asia",
+      "field": "electricity_usd_mwh_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": -10,
+          "2025-03-02": -15
+        }
+      }
+    },
+    {
+      "name": "electricity_usd_mwh_americas",
+      "field": "electricity_usd_mwh_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 50,
+          "2025-03-02": 50
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,507 @@
+{
+  "id": "base_food_supply_impact",
+  "version": 3,
+  "fixture": "regional_asof_v1",
+  "contract": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net.",
+  "dependencies": [
+    {
+      "library": "base",
+      "id": "base_cereal_harvest",
+      "version": 2,
+      "sha256": "e8bce4a2e9366a2f189c6f1d16a5005588861431bed41d47b5ac98be6c233249"
+    },
+    {
+      "library": "base",
+      "id": "base_food_index",
+      "version": 1,
+      "sha256": "c96c24708a69826a54ea3053f241d7105bcc3d73beba9dd0bfb9e295a0a485b8"
+    }
+  ],
+  "test_observations": {
+    "ref_cereal_harvest_europe_ex_russia": {
+      "dataset": "asof.fao.cereals_primary.europe_ex_russia",
+      "unit": "t/year",
+      "value": 60,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_cereal_harvest_asia": {
+      "dataset": "asof.fao.cereals_primary.asia",
+      "unit": "t/year",
+      "value": 250,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_cereal_harvest_americas": {
+      "dataset": "asof.fao.cereals_primary.americas",
+      "unit": "t/year",
+      "value": 300,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_cereal_harvest_africa": {
+      "dataset": "asof.fao.cereals_primary.africa",
+      "unit": "t/year",
+      "value": 150,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_cereal_harvest_russia": {
+      "dataset": "asof.fao.cereals_primary.russia",
+      "unit": "t/year",
+      "value": 200,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_food_price_index": {
+      "dataset": "asof.fao.food_index",
+      "unit": "index_point",
+      "value": 125,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_cereal_harvest_other_regions": {
+      "dataset": "asof.fao.cereals_primary.other_regions",
+      "unit": "t/year",
+      "value": 40,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "food_output_change_europe_ex_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "food_output_change_asia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "food_output_change_americas": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "food_output_change_africa": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "food_output_change_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "food_output_change_other_regions": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "food_price_index_sensitivity": {
+      "field": {
+        "unit": "1",
+        "minimum": 0
+      },
+      "base": 2
+    }
+  },
+  "test_outputs": {
+    "cereal_harvest_europe_ex_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "cereal_harvest_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "cereal_harvest_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "cereal_harvest_africa": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "cereal_harvest_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "food_price_index": {
+      "unit": "index_point",
+      "minimum": 0
+    },
+    "food_world_output": {
+      "unit": "t/year",
+      "minimum": 5e-324
+    },
+    "food_world_output_delta": {
+      "unit": "t/year"
+    },
+    "food_world_output_change": {
+      "unit": "1",
+      "minimum": -1
+    },
+    "food_price_index_change": {
+      "unit": "1",
+      "minimum": -1
+    },
+    "food_supply_impact_inputs_valid": {
+      "kind": "bool"
+    },
+    "food_subtotal_1": {
+      "unit": "t/year"
+    },
+    "food_subtotal_2": {
+      "unit": "t/year"
+    },
+    "food_subtotal_3": {
+      "unit": "t/year"
+    },
+    "food_subtotal_4": {
+      "unit": "t/year"
+    },
+    "food_subtotal_5": {
+      "unit": "t/year"
+    }
+  },
+  "cases": [
+    {
+      "name": "unchanged_food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 125,
+          "2025-03-02": 125
+        }
+      }
+    },
+    {
+      "name": "loss_europe_ex_russia_food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 128.75,
+          "2025-03-02": 125
+        }
+      },
+      "driver_values": {
+        "food_output_change_europe_ex_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_europe_ex_russia_food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 121.25,
+          "2025-03-02": 125
+        }
+      },
+      "driver_values": {
+        "food_output_change_europe_ex_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_asia_food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 140.625,
+          "2025-03-02": 125
+        }
+      },
+      "driver_values": {
+        "food_output_change_asia": -0.25
+      }
+    },
+    {
+      "name": "growth_asia_food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 109.375,
+          "2025-03-02": 125
+        }
+      },
+      "driver_values": {
+        "food_output_change_asia": 0.25
+      }
+    },
+    {
+      "name": "loss_americas_food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 143.75,
+          "2025-03-02": 125
+        }
+      },
+      "driver_values": {
+        "food_output_change_americas": -0.25
+      }
+    },
+    {
+      "name": "growth_americas_food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 106.25,
+          "2025-03-02": 125
+        }
+      },
+      "driver_values": {
+        "food_output_change_americas": 0.25
+      }
+    },
+    {
+      "name": "loss_africa_food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 134.375,
+          "2025-03-02": 125
+        }
+      },
+      "driver_values": {
+        "food_output_change_africa": -0.25
+      }
+    },
+    {
+      "name": "growth_africa_food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 115.625,
+          "2025-03-02": 125
+        }
+      },
+      "driver_values": {
+        "food_output_change_africa": 0.25
+      }
+    },
+    {
+      "name": "loss_russia_food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 137.5,
+          "2025-03-02": 125
+        }
+      },
+      "driver_values": {
+        "food_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_russia_food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 112.5,
+          "2025-03-02": 125
+        }
+      },
+      "driver_values": {
+        "food_output_change_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_other_regions_food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 127.5,
+          "2025-03-02": 125
+        }
+      },
+      "driver_values": {
+        "food_output_change_other_regions": -0.25
+      }
+    },
+    {
+      "name": "growth_other_regions_food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 122.5,
+          "2025-03-02": 125
+        }
+      },
+      "driver_values": {
+        "food_output_change_other_regions": 0.25
+      }
+    },
+    {
+      "name": "offset_food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 125,
+          "2025-03-02": 125
+        }
+      },
+      "driver_values": {
+        "food_output_change_russia": -0.25,
+        "food_output_change_asia": 0.2
+      }
+    },
+    {
+      "name": "floor_food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 125
+        }
+      },
+      "driver_values": {
+        "food_output_change_americas": 2
+      }
+    },
+    {
+      "name": "zero_sensitivity_food_price_index",
+      "field": "food_price_index",
+      "expected": {
+        "series": {
+          "2025-03-01": 125,
+          "2025-03-02": 125
+        }
+      },
+      "driver_values": {
+        "food_output_change_russia": -0.25,
+        "food_price_index_sensitivity": 0
+      }
+    },
+    {
+      "name": "russian_loss_food_world_output",
+      "field": "food_world_output",
+      "expected": {
+        "series": {
+          "2025-03-01": 1000,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "food_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "russian_loss_food_world_output_delta",
+      "field": "food_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": -50,
+          "2025-03-02": 0
+        }
+      },
+      "driver_values": {
+        "food_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "loss_beyond_available_output",
+      "driver_values": {
+        "food_output_change_africa": -1.01
+      },
+      "expected": {
+        "error": "out_of_range"
+      }
+    },
+    {
+      "name": "small_change_between_opposite_large_flows",
+      "field": "food_world_output_delta",
+      "observation_values": {
+        "ref_cereal_harvest_europe_ex_russia": 1e+16,
+        "ref_cereal_harvest_asia": 1,
+        "ref_cereal_harvest_americas": 1e+16,
+        "ref_cereal_harvest_africa": 0,
+        "ref_cereal_harvest_russia": 0,
+        "ref_cereal_harvest_other_regions": 0
+      },
+      "driver_values": {
+        "food_output_change_europe_ex_russia": -1,
+        "food_output_change_asia": 1,
+        "food_output_change_americas": 1
+      },
+      "exact": true,
+      "expected": {
+        "series": {
+          "2025-03-01": 1,
+          "2025-03-02": 0
+        }
+      }
+    },
+    {
+      "name": "reject_subnormal_production",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "observation_values": {
+        "ref_cereal_harvest_europe_ex_russia": 5e-324
+      }
+    },
+    {
+      "name": "reject_production_above_domain",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "observation_values": {
+        "ref_cereal_harvest_europe_ex_russia": 1e+308
+      }
+    },
+    {
+      "name": "reject_tiny_signed_change",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "food_output_change_russia": -1e-12
+      }
+    },
+    {
+      "name": "reject_unbounded_growth",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "food_output_change_russia": 101
+      }
+    },
+    {
+      "name": "reject_unbounded_sensitivity",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "food_price_index_sensitivity": 100000000.0
+      }
+    }
+  ]
+}

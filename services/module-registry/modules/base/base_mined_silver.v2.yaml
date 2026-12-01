@@ -1,0 +1,16 @@
+schema_version: '1'
+id: base_mined_silver
+version: 2
+definition:
+  inputs:
+    ref_mined_silver_europe_ex_russia: {dataset: asof.bgs.mined_silver.europe_ex_russia, kind: number, unit: t/year}
+    ref_mined_silver_asia: {dataset: asof.bgs.mined_silver.asia, kind: number, unit: t/year}
+    ref_mined_silver_americas: {dataset: asof.bgs.mined_silver.americas, kind: number, unit: t/year}
+    ref_mined_silver_africa: {dataset: asof.bgs.mined_silver.africa, kind: number, unit: t/year}
+    ref_mined_silver_russia: {dataset: asof.bgs.mined_silver.russia, kind: number, unit: t/year}
+  outputs:
+    mined_silver_europe_ex_russia: {op: observed, name: ref_mined_silver_europe_ex_russia, days: 1}
+    mined_silver_asia: {op: observed, name: ref_mined_silver_asia, days: 1}
+    mined_silver_americas: {op: observed, name: ref_mined_silver_americas, days: 1}
+    mined_silver_africa: {op: observed, name: ref_mined_silver_africa, days: 1}
+    mined_silver_russia: {op: observed, name: ref_mined_silver_russia, days: 1}

@@ -85,6 +85,20 @@ services:
       - ./examples/module_workflow.py:/app/module_workflow.py:ro
     command: [".venv/bin/python", "/app/module_workflow.py"]
 
+  base-coffee-demo:
+    profiles: [workflow-example]
+    image: ${COMPOSE_PROJECT_NAME:-t-simulation}-review-agent
+    pull_policy: never
+    env_file: ./examples/.env
+    environment:
+      PYTHONPATH: /app/proto:/app/services/review-agent:/app/simulation-service
+    volumes:
+      - ./proto:/app/proto:ro
+      - ./services/simulation-service/src:/app/simulation-service:ro
+      - ./services/module-registry/modules/base/catalog.json:/catalog/base.json:ro
+      - ./examples/base_coffee_demo.py:/app/base_coffee_demo.py:ro
+    command: [".venv/bin/python", "/app/base_coffee_demo.py"]
+
 networks:
   registry-db:
     internal: true

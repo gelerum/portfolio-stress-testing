@@ -1,0 +1,101 @@
+{
+  "id": "base_coffee_harvest",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Expose the latest published, common reference-year regional coffee_harvest from the as-of snapshot. Keep the same annual statistic on every scenario day, in t/year.",
+  "test_observations": {
+    "ref_coffee_harvest_europe": {
+      "dataset": "asof.fao.green_coffee.europe",
+      "unit": "t/year",
+      "value": 0,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_coffee_harvest_asia": {
+      "dataset": "asof.fao.green_coffee.asia",
+      "unit": "t/year",
+      "value": 3000000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_coffee_harvest_americas": {
+      "dataset": "asof.fao.green_coffee.americas",
+      "unit": "t/year",
+      "value": 6000000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_coffee_harvest_rest": {
+      "dataset": "asof.fao.green_coffee.rest",
+      "unit": "t/year",
+      "value": 1000000,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "coffee_harvest_europe": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "coffee_harvest_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "coffee_harvest_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "coffee_harvest_rest": {
+      "unit": "t/year",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "coffee_harvest_europe",
+      "field": "coffee_harvest_europe",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 0
+        }
+      }
+    },
+    {
+      "name": "coffee_harvest_asia",
+      "field": "coffee_harvest_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 3000000,
+          "2025-03-02": 3000000
+        }
+      }
+    },
+    {
+      "name": "coffee_harvest_americas",
+      "field": "coffee_harvest_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 6000000,
+          "2025-03-02": 6000000
+        }
+      }
+    },
+    {
+      "name": "coffee_harvest_rest",
+      "field": "coffee_harvest_rest",
+      "expected": {
+        "series": {
+          "2025-03-01": 1000000,
+          "2025-03-02": 1000000
+        }
+      }
+    }
+  ]
+}

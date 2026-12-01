@@ -1,0 +1,29 @@
+schema_version: '1'
+id: base_military_gdp_share
+version: 1
+definition:
+  outputs:
+    military_pct_gdp_europe:
+      op: multiply
+      args:
+      - op: divide
+        args:
+        - {op: current, name: military_spending_europe}
+        - {op: current, name: nominal_gdp_europe}
+      - {op: literal, value: 100, unit: '1'}
+    military_pct_gdp_asia:
+      op: multiply
+      args:
+      - op: divide
+        args:
+        - {op: current, name: military_spending_asia}
+        - {op: current, name: nominal_gdp_asia}
+      - {op: literal, value: 100, unit: '1'}
+    military_pct_gdp_americas:
+      op: multiply
+      args:
+      - op: divide
+        args:
+        - {op: current, name: military_spending_americas}
+        - {op: current, name: nominal_gdp_americas}
+      - {op: literal, value: 100, unit: '1'}

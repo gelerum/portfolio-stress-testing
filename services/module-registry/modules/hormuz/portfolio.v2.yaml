@@ -1,0 +1,1027 @@
+schema_version: '1'
+id: portfolio
+version: 2
+definition:
+  outputs:
+    position_value_SBER:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: quantity_SBER}
+            - {op: literal, value: -1000000000000.0, unit: share}
+          - op: le
+            args:
+            - {op: current, name: quantity_SBER}
+            - {op: literal, value: 1000000000000.0, unit: share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: asset_price_SBER}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: asset_price_SBER}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: lag, name: asset_price_SBER, days: 1}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: lag, name: asset_price_SBER, days: 1}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: starting_asset_price_SBER}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: starting_asset_price_SBER}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+      - op: multiply
+        args:
+        - {op: current, name: quantity_SBER}
+        - {op: current, name: asset_price_SBER}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: RUB}
+        - {op: literal, value: 0, unit: '1'}
+    position_daily_pnl_SBER:
+      op: multiply
+      args:
+      - {op: current, name: quantity_SBER}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_SBER}
+        - {op: lag, name: asset_price_SBER, days: 1}
+    position_pnl_SBER:
+      op: multiply
+      args:
+      - {op: current, name: quantity_SBER}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_SBER}
+        - {op: current, name: starting_asset_price_SBER}
+    position_value_T:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: quantity_T}
+            - {op: literal, value: -1000000000000.0, unit: share}
+          - op: le
+            args:
+            - {op: current, name: quantity_T}
+            - {op: literal, value: 1000000000000.0, unit: share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: asset_price_T}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: asset_price_T}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: lag, name: asset_price_T, days: 1}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: lag, name: asset_price_T, days: 1}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: starting_asset_price_T}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: starting_asset_price_T}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+      - op: multiply
+        args:
+        - {op: current, name: quantity_T}
+        - {op: current, name: asset_price_T}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: RUB}
+        - {op: literal, value: 0, unit: '1'}
+    position_daily_pnl_T:
+      op: multiply
+      args:
+      - {op: current, name: quantity_T}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_T}
+        - {op: lag, name: asset_price_T, days: 1}
+    position_pnl_T:
+      op: multiply
+      args:
+      - {op: current, name: quantity_T}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_T}
+        - {op: current, name: starting_asset_price_T}
+    position_value_NLMK:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: quantity_NLMK}
+            - {op: literal, value: -1000000000000.0, unit: share}
+          - op: le
+            args:
+            - {op: current, name: quantity_NLMK}
+            - {op: literal, value: 1000000000000.0, unit: share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: asset_price_NLMK}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: asset_price_NLMK}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: lag, name: asset_price_NLMK, days: 1}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: lag, name: asset_price_NLMK, days: 1}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: starting_asset_price_NLMK}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: starting_asset_price_NLMK}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+      - op: multiply
+        args:
+        - {op: current, name: quantity_NLMK}
+        - {op: current, name: asset_price_NLMK}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: RUB}
+        - {op: literal, value: 0, unit: '1'}
+    position_daily_pnl_NLMK:
+      op: multiply
+      args:
+      - {op: current, name: quantity_NLMK}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_NLMK}
+        - {op: lag, name: asset_price_NLMK, days: 1}
+    position_pnl_NLMK:
+      op: multiply
+      args:
+      - {op: current, name: quantity_NLMK}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_NLMK}
+        - {op: current, name: starting_asset_price_NLMK}
+    position_value_SNGS:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: quantity_SNGS}
+            - {op: literal, value: -1000000000000.0, unit: share}
+          - op: le
+            args:
+            - {op: current, name: quantity_SNGS}
+            - {op: literal, value: 1000000000000.0, unit: share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: asset_price_SNGS}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: asset_price_SNGS}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: lag, name: asset_price_SNGS, days: 1}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: lag, name: asset_price_SNGS, days: 1}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: starting_asset_price_SNGS}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: starting_asset_price_SNGS}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+      - op: multiply
+        args:
+        - {op: current, name: quantity_SNGS}
+        - {op: current, name: asset_price_SNGS}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: RUB}
+        - {op: literal, value: 0, unit: '1'}
+    position_daily_pnl_SNGS:
+      op: multiply
+      args:
+      - {op: current, name: quantity_SNGS}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_SNGS}
+        - {op: lag, name: asset_price_SNGS, days: 1}
+    position_pnl_SNGS:
+      op: multiply
+      args:
+      - {op: current, name: quantity_SNGS}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_SNGS}
+        - {op: current, name: starting_asset_price_SNGS}
+    position_value_GAZP:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: quantity_GAZP}
+            - {op: literal, value: -1000000000000.0, unit: share}
+          - op: le
+            args:
+            - {op: current, name: quantity_GAZP}
+            - {op: literal, value: 1000000000000.0, unit: share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: asset_price_GAZP}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: asset_price_GAZP}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: lag, name: asset_price_GAZP, days: 1}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: lag, name: asset_price_GAZP, days: 1}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: starting_asset_price_GAZP}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: starting_asset_price_GAZP}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+      - op: multiply
+        args:
+        - {op: current, name: quantity_GAZP}
+        - {op: current, name: asset_price_GAZP}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: RUB}
+        - {op: literal, value: 0, unit: '1'}
+    position_daily_pnl_GAZP:
+      op: multiply
+      args:
+      - {op: current, name: quantity_GAZP}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_GAZP}
+        - {op: lag, name: asset_price_GAZP, days: 1}
+    position_pnl_GAZP:
+      op: multiply
+      args:
+      - {op: current, name: quantity_GAZP}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_GAZP}
+        - {op: current, name: starting_asset_price_GAZP}
+    position_value_SIBN:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: quantity_SIBN}
+            - {op: literal, value: -1000000000000.0, unit: share}
+          - op: le
+            args:
+            - {op: current, name: quantity_SIBN}
+            - {op: literal, value: 1000000000000.0, unit: share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: asset_price_SIBN}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: asset_price_SIBN}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: lag, name: asset_price_SIBN, days: 1}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: lag, name: asset_price_SIBN, days: 1}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: starting_asset_price_SIBN}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: starting_asset_price_SIBN}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+      - op: multiply
+        args:
+        - {op: current, name: quantity_SIBN}
+        - {op: current, name: asset_price_SIBN}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: RUB}
+        - {op: literal, value: 0, unit: '1'}
+    position_daily_pnl_SIBN:
+      op: multiply
+      args:
+      - {op: current, name: quantity_SIBN}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_SIBN}
+        - {op: lag, name: asset_price_SIBN, days: 1}
+    position_pnl_SIBN:
+      op: multiply
+      args:
+      - {op: current, name: quantity_SIBN}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_SIBN}
+        - {op: current, name: starting_asset_price_SIBN}
+    position_value_LKOH:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: quantity_LKOH}
+            - {op: literal, value: -1000000000000.0, unit: share}
+          - op: le
+            args:
+            - {op: current, name: quantity_LKOH}
+            - {op: literal, value: 1000000000000.0, unit: share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: asset_price_LKOH}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: asset_price_LKOH}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: lag, name: asset_price_LKOH, days: 1}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: lag, name: asset_price_LKOH, days: 1}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: starting_asset_price_LKOH}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: starting_asset_price_LKOH}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+      - op: multiply
+        args:
+        - {op: current, name: quantity_LKOH}
+        - {op: current, name: asset_price_LKOH}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: RUB}
+        - {op: literal, value: 0, unit: '1'}
+    position_daily_pnl_LKOH:
+      op: multiply
+      args:
+      - {op: current, name: quantity_LKOH}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_LKOH}
+        - {op: lag, name: asset_price_LKOH, days: 1}
+    position_pnl_LKOH:
+      op: multiply
+      args:
+      - {op: current, name: quantity_LKOH}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_LKOH}
+        - {op: current, name: starting_asset_price_LKOH}
+    position_value_TATN:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: quantity_TATN}
+            - {op: literal, value: -1000000000000.0, unit: share}
+          - op: le
+            args:
+            - {op: current, name: quantity_TATN}
+            - {op: literal, value: 1000000000000.0, unit: share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: asset_price_TATN}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: asset_price_TATN}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: lag, name: asset_price_TATN, days: 1}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: lag, name: asset_price_TATN, days: 1}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: starting_asset_price_TATN}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: starting_asset_price_TATN}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+      - op: multiply
+        args:
+        - {op: current, name: quantity_TATN}
+        - {op: current, name: asset_price_TATN}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: RUB}
+        - {op: literal, value: 0, unit: '1'}
+    position_daily_pnl_TATN:
+      op: multiply
+      args:
+      - {op: current, name: quantity_TATN}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_TATN}
+        - {op: lag, name: asset_price_TATN, days: 1}
+    position_pnl_TATN:
+      op: multiply
+      args:
+      - {op: current, name: quantity_TATN}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_TATN}
+        - {op: current, name: starting_asset_price_TATN}
+    position_value_MTSS:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: quantity_MTSS}
+            - {op: literal, value: -1000000000000.0, unit: share}
+          - op: le
+            args:
+            - {op: current, name: quantity_MTSS}
+            - {op: literal, value: 1000000000000.0, unit: share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: asset_price_MTSS}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: asset_price_MTSS}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: lag, name: asset_price_MTSS, days: 1}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: lag, name: asset_price_MTSS, days: 1}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: starting_asset_price_MTSS}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: starting_asset_price_MTSS}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+      - op: multiply
+        args:
+        - {op: current, name: quantity_MTSS}
+        - {op: current, name: asset_price_MTSS}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: RUB}
+        - {op: literal, value: 0, unit: '1'}
+    position_daily_pnl_MTSS:
+      op: multiply
+      args:
+      - {op: current, name: quantity_MTSS}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_MTSS}
+        - {op: lag, name: asset_price_MTSS, days: 1}
+    position_pnl_MTSS:
+      op: multiply
+      args:
+      - {op: current, name: quantity_MTSS}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_MTSS}
+        - {op: current, name: starting_asset_price_MTSS}
+    position_value_NVTK:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: quantity_NVTK}
+            - {op: literal, value: -1000000000000.0, unit: share}
+          - op: le
+            args:
+            - {op: current, name: quantity_NVTK}
+            - {op: literal, value: 1000000000000.0, unit: share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: asset_price_NVTK}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: asset_price_NVTK}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: lag, name: asset_price_NVTK, days: 1}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: lag, name: asset_price_NVTK, days: 1}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: starting_asset_price_NVTK}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: starting_asset_price_NVTK}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+      - op: multiply
+        args:
+        - {op: current, name: quantity_NVTK}
+        - {op: current, name: asset_price_NVTK}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: RUB}
+        - {op: literal, value: 0, unit: '1'}
+    position_daily_pnl_NVTK:
+      op: multiply
+      args:
+      - {op: current, name: quantity_NVTK}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_NVTK}
+        - {op: lag, name: asset_price_NVTK, days: 1}
+    position_pnl_NVTK:
+      op: multiply
+      args:
+      - {op: current, name: quantity_NVTK}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_NVTK}
+        - {op: current, name: starting_asset_price_NVTK}
+    position_value_TRNFP:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: quantity_TRNFP}
+            - {op: literal, value: -1000000000000.0, unit: share}
+          - op: le
+            args:
+            - {op: current, name: quantity_TRNFP}
+            - {op: literal, value: 1000000000000.0, unit: share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: asset_price_TRNFP}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: asset_price_TRNFP}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: lag, name: asset_price_TRNFP, days: 1}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: lag, name: asset_price_TRNFP, days: 1}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: starting_asset_price_TRNFP}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: starting_asset_price_TRNFP}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+      - op: multiply
+        args:
+        - {op: current, name: quantity_TRNFP}
+        - {op: current, name: asset_price_TRNFP}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: RUB}
+        - {op: literal, value: 0, unit: '1'}
+    position_daily_pnl_TRNFP:
+      op: multiply
+      args:
+      - {op: current, name: quantity_TRNFP}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_TRNFP}
+        - {op: lag, name: asset_price_TRNFP, days: 1}
+    position_pnl_TRNFP:
+      op: multiply
+      args:
+      - {op: current, name: quantity_TRNFP}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_TRNFP}
+        - {op: current, name: starting_asset_price_TRNFP}
+    position_value_YDEX:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: quantity_YDEX}
+            - {op: literal, value: -1000000000000.0, unit: share}
+          - op: le
+            args:
+            - {op: current, name: quantity_YDEX}
+            - {op: literal, value: 1000000000000.0, unit: share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: asset_price_YDEX}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: asset_price_YDEX}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: lag, name: asset_price_YDEX, days: 1}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: lag, name: asset_price_YDEX, days: 1}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: starting_asset_price_YDEX}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: starting_asset_price_YDEX}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+      - op: multiply
+        args:
+        - {op: current, name: quantity_YDEX}
+        - {op: current, name: asset_price_YDEX}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: RUB}
+        - {op: literal, value: 0, unit: '1'}
+    position_daily_pnl_YDEX:
+      op: multiply
+      args:
+      - {op: current, name: quantity_YDEX}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_YDEX}
+        - {op: lag, name: asset_price_YDEX, days: 1}
+    position_pnl_YDEX:
+      op: multiply
+      args:
+      - {op: current, name: quantity_YDEX}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_YDEX}
+        - {op: current, name: starting_asset_price_YDEX}
+    position_value_SBMM:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: quantity_SBMM}
+            - {op: literal, value: -1000000000000.0, unit: share}
+          - op: le
+            args:
+            - {op: current, name: quantity_SBMM}
+            - {op: literal, value: 1000000000000.0, unit: share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: asset_price_SBMM}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: asset_price_SBMM}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: lag, name: asset_price_SBMM, days: 1}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: lag, name: asset_price_SBMM, days: 1}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: starting_asset_price_SBMM}
+            - {op: literal, value: 1.0e-09, unit: RUB/share}
+          - op: le
+            args:
+            - {op: current, name: starting_asset_price_SBMM}
+            - {op: literal, value: 1000000000000.0, unit: RUB/share}
+      - op: multiply
+        args:
+        - {op: current, name: quantity_SBMM}
+        - {op: current, name: asset_price_SBMM}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: RUB}
+        - {op: literal, value: 0, unit: '1'}
+    position_daily_pnl_SBMM:
+      op: multiply
+      args:
+      - {op: current, name: quantity_SBMM}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_SBMM}
+        - {op: lag, name: asset_price_SBMM, days: 1}
+    position_pnl_SBMM:
+      op: multiply
+      args:
+      - {op: current, name: quantity_SBMM}
+      - op: subtract
+        args:
+        - {op: current, name: asset_price_SBMM}
+        - {op: current, name: starting_asset_price_SBMM}
+    portfolio_rub:
+      op: add
+      args:
+      - op: add
+        args:
+        - op: add
+          args:
+          - {op: current, name: position_value_SBER}
+          - op: add
+            args:
+            - {op: current, name: position_value_T}
+            - {op: current, name: position_value_NLMK}
+        - op: add
+          args:
+          - {op: current, name: position_value_SNGS}
+          - op: add
+            args:
+            - {op: current, name: position_value_GAZP}
+            - {op: current, name: position_value_SIBN}
+      - op: add
+        args:
+        - op: add
+          args:
+          - {op: current, name: position_value_LKOH}
+          - op: add
+            args:
+            - {op: current, name: position_value_TATN}
+            - {op: current, name: position_value_MTSS}
+        - op: add
+          args:
+          - op: add
+            args:
+            - {op: current, name: position_value_NVTK}
+            - {op: current, name: position_value_TRNFP}
+          - op: add
+            args:
+            - {op: current, name: position_value_YDEX}
+            - {op: current, name: position_value_SBMM}
+    portfolio_daily_pnl_rub:
+      op: subtract
+      args:
+      - {op: current, name: portfolio_rub}
+      - {op: lag, name: portfolio_rub, days: 1}
+    portfolio_pnl_rub:
+      op: subtract
+      args:
+      - {op: current, name: portfolio_rub}
+      - {op: current, name: starting_portfolio_rub}
+    starting_portfolio_rub:
+      op: add
+      args:
+      - op: add
+        args:
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: quantity_SBER}
+            - {op: current, name: starting_asset_price_SBER}
+          - op: add
+            args:
+            - op: multiply
+              args:
+              - {op: current, name: quantity_T}
+              - {op: current, name: starting_asset_price_T}
+            - op: multiply
+              args:
+              - {op: current, name: quantity_NLMK}
+              - {op: current, name: starting_asset_price_NLMK}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: quantity_SNGS}
+            - {op: current, name: starting_asset_price_SNGS}
+          - op: add
+            args:
+            - op: multiply
+              args:
+              - {op: current, name: quantity_GAZP}
+              - {op: current, name: starting_asset_price_GAZP}
+            - op: multiply
+              args:
+              - {op: current, name: quantity_SIBN}
+              - {op: current, name: starting_asset_price_SIBN}
+      - op: add
+        args:
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: quantity_LKOH}
+            - {op: current, name: starting_asset_price_LKOH}
+          - op: add
+            args:
+            - op: multiply
+              args:
+              - {op: current, name: quantity_TATN}
+              - {op: current, name: starting_asset_price_TATN}
+            - op: multiply
+              args:
+              - {op: current, name: quantity_MTSS}
+              - {op: current, name: starting_asset_price_MTSS}
+        - op: add
+          args:
+          - op: add
+            args:
+            - op: multiply
+              args:
+              - {op: current, name: quantity_NVTK}
+              - {op: current, name: starting_asset_price_NVTK}
+            - op: multiply
+              args:
+              - {op: current, name: quantity_TRNFP}
+              - {op: current, name: starting_asset_price_TRNFP}
+          - op: add
+            args:
+            - op: multiply
+              args:
+              - {op: current, name: quantity_YDEX}
+              - {op: current, name: starting_asset_price_YDEX}
+            - op: multiply
+              args:
+              - {op: current, name: quantity_SBMM}
+              - {op: current, name: starting_asset_price_SBMM}

@@ -1,0 +1,44 @@
+{
+  "id": "base_steel_price",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Apply the fractional scenario change to the cutoff LME Steel HRC FOB China (Argus), monthly final settlement in USD/t. Zero change keeps the benchmark.",
+  "test_observations": {
+    "ref_steel_hrc_china_usd_per_t": {
+      "dataset": "asof.lme.hrc_china_settlement",
+      "unit": "USD/t",
+      "value": 500,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "steel_hrc_china_usd_per_t_change": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": -0.125
+    }
+  },
+  "test_outputs": {
+    "steel_hrc_china_usd_per_t": {
+      "unit": "USD/t",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 500,
+          "2025-03-02": 437.5
+        }
+      }
+    }
+  ]
+}

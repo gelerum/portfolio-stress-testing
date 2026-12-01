@@ -1,0 +1,123 @@
+{
+  "id": "hormuz_portfolio",
+  "version": 2,
+  "target": "portfolio",
+  "fixture": "hormuz_market_v2",
+  "contract": "Value the 13 fixed quantity positions in RUB at current modeled prices. Compute each position's daily P&L vs previous day and cumulative P&L vs its initial price. Sum positions and initial valuations and output portfolio value, daily and cumulative P&L. Economic profile: each signed holding lies in [-1e12,1e12] shares, and every initial, previous and current price in [1e-9,1e12] RUB/share. Reject values outside those bounds. Totals are binary64 sums; portfolio daily and cumulative changes refer to the reported valuation.",
+  "dependencies": [
+    {
+      "id": "oil_supply",
+      "version": 1,
+      "sha256": "fc07d8474abb5907b6dc87c490612c7da2591d312bcd324559fa7e317ee0c7ba"
+    },
+    {
+      "id": "oil_price",
+      "version": 5,
+      "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+    },
+    {
+      "id": "asset_response",
+      "version": 2,
+      "sha256": "3739198e442af2a9e79e13210e1e87847b265820d068ff782d8962e15d282324"
+    }
+  ],
+  "cases": [
+    {
+      "name": "position_value_SBER",
+      "field": "position_value_SBER",
+      "expected": {
+        "series": {
+          "2026-02-26": 80,
+          "2026-02-27": 100,
+          "2026-02-28": 100,
+          "2026-03-01": 100,
+          "2026-03-02": 80
+        }
+      }
+    },
+    {
+      "name": "position_pnl_T",
+      "field": "position_pnl_T",
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": 40,
+          "2026-02-28": 40,
+          "2026-03-01": 40,
+          "2026-03-02": -8
+        }
+      }
+    },
+    {
+      "name": "portfolio_rub",
+      "field": "portfolio_rub",
+      "expected": {
+        "series": {
+          "2026-02-26": 1060,
+          "2026-02-27": 1520,
+          "2026-02-28": 1520,
+          "2026-03-01": 1520,
+          "2026-03-02": 972
+        }
+      }
+    },
+    {
+      "name": "starting_portfolio_rub",
+      "field": "starting_portfolio_rub",
+      "expected": {
+        "series": {
+          "2026-02-26": 1060,
+          "2026-02-27": 1060,
+          "2026-02-28": 1060,
+          "2026-03-01": 1060,
+          "2026-03-02": 1060
+        }
+      }
+    },
+    {
+      "name": "portfolio_daily_pnl_rub",
+      "field": "portfolio_daily_pnl_rub",
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": 460,
+          "2026-02-28": 0,
+          "2026-03-01": 0,
+          "2026-03-02": -548
+        }
+      }
+    },
+    {
+      "name": "portfolio_pnl_rub",
+      "field": "portfolio_pnl_rub",
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": 460,
+          "2026-02-28": 460,
+          "2026-03-01": 460,
+          "2026-03-02": -88
+        }
+      }
+    },
+    {
+      "name": "reject_excessive_position_prices",
+      "standalone_specification": "../v1/offsetting-positions.json",
+      "snapshot": "../../hormuz-oil-price/v1/no-observations.json",
+      "expected": {
+        "error": "numeric_domain"
+      }
+    },
+    {
+      "name": "offsetting_signed_holdings_in_range",
+      "standalone_specification": "offsetting-holdings.json",
+      "snapshot": "../../hormuz-oil-price/v1/no-observations.json",
+      "field": "portfolio_rub",
+      "expected": {
+        "series": {
+          "2026-02-26": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "base_lithium_supply_impact",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1.",
+  "dependencies": [
+    {"library": "base", "id": "base_mined_lithium", "version": 1, "sha256": "3913a77dcc14133f86f7c8cfb14dbffc9c4c0a0d2d3605b4179900703ae9fd1a"},
+    {"library": "base", "id": "base_lithium_price", "version": 1, "sha256": "15bab943ac0b81466a4d7245dda955898230d07d3726881e13e79017961daae4"}
+  ],
+  "test_observations": {
+    "ref_mined_lithium_europe_ex_russia": {"dataset": "asof.usgs.mined_lithium.europe_ex_russia", "unit": "t/year", "value": 60, "bounds": {"minimum": 0}},
+    "ref_mined_lithium_asia": {"dataset": "asof.usgs.mined_lithium.asia", "unit": "t/year", "value": 250, "bounds": {"minimum": 0}},
+    "ref_mined_lithium_americas": {"dataset": "asof.usgs.mined_lithium.americas", "unit": "t/year", "value": 300, "bounds": {"minimum": 0}},
+    "ref_mined_lithium_africa": {"dataset": "asof.usgs.mined_lithium.africa", "unit": "t/year", "value": 150, "bounds": {"minimum": 0}},
+    "ref_mined_lithium_russia": {"dataset": "asof.usgs.mined_lithium.russia", "unit": "t/year", "value": 200, "bounds": {"minimum": 0}},
+    "ref_lithium_carbonate_usd_per_t": {"dataset": "asof.usgs.lithium_carbonate", "unit": "USD/t", "value": 12000, "bounds": {"minimum": 0}},
+    "ref_mined_lithium_other_regions": {"dataset": "asof.usgs.mined_lithium.other_regions", "unit": "t/year", "value": 40, "bounds": {"minimum": 0}}
+  },
+  "test_drivers": {
+    "lithium_output_change_europe_ex_russia": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "lithium_output_change_asia": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "lithium_output_change_americas": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "lithium_output_change_africa": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "lithium_output_change_russia": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "lithium_output_change_other_regions": {"field": {"unit": "1", "minimum": -1}, "base": 0, "stress": 0},
+    "lithium_carbonate_usd_per_t_sensitivity": {"field": {"unit": "1", "minimum": 0}, "base": 2}
+  },
+  "test_outputs": {
+    "mined_lithium_europe_ex_russia": {"unit": "t/year", "minimum": 0},
+    "mined_lithium_asia": {"unit": "t/year", "minimum": 0},
+    "mined_lithium_americas": {"unit": "t/year", "minimum": 0},
+    "mined_lithium_africa": {"unit": "t/year", "minimum": 0},
+    "mined_lithium_russia": {"unit": "t/year", "minimum": 0},
+    "lithium_carbonate_usd_per_t": {"unit": "USD/t", "minimum": 0},
+    "lithium_world_output": {"unit": "t/year", "minimum": 5e-324},
+    "lithium_world_output_delta": {"unit": "t/year"},
+    "lithium_world_output_change": {"unit": "1", "minimum": -1},
+    "lithium_carbonate_usd_per_t_change": {"unit": "1", "minimum": -1}
+  },
+  "cases": [
+    {"name": "unchanged_lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 12000, "2025-03-02": 12000}}},
+    {"name": "loss_europe_ex_russia_lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 12360.0, "2025-03-02": 12000}}, "driver_values": {"lithium_output_change_europe_ex_russia": -0.25}},
+    {"name": "growth_europe_ex_russia_lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 11640.0, "2025-03-02": 12000}}, "driver_values": {"lithium_output_change_europe_ex_russia": 0.25}},
+    {"name": "loss_asia_lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 13500.0, "2025-03-02": 12000}}, "driver_values": {"lithium_output_change_asia": -0.25}},
+    {"name": "growth_asia_lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 10500.0, "2025-03-02": 12000}}, "driver_values": {"lithium_output_change_asia": 0.25}},
+    {"name": "loss_americas_lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 13799.999999999998, "2025-03-02": 12000}}, "driver_values": {"lithium_output_change_americas": -0.25}},
+    {"name": "growth_americas_lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 10200.0, "2025-03-02": 12000}}, "driver_values": {"lithium_output_change_americas": 0.25}},
+    {"name": "loss_africa_lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 12900.0, "2025-03-02": 12000}}, "driver_values": {"lithium_output_change_africa": -0.25}},
+    {"name": "growth_africa_lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 11100.0, "2025-03-02": 12000}}, "driver_values": {"lithium_output_change_africa": 0.25}},
+    {"name": "loss_russia_lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 13200.000000000002, "2025-03-02": 12000}}, "driver_values": {"lithium_output_change_russia": -0.25}},
+    {"name": "growth_russia_lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 10800.0, "2025-03-02": 12000}}, "driver_values": {"lithium_output_change_russia": 0.25}},
+    {"name": "loss_other_regions_lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 12240.0, "2025-03-02": 12000}}, "driver_values": {"lithium_output_change_other_regions": -0.25}},
+    {"name": "growth_other_regions_lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 11760.0, "2025-03-02": 12000}}, "driver_values": {"lithium_output_change_other_regions": 0.25}},
+    {"name": "offset_lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 12000, "2025-03-02": 12000}}, "driver_values": {"lithium_output_change_russia": -0.25, "lithium_output_change_asia": 0.2}},
+    {"name": "floor_lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 0, "2025-03-02": 12000}}, "driver_values": {"lithium_output_change_americas": 2}},
+    {"name": "zero_sensitivity_lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 12000, "2025-03-02": 12000}}, "driver_values": {"lithium_output_change_russia": -0.25, "lithium_carbonate_usd_per_t_sensitivity": 0}},
+    {"name": "russian_loss_lithium_world_output", "field": "lithium_world_output", "expected": {"series": {"2025-03-01": 1000, "2025-03-02": 1000}}, "driver_values": {"lithium_output_change_russia": -0.25}},
+    {"name": "russian_loss_lithium_world_output_delta", "field": "lithium_world_output_delta", "expected": {"series": {"2025-03-01": -50, "2025-03-02": 0}}, "driver_values": {"lithium_output_change_russia": -0.25}},
+    {"name": "loss_beyond_available_output", "driver_values": {"lithium_output_change_africa": -1.01}, "expected": {"error": "out_of_range"}}
+  ]
+}

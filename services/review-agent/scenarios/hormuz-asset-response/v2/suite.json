@@ -1,0 +1,105 @@
+{
+  "id": "hormuz_asset_response",
+  "version": 2,
+  "target": "asset_response",
+  "fixture": "hormuz_market_v2",
+  "contract": "For the 13 tickers in the library model, compute prices and returns on valuation sessions, maintaining the last session Brent anchor. On other days carry asset prices. Regress each stock return on Brent with intercept using exactly aligned observations from 2024-01-01 before start and at least 30 pairs. SBMM uses intercept-only mean return. Use current session Brent relative to the previous session for predictions.",
+  "dependencies": [
+    {
+      "id": "oil_supply",
+      "version": 1,
+      "sha256": "fc07d8474abb5907b6dc87c490612c7da2591d312bcd324559fa7e317ee0c7ba"
+    },
+    {
+      "id": "oil_price",
+      "version": 5,
+      "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+    }
+  ],
+  "cases": [
+    {
+      "name": "valuation_step",
+      "field": "valuation_step",
+      "expected": {
+        "series": {
+          "2026-02-26": false,
+          "2026-02-27": true,
+          "2026-02-28": false,
+          "2026-03-01": false,
+          "2026-03-02": true
+        }
+      }
+    },
+    {
+      "name": "asset_price_SBER",
+      "field": "asset_price_SBER",
+      "expected": {
+        "series": {
+          "2026-02-26": 80,
+          "2026-02-27": 100,
+          "2026-02-28": 100,
+          "2026-03-01": 100,
+          "2026-03-02": 80
+        }
+      }
+    },
+    {
+      "name": "asset_price_T",
+      "field": "asset_price_T",
+      "expected": {
+        "series": {
+          "2026-02-26": 80,
+          "2026-02-27": 120,
+          "2026-02-28": 120,
+          "2026-03-01": 120,
+          "2026-03-02": 72
+        }
+      }
+    },
+    {
+      "name": "asset_price_SBMM",
+      "field": "asset_price_SBMM",
+      "expected": {
+        "series": {
+          "2026-02-26": 100,
+          "2026-02-27": 100,
+          "2026-02-28": 100,
+          "2026-03-01": 100,
+          "2026-03-02": 100
+        }
+      }
+    },
+    {
+      "name": "asset_daily_return_SBER",
+      "field": "asset_daily_return_SBER",
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": 0.25,
+          "2026-02-28": 0,
+          "2026-03-01": 0,
+          "2026-03-02": -0.2
+        }
+      }
+    },
+    {
+      "name": "adjacent_session_prices",
+      "initial_values": {
+        "last_traded_brent_usd": [
+          99.99999999999999
+        ]
+      },
+      "field": "brent_return_applied_to_stocks",
+      "exact": true,
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": 1.4210854715202006e-16,
+          "2026-02-28": 0,
+          "2026-03-01": 0,
+          "2026-03-02": -0.2
+        }
+      }
+    }
+  ]
+}

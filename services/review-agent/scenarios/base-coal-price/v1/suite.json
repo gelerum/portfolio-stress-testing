@@ -1,0 +1,44 @@
+{
+  "id": "base_coal_price",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Apply the fractional scenario change to the cutoff World Bank Australian thermal coal in USD/t. Zero change keeps the benchmark.",
+  "test_observations": {
+    "ref_australian_coal_usd_per_t": {
+      "dataset": "asof.wb.australian_coal",
+      "unit": "USD/t",
+      "value": 110,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "australian_coal_usd_per_t_change": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": -0.125
+    }
+  },
+  "test_outputs": {
+    "australian_coal_usd_per_t": {
+      "unit": "USD/t",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "australian_coal_usd_per_t",
+      "field": "australian_coal_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 110,
+          "2025-03-02": 96.25
+        }
+      }
+    }
+  ]
+}

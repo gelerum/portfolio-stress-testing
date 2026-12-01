@@ -1,0 +1,502 @@
+{
+  "id": "base_gold_supply_impact",
+  "version": 2,
+  "fixture": "regional_asof_v1",
+  "contract": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1.",
+  "dependencies": [
+    {
+      "library": "base",
+      "id": "base_mined_gold",
+      "version": 2,
+      "sha256": "bc5a08a658ea0748a7c217ab4368701b833665c5f286d0608146354a2e2b3f63"
+    },
+    {
+      "library": "base",
+      "id": "base_gold",
+      "version": 1,
+      "sha256": "3e0c1b7d6f62883aab898700761b83cf43d2f235a9f0fc52a0512d39e2a16920"
+    }
+  ],
+  "test_observations": {
+    "ref_mined_gold_europe_ex_russia": {
+      "dataset": "asof.bgs.mined_gold.europe_ex_russia",
+      "unit": "t/year",
+      "value": 60,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_gold_asia": {
+      "dataset": "asof.bgs.mined_gold.asia",
+      "unit": "t/year",
+      "value": 250,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_gold_americas": {
+      "dataset": "asof.bgs.mined_gold.americas",
+      "unit": "t/year",
+      "value": 300,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_gold_africa": {
+      "dataset": "asof.bgs.mined_gold.africa",
+      "unit": "t/year",
+      "value": 150,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_gold_russia": {
+      "dataset": "asof.bgs.mined_gold.russia",
+      "unit": "t/year",
+      "value": 200,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_gold_usd_per_toz": {
+      "dataset": "asof.wb.gold",
+      "unit": "USD/toz",
+      "value": 2000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_gold_other_regions": {
+      "dataset": "asof.bgs.mined_gold.other_regions",
+      "unit": "t/year",
+      "value": 40,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "gold_output_change_europe_ex_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "gold_output_change_asia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "gold_output_change_americas": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "gold_output_change_africa": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "gold_output_change_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "gold_output_change_other_regions": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "gold_usd_per_toz_sensitivity": {
+      "field": {
+        "unit": "1",
+        "minimum": 0
+      },
+      "base": 2
+    }
+  },
+  "test_outputs": {
+    "mined_gold_europe_ex_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_gold_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_gold_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_gold_africa": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_gold_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "gold_usd_per_toz": {
+      "unit": "USD/toz",
+      "minimum": 0
+    },
+    "gold_world_output": {
+      "unit": "t/year",
+      "minimum": 5e-324
+    },
+    "gold_world_output_delta": {
+      "unit": "t/year"
+    },
+    "gold_world_output_change": {
+      "unit": "1",
+      "minimum": -1
+    },
+    "gold_usd_per_toz_change": {
+      "unit": "1",
+      "minimum": -1
+    }
+  },
+  "cases": [
+    {
+      "name": "unchanged_gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 2000,
+          "2025-03-02": 2000
+        }
+      }
+    },
+    {
+      "name": "loss_europe_ex_russia_gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 2060.0,
+          "2025-03-02": 2000
+        }
+      },
+      "driver_values": {
+        "gold_output_change_europe_ex_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_europe_ex_russia_gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1940.0,
+          "2025-03-02": 2000
+        }
+      },
+      "driver_values": {
+        "gold_output_change_europe_ex_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_asia_gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 2250.0,
+          "2025-03-02": 2000
+        }
+      },
+      "driver_values": {
+        "gold_output_change_asia": -0.25
+      }
+    },
+    {
+      "name": "growth_asia_gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1750.0,
+          "2025-03-02": 2000
+        }
+      },
+      "driver_values": {
+        "gold_output_change_asia": 0.25
+      }
+    },
+    {
+      "name": "loss_americas_gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 2300.0,
+          "2025-03-02": 2000
+        }
+      },
+      "driver_values": {
+        "gold_output_change_americas": -0.25
+      }
+    },
+    {
+      "name": "growth_americas_gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1700.0,
+          "2025-03-02": 2000
+        }
+      },
+      "driver_values": {
+        "gold_output_change_americas": 0.25
+      }
+    },
+    {
+      "name": "loss_africa_gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 2150.0,
+          "2025-03-02": 2000
+        }
+      },
+      "driver_values": {
+        "gold_output_change_africa": -0.25
+      }
+    },
+    {
+      "name": "growth_africa_gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1850.0,
+          "2025-03-02": 2000
+        }
+      },
+      "driver_values": {
+        "gold_output_change_africa": 0.25
+      }
+    },
+    {
+      "name": "loss_russia_gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 2200.0,
+          "2025-03-02": 2000
+        }
+      },
+      "driver_values": {
+        "gold_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_russia_gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1800.0,
+          "2025-03-02": 2000
+        }
+      },
+      "driver_values": {
+        "gold_output_change_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_other_regions_gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 2040.0,
+          "2025-03-02": 2000
+        }
+      },
+      "driver_values": {
+        "gold_output_change_other_regions": -0.25
+      }
+    },
+    {
+      "name": "growth_other_regions_gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 1960.0,
+          "2025-03-02": 2000
+        }
+      },
+      "driver_values": {
+        "gold_output_change_other_regions": 0.25
+      }
+    },
+    {
+      "name": "offset_gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 2000,
+          "2025-03-02": 2000
+        }
+      },
+      "driver_values": {
+        "gold_output_change_russia": -0.25,
+        "gold_output_change_asia": 0.2
+      }
+    },
+    {
+      "name": "floor_gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 2000
+        }
+      },
+      "driver_values": {
+        "gold_output_change_americas": 2
+      }
+    },
+    {
+      "name": "zero_sensitivity_gold_usd_per_toz",
+      "field": "gold_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 2000,
+          "2025-03-02": 2000
+        }
+      },
+      "driver_values": {
+        "gold_output_change_russia": -0.25,
+        "gold_usd_per_toz_sensitivity": 0
+      }
+    },
+    {
+      "name": "russian_loss_gold_world_output",
+      "field": "gold_world_output",
+      "expected": {
+        "series": {
+          "2025-03-01": 1000,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "gold_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "russian_loss_gold_world_output_delta",
+      "field": "gold_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": -50,
+          "2025-03-02": 0
+        }
+      },
+      "driver_values": {
+        "gold_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "loss_beyond_available_output",
+      "driver_values": {
+        "gold_output_change_africa": -1.01
+      },
+      "expected": {
+        "error": "out_of_range"
+      }
+    },
+    {
+      "name": "finite_net_after_large_offsetting_changes",
+      "field": "gold_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": 1.5e+308,
+          "2025-03-02": 0
+        }
+      },
+      "observation_values": {
+        "ref_mined_gold_europe_ex_russia": 0,
+        "ref_mined_gold_asia": 5e+307,
+        "ref_mined_gold_americas": 0,
+        "ref_mined_gold_africa": 0,
+        "ref_mined_gold_russia": 1e+308,
+        "ref_mined_gold_other_regions": 0
+      },
+      "driver_values": {
+        "gold_output_change_russia": 2,
+        "gold_output_change_asia": -1
+      }
+    },
+    {
+      "name": "saturated_change_with_large_sensitivity",
+      "field": "gold_usd_per_toz_change",
+      "expected": {
+        "series": {
+          "2025-03-01": -1,
+          "2025-03-02": 0
+        }
+      },
+      "driver_values": {
+        "gold_output_change_russia": 20,
+        "gold_usd_per_toz_sensitivity": 1e+308
+      }
+    },
+    {
+      "name": "subnormal_regional_contributions",
+      "field": "gold_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": 5e-324,
+          "2025-03-02": 0
+        }
+      },
+      "observation_values": {
+        "ref_mined_gold_europe_ex_russia": 0,
+        "ref_mined_gold_asia": 5e-324,
+        "ref_mined_gold_americas": 0,
+        "ref_mined_gold_africa": 0,
+        "ref_mined_gold_russia": 5e-324,
+        "ref_mined_gold_other_regions": 0
+      },
+      "driver_values": {
+        "gold_output_change_russia": 0.5,
+        "gold_output_change_asia": 0.5
+      },
+      "exact": true
+    },
+    {
+      "name": "subnormal_world_fraction",
+      "field": "gold_world_output_change",
+      "expected": {
+        "series": {
+          "2025-03-01": 0.5,
+          "2025-03-02": 0
+        }
+      },
+      "observation_values": {
+        "ref_mined_gold_europe_ex_russia": 0,
+        "ref_mined_gold_asia": 5e-324,
+        "ref_mined_gold_americas": 0,
+        "ref_mined_gold_africa": 0,
+        "ref_mined_gold_russia": 5e-324,
+        "ref_mined_gold_other_regions": 0
+      },
+      "driver_values": {
+        "gold_output_change_russia": 0.5,
+        "gold_output_change_asia": 0.5
+      },
+      "exact": true
+    }
+  ]
+}

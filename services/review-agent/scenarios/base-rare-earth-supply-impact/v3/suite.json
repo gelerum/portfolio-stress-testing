@@ -1,0 +1,737 @@
+{
+  "id": "base_rare_earth_supply_impact",
+  "version": 3,
+  "fixture": "regional_asof_v1",
+  "contract": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net.",
+  "dependencies": [
+    {
+      "library": "base",
+      "id": "base_rare_earth_mine_output",
+      "version": 2,
+      "sha256": "fb689796d38ec3501d163b7b23d87d1d7611208ef049c3e6fbc2fba5600a4531"
+    },
+    {
+      "library": "base",
+      "id": "base_rare_earth_prices",
+      "version": 1,
+      "sha256": "fc421f8d45443a242740309b34e7d3048de82bb7c7f6cbc590005423c0ee30b5"
+    }
+  ],
+  "test_observations": {
+    "ref_rare_earth_mine_output_europe_ex_russia": {
+      "dataset": "asof.usgs.ree_mine.europe_ex_russia",
+      "unit": "t_REO/year",
+      "value": 60,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_rare_earth_mine_output_asia": {
+      "dataset": "asof.usgs.ree_mine.asia",
+      "unit": "t_REO/year",
+      "value": 250,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_rare_earth_mine_output_americas": {
+      "dataset": "asof.usgs.ree_mine.americas",
+      "unit": "t_REO/year",
+      "value": 300,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_rare_earth_mine_output_africa": {
+      "dataset": "asof.usgs.ree_mine.africa",
+      "unit": "t_REO/year",
+      "value": 150,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_rare_earth_mine_output_russia": {
+      "dataset": "asof.usgs.ree_mine.russia",
+      "unit": "t_REO/year",
+      "value": 200,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_neodymium_oxide_usd_per_kg": {
+      "dataset": "asof.usgs.nd2o3",
+      "unit": "USD/kg",
+      "value": 50,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_dysprosium_oxide_usd_per_kg": {
+      "dataset": "asof.usgs.dy2o3",
+      "unit": "USD/kg",
+      "value": 250,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_rare_earth_mine_output_other_regions": {
+      "dataset": "asof.usgs.ree_mine.other_regions",
+      "unit": "t_REO/year",
+      "value": 40,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "rare_earth_output_change_europe_ex_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "rare_earth_output_change_asia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "rare_earth_output_change_americas": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "rare_earth_output_change_africa": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "rare_earth_output_change_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "rare_earth_output_change_other_regions": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "neodymium_oxide_usd_per_kg_sensitivity": {
+      "field": {
+        "unit": "1",
+        "minimum": 0
+      },
+      "base": 2
+    },
+    "dysprosium_oxide_usd_per_kg_sensitivity": {
+      "field": {
+        "unit": "1",
+        "minimum": 0
+      },
+      "base": 3
+    }
+  },
+  "test_outputs": {
+    "rare_earth_mine_output_europe_ex_russia": {
+      "unit": "t_REO/year",
+      "minimum": 0
+    },
+    "rare_earth_mine_output_asia": {
+      "unit": "t_REO/year",
+      "minimum": 0
+    },
+    "rare_earth_mine_output_americas": {
+      "unit": "t_REO/year",
+      "minimum": 0
+    },
+    "rare_earth_mine_output_africa": {
+      "unit": "t_REO/year",
+      "minimum": 0
+    },
+    "rare_earth_mine_output_russia": {
+      "unit": "t_REO/year",
+      "minimum": 0
+    },
+    "neodymium_oxide_usd_per_kg": {
+      "unit": "USD/kg",
+      "minimum": 0
+    },
+    "dysprosium_oxide_usd_per_kg": {
+      "unit": "USD/kg",
+      "minimum": 0
+    },
+    "rare_earth_world_output": {
+      "unit": "t_REO/year",
+      "minimum": 5e-324
+    },
+    "rare_earth_world_output_delta": {
+      "unit": "t_REO/year"
+    },
+    "rare_earth_world_output_change": {
+      "unit": "1",
+      "minimum": -1
+    },
+    "neodymium_oxide_usd_per_kg_change": {
+      "unit": "1",
+      "minimum": -1
+    },
+    "dysprosium_oxide_usd_per_kg_change": {
+      "unit": "1",
+      "minimum": -1
+    },
+    "rare_earth_supply_impact_inputs_valid": {
+      "kind": "bool"
+    },
+    "rare_earth_subtotal_1": {
+      "unit": "t_REO/year"
+    },
+    "rare_earth_subtotal_2": {
+      "unit": "t_REO/year"
+    },
+    "rare_earth_subtotal_3": {
+      "unit": "t_REO/year"
+    },
+    "rare_earth_subtotal_4": {
+      "unit": "t_REO/year"
+    },
+    "rare_earth_subtotal_5": {
+      "unit": "t_REO/year"
+    }
+  },
+  "cases": [
+    {
+      "name": "unchanged_neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 50,
+          "2025-03-02": 50
+        }
+      }
+    },
+    {
+      "name": "loss_europe_ex_russia_neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 51.5,
+          "2025-03-02": 50
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_europe_ex_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_europe_ex_russia_neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 48.5,
+          "2025-03-02": 50
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_europe_ex_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_asia_neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 56.25,
+          "2025-03-02": 50
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_asia": -0.25
+      }
+    },
+    {
+      "name": "growth_asia_neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 43.75,
+          "2025-03-02": 50
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_asia": 0.25
+      }
+    },
+    {
+      "name": "loss_americas_neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 57.49999999999999,
+          "2025-03-02": 50
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_americas": -0.25
+      }
+    },
+    {
+      "name": "growth_americas_neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 42.5,
+          "2025-03-02": 50
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_americas": 0.25
+      }
+    },
+    {
+      "name": "loss_africa_neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 53.75,
+          "2025-03-02": 50
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_africa": -0.25
+      }
+    },
+    {
+      "name": "growth_africa_neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 46.25,
+          "2025-03-02": 50
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_africa": 0.25
+      }
+    },
+    {
+      "name": "loss_russia_neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 55.00000000000001,
+          "2025-03-02": 50
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_russia_neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 45.0,
+          "2025-03-02": 50
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_other_regions_neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 51.0,
+          "2025-03-02": 50
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_other_regions": -0.25
+      }
+    },
+    {
+      "name": "growth_other_regions_neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 49.0,
+          "2025-03-02": 50
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_other_regions": 0.25
+      }
+    },
+    {
+      "name": "offset_neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 50,
+          "2025-03-02": 50
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_russia": -0.25,
+        "rare_earth_output_change_asia": 0.2
+      }
+    },
+    {
+      "name": "floor_neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 50
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_americas": 2
+      }
+    },
+    {
+      "name": "zero_sensitivity_neodymium_oxide_usd_per_kg",
+      "field": "neodymium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 50,
+          "2025-03-02": 50
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_russia": -0.25,
+        "neodymium_oxide_usd_per_kg_sensitivity": 0
+      }
+    },
+    {
+      "name": "unchanged_dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 250,
+          "2025-03-02": 250
+        }
+      }
+    },
+    {
+      "name": "loss_europe_ex_russia_dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 261.25,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_europe_ex_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_europe_ex_russia_dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 238.75,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_europe_ex_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_asia_dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 296.875,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_asia": -0.25
+      }
+    },
+    {
+      "name": "growth_asia_dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 203.125,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_asia": 0.25
+      }
+    },
+    {
+      "name": "loss_americas_dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 306.25,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_americas": -0.25
+      }
+    },
+    {
+      "name": "growth_americas_dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 193.75,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_americas": 0.25
+      }
+    },
+    {
+      "name": "loss_africa_dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 278.125,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_africa": -0.25
+      }
+    },
+    {
+      "name": "growth_africa_dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 221.875,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_africa": 0.25
+      }
+    },
+    {
+      "name": "loss_russia_dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 287.5,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_russia_dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 212.5,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_other_regions_dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 257.5,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_other_regions": -0.25
+      }
+    },
+    {
+      "name": "growth_other_regions_dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 242.5,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_other_regions": 0.25
+      }
+    },
+    {
+      "name": "offset_dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 250,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_russia": -0.25,
+        "rare_earth_output_change_asia": 0.2
+      }
+    },
+    {
+      "name": "floor_dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_americas": 2
+      }
+    },
+    {
+      "name": "zero_sensitivity_dysprosium_oxide_usd_per_kg",
+      "field": "dysprosium_oxide_usd_per_kg",
+      "expected": {
+        "series": {
+          "2025-03-01": 250,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_russia": -0.25,
+        "dysprosium_oxide_usd_per_kg_sensitivity": 0
+      }
+    },
+    {
+      "name": "russian_loss_rare_earth_world_output",
+      "field": "rare_earth_world_output",
+      "expected": {
+        "series": {
+          "2025-03-01": 1000,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "russian_loss_rare_earth_world_output_delta",
+      "field": "rare_earth_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": -50,
+          "2025-03-02": 0
+        }
+      },
+      "driver_values": {
+        "rare_earth_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "loss_beyond_available_output",
+      "driver_values": {
+        "rare_earth_output_change_africa": -1.01
+      },
+      "expected": {
+        "error": "out_of_range"
+      }
+    },
+    {
+      "name": "small_change_between_opposite_large_flows",
+      "field": "rare_earth_world_output_delta",
+      "observation_values": {
+        "ref_rare_earth_mine_output_europe_ex_russia": 1e+16,
+        "ref_rare_earth_mine_output_asia": 1,
+        "ref_rare_earth_mine_output_americas": 1e+16,
+        "ref_rare_earth_mine_output_africa": 0,
+        "ref_rare_earth_mine_output_russia": 0,
+        "ref_rare_earth_mine_output_other_regions": 0
+      },
+      "driver_values": {
+        "rare_earth_output_change_europe_ex_russia": -1,
+        "rare_earth_output_change_asia": 1,
+        "rare_earth_output_change_americas": 1
+      },
+      "exact": true,
+      "expected": {
+        "series": {
+          "2025-03-01": 1,
+          "2025-03-02": 0
+        }
+      }
+    },
+    {
+      "name": "reject_subnormal_production",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "observation_values": {
+        "ref_rare_earth_mine_output_europe_ex_russia": 5e-324
+      }
+    },
+    {
+      "name": "reject_production_above_domain",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "observation_values": {
+        "ref_rare_earth_mine_output_europe_ex_russia": 1e+308
+      }
+    },
+    {
+      "name": "reject_tiny_signed_change",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "rare_earth_output_change_russia": -1e-12
+      }
+    },
+    {
+      "name": "reject_unbounded_growth",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "rare_earth_output_change_russia": 101
+      }
+    },
+    {
+      "name": "reject_unbounded_sensitivity",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "neodymium_oxide_usd_per_kg_sensitivity": 100000000.0
+      }
+    }
+  ]
+}

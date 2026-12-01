@@ -1,0 +1,163 @@
+{
+  "id": "base_crude_death_rate",
+  "version": 2,
+  "fixture": "regional_asof_v1",
+  "contract": "For each region compute annual deaths per 1000 people: 1000 times annual deaths divided by the same region's positive midyear population in the same calendar year. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+  "test_observations": {
+    "ref_deaths_europe_ex_russia": {
+      "dataset": "asof.unwpp.deaths.europe_ex_russia",
+      "unit": "person",
+      "value": 1000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_midyear_population_europe_ex_russia": {
+      "dataset": "asof.unwpp.midyear_population.europe_ex_russia",
+      "unit": "person",
+      "value": 90000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    },
+    "ref_deaths_asia": {
+      "dataset": "asof.unwpp.deaths.asia",
+      "unit": "person",
+      "value": 800,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_midyear_population_asia": {
+      "dataset": "asof.unwpp.midyear_population.asia",
+      "unit": "person",
+      "value": 100000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    },
+    "ref_deaths_americas": {
+      "dataset": "asof.unwpp.deaths.americas",
+      "unit": "person",
+      "value": 650,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_midyear_population_americas": {
+      "dataset": "asof.unwpp.midyear_population.americas",
+      "unit": "person",
+      "value": 100000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    },
+    "ref_deaths_africa": {
+      "dataset": "asof.unwpp.deaths.africa",
+      "unit": "person",
+      "value": 702,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_midyear_population_africa": {
+      "dataset": "asof.unwpp.midyear_population.africa",
+      "unit": "person",
+      "value": 78000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    },
+    "ref_deaths_russia": {
+      "dataset": "asof.unwpp.deaths.russia",
+      "unit": "person",
+      "value": 200,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_midyear_population_russia": {
+      "dataset": "asof.unwpp.midyear_population.russia",
+      "unit": "person",
+      "value": 10000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "deaths_per_1000_europe_ex_russia": {
+      "unit": "1",
+      "minimum": 0
+    },
+    "deaths_per_1000_asia": {
+      "unit": "1",
+      "minimum": 0
+    },
+    "deaths_per_1000_americas": {
+      "unit": "1",
+      "minimum": 0
+    },
+    "deaths_per_1000_africa": {
+      "unit": "1",
+      "minimum": 0
+    },
+    "deaths_per_1000_russia": {
+      "unit": "1",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "deaths_per_1000_europe_ex_russia",
+      "field": "deaths_per_1000_europe_ex_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 11.11111111111111,
+          "2025-03-02": 11.11111111111111
+        }
+      }
+    },
+    {
+      "name": "deaths_per_1000_asia",
+      "field": "deaths_per_1000_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 8.0,
+          "2025-03-02": 8.0
+        }
+      }
+    },
+    {
+      "name": "deaths_per_1000_americas",
+      "field": "deaths_per_1000_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 6.5,
+          "2025-03-02": 6.5
+        }
+      }
+    },
+    {
+      "name": "deaths_per_1000_africa",
+      "field": "deaths_per_1000_africa",
+      "expected": {
+        "series": {
+          "2025-03-01": 9.0,
+          "2025-03-02": 9.0
+        }
+      }
+    },
+    {
+      "name": "deaths_per_1000_russia",
+      "field": "deaths_per_1000_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 20.0,
+          "2025-03-02": 20.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "base_nickel_price",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Apply the fractional scenario change to the cutoff World Bank nickel price in USD/t. Zero change keeps the benchmark.",
+  "test_observations": {
+    "ref_nickel_usd_per_t": {
+      "dataset": "asof.wb.nickel",
+      "unit": "USD/t",
+      "value": 15000,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "nickel_usd_per_t_change": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": -0.125
+    }
+  },
+  "test_outputs": {
+    "nickel_usd_per_t": {
+      "unit": "USD/t",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "nickel_usd_per_t",
+      "field": "nickel_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 15000,
+          "2025-03-02": 13125.0
+        }
+      }
+    }
+  ]
+}

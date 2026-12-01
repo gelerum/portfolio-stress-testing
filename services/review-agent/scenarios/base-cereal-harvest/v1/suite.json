@@ -1,0 +1,79 @@
+{
+  "id": "base_cereal_harvest",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Expose the latest published, common reference-year regional cereal_harvest from the as-of snapshot. Keep the same annual statistic on every scenario day, in t/year.",
+  "test_observations": {
+    "ref_cereal_harvest_europe": {
+      "dataset": "asof.fao.cereals_primary.europe",
+      "unit": "t/year",
+      "value": 400000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_cereal_harvest_asia": {
+      "dataset": "asof.fao.cereals_primary.asia",
+      "unit": "t/year",
+      "value": 800000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_cereal_harvest_americas": {
+      "dataset": "asof.fao.cereals_primary.americas",
+      "unit": "t/year",
+      "value": 550000,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "cereal_harvest_europe": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "cereal_harvest_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "cereal_harvest_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "cereal_harvest_europe",
+      "field": "cereal_harvest_europe",
+      "expected": {
+        "series": {
+          "2025-03-01": 400000,
+          "2025-03-02": 400000
+        }
+      }
+    },
+    {
+      "name": "cereal_harvest_asia",
+      "field": "cereal_harvest_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 800000,
+          "2025-03-02": 800000
+        }
+      }
+    },
+    {
+      "name": "cereal_harvest_americas",
+      "field": "cereal_harvest_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 550000,
+          "2025-03-02": 550000
+        }
+      }
+    }
+  ]
+}

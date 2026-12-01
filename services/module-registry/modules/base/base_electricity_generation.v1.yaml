@@ -1,0 +1,12 @@
+schema_version: '1'
+id: base_electricity_generation
+version: 1
+definition:
+  inputs:
+    ref_electricity_generation_europe: {dataset: asof.ember.generation.europe, kind: number, unit: TWh/year}
+    ref_electricity_generation_asia: {dataset: asof.ember.generation.asia, kind: number, unit: TWh/year}
+    ref_electricity_generation_americas: {dataset: asof.ember.generation.americas, kind: number, unit: TWh/year}
+  outputs:
+    electricity_generation_europe: {op: observed, name: ref_electricity_generation_europe, days: 1}
+    electricity_generation_asia: {op: observed, name: ref_electricity_generation_asia, days: 1}
+    electricity_generation_americas: {op: observed, name: ref_electricity_generation_americas, days: 1}

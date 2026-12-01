@@ -1,0 +1,556 @@
+schema_version: '1'
+id: base_food_supply_impact
+version: 4
+definition:
+  inputs:
+    ref_cereal_harvest_other_regions: {dataset: asof.fao.cereals_primary.other_regions, unit: t/year, kind: number}
+  outputs:
+    food_world_output:
+      op: if
+      args:
+      - {op: current, name: food_supply_impact_inputs_valid}
+      - op: add
+        args:
+        - op: add
+          args:
+          - {op: current, name: cereal_harvest_europe_ex_russia}
+          - op: add
+            args:
+            - {op: current, name: cereal_harvest_asia}
+            - {op: current, name: cereal_harvest_americas}
+        - op: add
+          args:
+          - {op: current, name: cereal_harvest_africa}
+          - op: add
+            args:
+            - {op: current, name: cereal_harvest_russia}
+            - {op: observed, name: ref_cereal_harvest_other_regions, days: 1}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: t/year}
+        - {op: literal, value: 0, unit: '1'}
+    food_world_output_delta:
+      op: add
+      args:
+      - {op: current, name: food_subtotal_5}
+      - op: add
+        args:
+        - op: add
+          args:
+          - op: add
+            args:
+            - op: add
+              args:
+              - op: if
+                args:
+                - op: ge
+                  args:
+                  - op: abs
+                    args:
+                    - op: if
+                      args:
+                      - {op: current, name: food_supply_impact_inputs_valid}
+                      - op: multiply
+                        args:
+                        - {op: current, name: cereal_harvest_europe_ex_russia}
+                        - {op: current, name: food_output_change_europe_ex_russia}
+                      - op: divide
+                        args:
+                        - {op: literal, value: 0, unit: t/year}
+                        - {op: literal, value: 0, unit: '1'}
+                  - op: abs
+                    args:
+                    - op: multiply
+                      args:
+                      - {op: current, name: cereal_harvest_asia}
+                      - {op: current, name: food_output_change_asia}
+                - op: add
+                  args:
+                  - op: subtract
+                    args:
+                    - op: if
+                      args:
+                      - {op: current, name: food_supply_impact_inputs_valid}
+                      - op: multiply
+                        args:
+                        - {op: current, name: cereal_harvest_europe_ex_russia}
+                        - {op: current, name: food_output_change_europe_ex_russia}
+                      - op: divide
+                        args:
+                        - {op: literal, value: 0, unit: t/year}
+                        - {op: literal, value: 0, unit: '1'}
+                    - {op: current, name: food_subtotal_1}
+                  - op: multiply
+                    args:
+                    - {op: current, name: cereal_harvest_asia}
+                    - {op: current, name: food_output_change_asia}
+                - op: add
+                  args:
+                  - op: subtract
+                    args:
+                    - op: multiply
+                      args:
+                      - {op: current, name: cereal_harvest_asia}
+                      - {op: current, name: food_output_change_asia}
+                    - {op: current, name: food_subtotal_1}
+                  - op: if
+                    args:
+                    - {op: current, name: food_supply_impact_inputs_valid}
+                    - op: multiply
+                      args:
+                      - {op: current, name: cereal_harvest_europe_ex_russia}
+                      - {op: current, name: food_output_change_europe_ex_russia}
+                    - op: divide
+                      args:
+                      - {op: literal, value: 0, unit: t/year}
+                      - {op: literal, value: 0, unit: '1'}
+              - op: if
+                args:
+                - op: ge
+                  args:
+                  - op: abs
+                    args:
+                    - {op: current, name: food_subtotal_1}
+                  - op: abs
+                    args:
+                    - op: multiply
+                      args:
+                      - {op: current, name: cereal_harvest_americas}
+                      - {op: current, name: food_output_change_americas}
+                - op: add
+                  args:
+                  - op: subtract
+                    args:
+                    - {op: current, name: food_subtotal_1}
+                    - {op: current, name: food_subtotal_2}
+                  - op: multiply
+                    args:
+                    - {op: current, name: cereal_harvest_americas}
+                    - {op: current, name: food_output_change_americas}
+                - op: add
+                  args:
+                  - op: subtract
+                    args:
+                    - op: multiply
+                      args:
+                      - {op: current, name: cereal_harvest_americas}
+                      - {op: current, name: food_output_change_americas}
+                    - {op: current, name: food_subtotal_2}
+                  - {op: current, name: food_subtotal_1}
+            - op: if
+              args:
+              - op: ge
+                args:
+                - op: abs
+                  args:
+                  - {op: current, name: food_subtotal_2}
+                - op: abs
+                  args:
+                  - op: multiply
+                    args:
+                    - {op: current, name: cereal_harvest_africa}
+                    - {op: current, name: food_output_change_africa}
+              - op: add
+                args:
+                - op: subtract
+                  args:
+                  - {op: current, name: food_subtotal_2}
+                  - {op: current, name: food_subtotal_3}
+                - op: multiply
+                  args:
+                  - {op: current, name: cereal_harvest_africa}
+                  - {op: current, name: food_output_change_africa}
+              - op: add
+                args:
+                - op: subtract
+                  args:
+                  - op: multiply
+                    args:
+                    - {op: current, name: cereal_harvest_africa}
+                    - {op: current, name: food_output_change_africa}
+                  - {op: current, name: food_subtotal_3}
+                - {op: current, name: food_subtotal_2}
+          - op: if
+            args:
+            - op: ge
+              args:
+              - op: abs
+                args:
+                - {op: current, name: food_subtotal_3}
+              - op: abs
+                args:
+                - op: multiply
+                  args:
+                  - {op: current, name: cereal_harvest_russia}
+                  - {op: current, name: food_output_change_russia}
+            - op: add
+              args:
+              - op: subtract
+                args:
+                - {op: current, name: food_subtotal_3}
+                - {op: current, name: food_subtotal_4}
+              - op: multiply
+                args:
+                - {op: current, name: cereal_harvest_russia}
+                - {op: current, name: food_output_change_russia}
+            - op: add
+              args:
+              - op: subtract
+                args:
+                - op: multiply
+                  args:
+                  - {op: current, name: cereal_harvest_russia}
+                  - {op: current, name: food_output_change_russia}
+                - {op: current, name: food_subtotal_4}
+              - {op: current, name: food_subtotal_3}
+        - op: if
+          args:
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: food_subtotal_4}
+            - op: abs
+              args:
+              - op: multiply
+                args:
+                - {op: observed, name: ref_cereal_harvest_other_regions, days: 1}
+                - {op: current, name: food_output_change_other_regions}
+          - op: add
+            args:
+            - op: subtract
+              args:
+              - {op: current, name: food_subtotal_4}
+              - {op: current, name: food_subtotal_5}
+            - op: multiply
+              args:
+              - {op: observed, name: ref_cereal_harvest_other_regions, days: 1}
+              - {op: current, name: food_output_change_other_regions}
+          - op: add
+            args:
+            - op: subtract
+              args:
+              - op: multiply
+                args:
+                - {op: observed, name: ref_cereal_harvest_other_regions, days: 1}
+                - {op: current, name: food_output_change_other_regions}
+              - {op: current, name: food_subtotal_5}
+            - {op: current, name: food_subtotal_4}
+    food_world_output_change:
+      op: max
+      args:
+      - {op: literal, value: -1, unit: '1'}
+      - op: min
+        args:
+        - {op: literal, value: 100, unit: '1'}
+        - op: divide
+          args:
+          - {op: current, name: food_world_output_delta}
+          - {op: current, name: food_world_output}
+    food_price_index_change:
+      op: max
+      args:
+      - {op: literal, value: -1}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: food_price_index_sensitivity}
+          - {op: current, name: food_world_output_change}
+    food_supply_impact_inputs_valid:
+      op: and
+      args:
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: cereal_harvest_europe_ex_russia}
+            - {op: literal, value: 0, unit: t/year}
+          - op: ge
+            args:
+            - {op: current, name: cereal_harvest_europe_ex_russia}
+            - {op: literal, value: 1.0e-09, unit: t/year}
+        - op: le
+          args:
+          - {op: current, name: cereal_harvest_europe_ex_russia}
+          - {op: literal, value: 1.0e+18, unit: t/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: cereal_harvest_asia}
+            - {op: literal, value: 0, unit: t/year}
+          - op: ge
+            args:
+            - {op: current, name: cereal_harvest_asia}
+            - {op: literal, value: 1.0e-09, unit: t/year}
+        - op: le
+          args:
+          - {op: current, name: cereal_harvest_asia}
+          - {op: literal, value: 1.0e+18, unit: t/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: cereal_harvest_americas}
+            - {op: literal, value: 0, unit: t/year}
+          - op: ge
+            args:
+            - {op: current, name: cereal_harvest_americas}
+            - {op: literal, value: 1.0e-09, unit: t/year}
+        - op: le
+          args:
+          - {op: current, name: cereal_harvest_americas}
+          - {op: literal, value: 1.0e+18, unit: t/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: cereal_harvest_africa}
+            - {op: literal, value: 0, unit: t/year}
+          - op: ge
+            args:
+            - {op: current, name: cereal_harvest_africa}
+            - {op: literal, value: 1.0e-09, unit: t/year}
+        - op: le
+          args:
+          - {op: current, name: cereal_harvest_africa}
+          - {op: literal, value: 1.0e+18, unit: t/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: cereal_harvest_russia}
+            - {op: literal, value: 0, unit: t/year}
+          - op: ge
+            args:
+            - {op: current, name: cereal_harvest_russia}
+            - {op: literal, value: 1.0e-09, unit: t/year}
+        - op: le
+          args:
+          - {op: current, name: cereal_harvest_russia}
+          - {op: literal, value: 1.0e+18, unit: t/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: observed, name: ref_cereal_harvest_other_regions, days: 1}
+            - {op: literal, value: 0, unit: t/year}
+          - op: ge
+            args:
+            - {op: observed, name: ref_cereal_harvest_other_regions, days: 1}
+            - {op: literal, value: 1.0e-09, unit: t/year}
+        - op: le
+          args:
+          - {op: observed, name: ref_cereal_harvest_other_regions, days: 1}
+          - {op: literal, value: 1.0e+18, unit: t/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: food_output_change_europe_ex_russia}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: food_output_change_europe_ex_russia}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: food_output_change_europe_ex_russia}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: food_output_change_europe_ex_russia}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: food_output_change_asia}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: food_output_change_asia}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: food_output_change_asia}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: food_output_change_asia}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: food_output_change_americas}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: food_output_change_americas}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: food_output_change_americas}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: food_output_change_americas}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: food_output_change_africa}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: food_output_change_africa}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: food_output_change_africa}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: food_output_change_africa}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: food_output_change_russia}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: food_output_change_russia}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: food_output_change_russia}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: food_output_change_russia}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: food_output_change_other_regions}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: food_output_change_other_regions}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: food_output_change_other_regions}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: food_output_change_other_regions}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: food_price_index_sensitivity}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - {op: current, name: food_price_index_sensitivity}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: food_price_index_sensitivity}
+          - {op: literal, value: 1000000.0, unit: '1'}
+    food_subtotal_1:
+      op: add
+      args:
+      - op: if
+        args:
+        - {op: current, name: food_supply_impact_inputs_valid}
+        - op: multiply
+          args:
+          - {op: current, name: cereal_harvest_europe_ex_russia}
+          - {op: current, name: food_output_change_europe_ex_russia}
+        - op: divide
+          args:
+          - {op: literal, value: 0, unit: t/year}
+          - {op: literal, value: 0, unit: '1'}
+      - op: multiply
+        args:
+        - {op: current, name: cereal_harvest_asia}
+        - {op: current, name: food_output_change_asia}
+    food_subtotal_2:
+      op: add
+      args:
+      - {op: current, name: food_subtotal_1}
+      - op: multiply
+        args:
+        - {op: current, name: cereal_harvest_americas}
+        - {op: current, name: food_output_change_americas}
+    food_subtotal_3:
+      op: add
+      args:
+      - {op: current, name: food_subtotal_2}
+      - op: multiply
+        args:
+        - {op: current, name: cereal_harvest_africa}
+        - {op: current, name: food_output_change_africa}
+    food_subtotal_4:
+      op: add
+      args:
+      - {op: current, name: food_subtotal_3}
+      - op: multiply
+        args:
+        - {op: current, name: cereal_harvest_russia}
+        - {op: current, name: food_output_change_russia}
+    food_subtotal_5:
+      op: add
+      args:
+      - {op: current, name: food_subtotal_4}
+      - op: multiply
+        args:
+        - {op: observed, name: ref_cereal_harvest_other_regions, days: 1}
+        - {op: current, name: food_output_change_other_regions}

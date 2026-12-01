@@ -1,0 +1,123 @@
+{
+  "id": "base_mean_monthly_earnings",
+  "version": 2,
+  "fixture": "regional_asof_v1",
+  "contract": "Return the published common-year regional mean_monthly_earnings in USD/month on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+  "test_observations": {
+    "ref_mean_monthly_earnings_europe_ex_russia": {
+      "dataset": "asof.ilo.gross_earnings.europe_ex_russia",
+      "unit": "USD/month",
+      "value": 2700,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mean_monthly_earnings_asia": {
+      "dataset": "asof.ilo.gross_earnings.asia",
+      "unit": "USD/month",
+      "value": 1600,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mean_monthly_earnings_americas": {
+      "dataset": "asof.ilo.gross_earnings.americas",
+      "unit": "USD/month",
+      "value": 1900,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mean_monthly_earnings_africa": {
+      "dataset": "asof.ilo.gross_earnings.africa",
+      "unit": "USD/month",
+      "value": 450,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mean_monthly_earnings_russia": {
+      "dataset": "asof.ilo.gross_earnings.russia",
+      "unit": "USD/month",
+      "value": 1100,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "mean_monthly_earnings_europe_ex_russia": {
+      "unit": "USD/month",
+      "minimum": 0
+    },
+    "mean_monthly_earnings_asia": {
+      "unit": "USD/month",
+      "minimum": 0
+    },
+    "mean_monthly_earnings_americas": {
+      "unit": "USD/month",
+      "minimum": 0
+    },
+    "mean_monthly_earnings_africa": {
+      "unit": "USD/month",
+      "minimum": 0
+    },
+    "mean_monthly_earnings_russia": {
+      "unit": "USD/month",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "mean_monthly_earnings_europe_ex_russia",
+      "field": "mean_monthly_earnings_europe_ex_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 2700,
+          "2025-03-02": 2700
+        }
+      }
+    },
+    {
+      "name": "mean_monthly_earnings_asia",
+      "field": "mean_monthly_earnings_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 1600,
+          "2025-03-02": 1600
+        }
+      }
+    },
+    {
+      "name": "mean_monthly_earnings_americas",
+      "field": "mean_monthly_earnings_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 1900,
+          "2025-03-02": 1900
+        }
+      }
+    },
+    {
+      "name": "mean_monthly_earnings_africa",
+      "field": "mean_monthly_earnings_africa",
+      "expected": {
+        "series": {
+          "2025-03-01": 450,
+          "2025-03-02": 450
+        }
+      }
+    },
+    {
+      "name": "mean_monthly_earnings_russia",
+      "field": "mean_monthly_earnings_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 1100,
+          "2025-03-02": 1100
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+schema_version: '1'
+id: base_electricity_price
+version: 2
+definition:
+  inputs:
+    ref_electricity_usd_mwh_europe_ex_russia: {dataset: asof.power.day_ahead.europe_ex_russia, kind: number, unit: USD/MWh}
+    ref_electricity_usd_mwh_asia: {dataset: asof.power.day_ahead.asia, kind: number, unit: USD/MWh}
+    ref_electricity_usd_mwh_americas: {dataset: asof.power.day_ahead.americas, kind: number, unit: USD/MWh}
+    ref_electricity_usd_mwh_africa: {dataset: asof.power.day_ahead.africa, kind: number, unit: USD/MWh}
+    ref_electricity_usd_mwh_russia: {dataset: asof.power.day_ahead.russia, kind: number, unit: USD/MWh}
+  outputs:
+    electricity_usd_mwh_europe_ex_russia:
+      op: add
+      args:
+      - {op: observed, name: ref_electricity_usd_mwh_europe_ex_russia, days: 1}
+      - {op: current, name: electricity_delta_europe_ex_russia}
+    electricity_usd_mwh_asia:
+      op: add
+      args:
+      - {op: observed, name: ref_electricity_usd_mwh_asia, days: 1}
+      - {op: current, name: electricity_delta_asia}
+    electricity_usd_mwh_americas:
+      op: add
+      args:
+      - {op: observed, name: ref_electricity_usd_mwh_americas, days: 1}
+      - {op: current, name: electricity_delta_americas}
+    electricity_usd_mwh_africa:
+      op: add
+      args:
+      - {op: observed, name: ref_electricity_usd_mwh_africa, days: 1}
+      - {op: current, name: electricity_delta_africa}
+    electricity_usd_mwh_russia:
+      op: add
+      args:
+      - {op: observed, name: ref_electricity_usd_mwh_russia, days: 1}
+      - {op: current, name: electricity_delta_russia}

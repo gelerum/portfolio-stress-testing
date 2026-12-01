@@ -1,0 +1,16 @@
+schema_version: '1'
+id: base_coal_production
+version: 1
+definition:
+  inputs:
+    ref_coal_production_europe_ex_russia: {dataset: asof.ei.coal_production.europe_ex_russia, kind: number, unit: t/year}
+    ref_coal_production_asia: {dataset: asof.ei.coal_production.asia, kind: number, unit: t/year}
+    ref_coal_production_americas: {dataset: asof.ei.coal_production.americas, kind: number, unit: t/year}
+    ref_coal_production_africa: {dataset: asof.ei.coal_production.africa, kind: number, unit: t/year}
+    ref_coal_production_russia: {dataset: asof.ei.coal_production.russia, kind: number, unit: t/year}
+  outputs:
+    coal_production_europe_ex_russia: {op: observed, name: ref_coal_production_europe_ex_russia, days: 1}
+    coal_production_asia: {op: observed, name: ref_coal_production_asia, days: 1}
+    coal_production_americas: {op: observed, name: ref_coal_production_americas, days: 1}
+    coal_production_africa: {op: observed, name: ref_coal_production_africa, days: 1}
+    coal_production_russia: {op: observed, name: ref_coal_production_russia, days: 1}

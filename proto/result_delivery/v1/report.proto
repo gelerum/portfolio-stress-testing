@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package result_delivery.v1;
+
+import "module_registry/v1/registry.proto";
+import "scenario_agent/v1/scenario.proto";
+import "simulation_service/v1/simulation.proto";
+
+message ReportContext {
+  string run_id = 1; // Workflow UUID; each branch also retains its own RunResult.
+  string scenario_id = 2;
+  string title = 3;
+  string portfolio_snapshot_id = 4;
+  string source = 5;
+  repeated string assumptions = 6;
+}
+
+message Branch {
+  simulation_service.v1.RunResult result = 1;
+  repeated module_registry.v1.ModuleRef modules = 2; // From this branch's RunRequest.
+}
+
+message DailyEffect {
+  string date = 1;
+  double delta_rub = 2;
+  optional double delta_pct = 3; // Percent of the base valuation, omitted for a nonpositive base.
+}
+
+// Block 04 input adapter for an already calculated risk assessment.
+message RiskInput {
+  string base_specification_sha256 = 1;
+  string stress_specification_sha256 = 2;
+  string snapshot_sha256 = 3;
+  repeated DailyEffect effects = 4;
+  optional string worst_date = 5;
+  string contribution_date = 6;
+  repeated scenario_agent.v1.PositionContribution positions = 7;
+  scenario_agent.v1.Coverage coverage = 8;
+  repeated string limitations = 9;
+}
+
+message RunReport {
+  ReportContext context = 1;
+  Branch base = 2;
+  Branch stress = 3;
+  scenario_agent.v1.ScenarioReport report = 4; // Existing Gateway contract.
+}

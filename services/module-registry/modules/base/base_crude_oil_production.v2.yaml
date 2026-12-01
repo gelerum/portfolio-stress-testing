@@ -1,0 +1,17 @@
+schema_version: '1'
+id: base_crude_oil_production
+version: 2
+definition:
+  inputs:
+    ref_crude_oil_production_europe_ex_russia: {dataset: asof.eia.crude_condensate.europe_ex_russia, kind: number,
+      unit: million_bbl/year}
+    ref_crude_oil_production_asia: {dataset: asof.eia.crude_condensate.asia, kind: number, unit: million_bbl/year}
+    ref_crude_oil_production_americas: {dataset: asof.eia.crude_condensate.americas, kind: number, unit: million_bbl/year}
+    ref_crude_oil_production_africa: {dataset: asof.eia.crude_condensate.africa, kind: number, unit: million_bbl/year}
+    ref_crude_oil_production_russia: {dataset: asof.eia.crude_condensate.russia, kind: number, unit: million_bbl/year}
+  outputs:
+    crude_oil_production_europe_ex_russia: {op: observed, name: ref_crude_oil_production_europe_ex_russia, days: 1}
+    crude_oil_production_asia: {op: observed, name: ref_crude_oil_production_asia, days: 1}
+    crude_oil_production_americas: {op: observed, name: ref_crude_oil_production_americas, days: 1}
+    crude_oil_production_africa: {op: observed, name: ref_crude_oil_production_africa, days: 1}
+    crude_oil_production_russia: {op: observed, name: ref_crude_oil_production_russia, days: 1}

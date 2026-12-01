@@ -6,7 +6,7 @@ from simulation_engine.documents import read_module
 
 from hormuz_fixture import market_fixture
 
-from scenario_runner import LIBRARY, run_suite
+from scenario_runner import LIBRARY, load_suite, run_suite
 from server import SUITES, failure_reason
 
 
@@ -77,14 +77,26 @@ def test_report_points_to_real_difference():
     assert "day2" in failure_reason([result])
 
 
-def test_five_modules_on_one_snapshot():
-    spec, snapshot = market_fixture("portfolio")
+@pytest.mark.parametrize(("name", "version", "suite_version"), [
+    ("oil_supply", 1, 1), ("oil_price", 5, 3), ("oil_demand", 3, 2),
+    ("asset_response", 2, 2), ("portfolio", 2, 2), ("portfolio", 3, 3),
+])
+def test_current_hormuz_suite(name, version, suite_version):
+    raw = (LIBRARY / f"{name}.v{version}.yaml").read_bytes()
+    report = run_suite(raw, SUITES["hormuz_" + name, suite_version])
+    assert report["passed"], [case for case in report["cases"] if not case["passed"]]
+
+
+@pytest.mark.parametrize("versions", [(1, 4, 2, 1, 1), (1, 5, 3, 2, 3)])
+def test_five_modules_on_one_snapshot(versions):
+    suite, snapshot = load_suite(SUITES["hormuz_portfolio", versions[-1]])
+    spec = suite["specification"]
     demand_spec, _ = market_fixture("oil_demand")
     for name in ("world_baseline_consumption", "modeled_oil_demand"):
         spec["fields"][name] = demand_spec["fields"][name]
     spec["drivers"]["world_baseline_consumption"] = demand_spec["drivers"]["world_baseline_consumption"]
     spec["modules"] = {}
-    for name, version in (("oil_supply", 1), ("oil_price", 4), ("oil_demand", 2), ("asset_response", 1), ("portfolio", 1)):
+    for name, version in zip(("oil_supply", "oil_price", "oil_demand", "asset_response", "portfolio"), versions):
         module = read_module((LIBRARY / f"{name}.v{version}.yaml").read_bytes())
         spec["modules"][name] = module.definition.model_dump(mode="json", exclude_unset=True)
     result = simulate(json.dumps(spec).encode(), json.dumps(snapshot).encode())

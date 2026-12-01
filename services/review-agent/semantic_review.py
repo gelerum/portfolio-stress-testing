@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from scenario_runner import pinned_modules
+
 
 class InvalidVerdict(ValueError):
     pass
@@ -23,7 +25,16 @@ def assess(url, model, requirements, suite, definition, cases, timeout):
             "definition": definition, "tested_cases": cases}
     if suite.get("dependencies"):
         task["dependencies"] = suite["dependencies"]
-    if suite.get("fixture") == "hormuz_market_v1":
+    if suite.get("fixture") == "regional_asof_v1":
+        task["snapshot_series"] = {
+            key: {"dataset": item["dataset"], "unit": item["unit"]}
+            for key, item in suite["test_observations"].items()
+        }
+        task["library_contract"] = (Path(__file__).resolve().parents[1]
+            / "module-registry/modules/base/README.md").read_text(encoding="utf-8")
+        if suite.get("dependencies"):
+            task["dependency_definitions"] = pinned_modules(suite["dependencies"])
+    if suite.get("fixture") in ("hormuz_market_v1", "hormuz_market_v2", "hormuz_market_v3"):
         instructions += "\nLibrary conventions:\n" + (Path(__file__).resolve().parents[1]
             / "module-registry/modules/hormuz/README.md").read_text(encoding="utf-8")
     payload = {"model": model, "messages": [

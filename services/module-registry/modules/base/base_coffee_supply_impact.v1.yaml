@@ -1,0 +1,49 @@
+schema_version: '1'
+id: base_coffee_supply_impact
+version: 1
+definition:
+  outputs:
+    coffee_world_harvest:
+      op: add
+      args:
+      - op: add
+        args:
+        - {op: current, name: coffee_harvest_europe}
+        - {op: current, name: coffee_harvest_asia}
+      - op: add
+        args:
+        - {op: current, name: coffee_harvest_americas}
+        - {op: current, name: coffee_harvest_rest}
+    coffee_harvest_shortfall:
+      op: add
+      args:
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: coffee_harvest_europe}
+          - {op: current, name: coffee_loss_fraction_europe}
+        - op: multiply
+          args:
+          - {op: current, name: coffee_harvest_asia}
+          - {op: current, name: coffee_loss_fraction_asia}
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: coffee_harvest_americas}
+          - {op: current, name: coffee_loss_fraction_americas}
+        - op: multiply
+          args:
+          - {op: current, name: coffee_harvest_rest}
+          - {op: current, name: coffee_loss_fraction_rest}
+    coffee_world_shortfall_fraction:
+      op: divide
+      args:
+      - {op: current, name: coffee_harvest_shortfall}
+      - {op: current, name: coffee_world_harvest}
+    coffee_price_change:
+      op: multiply
+      args:
+      - {op: current, name: coffee_world_shortfall_fraction}
+      - {op: current, name: coffee_price_sensitivity}

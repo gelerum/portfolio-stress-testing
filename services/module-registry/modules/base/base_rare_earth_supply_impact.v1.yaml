@@ -1,0 +1,84 @@
+schema_version: '1'
+id: base_rare_earth_supply_impact
+version: 1
+definition:
+  inputs:
+    ref_rare_earth_mine_output_other_regions: {dataset: asof.usgs.ree_mine.other_regions, unit: t_REO/year, kind: number}
+  outputs:
+    rare_earth_world_output:
+      op: add
+      args:
+      - op: add
+        args:
+        - {op: current, name: rare_earth_mine_output_europe_ex_russia}
+        - op: add
+          args:
+          - {op: current, name: rare_earth_mine_output_asia}
+          - {op: current, name: rare_earth_mine_output_americas}
+      - op: add
+        args:
+        - {op: current, name: rare_earth_mine_output_africa}
+        - op: add
+          args:
+          - {op: current, name: rare_earth_mine_output_russia}
+          - {op: observed, name: ref_rare_earth_mine_output_other_regions, days: 1}
+    rare_earth_world_output_delta:
+      op: add
+      args:
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: rare_earth_mine_output_europe_ex_russia}
+          - {op: current, name: rare_earth_output_change_europe_ex_russia}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: rare_earth_mine_output_asia}
+            - {op: current, name: rare_earth_output_change_asia}
+          - op: multiply
+            args:
+            - {op: current, name: rare_earth_mine_output_americas}
+            - {op: current, name: rare_earth_output_change_americas}
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: rare_earth_mine_output_africa}
+          - {op: current, name: rare_earth_output_change_africa}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: rare_earth_mine_output_russia}
+            - {op: current, name: rare_earth_output_change_russia}
+          - op: multiply
+            args:
+            - {op: observed, name: ref_rare_earth_mine_output_other_regions, days: 1}
+            - {op: current, name: rare_earth_output_change_other_regions}
+    rare_earth_world_output_change:
+      op: divide
+      args:
+      - {op: current, name: rare_earth_world_output_delta}
+      - {op: current, name: rare_earth_world_output}
+    neodymium_oxide_usd_per_kg_change:
+      op: max
+      args:
+      - {op: literal, value: -1}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: neodymium_oxide_usd_per_kg_sensitivity}
+          - {op: current, name: rare_earth_world_output_change}
+    dysprosium_oxide_usd_per_kg_change:
+      op: max
+      args:
+      - {op: literal, value: -1}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: dysprosium_oxide_usd_per_kg_sensitivity}
+          - {op: current, name: rare_earth_world_output_change}

@@ -1,0 +1,550 @@
+schema_version: '1'
+id: base_steel_supply_impact
+version: 3
+definition:
+  inputs:
+    ref_crude_steel_production_other_regions: {dataset: asof.worldsteel.crude_steel.other_regions, unit: t/year, kind: number}
+  outputs:
+    steel_world_output:
+      op: if
+      args:
+      - {op: current, name: steel_supply_impact_inputs_valid}
+      - op: add
+        args:
+        - op: add
+          args:
+          - {op: current, name: crude_steel_production_europe_ex_russia}
+          - op: add
+            args:
+            - {op: current, name: crude_steel_production_asia}
+            - {op: current, name: crude_steel_production_americas}
+        - op: add
+          args:
+          - {op: current, name: crude_steel_production_africa}
+          - op: add
+            args:
+            - {op: current, name: crude_steel_production_russia}
+            - {op: observed, name: ref_crude_steel_production_other_regions, days: 1}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: t/year}
+        - {op: literal, value: 0, unit: '1'}
+    steel_world_output_delta:
+      op: add
+      args:
+      - {op: current, name: steel_subtotal_5}
+      - op: add
+        args:
+        - op: add
+          args:
+          - op: add
+            args:
+            - op: add
+              args:
+              - op: if
+                args:
+                - op: ge
+                  args:
+                  - op: abs
+                    args:
+                    - op: if
+                      args:
+                      - {op: current, name: steel_supply_impact_inputs_valid}
+                      - op: multiply
+                        args:
+                        - {op: current, name: crude_steel_production_europe_ex_russia}
+                        - {op: current, name: steel_output_change_europe_ex_russia}
+                      - op: divide
+                        args:
+                        - {op: literal, value: 0, unit: t/year}
+                        - {op: literal, value: 0, unit: '1'}
+                  - op: abs
+                    args:
+                    - op: multiply
+                      args:
+                      - {op: current, name: crude_steel_production_asia}
+                      - {op: current, name: steel_output_change_asia}
+                - op: add
+                  args:
+                  - op: subtract
+                    args:
+                    - op: if
+                      args:
+                      - {op: current, name: steel_supply_impact_inputs_valid}
+                      - op: multiply
+                        args:
+                        - {op: current, name: crude_steel_production_europe_ex_russia}
+                        - {op: current, name: steel_output_change_europe_ex_russia}
+                      - op: divide
+                        args:
+                        - {op: literal, value: 0, unit: t/year}
+                        - {op: literal, value: 0, unit: '1'}
+                    - {op: current, name: steel_subtotal_1}
+                  - op: multiply
+                    args:
+                    - {op: current, name: crude_steel_production_asia}
+                    - {op: current, name: steel_output_change_asia}
+                - op: add
+                  args:
+                  - op: subtract
+                    args:
+                    - op: multiply
+                      args:
+                      - {op: current, name: crude_steel_production_asia}
+                      - {op: current, name: steel_output_change_asia}
+                    - {op: current, name: steel_subtotal_1}
+                  - op: if
+                    args:
+                    - {op: current, name: steel_supply_impact_inputs_valid}
+                    - op: multiply
+                      args:
+                      - {op: current, name: crude_steel_production_europe_ex_russia}
+                      - {op: current, name: steel_output_change_europe_ex_russia}
+                    - op: divide
+                      args:
+                      - {op: literal, value: 0, unit: t/year}
+                      - {op: literal, value: 0, unit: '1'}
+              - op: if
+                args:
+                - op: ge
+                  args:
+                  - op: abs
+                    args:
+                    - {op: current, name: steel_subtotal_1}
+                  - op: abs
+                    args:
+                    - op: multiply
+                      args:
+                      - {op: current, name: crude_steel_production_americas}
+                      - {op: current, name: steel_output_change_americas}
+                - op: add
+                  args:
+                  - op: subtract
+                    args:
+                    - {op: current, name: steel_subtotal_1}
+                    - {op: current, name: steel_subtotal_2}
+                  - op: multiply
+                    args:
+                    - {op: current, name: crude_steel_production_americas}
+                    - {op: current, name: steel_output_change_americas}
+                - op: add
+                  args:
+                  - op: subtract
+                    args:
+                    - op: multiply
+                      args:
+                      - {op: current, name: crude_steel_production_americas}
+                      - {op: current, name: steel_output_change_americas}
+                    - {op: current, name: steel_subtotal_2}
+                  - {op: current, name: steel_subtotal_1}
+            - op: if
+              args:
+              - op: ge
+                args:
+                - op: abs
+                  args:
+                  - {op: current, name: steel_subtotal_2}
+                - op: abs
+                  args:
+                  - op: multiply
+                    args:
+                    - {op: current, name: crude_steel_production_africa}
+                    - {op: current, name: steel_output_change_africa}
+              - op: add
+                args:
+                - op: subtract
+                  args:
+                  - {op: current, name: steel_subtotal_2}
+                  - {op: current, name: steel_subtotal_3}
+                - op: multiply
+                  args:
+                  - {op: current, name: crude_steel_production_africa}
+                  - {op: current, name: steel_output_change_africa}
+              - op: add
+                args:
+                - op: subtract
+                  args:
+                  - op: multiply
+                    args:
+                    - {op: current, name: crude_steel_production_africa}
+                    - {op: current, name: steel_output_change_africa}
+                  - {op: current, name: steel_subtotal_3}
+                - {op: current, name: steel_subtotal_2}
+          - op: if
+            args:
+            - op: ge
+              args:
+              - op: abs
+                args:
+                - {op: current, name: steel_subtotal_3}
+              - op: abs
+                args:
+                - op: multiply
+                  args:
+                  - {op: current, name: crude_steel_production_russia}
+                  - {op: current, name: steel_output_change_russia}
+            - op: add
+              args:
+              - op: subtract
+                args:
+                - {op: current, name: steel_subtotal_3}
+                - {op: current, name: steel_subtotal_4}
+              - op: multiply
+                args:
+                - {op: current, name: crude_steel_production_russia}
+                - {op: current, name: steel_output_change_russia}
+            - op: add
+              args:
+              - op: subtract
+                args:
+                - op: multiply
+                  args:
+                  - {op: current, name: crude_steel_production_russia}
+                  - {op: current, name: steel_output_change_russia}
+                - {op: current, name: steel_subtotal_4}
+              - {op: current, name: steel_subtotal_3}
+        - op: if
+          args:
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: steel_subtotal_4}
+            - op: abs
+              args:
+              - op: multiply
+                args:
+                - {op: observed, name: ref_crude_steel_production_other_regions, days: 1}
+                - {op: current, name: steel_output_change_other_regions}
+          - op: add
+            args:
+            - op: subtract
+              args:
+              - {op: current, name: steel_subtotal_4}
+              - {op: current, name: steel_subtotal_5}
+            - op: multiply
+              args:
+              - {op: observed, name: ref_crude_steel_production_other_regions, days: 1}
+              - {op: current, name: steel_output_change_other_regions}
+          - op: add
+            args:
+            - op: subtract
+              args:
+              - op: multiply
+                args:
+                - {op: observed, name: ref_crude_steel_production_other_regions, days: 1}
+                - {op: current, name: steel_output_change_other_regions}
+              - {op: current, name: steel_subtotal_5}
+            - {op: current, name: steel_subtotal_4}
+    steel_world_output_change:
+      op: divide
+      args:
+      - {op: current, name: steel_world_output_delta}
+      - {op: current, name: steel_world_output}
+    steel_hrc_china_usd_per_t_change:
+      op: max
+      args:
+      - {op: literal, value: -1}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: steel_hrc_china_usd_per_t_sensitivity}
+          - {op: current, name: steel_world_output_change}
+    steel_supply_impact_inputs_valid:
+      op: and
+      args:
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: crude_steel_production_europe_ex_russia}
+            - {op: literal, value: 0, unit: t/year}
+          - op: ge
+            args:
+            - {op: current, name: crude_steel_production_europe_ex_russia}
+            - {op: literal, value: 1.0e-09, unit: t/year}
+        - op: le
+          args:
+          - {op: current, name: crude_steel_production_europe_ex_russia}
+          - {op: literal, value: 1.0e+18, unit: t/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: crude_steel_production_asia}
+            - {op: literal, value: 0, unit: t/year}
+          - op: ge
+            args:
+            - {op: current, name: crude_steel_production_asia}
+            - {op: literal, value: 1.0e-09, unit: t/year}
+        - op: le
+          args:
+          - {op: current, name: crude_steel_production_asia}
+          - {op: literal, value: 1.0e+18, unit: t/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: crude_steel_production_americas}
+            - {op: literal, value: 0, unit: t/year}
+          - op: ge
+            args:
+            - {op: current, name: crude_steel_production_americas}
+            - {op: literal, value: 1.0e-09, unit: t/year}
+        - op: le
+          args:
+          - {op: current, name: crude_steel_production_americas}
+          - {op: literal, value: 1.0e+18, unit: t/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: crude_steel_production_africa}
+            - {op: literal, value: 0, unit: t/year}
+          - op: ge
+            args:
+            - {op: current, name: crude_steel_production_africa}
+            - {op: literal, value: 1.0e-09, unit: t/year}
+        - op: le
+          args:
+          - {op: current, name: crude_steel_production_africa}
+          - {op: literal, value: 1.0e+18, unit: t/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: crude_steel_production_russia}
+            - {op: literal, value: 0, unit: t/year}
+          - op: ge
+            args:
+            - {op: current, name: crude_steel_production_russia}
+            - {op: literal, value: 1.0e-09, unit: t/year}
+        - op: le
+          args:
+          - {op: current, name: crude_steel_production_russia}
+          - {op: literal, value: 1.0e+18, unit: t/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: observed, name: ref_crude_steel_production_other_regions, days: 1}
+            - {op: literal, value: 0, unit: t/year}
+          - op: ge
+            args:
+            - {op: observed, name: ref_crude_steel_production_other_regions, days: 1}
+            - {op: literal, value: 1.0e-09, unit: t/year}
+        - op: le
+          args:
+          - {op: observed, name: ref_crude_steel_production_other_regions, days: 1}
+          - {op: literal, value: 1.0e+18, unit: t/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: steel_output_change_europe_ex_russia}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: steel_output_change_europe_ex_russia}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: steel_output_change_europe_ex_russia}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: steel_output_change_europe_ex_russia}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: steel_output_change_asia}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: steel_output_change_asia}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: steel_output_change_asia}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: steel_output_change_asia}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: steel_output_change_americas}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: steel_output_change_americas}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: steel_output_change_americas}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: steel_output_change_americas}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: steel_output_change_africa}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: steel_output_change_africa}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: steel_output_change_africa}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: steel_output_change_africa}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: steel_output_change_russia}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: steel_output_change_russia}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: steel_output_change_russia}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: steel_output_change_russia}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: steel_output_change_other_regions}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: steel_output_change_other_regions}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: steel_output_change_other_regions}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: steel_output_change_other_regions}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: steel_hrc_china_usd_per_t_sensitivity}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - {op: current, name: steel_hrc_china_usd_per_t_sensitivity}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: steel_hrc_china_usd_per_t_sensitivity}
+          - {op: literal, value: 1000000.0, unit: '1'}
+    steel_subtotal_1:
+      op: add
+      args:
+      - op: if
+        args:
+        - {op: current, name: steel_supply_impact_inputs_valid}
+        - op: multiply
+          args:
+          - {op: current, name: crude_steel_production_europe_ex_russia}
+          - {op: current, name: steel_output_change_europe_ex_russia}
+        - op: divide
+          args:
+          - {op: literal, value: 0, unit: t/year}
+          - {op: literal, value: 0, unit: '1'}
+      - op: multiply
+        args:
+        - {op: current, name: crude_steel_production_asia}
+        - {op: current, name: steel_output_change_asia}
+    steel_subtotal_2:
+      op: add
+      args:
+      - {op: current, name: steel_subtotal_1}
+      - op: multiply
+        args:
+        - {op: current, name: crude_steel_production_americas}
+        - {op: current, name: steel_output_change_americas}
+    steel_subtotal_3:
+      op: add
+      args:
+      - {op: current, name: steel_subtotal_2}
+      - op: multiply
+        args:
+        - {op: current, name: crude_steel_production_africa}
+        - {op: current, name: steel_output_change_africa}
+    steel_subtotal_4:
+      op: add
+      args:
+      - {op: current, name: steel_subtotal_3}
+      - op: multiply
+        args:
+        - {op: current, name: crude_steel_production_russia}
+        - {op: current, name: steel_output_change_russia}
+    steel_subtotal_5:
+      op: add
+      args:
+      - {op: current, name: steel_subtotal_4}
+      - op: multiply
+        args:
+        - {op: observed, name: ref_crude_steel_production_other_regions, days: 1}
+        - {op: current, name: steel_output_change_other_regions}

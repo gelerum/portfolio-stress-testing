@@ -1,16 +1,19 @@
 """Local block 04 example. Both trajectories come from SimulationService.Run."""
 
+import argparse
 import hashlib
 import json
+import os
 from copy import deepcopy
 from pathlib import Path
 from uuid import uuid4
 
+import grpc
 from google.protobuf.json_format import MessageToDict
 
 from base_coffee_demo import simulate_registered
 from scenario_runner import LIBRARY, load_suite
-from t_simulation_service.result_delivery import assemble_report, pb
+from t_simulation_service.result_delivery import MAX_REPORT_BYTES, assemble_report, pb
 
 
 def run():
@@ -68,4 +71,19 @@ def run():
 
 
 if __name__ == "__main__":
-    print(json.dumps(MessageToDict(run(), always_print_fields_with_no_presence=True), ensure_ascii=False, indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--get", metavar="RUN_ID", help="read a saved report without rerunning the simulation")
+    args = parser.parse_args()
+    options = (("grpc.max_send_message_length", MAX_REPORT_BYTES), ("grpc.max_receive_message_length", MAX_REPORT_BYTES))
+    auth = (("authorization", "Bearer " + os.environ["SIMULATION_AGENT_TOKEN"]),)
+    with grpc.insecure_channel(os.getenv("SIMULATION_TARGET", "simulation-service:50052"), options=options) as channel:
+        store = grpc.services("result_delivery/v1/report.proto").ReportStoreStub(channel)
+        if args.get:
+            result = store.GetReport(pb.ReportKey(run_id=args.get), metadata=auth, timeout=30)
+        else:
+            assembled = run()
+            receipt = store.SaveReport(assembled, metadata=auth, timeout=30)
+            result = store.GetReport(pb.ReportKey(run_id=receipt.run_id), metadata=auth, timeout=30)
+            if result != assembled:
+                raise ValueError("stored report differs from the assembled report")
+    print(json.dumps(MessageToDict(result, always_print_fields_with_no_presence=True), ensure_ascii=False, indent=2))

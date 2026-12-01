@@ -45,3 +45,18 @@ message RunReport {
   Branch stress = 3;
   scenario_agent.v1.ScenarioReport report = 4; // Existing Gateway contract.
 }
+
+// Internal API on the Simulation Service endpoint, for the trusted workflow.
+service ReportStore {
+  rpc SaveReport(RunReport) returns (SaveReceipt);
+  rpc GetReport(ReportKey) returns (RunReport);
+}
+
+message ReportKey {
+  string run_id = 1;
+}
+
+message SaveReceipt {
+  string run_id = 1;
+  bool created = 2; // False for an identical retry.
+}

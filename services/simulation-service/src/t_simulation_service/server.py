@@ -13,6 +13,8 @@ import grpc
 from calculate_risk import calculate_risk
 from simulation_engine import SimulationError
 from simulation_engine.documents import MAX_SNAPSHOT_BYTES, MAX_YAML_BYTES, _read_yaml, read_module
+from . import report_store
+from .result_delivery import MAX_REPORT_BYTES
 
 registry_pb, registry_rpc = grpc.protos_and_services("module_registry/v1/registry.proto")
 engine_pb, engine_rpc = grpc.protos_and_services("engine_rpc/v1/engine.proto")
@@ -79,7 +81,7 @@ class SimulationService(rpc.SimulationServiceServicer):
             context.abort(grpc.StatusCode.INTERNAL, "Registry returned a mismatched module document")
         return document.definition.model_dump(mode="json", exclude_unset=True)
 
-    def Run(self, request, context):
+    def authorize(self, context):
         auth = [value for key, value in context.invocation_metadata() if key == "authorization"]
         if (
             len(auth) != 1
@@ -87,6 +89,11 @@ class SimulationService(rpc.SimulationServiceServicer):
             or not hmac.compare_digest(auth[0].encode("ascii"), self.agent_auth)
         ):
             context.abort(grpc.StatusCode.PERMISSION_DENIED, "Scenario Agent capability required")
+
+    def Run(self, request, context):
+        self.authorize(context)
+        if request.ByteSize() > MAX_REQUEST:
+            context.abort(grpc.StatusCode.RESOURCE_EXHAUSTED, "simulation request exceeds RPC limit")
         try:
             run_id = str(UUID(request.run_id))
         except ValueError:
@@ -161,18 +168,23 @@ class SimulationService(rpc.SimulationServiceServicer):
         return response
 
 
-def create_server(registry, engine, agent_token, coordinator_token, engine_token):
+def create_server(registry, engine, agent_token, coordinator_token, engine_token, store=None):
     service = SimulationService(registry, engine, agent_token, coordinator_token, engine_token)
     server = grpc.server(
         ThreadPoolExecutor(max_workers=2),
         maximum_concurrent_rpcs=2,
-        options=(("grpc.max_receive_message_length", MAX_REQUEST), ("grpc.max_send_message_length", MAX_RESPONSE)),
+        options=(("grpc.max_receive_message_length", MAX_REPORT_BYTES),
+                 ("grpc.max_send_message_length", MAX_REPORT_BYTES)),
     )
     rpc.add_SimulationServiceServicer_to_server(service, server)
+    if store is not None:
+        report_store.rpc.add_ReportStoreServicer_to_server(report_store.ReportService(store, service.authorize), server)
     return server
 
 
 def main():
+    store = report_store.ReportStore(os.environ["POSTGRES_PASSWORD"])
+    store.initialize()
     with (grpc.insecure_channel(os.environ.get("REGISTRY_TARGET", "module-registry:50051")) as registry_channel,
           grpc.insecure_channel(os.environ.get("ENGINE_TARGET", "simulation-engine:50054")) as engine_channel):
         server = create_server(
@@ -181,6 +193,7 @@ def main():
             os.environ["SIMULATION_AGENT_TOKEN"],
             os.environ["REGISTRY_COORDINATOR_TOKEN"],
             os.environ["ENGINE_SERVICE_TOKEN"],
+            store=store,
         )
         server.add_insecure_port(os.environ.get("SIMULATION_LISTEN", "0.0.0.0:50052"))
         server.start()

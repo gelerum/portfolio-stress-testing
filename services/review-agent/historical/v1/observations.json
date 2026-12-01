@@ -1,0 +1,48 @@
+{
+  "fed-hike-nasdaq100": {
+    "source": "FRED, NASDAQ-100 (по PDF)", "window": "dated", "reported_return_pct": -11.9,
+    "prices": [["2022-03-15", 13458.56], ["2022-06-16", 11127.57], ["2022-09-16", 11861.38]],
+    "note": "PDF указывает рост на 3,7% в день решения без отдельной цены закрытия."
+  },
+  "svb-kre": {
+    "source": "SEC и исторические котировки KRE (по PDF)", "window": "approximate", "reported_return_pct": -17.1,
+    "prices": [["2023-03-10", 50.69], ["2023-04-05", 42.01]],
+    "note": "Начальная котировка взята в день закрытия банка. Падение 9 марта на 8,1% в интервал не входит."
+  },
+  "black-sea-wheat": {
+    "source": "Total Farm Marketing, U.S. Wheat Associates, Brownfield (по PDF)", "window": "dated", "reported_return_pct": -10.9,
+    "prices": [["2023-07-14", 6.615], ["2023-07-21", 6.98], ["2023-08-17", 5.895]],
+    "note": "Сентябрьский контракт 2023 года, доллары США за бушель."
+  },
+  "red-sea-maersk": {
+    "source": "Годовая отчётность Maersk и исторические котировки (по PDF)", "window": "approximate", "reported_return_pct": -30.7,
+    "undated_start": {"period": "конец 2023 года", "price": 12140},
+    "prices": [["2024-03-26", 8412]],
+    "note": "Нужны точные границы и единая поправка на корпоративные действия. Начальная дата в PDF не указана."
+  },
+  "spot-etf-bitcoin": {
+    "source": "StatMuse, BTC/USD (по PDF)", "window": "dated", "reported_return_pct": 53.1,
+    "prices": [["2024-01-09", 46112.94], ["2024-01-21", 41545.78], ["2024-04-10", 70587.88]],
+    "note": "Перед воспроизведением согласовать источник и время суточного закрытия."
+  },
+  "boj-hike-usdjpy": {
+    "source": "FRED, USD/JPY (по PDF)", "window": "dated", "reported_return_pct": -4.5,
+    "prices": [["2024-07-30", 153.72], ["2024-08-05", 143.95], ["2024-08-14", 146.86]],
+    "note": "Уменьшение числа иен за доллар соответствует укреплению иены."
+  },
+  "deepseek-nvda": {
+    "source": "Исторические скорректированные котировки NVDA (по PDF)", "window": "dated", "reported_return_pct": -15.8,
+    "prices": [["2025-01-24", 142.25], ["2025-01-27", 118.11], ["2025-02-21", 134.08], ["2025-02-27", 119.84]],
+    "note": "Сверить поставщика скорректированных цен и использовать одну версию ряда на всех датах."
+  },
+  "china-rare-earth-mp": {
+    "source": "Reuters, ChartExchange, Digrin, StatMuse (по PDF)", "window": "approximate", "reported_return_pct": 30.4,
+    "prices": [["2025-03-31", 24.41], ["2025-07-03", 31.84]],
+    "note": "Исходная цена предшествует дате оценки. PDF также сообщает падение на 10,1% в день события без отдельной котировки."
+  },
+  "indonesia-nickel-quota": {
+    "source": "Westmetall, LME Cash Settlement (по PDF)", "window": "dated", "reported_return_pct": 11.6,
+    "prices": [["2026-02-10", 16980], ["2026-02-11", 17720], ["2026-02-17", 16665], ["2026-05-11", 18955]],
+    "note": "Расчётная цена наличного никеля в USD/т."
+  }
+}

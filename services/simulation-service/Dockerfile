@@ -4,6 +4,8 @@ WORKDIR /app
 COPY proto/module_registry /app/proto/module_registry
 COPY proto/engine_rpc /app/proto/engine_rpc
 COPY proto/simulation_service /app/proto/simulation_service
+COPY proto/result_delivery /app/proto/result_delivery
+COPY proto/scenario_agent /app/proto/scenario_agent
 COPY services/simulation-engine/pyproject.toml /app/services/simulation-engine/
 COPY services/simulation-engine/src /app/services/simulation-engine/src
 COPY services/risk/pyproject.toml services/risk/calculate_risk.py /app/services/risk/

@@ -9,6 +9,9 @@ import grpc
 
 pb = grpc.protos("result_delivery/v1/report.proto")
 
+# Two full SimulationService results (up to 16 MiB each), plus comparison and metadata.
+MAX_REPORT_BYTES = 64 * 1024 * 1024
+
 
 def _portfolio_values(branch: pb.Branch) -> dict[str, float]:
     result = branch.result

@@ -54,8 +54,36 @@ services:
     env_file:
       - path: ./services/simulation-service/.env
         required: false
+      - path: ./services/simulation-service/postgres/.env
+        required: false
+    environment:
+      PGHOST: run-results-db
+      PGDATABASE: run_results
+      PGUSER: simulation
+    networks: [default, run-results]
     depends_on:
-      - simulation-engine
+      simulation-engine:
+        condition: service_started
+      run-results-db:
+        condition: service_healthy
+
+  run-results-db:
+    profiles: [simulation]
+    image: postgres:17
+    env_file:
+      - path: ./services/simulation-service/postgres/.env
+        required: false
+    environment:
+      POSTGRES_DB: run_results
+      POSTGRES_USER: simulation
+    networks: [run-results]
+    volumes:
+      - run-results-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "simulation", "-d", "run_results"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
 
   market-data:
     profiles: [tools]
@@ -280,10 +308,13 @@ services:
     command: [".venv/bin/python", "/app/base_coffee_demo.py"]
 
 networks:
+  run-results:
+    internal: true
   registry-db:
     internal: true
 
 volumes:
+  run-results-data:
   registry-data:
   llm-codex-home:
   discovery-news:

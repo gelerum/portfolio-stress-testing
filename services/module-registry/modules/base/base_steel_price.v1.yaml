@@ -1,0 +1,15 @@
+schema_version: '1'
+id: base_steel_price
+version: 1
+definition:
+  inputs:
+    ref_steel_hrc_china_usd_per_t: {dataset: asof.lme.hrc_china_settlement, kind: number, unit: USD/t}
+  outputs:
+    steel_hrc_china_usd_per_t:
+      op: multiply
+      args:
+      - {op: observed, name: ref_steel_hrc_china_usd_per_t, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1, unit: '1'}
+        - {op: current, name: steel_hrc_china_usd_per_t_change}

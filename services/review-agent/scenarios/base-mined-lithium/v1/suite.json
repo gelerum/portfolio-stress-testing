@@ -1,0 +1,123 @@
+{
+  "id": "base_mined_lithium",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Return the published common-year regional mined_lithium in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+  "test_observations": {
+    "ref_mined_lithium_europe_ex_russia": {
+      "dataset": "asof.usgs.mined_lithium.europe_ex_russia",
+      "unit": "t/year",
+      "value": 200,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_lithium_asia": {
+      "dataset": "asof.usgs.mined_lithium.asia",
+      "unit": "t/year",
+      "value": 400,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_lithium_americas": {
+      "dataset": "asof.usgs.mined_lithium.americas",
+      "unit": "t/year",
+      "value": 700,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_lithium_africa": {
+      "dataset": "asof.usgs.mined_lithium.africa",
+      "unit": "t/year",
+      "value": 600,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_lithium_russia": {
+      "dataset": "asof.usgs.mined_lithium.russia",
+      "unit": "t/year",
+      "value": 300,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "mined_lithium_europe_ex_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_lithium_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_lithium_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_lithium_africa": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_lithium_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "mined_lithium_europe_ex_russia",
+      "field": "mined_lithium_europe_ex_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 200,
+          "2025-03-02": 200
+        }
+      }
+    },
+    {
+      "name": "mined_lithium_asia",
+      "field": "mined_lithium_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 400,
+          "2025-03-02": 400
+        }
+      }
+    },
+    {
+      "name": "mined_lithium_americas",
+      "field": "mined_lithium_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 700,
+          "2025-03-02": 700
+        }
+      }
+    },
+    {
+      "name": "mined_lithium_africa",
+      "field": "mined_lithium_africa",
+      "expected": {
+        "series": {
+          "2025-03-01": 600,
+          "2025-03-02": 600
+        }
+      }
+    },
+    {
+      "name": "mined_lithium_russia",
+      "field": "mined_lithium_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 300,
+          "2025-03-02": 300
+        }
+      }
+    }
+  ]
+}

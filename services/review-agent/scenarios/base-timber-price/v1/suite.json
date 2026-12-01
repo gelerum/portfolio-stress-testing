@@ -1,0 +1,44 @@
+{
+  "id": "base_timber_price",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Apply the fractional scenario change to the cutoff World Bank Logs, Africa in USD/m3. Zero change keeps the benchmark.",
+  "test_observations": {
+    "ref_logs_africa_usd_per_m3": {
+      "dataset": "asof.wb.logs_africa",
+      "unit": "USD/m3",
+      "value": 400,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "logs_africa_usd_per_m3_change": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": -0.125
+    }
+  },
+  "test_outputs": {
+    "logs_africa_usd_per_m3": {
+      "unit": "USD/m3",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 400,
+          "2025-03-02": 350.0
+        }
+      }
+    }
+  ]
+}

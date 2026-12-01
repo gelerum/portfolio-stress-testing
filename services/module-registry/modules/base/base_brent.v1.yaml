@@ -1,0 +1,8 @@
+schema_version: '1'
+id: base_brent
+version: 1
+definition:
+  inputs:
+    ref_base_brent_usd: {dataset: asof.wb.brent, kind: number, unit: USD/bbl}
+  outputs:
+    base_brent_usd: {op: observed, name: ref_base_brent_usd, days: 1}

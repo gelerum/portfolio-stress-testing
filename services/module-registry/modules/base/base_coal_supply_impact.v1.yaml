@@ -1,0 +1,74 @@
+schema_version: '1'
+id: base_coal_supply_impact
+version: 1
+definition:
+  inputs:
+    ref_coal_production_other_regions: {dataset: asof.ei.coal_production.other_regions, unit: t/year, kind: number}
+  outputs:
+    coal_world_output:
+      op: add
+      args:
+      - op: add
+        args:
+        - {op: current, name: coal_production_europe_ex_russia}
+        - op: add
+          args:
+          - {op: current, name: coal_production_asia}
+          - {op: current, name: coal_production_americas}
+      - op: add
+        args:
+        - {op: current, name: coal_production_africa}
+        - op: add
+          args:
+          - {op: current, name: coal_production_russia}
+          - {op: observed, name: ref_coal_production_other_regions, days: 1}
+    coal_world_output_delta:
+      op: add
+      args:
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: coal_production_europe_ex_russia}
+          - {op: current, name: coal_output_change_europe_ex_russia}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: coal_production_asia}
+            - {op: current, name: coal_output_change_asia}
+          - op: multiply
+            args:
+            - {op: current, name: coal_production_americas}
+            - {op: current, name: coal_output_change_americas}
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: coal_production_africa}
+          - {op: current, name: coal_output_change_africa}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: coal_production_russia}
+            - {op: current, name: coal_output_change_russia}
+          - op: multiply
+            args:
+            - {op: observed, name: ref_coal_production_other_regions, days: 1}
+            - {op: current, name: coal_output_change_other_regions}
+    coal_world_output_change:
+      op: divide
+      args:
+      - {op: current, name: coal_world_output_delta}
+      - {op: current, name: coal_world_output}
+    australian_coal_usd_per_t_change:
+      op: max
+      args:
+      - {op: literal, value: -1}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: australian_coal_usd_per_t_sensitivity}
+          - {op: current, name: coal_world_output_change}

@@ -1,0 +1,123 @@
+{
+  "id": "base_wheat_harvest",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Return the published common-year regional wheat_harvest in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+  "test_observations": {
+    "ref_wheat_harvest_europe_ex_russia": {
+      "dataset": "asof.fao.wheat.europe_ex_russia",
+      "unit": "t/year",
+      "value": 6500,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_wheat_harvest_asia": {
+      "dataset": "asof.fao.wheat.asia",
+      "unit": "t/year",
+      "value": 9100,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_wheat_harvest_americas": {
+      "dataset": "asof.fao.wheat.americas",
+      "unit": "t/year",
+      "value": 7000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_wheat_harvest_africa": {
+      "dataset": "asof.fao.wheat.africa",
+      "unit": "t/year",
+      "value": 1000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_wheat_harvest_russia": {
+      "dataset": "asof.fao.wheat.russia",
+      "unit": "t/year",
+      "value": 4000,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "wheat_harvest_europe_ex_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "wheat_harvest_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "wheat_harvest_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "wheat_harvest_africa": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "wheat_harvest_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "wheat_harvest_europe_ex_russia",
+      "field": "wheat_harvest_europe_ex_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 6500,
+          "2025-03-02": 6500
+        }
+      }
+    },
+    {
+      "name": "wheat_harvest_asia",
+      "field": "wheat_harvest_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 9100,
+          "2025-03-02": 9100
+        }
+      }
+    },
+    {
+      "name": "wheat_harvest_americas",
+      "field": "wheat_harvest_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 7000,
+          "2025-03-02": 7000
+        }
+      }
+    },
+    {
+      "name": "wheat_harvest_africa",
+      "field": "wheat_harvest_africa",
+      "expected": {
+        "series": {
+          "2025-03-01": 1000,
+          "2025-03-02": 1000
+        }
+      }
+    },
+    {
+      "name": "wheat_harvest_russia",
+      "field": "wheat_harvest_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 4000,
+          "2025-03-02": 4000
+        }
+      }
+    }
+  ]
+}

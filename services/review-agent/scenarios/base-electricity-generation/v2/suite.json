@@ -1,0 +1,123 @@
+{
+  "id": "base_electricity_generation",
+  "version": 2,
+  "fixture": "regional_asof_v1",
+  "contract": "Return the published common-year regional electricity_generation in TWh/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+  "test_observations": {
+    "ref_electricity_generation_europe_ex_russia": {
+      "dataset": "asof.ember.generation.europe_ex_russia",
+      "unit": "TWh/year",
+      "value": 2600,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_electricity_generation_asia": {
+      "dataset": "asof.ember.generation.asia",
+      "unit": "TWh/year",
+      "value": 12500,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_electricity_generation_americas": {
+      "dataset": "asof.ember.generation.americas",
+      "unit": "TWh/year",
+      "value": 5200,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_electricity_generation_africa": {
+      "dataset": "asof.ember.generation.africa",
+      "unit": "TWh/year",
+      "value": 900,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_electricity_generation_russia": {
+      "dataset": "asof.ember.generation.russia",
+      "unit": "TWh/year",
+      "value": 700,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "electricity_generation_europe_ex_russia": {
+      "unit": "TWh/year",
+      "minimum": 0
+    },
+    "electricity_generation_asia": {
+      "unit": "TWh/year",
+      "minimum": 0
+    },
+    "electricity_generation_americas": {
+      "unit": "TWh/year",
+      "minimum": 0
+    },
+    "electricity_generation_africa": {
+      "unit": "TWh/year",
+      "minimum": 0
+    },
+    "electricity_generation_russia": {
+      "unit": "TWh/year",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "electricity_generation_europe_ex_russia",
+      "field": "electricity_generation_europe_ex_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 2600,
+          "2025-03-02": 2600
+        }
+      }
+    },
+    {
+      "name": "electricity_generation_asia",
+      "field": "electricity_generation_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 12500,
+          "2025-03-02": 12500
+        }
+      }
+    },
+    {
+      "name": "electricity_generation_americas",
+      "field": "electricity_generation_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 5200,
+          "2025-03-02": 5200
+        }
+      }
+    },
+    {
+      "name": "electricity_generation_africa",
+      "field": "electricity_generation_africa",
+      "expected": {
+        "series": {
+          "2025-03-01": 900,
+          "2025-03-02": 900
+        }
+      }
+    },
+    {
+      "name": "electricity_generation_russia",
+      "field": "electricity_generation_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 700,
+          "2025-03-02": 700
+        }
+      }
+    }
+  ]
+}

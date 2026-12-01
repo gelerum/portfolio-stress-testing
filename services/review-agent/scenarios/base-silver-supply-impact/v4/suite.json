@@ -1,0 +1,534 @@
+{
+  "id": "base_silver_supply_impact",
+  "version": 4,
+  "fixture": "regional_asof_v1",
+  "contract": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net. The exact weighted mean of changes lies in [-1,100]. Clamp the computed world fraction to this interval after rounding.",
+  "dependencies": [
+    {
+      "library": "base",
+      "id": "base_mined_silver",
+      "version": 2,
+      "sha256": "b207c19cd6e092c81553af708757c327e52b1c83ee9e0f694bfecd01513795af"
+    },
+    {
+      "library": "base",
+      "id": "base_silver",
+      "version": 1,
+      "sha256": "0c741790ccbab9acab4782f5ff62dcdc40e12849544d1d9007e0ae753dc4d89a"
+    }
+  ],
+  "test_observations": {
+    "ref_mined_silver_europe_ex_russia": {
+      "dataset": "asof.bgs.mined_silver.europe_ex_russia",
+      "unit": "t/year",
+      "value": 60,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_silver_asia": {
+      "dataset": "asof.bgs.mined_silver.asia",
+      "unit": "t/year",
+      "value": 250,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_silver_americas": {
+      "dataset": "asof.bgs.mined_silver.americas",
+      "unit": "t/year",
+      "value": 300,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_silver_africa": {
+      "dataset": "asof.bgs.mined_silver.africa",
+      "unit": "t/year",
+      "value": 150,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_silver_russia": {
+      "dataset": "asof.bgs.mined_silver.russia",
+      "unit": "t/year",
+      "value": 200,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_silver_usd_per_toz": {
+      "dataset": "asof.wb.silver",
+      "unit": "USD/toz",
+      "value": 25,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_silver_other_regions": {
+      "dataset": "asof.bgs.mined_silver.other_regions",
+      "unit": "t/year",
+      "value": 40,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "silver_output_change_europe_ex_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "silver_output_change_asia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "silver_output_change_americas": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "silver_output_change_africa": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "silver_output_change_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "silver_output_change_other_regions": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "silver_usd_per_toz_sensitivity": {
+      "field": {
+        "unit": "1",
+        "minimum": 0
+      },
+      "base": 2
+    }
+  },
+  "test_outputs": {
+    "mined_silver_europe_ex_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_silver_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_silver_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_silver_africa": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_silver_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "silver_usd_per_toz": {
+      "unit": "USD/toz",
+      "minimum": 0
+    },
+    "silver_world_output": {
+      "unit": "t/year",
+      "minimum": 5e-324
+    },
+    "silver_world_output_delta": {
+      "unit": "t/year"
+    },
+    "silver_world_output_change": {
+      "unit": "1",
+      "minimum": -1
+    },
+    "silver_usd_per_toz_change": {
+      "unit": "1",
+      "minimum": -1
+    },
+    "silver_supply_impact_inputs_valid": {
+      "kind": "bool"
+    },
+    "silver_subtotal_1": {
+      "unit": "t/year"
+    },
+    "silver_subtotal_2": {
+      "unit": "t/year"
+    },
+    "silver_subtotal_3": {
+      "unit": "t/year"
+    },
+    "silver_subtotal_4": {
+      "unit": "t/year"
+    },
+    "silver_subtotal_5": {
+      "unit": "t/year"
+    }
+  },
+  "cases": [
+    {
+      "name": "unchanged_silver_usd_per_toz",
+      "field": "silver_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 25,
+          "2025-03-02": 25
+        }
+      }
+    },
+    {
+      "name": "loss_europe_ex_russia_silver_usd_per_toz",
+      "field": "silver_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 25.75,
+          "2025-03-02": 25
+        }
+      },
+      "driver_values": {
+        "silver_output_change_europe_ex_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_europe_ex_russia_silver_usd_per_toz",
+      "field": "silver_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 24.25,
+          "2025-03-02": 25
+        }
+      },
+      "driver_values": {
+        "silver_output_change_europe_ex_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_asia_silver_usd_per_toz",
+      "field": "silver_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 28.125,
+          "2025-03-02": 25
+        }
+      },
+      "driver_values": {
+        "silver_output_change_asia": -0.25
+      }
+    },
+    {
+      "name": "growth_asia_silver_usd_per_toz",
+      "field": "silver_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 21.875,
+          "2025-03-02": 25
+        }
+      },
+      "driver_values": {
+        "silver_output_change_asia": 0.25
+      }
+    },
+    {
+      "name": "loss_americas_silver_usd_per_toz",
+      "field": "silver_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 28.749999999999996,
+          "2025-03-02": 25
+        }
+      },
+      "driver_values": {
+        "silver_output_change_americas": -0.25
+      }
+    },
+    {
+      "name": "growth_americas_silver_usd_per_toz",
+      "field": "silver_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 21.25,
+          "2025-03-02": 25
+        }
+      },
+      "driver_values": {
+        "silver_output_change_americas": 0.25
+      }
+    },
+    {
+      "name": "loss_africa_silver_usd_per_toz",
+      "field": "silver_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 26.875,
+          "2025-03-02": 25
+        }
+      },
+      "driver_values": {
+        "silver_output_change_africa": -0.25
+      }
+    },
+    {
+      "name": "growth_africa_silver_usd_per_toz",
+      "field": "silver_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 23.125,
+          "2025-03-02": 25
+        }
+      },
+      "driver_values": {
+        "silver_output_change_africa": 0.25
+      }
+    },
+    {
+      "name": "loss_russia_silver_usd_per_toz",
+      "field": "silver_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 27.500000000000004,
+          "2025-03-02": 25
+        }
+      },
+      "driver_values": {
+        "silver_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_russia_silver_usd_per_toz",
+      "field": "silver_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 22.5,
+          "2025-03-02": 25
+        }
+      },
+      "driver_values": {
+        "silver_output_change_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_other_regions_silver_usd_per_toz",
+      "field": "silver_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 25.5,
+          "2025-03-02": 25
+        }
+      },
+      "driver_values": {
+        "silver_output_change_other_regions": -0.25
+      }
+    },
+    {
+      "name": "growth_other_regions_silver_usd_per_toz",
+      "field": "silver_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 24.5,
+          "2025-03-02": 25
+        }
+      },
+      "driver_values": {
+        "silver_output_change_other_regions": 0.25
+      }
+    },
+    {
+      "name": "offset_silver_usd_per_toz",
+      "field": "silver_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 25,
+          "2025-03-02": 25
+        }
+      },
+      "driver_values": {
+        "silver_output_change_russia": -0.25,
+        "silver_output_change_asia": 0.2
+      }
+    },
+    {
+      "name": "floor_silver_usd_per_toz",
+      "field": "silver_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 25
+        }
+      },
+      "driver_values": {
+        "silver_output_change_americas": 2
+      }
+    },
+    {
+      "name": "zero_sensitivity_silver_usd_per_toz",
+      "field": "silver_usd_per_toz",
+      "expected": {
+        "series": {
+          "2025-03-01": 25,
+          "2025-03-02": 25
+        }
+      },
+      "driver_values": {
+        "silver_output_change_russia": -0.25,
+        "silver_usd_per_toz_sensitivity": 0
+      }
+    },
+    {
+      "name": "russian_loss_silver_world_output",
+      "field": "silver_world_output",
+      "expected": {
+        "series": {
+          "2025-03-01": 1000,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "silver_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "russian_loss_silver_world_output_delta",
+      "field": "silver_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": -50,
+          "2025-03-02": 0
+        }
+      },
+      "driver_values": {
+        "silver_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "loss_beyond_available_output",
+      "driver_values": {
+        "silver_output_change_africa": -1.01
+      },
+      "expected": {
+        "error": "out_of_range"
+      }
+    },
+    {
+      "name": "small_change_between_opposite_large_flows",
+      "field": "silver_world_output_delta",
+      "observation_values": {
+        "ref_mined_silver_europe_ex_russia": 1e+16,
+        "ref_mined_silver_asia": 1,
+        "ref_mined_silver_americas": 1e+16,
+        "ref_mined_silver_africa": 0,
+        "ref_mined_silver_russia": 0,
+        "ref_mined_silver_other_regions": 0
+      },
+      "driver_values": {
+        "silver_output_change_europe_ex_russia": -1,
+        "silver_output_change_asia": 1,
+        "silver_output_change_americas": 1
+      },
+      "exact": true,
+      "expected": {
+        "series": {
+          "2025-03-01": 1,
+          "2025-03-02": 0
+        }
+      }
+    },
+    {
+      "name": "reject_subnormal_production",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "observation_values": {
+        "ref_mined_silver_europe_ex_russia": 5e-324
+      }
+    },
+    {
+      "name": "reject_production_above_domain",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "observation_values": {
+        "ref_mined_silver_europe_ex_russia": 1e+308
+      }
+    },
+    {
+      "name": "reject_tiny_signed_change",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "silver_output_change_russia": -1e-12
+      }
+    },
+    {
+      "name": "reject_unbounded_growth",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "silver_output_change_russia": 101
+      }
+    },
+    {
+      "name": "reject_unbounded_sensitivity",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "silver_usd_per_toz_sensitivity": 100000000.0
+      }
+    },
+    {
+      "name": "complete_shutdown_with_unequal_scales",
+      "field": "silver_world_output_change",
+      "observation_values": {
+        "ref_mined_silver_europe_ex_russia": 1e+16,
+        "ref_mined_silver_asia": 1,
+        "ref_mined_silver_americas": 0,
+        "ref_mined_silver_africa": 1,
+        "ref_mined_silver_russia": 0,
+        "ref_mined_silver_other_regions": 0
+      },
+      "driver_values": {
+        "silver_output_change_europe_ex_russia": -1,
+        "silver_output_change_asia": -1,
+        "silver_output_change_americas": -1,
+        "silver_output_change_africa": -1,
+        "silver_output_change_russia": -1,
+        "silver_output_change_other_regions": -1
+      },
+      "exact": true,
+      "expected": {
+        "series": {
+          "2025-03-01": -1,
+          "2025-03-02": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+schema_version: '1'
+id: oil_price
+version: 4
+definition:
+  parameters:
+    price_unit: {op: literal, value: 1, unit: USD/bbl}
+    # exp(700) fits in binary64, leaving room below log(DBL_MAX).
+    direct_log_limit: {op: literal, value: 700}
+  outputs:
+    brent_usd:
+      op: if
+      args:
+        - op: le
+          args:
+            - op: divide
+              args:
+                - {op: negate, args: [{op: log, args: [{op: current, name: supply_ratio}]}]}
+                - {op: current, name: oil_demand_elasticity}
+            - {op: param, name: direct_log_limit}
+        - op: multiply
+          args:
+            - {op: current, name: base_brent_usd}
+            - op: exp
+              args:
+                - op: divide
+                  args:
+                    - {op: negate, args: [{op: log, args: [{op: current, name: supply_ratio}]}]}
+                    - {op: current, name: oil_demand_elasticity}
+        - op: multiply
+          args:
+            - {op: param, name: price_unit}
+            - op: exp
+              args:
+                - op: subtract
+                  args:
+                    - {op: log, args: [{op: divide, args: [{op: current, name: base_brent_usd}, {op: param, name: price_unit}]}]}
+                    - op: divide
+                      args:
+                        - {op: log, args: [{op: current, name: supply_ratio}]}
+                        - {op: current, name: oil_demand_elasticity}
+    brent_daily_return:
+      op: divide
+      args:
+        - op: subtract
+          args:
+            - {op: current, name: brent_usd}
+            - {op: lag, name: brent_usd, days: 1}
+        - {op: lag, name: brent_usd, days: 1}

@@ -1,0 +1,79 @@
+{
+  "id": "base_electricity_generation",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Expose the latest published, common reference-year regional electricity_generation from the as-of snapshot. Keep the same annual statistic on every scenario day, in TWh/year.",
+  "test_observations": {
+    "ref_electricity_generation_europe": {
+      "dataset": "asof.ember.generation.europe",
+      "unit": "TWh/year",
+      "value": 3300,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_electricity_generation_asia": {
+      "dataset": "asof.ember.generation.asia",
+      "unit": "TWh/year",
+      "value": 12500,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_electricity_generation_americas": {
+      "dataset": "asof.ember.generation.americas",
+      "unit": "TWh/year",
+      "value": 5200,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "electricity_generation_europe": {
+      "unit": "TWh/year",
+      "minimum": 0
+    },
+    "electricity_generation_asia": {
+      "unit": "TWh/year",
+      "minimum": 0
+    },
+    "electricity_generation_americas": {
+      "unit": "TWh/year",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "electricity_generation_europe",
+      "field": "electricity_generation_europe",
+      "expected": {
+        "series": {
+          "2025-03-01": 3300,
+          "2025-03-02": 3300
+        }
+      }
+    },
+    {
+      "name": "electricity_generation_asia",
+      "field": "electricity_generation_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 12500,
+          "2025-03-02": 12500
+        }
+      }
+    },
+    {
+      "name": "electricity_generation_americas",
+      "field": "electricity_generation_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 5200,
+          "2025-03-02": 5200
+        }
+      }
+    }
+  ]
+}

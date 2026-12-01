@@ -1,0 +1,79 @@
+{
+  "id": "base_mined_gold",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Expose the latest published, common reference-year regional mined_gold from the as-of snapshot. Keep the same annual statistic on every scenario day, in t/year.",
+  "test_observations": {
+    "ref_mined_gold_europe": {
+      "dataset": "asof.bgs.mined_gold.europe",
+      "unit": "t/year",
+      "value": 350,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_gold_asia": {
+      "dataset": "asof.bgs.mined_gold.asia",
+      "unit": "t/year",
+      "value": 1150,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_gold_americas": {
+      "dataset": "asof.bgs.mined_gold.americas",
+      "unit": "t/year",
+      "value": 800,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "mined_gold_europe": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_gold_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_gold_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "mined_gold_europe",
+      "field": "mined_gold_europe",
+      "expected": {
+        "series": {
+          "2025-03-01": 350,
+          "2025-03-02": 350
+        }
+      }
+    },
+    {
+      "name": "mined_gold_asia",
+      "field": "mined_gold_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 1150,
+          "2025-03-02": 1150
+        }
+      }
+    },
+    {
+      "name": "mined_gold_americas",
+      "field": "mined_gold_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 800,
+          "2025-03-02": 800
+        }
+      }
+    }
+  ]
+}

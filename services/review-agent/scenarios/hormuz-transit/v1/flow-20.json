@@ -1,0 +1,9 @@
+{
+  "schema_version": "1",
+  "version": "control-20",
+  "cutoff": "2026-02-28T00:00:00Z",
+  "series": {"flow": {
+    "dataset": "eia.hormuz_oil_flow", "source": "fixture", "unit": "million_bbl/day",
+    "rows": [{"day": "2026-02-27", "available_at": "2026-02-27T12:00:00Z", "revision": "1", "value": 20}]
+  }}
+}

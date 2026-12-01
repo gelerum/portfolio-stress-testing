@@ -1,0 +1,74 @@
+schema_version: '1'
+id: base_nickel_supply_impact
+version: 1
+definition:
+  inputs:
+    ref_mined_nickel_other_regions: {dataset: asof.usgs.mined_nickel.other_regions, unit: t/year, kind: number}
+  outputs:
+    nickel_world_output:
+      op: add
+      args:
+      - op: add
+        args:
+        - {op: current, name: mined_nickel_europe_ex_russia}
+        - op: add
+          args:
+          - {op: current, name: mined_nickel_asia}
+          - {op: current, name: mined_nickel_americas}
+      - op: add
+        args:
+        - {op: current, name: mined_nickel_africa}
+        - op: add
+          args:
+          - {op: current, name: mined_nickel_russia}
+          - {op: observed, name: ref_mined_nickel_other_regions, days: 1}
+    nickel_world_output_delta:
+      op: add
+      args:
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: mined_nickel_europe_ex_russia}
+          - {op: current, name: nickel_output_change_europe_ex_russia}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: mined_nickel_asia}
+            - {op: current, name: nickel_output_change_asia}
+          - op: multiply
+            args:
+            - {op: current, name: mined_nickel_americas}
+            - {op: current, name: nickel_output_change_americas}
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: mined_nickel_africa}
+          - {op: current, name: nickel_output_change_africa}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: mined_nickel_russia}
+            - {op: current, name: nickel_output_change_russia}
+          - op: multiply
+            args:
+            - {op: observed, name: ref_mined_nickel_other_regions, days: 1}
+            - {op: current, name: nickel_output_change_other_regions}
+    nickel_world_output_change:
+      op: divide
+      args:
+      - {op: current, name: nickel_world_output_delta}
+      - {op: current, name: nickel_world_output}
+    nickel_usd_per_t_change:
+      op: max
+      args:
+      - {op: literal, value: -1}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: nickel_usd_per_t_sensitivity}
+          - {op: current, name: nickel_world_output_change}

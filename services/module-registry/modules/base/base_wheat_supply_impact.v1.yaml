@@ -1,0 +1,74 @@
+schema_version: '1'
+id: base_wheat_supply_impact
+version: 1
+definition:
+  inputs:
+    ref_wheat_harvest_other_regions: {dataset: asof.fao.wheat.other_regions, unit: t/year, kind: number}
+  outputs:
+    wheat_world_output:
+      op: add
+      args:
+      - op: add
+        args:
+        - {op: current, name: wheat_harvest_europe_ex_russia}
+        - op: add
+          args:
+          - {op: current, name: wheat_harvest_asia}
+          - {op: current, name: wheat_harvest_americas}
+      - op: add
+        args:
+        - {op: current, name: wheat_harvest_africa}
+        - op: add
+          args:
+          - {op: current, name: wheat_harvest_russia}
+          - {op: observed, name: ref_wheat_harvest_other_regions, days: 1}
+    wheat_world_output_delta:
+      op: add
+      args:
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: wheat_harvest_europe_ex_russia}
+          - {op: current, name: wheat_output_change_europe_ex_russia}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: wheat_harvest_asia}
+            - {op: current, name: wheat_output_change_asia}
+          - op: multiply
+            args:
+            - {op: current, name: wheat_harvest_americas}
+            - {op: current, name: wheat_output_change_americas}
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: wheat_harvest_africa}
+          - {op: current, name: wheat_output_change_africa}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: wheat_harvest_russia}
+            - {op: current, name: wheat_output_change_russia}
+          - op: multiply
+            args:
+            - {op: observed, name: ref_wheat_harvest_other_regions, days: 1}
+            - {op: current, name: wheat_output_change_other_regions}
+    wheat_world_output_change:
+      op: divide
+      args:
+      - {op: current, name: wheat_world_output_delta}
+      - {op: current, name: wheat_world_output}
+    wheat_us_hrw_usd_per_t_change:
+      op: max
+      args:
+      - {op: literal, value: -1}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: wheat_us_hrw_usd_per_t_sensitivity}
+          - {op: current, name: wheat_world_output_change}

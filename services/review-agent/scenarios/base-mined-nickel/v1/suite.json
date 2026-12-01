@@ -1,0 +1,123 @@
+{
+  "id": "base_mined_nickel",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Return the published common-year regional mined_nickel in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+  "test_observations": {
+    "ref_mined_nickel_europe_ex_russia": {
+      "dataset": "asof.usgs.mined_nickel.europe_ex_russia",
+      "unit": "t/year",
+      "value": 120,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_nickel_asia": {
+      "dataset": "asof.usgs.mined_nickel.asia",
+      "unit": "t/year",
+      "value": 500,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_nickel_americas": {
+      "dataset": "asof.usgs.mined_nickel.americas",
+      "unit": "t/year",
+      "value": 310,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_nickel_africa": {
+      "dataset": "asof.usgs.mined_nickel.africa",
+      "unit": "t/year",
+      "value": 180,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_nickel_russia": {
+      "dataset": "asof.usgs.mined_nickel.russia",
+      "unit": "t/year",
+      "value": 270,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "mined_nickel_europe_ex_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_nickel_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_nickel_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_nickel_africa": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_nickel_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "mined_nickel_europe_ex_russia",
+      "field": "mined_nickel_europe_ex_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 120,
+          "2025-03-02": 120
+        }
+      }
+    },
+    {
+      "name": "mined_nickel_asia",
+      "field": "mined_nickel_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 500,
+          "2025-03-02": 500
+        }
+      }
+    },
+    {
+      "name": "mined_nickel_americas",
+      "field": "mined_nickel_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 310,
+          "2025-03-02": 310
+        }
+      }
+    },
+    {
+      "name": "mined_nickel_africa",
+      "field": "mined_nickel_africa",
+      "expected": {
+        "series": {
+          "2025-03-01": 180,
+          "2025-03-02": 180
+        }
+      }
+    },
+    {
+      "name": "mined_nickel_russia",
+      "field": "mined_nickel_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 270,
+          "2025-03-02": 270
+        }
+      }
+    }
+  ]
+}

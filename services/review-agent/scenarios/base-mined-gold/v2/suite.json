@@ -1,0 +1,123 @@
+{
+  "id": "base_mined_gold",
+  "version": 2,
+  "fixture": "regional_asof_v1",
+  "contract": "Return the published common-year regional mined_gold in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+  "test_observations": {
+    "ref_mined_gold_europe_ex_russia": {
+      "dataset": "asof.bgs.mined_gold.europe_ex_russia",
+      "unit": "t/year",
+      "value": 100,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_gold_asia": {
+      "dataset": "asof.bgs.mined_gold.asia",
+      "unit": "t/year",
+      "value": 1150,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_gold_americas": {
+      "dataset": "asof.bgs.mined_gold.americas",
+      "unit": "t/year",
+      "value": 800,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_gold_africa": {
+      "dataset": "asof.bgs.mined_gold.africa",
+      "unit": "t/year",
+      "value": 400,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_mined_gold_russia": {
+      "dataset": "asof.bgs.mined_gold.russia",
+      "unit": "t/year",
+      "value": 250,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "mined_gold_europe_ex_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_gold_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_gold_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_gold_africa": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "mined_gold_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "mined_gold_europe_ex_russia",
+      "field": "mined_gold_europe_ex_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 100,
+          "2025-03-02": 100
+        }
+      }
+    },
+    {
+      "name": "mined_gold_asia",
+      "field": "mined_gold_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 1150,
+          "2025-03-02": 1150
+        }
+      }
+    },
+    {
+      "name": "mined_gold_americas",
+      "field": "mined_gold_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 800,
+          "2025-03-02": 800
+        }
+      }
+    },
+    {
+      "name": "mined_gold_africa",
+      "field": "mined_gold_africa",
+      "expected": {
+        "series": {
+          "2025-03-01": 400,
+          "2025-03-02": 400
+        }
+      }
+    },
+    {
+      "name": "mined_gold_russia",
+      "field": "mined_gold_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 250,
+          "2025-03-02": 250
+        }
+      }
+    }
+  ]
+}

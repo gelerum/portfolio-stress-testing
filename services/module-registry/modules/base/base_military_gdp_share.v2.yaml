@@ -1,0 +1,45 @@
+schema_version: '1'
+id: base_military_gdp_share
+version: 2
+definition:
+  outputs:
+    military_pct_gdp_europe_ex_russia:
+      op: multiply
+      args:
+      - op: divide
+        args:
+        - {op: current, name: military_spending_europe_ex_russia}
+        - {op: current, name: nominal_gdp_europe_ex_russia}
+      - {op: literal, value: 100, unit: '1'}
+    military_pct_gdp_asia:
+      op: multiply
+      args:
+      - op: divide
+        args:
+        - {op: current, name: military_spending_asia}
+        - {op: current, name: nominal_gdp_asia}
+      - {op: literal, value: 100, unit: '1'}
+    military_pct_gdp_americas:
+      op: multiply
+      args:
+      - op: divide
+        args:
+        - {op: current, name: military_spending_americas}
+        - {op: current, name: nominal_gdp_americas}
+      - {op: literal, value: 100, unit: '1'}
+    military_pct_gdp_africa:
+      op: multiply
+      args:
+      - op: divide
+        args:
+        - {op: current, name: military_spending_africa}
+        - {op: current, name: nominal_gdp_africa}
+      - {op: literal, value: 100, unit: '1'}
+    military_pct_gdp_russia:
+      op: multiply
+      args:
+      - op: divide
+        args:
+        - {op: current, name: military_spending_russia}
+        - {op: current, name: nominal_gdp_russia}
+      - {op: literal, value: 100, unit: '1'}

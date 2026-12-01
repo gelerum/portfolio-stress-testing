@@ -1,0 +1,3799 @@
+{
+  "schema_version": 1,
+  "modules": [
+    {
+      "id": "base_brent",
+      "version": 1,
+      "sha256": "cfae2d870c84ba8244279d0787a6c2e678a02e4f689bc0c19bd3b0f7b9242b74",
+      "suite_id": "base_brent",
+      "suite_version": 1,
+      "requirements": "Expose the positive cutoff Brent benchmark as base_brent_usd for the Hormuz price module.",
+      "datasets": {
+        "ref_base_brent_usd": {
+          "dataset": "asof.wb.brent",
+          "kind": "number",
+          "unit": "USD/bbl",
+          "minimum": 5e-324
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "base_brent_usd": {
+          "kind": "number",
+          "unit": "USD/bbl",
+          "minimum": 5e-324
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_cereal_harvest",
+      "version": 2,
+      "sha256": "e8bce4a2e9366a2f189c6f1d16a5005588861431bed41d47b5ac98be6c233249",
+      "suite_id": "base_cereal_harvest",
+      "suite_version": 2,
+      "requirements": "Return the published common-year regional cereal_harvest in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_cereal_harvest_europe_ex_russia": {
+          "dataset": "asof.fao.cereals_primary.europe_ex_russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_cereal_harvest_asia": {
+          "dataset": "asof.fao.cereals_primary.asia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_cereal_harvest_americas": {
+          "dataset": "asof.fao.cereals_primary.americas",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_cereal_harvest_africa": {
+          "dataset": "asof.fao.cereals_primary.africa",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_cereal_harvest_russia": {
+          "dataset": "asof.fao.cereals_primary.russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "cereal_harvest_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "cereal_harvest_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "cereal_harvest_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "cereal_harvest_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "cereal_harvest_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_coal_price",
+      "version": 1,
+      "sha256": "ec7d713a5e26e2287246d267bb1352a80cdc650120f13731fc9b6e60e94d37ad",
+      "suite_id": "base_coal_price",
+      "suite_version": 1,
+      "requirements": "Apply the fractional scenario change to the cutoff World Bank Australian thermal coal in USD/t. Zero change keeps the benchmark.",
+      "datasets": {
+        "ref_australian_coal_usd_per_t": {
+          "dataset": "asof.wb.australian_coal",
+          "kind": "number",
+          "unit": "USD/t",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "australian_coal_usd_per_t_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        }
+      },
+      "outputs": {
+        "australian_coal_usd_per_t": {
+          "kind": "number",
+          "unit": "USD/t",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_coal_production",
+      "version": 1,
+      "sha256": "fe6fb1b6a4450e42ae8d20d72b33f469b19970752d4b636615c89733f36a1b93",
+      "suite_id": "base_coal_production",
+      "suite_version": 1,
+      "requirements": "Return the published common-year regional coal_production in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_coal_production_europe_ex_russia": {
+          "dataset": "asof.ei.coal_production.europe_ex_russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_coal_production_asia": {
+          "dataset": "asof.ei.coal_production.asia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_coal_production_americas": {
+          "dataset": "asof.ei.coal_production.americas",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_coal_production_africa": {
+          "dataset": "asof.ei.coal_production.africa",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_coal_production_russia": {
+          "dataset": "asof.ei.coal_production.russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "coal_production_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coal_production_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coal_production_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coal_production_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coal_production_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_coal_supply_impact",
+      "version": 4,
+      "sha256": "b8c39f9042b5459e68931e9f28d299e5936fd5a60b058ee41e5ec51b9fbdc5bd",
+      "suite_id": "base_coal_supply_impact",
+      "suite_version": 4,
+      "requirements": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net. The exact weighted mean of changes lies in [-1,100]. Clamp the computed world fraction to this interval after rounding.",
+      "datasets": {
+        "ref_coal_production_other_regions": {
+          "dataset": "asof.ei.coal_production.other_regions",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "australian_coal_usd_per_t_sensitivity": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        },
+        "coal_output_change_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "coal_output_change_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "coal_output_change_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "coal_output_change_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "coal_output_change_other_regions": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "coal_output_change_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "coal_production_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coal_production_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coal_production_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coal_production_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coal_production_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "outputs": {
+        "coal_world_output": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 5e-324
+        },
+        "coal_world_output_delta": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "coal_world_output_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "australian_coal_usd_per_t_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "coal_supply_impact_inputs_valid": {
+          "kind": "bool"
+        },
+        "coal_subtotal_1": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "coal_subtotal_2": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "coal_subtotal_3": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "coal_subtotal_4": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "coal_subtotal_5": {
+          "kind": "number",
+          "unit": "t/year"
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_coffee_harvest",
+      "version": 2,
+      "sha256": "a95908024bdfaa65c14d6ed33a78f5c5b4f9b549548d2263cced32173805a079",
+      "suite_id": "base_coffee_harvest",
+      "suite_version": 2,
+      "requirements": "Return the published common-year regional coffee_harvest in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643). Include all remaining countries in other_regions.",
+      "datasets": {
+        "ref_coffee_harvest_europe_ex_russia": {
+          "dataset": "asof.fao.green_coffee.europe_ex_russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_coffee_harvest_asia": {
+          "dataset": "asof.fao.green_coffee.asia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_coffee_harvest_americas": {
+          "dataset": "asof.fao.green_coffee.americas",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_coffee_harvest_africa": {
+          "dataset": "asof.fao.green_coffee.africa",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_coffee_harvest_russia": {
+          "dataset": "asof.fao.green_coffee.russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_coffee_harvest_other_regions": {
+          "dataset": "asof.fao.green_coffee.other_regions",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "coffee_harvest_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coffee_harvest_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coffee_harvest_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coffee_harvest_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coffee_harvest_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coffee_harvest_other_regions": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_coffee_price",
+      "version": 1,
+      "sha256": "a314f1625a922430d4b5bf1774c198b1b0cf6b3b73b5d162d0937ee837cd6c03",
+      "suite_id": "base_coffee_price",
+      "suite_version": 1,
+      "requirements": "For each named benchmark apply its own fractional scenario price change to its cutoff value: baseline times (1 + change). Keep the original benchmark unit.",
+      "datasets": {
+        "ref_coffee_composite_cents_per_lb": {
+          "dataset": "asof.ico.ic_ip",
+          "kind": "number",
+          "unit": "US_cent/lb",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "coffee_price_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        }
+      },
+      "outputs": {
+        "coffee_composite_cents_per_lb": {
+          "kind": "number",
+          "unit": "US_cent/lb",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_coffee_supply_impact",
+      "version": 2,
+      "sha256": "b6b64080da95964a9f220efa50acd30280eda15271db8252fb9143401e81bb7a",
+      "suite_id": "base_coffee_supply_impact",
+      "suite_version": 2,
+      "requirements": "Sum regional annual harvests including the rest of world. Expected harvest shortfall is the sum of harvest times regional loss fraction. Divide by positive world harvest, then multiply by the nonnegative scenario sensitivity to obtain fractional coffee price change. This is an explicit scenario assumption. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643). Include other_regions exactly once.",
+      "datasets": {},
+      "reads": {
+        "coffee_harvest_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coffee_harvest_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coffee_harvest_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coffee_harvest_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coffee_harvest_other_regions": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coffee_harvest_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coffee_loss_fraction_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "coffee_loss_fraction_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "coffee_loss_fraction_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "coffee_loss_fraction_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "coffee_loss_fraction_other_regions": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "coffee_loss_fraction_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "coffee_price_sensitivity": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        }
+      },
+      "outputs": {
+        "coffee_world_harvest": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 5e-324
+        },
+        "coffee_harvest_shortfall": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "coffee_world_shortfall_fraction": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        },
+        "coffee_price_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_crude_death_rate",
+      "version": 4,
+      "sha256": "1d78a3b78d8a497860a266800bbab8c1e3cf96e547188d98aff44b8735294414",
+      "suite_id": "base_crude_death_rate",
+      "suite_version": 4,
+      "requirements": "For each region compute annual deaths per 1000 people: 1000 times annual deaths divided by the same region's positive midyear population in the same calendar year. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643). Local economic profile: numerator is zero or [1,2e+10], denominator is [1,2e+10] in person. Reject inputs outside this domain before computing the ratio.",
+      "datasets": {
+        "ref_deaths_europe_ex_russia": {
+          "dataset": "asof.unwpp.deaths.europe_ex_russia",
+          "kind": "number",
+          "unit": "person",
+          "minimum": 0
+        },
+        "ref_midyear_population_europe_ex_russia": {
+          "dataset": "asof.unwpp.midyear_population.europe_ex_russia",
+          "kind": "number",
+          "unit": "person",
+          "minimum": 5e-324
+        },
+        "ref_deaths_asia": {
+          "dataset": "asof.unwpp.deaths.asia",
+          "kind": "number",
+          "unit": "person",
+          "minimum": 0
+        },
+        "ref_midyear_population_asia": {
+          "dataset": "asof.unwpp.midyear_population.asia",
+          "kind": "number",
+          "unit": "person",
+          "minimum": 5e-324
+        },
+        "ref_deaths_americas": {
+          "dataset": "asof.unwpp.deaths.americas",
+          "kind": "number",
+          "unit": "person",
+          "minimum": 0
+        },
+        "ref_midyear_population_americas": {
+          "dataset": "asof.unwpp.midyear_population.americas",
+          "kind": "number",
+          "unit": "person",
+          "minimum": 5e-324
+        },
+        "ref_deaths_africa": {
+          "dataset": "asof.unwpp.deaths.africa",
+          "kind": "number",
+          "unit": "person",
+          "minimum": 0
+        },
+        "ref_midyear_population_africa": {
+          "dataset": "asof.unwpp.midyear_population.africa",
+          "kind": "number",
+          "unit": "person",
+          "minimum": 5e-324
+        },
+        "ref_deaths_russia": {
+          "dataset": "asof.unwpp.deaths.russia",
+          "kind": "number",
+          "unit": "person",
+          "minimum": 0
+        },
+        "ref_midyear_population_russia": {
+          "dataset": "asof.unwpp.midyear_population.russia",
+          "kind": "number",
+          "unit": "person",
+          "minimum": 5e-324
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "deaths_per_1000_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        },
+        "deaths_per_1000_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        },
+        "deaths_per_1000_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        },
+        "deaths_per_1000_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        },
+        "deaths_per_1000_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_crude_oil_production",
+      "version": 2,
+      "sha256": "daa0f9c2458ad3f7f9b1633d85f0bab1116d5d71dcccede317ca3bc91e532f94",
+      "suite_id": "base_crude_oil_production",
+      "suite_version": 2,
+      "requirements": "Return the published common-year regional crude_oil_production in million_bbl/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_crude_oil_production_europe_ex_russia": {
+          "dataset": "asof.eia.crude_condensate.europe_ex_russia",
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 0
+        },
+        "ref_crude_oil_production_asia": {
+          "dataset": "asof.eia.crude_condensate.asia",
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 0
+        },
+        "ref_crude_oil_production_americas": {
+          "dataset": "asof.eia.crude_condensate.americas",
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 0
+        },
+        "ref_crude_oil_production_africa": {
+          "dataset": "asof.eia.crude_condensate.africa",
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 0
+        },
+        "ref_crude_oil_production_russia": {
+          "dataset": "asof.eia.crude_condensate.russia",
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "crude_oil_production_europe_ex_russia": {
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 0
+        },
+        "crude_oil_production_asia": {
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 0
+        },
+        "crude_oil_production_americas": {
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 0
+        },
+        "crude_oil_production_africa": {
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 0
+        },
+        "crude_oil_production_russia": {
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_crude_steel_production",
+      "version": 1,
+      "sha256": "8a2750726ec99b7f9ad8b4be6574b9f6451dbf5c0914b97f0aa7f55a8952a3b5",
+      "suite_id": "base_crude_steel_production",
+      "suite_version": 1,
+      "requirements": "Return the published common-year regional crude_steel_production in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_crude_steel_production_europe_ex_russia": {
+          "dataset": "asof.worldsteel.crude_steel.europe_ex_russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_crude_steel_production_asia": {
+          "dataset": "asof.worldsteel.crude_steel.asia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_crude_steel_production_americas": {
+          "dataset": "asof.worldsteel.crude_steel.americas",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_crude_steel_production_africa": {
+          "dataset": "asof.worldsteel.crude_steel.africa",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_crude_steel_production_russia": {
+          "dataset": "asof.worldsteel.crude_steel.russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "crude_steel_production_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "crude_steel_production_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "crude_steel_production_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "crude_steel_production_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "crude_steel_production_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_electricity_generation",
+      "version": 2,
+      "sha256": "bbb2ebf85ebed89f46baee74a2163dcf1d7db495e5bfe2f4a2f9281fcd6c08d5",
+      "suite_id": "base_electricity_generation",
+      "suite_version": 2,
+      "requirements": "Return the published common-year regional electricity_generation in TWh/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_electricity_generation_europe_ex_russia": {
+          "dataset": "asof.ember.generation.europe_ex_russia",
+          "kind": "number",
+          "unit": "TWh/year",
+          "minimum": 0
+        },
+        "ref_electricity_generation_asia": {
+          "dataset": "asof.ember.generation.asia",
+          "kind": "number",
+          "unit": "TWh/year",
+          "minimum": 0
+        },
+        "ref_electricity_generation_americas": {
+          "dataset": "asof.ember.generation.americas",
+          "kind": "number",
+          "unit": "TWh/year",
+          "minimum": 0
+        },
+        "ref_electricity_generation_africa": {
+          "dataset": "asof.ember.generation.africa",
+          "kind": "number",
+          "unit": "TWh/year",
+          "minimum": 0
+        },
+        "ref_electricity_generation_russia": {
+          "dataset": "asof.ember.generation.russia",
+          "kind": "number",
+          "unit": "TWh/year",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "electricity_generation_europe_ex_russia": {
+          "kind": "number",
+          "unit": "TWh/year",
+          "minimum": 0
+        },
+        "electricity_generation_asia": {
+          "kind": "number",
+          "unit": "TWh/year",
+          "minimum": 0
+        },
+        "electricity_generation_americas": {
+          "kind": "number",
+          "unit": "TWh/year",
+          "minimum": 0
+        },
+        "electricity_generation_africa": {
+          "kind": "number",
+          "unit": "TWh/year",
+          "minimum": 0
+        },
+        "electricity_generation_russia": {
+          "kind": "number",
+          "unit": "TWh/year",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_electricity_price",
+      "version": 2,
+      "sha256": "d338e87bd6f44ca3ce362b9449bb5f3eae48812d18bab3e5a96984aa24823890",
+      "suite_id": "base_electricity_price",
+      "suite_version": 2,
+      "requirements": "Return each regional covered-market wholesale power benchmark in USD/MWh plus its own absolute delta. Allow negative prices and independent regional changes. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_electricity_usd_mwh_europe_ex_russia": {
+          "dataset": "asof.power.day_ahead.europe_ex_russia",
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "ref_electricity_usd_mwh_asia": {
+          "dataset": "asof.power.day_ahead.asia",
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "ref_electricity_usd_mwh_americas": {
+          "dataset": "asof.power.day_ahead.americas",
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "ref_electricity_usd_mwh_africa": {
+          "dataset": "asof.power.day_ahead.africa",
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "ref_electricity_usd_mwh_russia": {
+          "dataset": "asof.power.day_ahead.russia",
+          "kind": "number",
+          "unit": "USD/MWh"
+        }
+      },
+      "reads": {
+        "electricity_delta_africa": {
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "electricity_delta_americas": {
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "electricity_delta_asia": {
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "electricity_delta_europe_ex_russia": {
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "electricity_delta_russia": {
+          "kind": "number",
+          "unit": "USD/MWh"
+        }
+      },
+      "outputs": {
+        "electricity_usd_mwh_europe_ex_russia": {
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "electricity_usd_mwh_asia": {
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "electricity_usd_mwh_americas": {
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "electricity_usd_mwh_africa": {
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "electricity_usd_mwh_russia": {
+          "kind": "number",
+          "unit": "USD/MWh"
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_electricity_supply_impact",
+      "version": 2,
+      "sha256": "a93609999a1a1c5ba57c7902f7a1264559d34c2439bfff1540b3901b77ce8aaa",
+      "suite_id": "base_electricity_supply_impact",
+      "suite_version": 3,
+      "requirements": "For each of five disjoint regions multiply baseline annual generation by its signed fractional scenario change. Multiply by minus the local nonnegative slope (USD/MWh per TWh/year) to produce the additive local price delta. Preserve negative power prices and isolate all five markets. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. Each output is a regional price contribution in USD/MWh. Simultaneous changes are evaluated independently in each market.",
+      "datasets": {},
+      "reads": {
+        "electricity_generation_africa": {
+          "kind": "number",
+          "unit": "TWh/year",
+          "minimum": 0
+        },
+        "electricity_generation_americas": {
+          "kind": "number",
+          "unit": "TWh/year",
+          "minimum": 0
+        },
+        "electricity_generation_asia": {
+          "kind": "number",
+          "unit": "TWh/year",
+          "minimum": 0
+        },
+        "electricity_generation_europe_ex_russia": {
+          "kind": "number",
+          "unit": "TWh/year",
+          "minimum": 0
+        },
+        "electricity_generation_russia": {
+          "kind": "number",
+          "unit": "TWh/year",
+          "minimum": 0
+        },
+        "electricity_output_change_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "electricity_output_change_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "electricity_output_change_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "electricity_output_change_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "electricity_output_change_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "electricity_price_slope_africa": {
+          "kind": "number",
+          "unit": "USD*year/MWh/TWh",
+          "minimum": 0
+        },
+        "electricity_price_slope_americas": {
+          "kind": "number",
+          "unit": "USD*year/MWh/TWh",
+          "minimum": 0
+        },
+        "electricity_price_slope_asia": {
+          "kind": "number",
+          "unit": "USD*year/MWh/TWh",
+          "minimum": 0
+        },
+        "electricity_price_slope_europe_ex_russia": {
+          "kind": "number",
+          "unit": "USD*year/MWh/TWh",
+          "minimum": 0
+        },
+        "electricity_price_slope_russia": {
+          "kind": "number",
+          "unit": "USD*year/MWh/TWh",
+          "minimum": 0
+        }
+      },
+      "outputs": {
+        "electricity_delta_europe_ex_russia": {
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "electricity_delta_asia": {
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "electricity_delta_americas": {
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "electricity_delta_africa": {
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "electricity_delta_russia": {
+          "kind": "number",
+          "unit": "USD/MWh"
+        },
+        "electricity_supply_impact_inputs_valid": {
+          "kind": "bool"
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_food_index",
+      "version": 1,
+      "sha256": "c96c24708a69826a54ea3053f241d7105bcc3d73beba9dd0bfb9e295a0a485b8",
+      "suite_id": "base_food_index",
+      "suite_version": 1,
+      "requirements": "For each named benchmark apply its own fractional scenario price change to its cutoff value: baseline times (1 + change). Keep the original benchmark unit.",
+      "datasets": {
+        "ref_food_price_index": {
+          "dataset": "asof.fao.food_index",
+          "kind": "number",
+          "unit": "index_point",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "food_price_index_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        }
+      },
+      "outputs": {
+        "food_price_index": {
+          "kind": "number",
+          "unit": "index_point",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_food_supply_impact",
+      "version": 4,
+      "sha256": "428d579cea4348168a9b901769f15636f4494018191a27efdae145a50261c5c1",
+      "suite_id": "base_food_supply_impact",
+      "suite_version": 4,
+      "requirements": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net. The exact weighted mean of changes lies in [-1,100]. Clamp the computed world fraction to this interval after rounding.",
+      "datasets": {
+        "ref_cereal_harvest_other_regions": {
+          "dataset": "asof.fao.cereals_primary.other_regions",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "cereal_harvest_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "cereal_harvest_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "cereal_harvest_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "cereal_harvest_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "cereal_harvest_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "food_output_change_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "food_output_change_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "food_output_change_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "food_output_change_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "food_output_change_other_regions": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "food_output_change_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "food_price_index_sensitivity": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        }
+      },
+      "outputs": {
+        "food_world_output": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 5e-324
+        },
+        "food_world_output_delta": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "food_world_output_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "food_price_index_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "food_supply_impact_inputs_valid": {
+          "kind": "bool"
+        },
+        "food_subtotal_1": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "food_subtotal_2": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "food_subtotal_3": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "food_subtotal_4": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "food_subtotal_5": {
+          "kind": "number",
+          "unit": "t/year"
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_gold",
+      "version": 1,
+      "sha256": "3e0c1b7d6f62883aab898700761b83cf43d2f235a9f0fc52a0512d39e2a16920",
+      "suite_id": "base_gold",
+      "suite_version": 1,
+      "requirements": "For each named benchmark apply its own fractional scenario price change to its cutoff value: baseline times (1 + change). Keep the original benchmark unit.",
+      "datasets": {
+        "ref_gold_usd_per_toz": {
+          "dataset": "asof.wb.gold",
+          "kind": "number",
+          "unit": "USD/toz",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "gold_usd_per_toz_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        }
+      },
+      "outputs": {
+        "gold_usd_per_toz": {
+          "kind": "number",
+          "unit": "USD/toz",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_gold_supply_impact",
+      "version": 4,
+      "sha256": "a4436f3f7b5fc4fbcf675e6e9f2e2d65fb2362853df1555e57166e17f704349d",
+      "suite_id": "base_gold_supply_impact",
+      "suite_version": 4,
+      "requirements": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net. The exact weighted mean of changes lies in [-1,100]. Clamp the computed world fraction to this interval after rounding.",
+      "datasets": {
+        "ref_mined_gold_other_regions": {
+          "dataset": "asof.bgs.mined_gold.other_regions",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "gold_output_change_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "gold_output_change_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "gold_output_change_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "gold_output_change_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "gold_output_change_other_regions": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "gold_output_change_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "gold_usd_per_toz_sensitivity": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        },
+        "mined_gold_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_gold_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_gold_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_gold_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_gold_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "outputs": {
+        "gold_world_output": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 5e-324
+        },
+        "gold_world_output_delta": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "gold_world_output_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "gold_usd_per_toz_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "gold_supply_impact_inputs_valid": {
+          "kind": "bool"
+        },
+        "gold_subtotal_1": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "gold_subtotal_2": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "gold_subtotal_3": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "gold_subtotal_4": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "gold_subtotal_5": {
+          "kind": "number",
+          "unit": "t/year"
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_industrial_roundwood",
+      "version": 1,
+      "sha256": "6011bd0da2ff879305ea55e00aefae68e0a39bc9911d0e0543180d020d63eeb7",
+      "suite_id": "base_industrial_roundwood",
+      "suite_version": 1,
+      "requirements": "Return the published common-year regional industrial_roundwood in m3/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_industrial_roundwood_europe_ex_russia": {
+          "dataset": "asof.fao.industrial_roundwood.europe_ex_russia",
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 0
+        },
+        "ref_industrial_roundwood_asia": {
+          "dataset": "asof.fao.industrial_roundwood.asia",
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 0
+        },
+        "ref_industrial_roundwood_americas": {
+          "dataset": "asof.fao.industrial_roundwood.americas",
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 0
+        },
+        "ref_industrial_roundwood_africa": {
+          "dataset": "asof.fao.industrial_roundwood.africa",
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 0
+        },
+        "ref_industrial_roundwood_russia": {
+          "dataset": "asof.fao.industrial_roundwood.russia",
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "industrial_roundwood_europe_ex_russia": {
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 0
+        },
+        "industrial_roundwood_asia": {
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 0
+        },
+        "industrial_roundwood_americas": {
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 0
+        },
+        "industrial_roundwood_africa": {
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 0
+        },
+        "industrial_roundwood_russia": {
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_lithium_price",
+      "version": 1,
+      "sha256": "15bab943ac0b81466a4d7245dda955898230d07d3726881e13e79017961daae4",
+      "suite_id": "base_lithium_price",
+      "suite_version": 1,
+      "requirements": "Apply the fractional scenario change to the cutoff USGS annual US battery-grade lithium carbonate price in USD/t. Zero change keeps the benchmark.",
+      "datasets": {
+        "ref_lithium_carbonate_usd_per_t": {
+          "dataset": "asof.usgs.lithium_carbonate",
+          "kind": "number",
+          "unit": "USD/t",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "lithium_carbonate_usd_per_t_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        }
+      },
+      "outputs": {
+        "lithium_carbonate_usd_per_t": {
+          "kind": "number",
+          "unit": "USD/t",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_lithium_supply_impact",
+      "version": 4,
+      "sha256": "3c533125fa0a4f8236a6a071d2c07164b169f87eda7f3a8799aabe22c2faf476",
+      "suite_id": "base_lithium_supply_impact",
+      "suite_version": 4,
+      "requirements": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net. The exact weighted mean of changes lies in [-1,100]. Clamp the computed world fraction to this interval after rounding.",
+      "datasets": {
+        "ref_mined_lithium_other_regions": {
+          "dataset": "asof.usgs.mined_lithium.other_regions",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "lithium_carbonate_usd_per_t_sensitivity": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        },
+        "lithium_output_change_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "lithium_output_change_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "lithium_output_change_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "lithium_output_change_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "lithium_output_change_other_regions": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "lithium_output_change_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "mined_lithium_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_lithium_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_lithium_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_lithium_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_lithium_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "outputs": {
+        "lithium_world_output": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 5e-324
+        },
+        "lithium_world_output_delta": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "lithium_world_output_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "lithium_carbonate_usd_per_t_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "lithium_supply_impact_inputs_valid": {
+          "kind": "bool"
+        },
+        "lithium_subtotal_1": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "lithium_subtotal_2": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "lithium_subtotal_3": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "lithium_subtotal_4": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "lithium_subtotal_5": {
+          "kind": "number",
+          "unit": "t/year"
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_mean_monthly_earnings",
+      "version": 2,
+      "sha256": "3a22b497a2f0dcd0b6ed51af8e10c5174e0acef369485f9d8c624a2790d27999",
+      "suite_id": "base_mean_monthly_earnings",
+      "suite_version": 2,
+      "requirements": "Return the published common-year regional mean_monthly_earnings in USD/month on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_mean_monthly_earnings_europe_ex_russia": {
+          "dataset": "asof.ilo.gross_earnings.europe_ex_russia",
+          "kind": "number",
+          "unit": "USD/month",
+          "minimum": 0
+        },
+        "ref_mean_monthly_earnings_asia": {
+          "dataset": "asof.ilo.gross_earnings.asia",
+          "kind": "number",
+          "unit": "USD/month",
+          "minimum": 0
+        },
+        "ref_mean_monthly_earnings_americas": {
+          "dataset": "asof.ilo.gross_earnings.americas",
+          "kind": "number",
+          "unit": "USD/month",
+          "minimum": 0
+        },
+        "ref_mean_monthly_earnings_africa": {
+          "dataset": "asof.ilo.gross_earnings.africa",
+          "kind": "number",
+          "unit": "USD/month",
+          "minimum": 0
+        },
+        "ref_mean_monthly_earnings_russia": {
+          "dataset": "asof.ilo.gross_earnings.russia",
+          "kind": "number",
+          "unit": "USD/month",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "mean_monthly_earnings_europe_ex_russia": {
+          "kind": "number",
+          "unit": "USD/month",
+          "minimum": 0
+        },
+        "mean_monthly_earnings_asia": {
+          "kind": "number",
+          "unit": "USD/month",
+          "minimum": 0
+        },
+        "mean_monthly_earnings_americas": {
+          "kind": "number",
+          "unit": "USD/month",
+          "minimum": 0
+        },
+        "mean_monthly_earnings_africa": {
+          "kind": "number",
+          "unit": "USD/month",
+          "minimum": 0
+        },
+        "mean_monthly_earnings_russia": {
+          "kind": "number",
+          "unit": "USD/month",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_military_gdp_share",
+      "version": 4,
+      "sha256": "05efc0fe8f1f18e82bd3671909711075c7cb8a680443994b431e579d82bd412c",
+      "suite_id": "base_military_gdp_share",
+      "suite_version": 4,
+      "requirements": "Compute each region's annual military expenditure as percentage points of its own positive nominal GDP in the same currency, territory and year. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643). Local economic profile: numerator is zero or [0.01,1e+20], denominator is [0.01,1e+20] in USD/year. Reject inputs outside this domain before computing the ratio.",
+      "datasets": {},
+      "reads": {
+        "military_spending_africa": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 0
+        },
+        "military_spending_americas": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 0
+        },
+        "military_spending_asia": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 0
+        },
+        "military_spending_europe_ex_russia": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 0
+        },
+        "military_spending_russia": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 0
+        },
+        "nominal_gdp_africa": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 5e-324
+        },
+        "nominal_gdp_americas": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 5e-324
+        },
+        "nominal_gdp_asia": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 5e-324
+        },
+        "nominal_gdp_europe_ex_russia": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 5e-324
+        },
+        "nominal_gdp_russia": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 5e-324
+        }
+      },
+      "outputs": {
+        "military_pct_gdp_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        },
+        "military_pct_gdp_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        },
+        "military_pct_gdp_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        },
+        "military_pct_gdp_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        },
+        "military_pct_gdp_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_military_spending",
+      "version": 2,
+      "sha256": "c4d27c5c893e6e0a61c3bafc831a7356e6d8e3d38496161524afe500054ce02b",
+      "suite_id": "base_military_spending",
+      "suite_version": 2,
+      "requirements": "Return the published common-year regional military_spending in USD/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_military_spending_europe_ex_russia": {
+          "dataset": "asof.sipri.milex.europe_ex_russia",
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 0
+        },
+        "ref_military_spending_asia": {
+          "dataset": "asof.sipri.milex.asia",
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 0
+        },
+        "ref_military_spending_americas": {
+          "dataset": "asof.sipri.milex.americas",
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 0
+        },
+        "ref_military_spending_africa": {
+          "dataset": "asof.sipri.milex.africa",
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 0
+        },
+        "ref_military_spending_russia": {
+          "dataset": "asof.sipri.milex.russia",
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "military_spending_europe_ex_russia": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 0
+        },
+        "military_spending_asia": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 0
+        },
+        "military_spending_americas": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 0
+        },
+        "military_spending_africa": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 0
+        },
+        "military_spending_russia": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_mined_gold",
+      "version": 2,
+      "sha256": "bc5a08a658ea0748a7c217ab4368701b833665c5f286d0608146354a2e2b3f63",
+      "suite_id": "base_mined_gold",
+      "suite_version": 2,
+      "requirements": "Return the published common-year regional mined_gold in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_mined_gold_europe_ex_russia": {
+          "dataset": "asof.bgs.mined_gold.europe_ex_russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_gold_asia": {
+          "dataset": "asof.bgs.mined_gold.asia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_gold_americas": {
+          "dataset": "asof.bgs.mined_gold.americas",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_gold_africa": {
+          "dataset": "asof.bgs.mined_gold.africa",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_gold_russia": {
+          "dataset": "asof.bgs.mined_gold.russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "mined_gold_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_gold_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_gold_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_gold_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_gold_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_mined_lithium",
+      "version": 1,
+      "sha256": "3913a77dcc14133f86f7c8cfb14dbffc9c4c0a0d2d3605b4179900703ae9fd1a",
+      "suite_id": "base_mined_lithium",
+      "suite_version": 1,
+      "requirements": "Return the published common-year regional mined_lithium in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_mined_lithium_europe_ex_russia": {
+          "dataset": "asof.usgs.mined_lithium.europe_ex_russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_lithium_asia": {
+          "dataset": "asof.usgs.mined_lithium.asia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_lithium_americas": {
+          "dataset": "asof.usgs.mined_lithium.americas",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_lithium_africa": {
+          "dataset": "asof.usgs.mined_lithium.africa",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_lithium_russia": {
+          "dataset": "asof.usgs.mined_lithium.russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "mined_lithium_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_lithium_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_lithium_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_lithium_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_lithium_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_mined_nickel",
+      "version": 1,
+      "sha256": "c0235f9fd50902715ef14966e64210d849acf0cb14033da3957c3135043ba1ce",
+      "suite_id": "base_mined_nickel",
+      "suite_version": 1,
+      "requirements": "Return the published common-year regional mined_nickel in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_mined_nickel_europe_ex_russia": {
+          "dataset": "asof.usgs.mined_nickel.europe_ex_russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_nickel_asia": {
+          "dataset": "asof.usgs.mined_nickel.asia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_nickel_americas": {
+          "dataset": "asof.usgs.mined_nickel.americas",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_nickel_africa": {
+          "dataset": "asof.usgs.mined_nickel.africa",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_nickel_russia": {
+          "dataset": "asof.usgs.mined_nickel.russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "mined_nickel_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_nickel_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_nickel_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_nickel_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_nickel_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_mined_palladium",
+      "version": 1,
+      "sha256": "49a64976cd03a1507bce6344700c677048ea47b6e116fae586f7a49194748b49",
+      "suite_id": "base_mined_palladium",
+      "suite_version": 1,
+      "requirements": "Return the published common-year regional mined_palladium in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_mined_palladium_europe_ex_russia": {
+          "dataset": "asof.usgs.mined_palladium.europe_ex_russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_palladium_asia": {
+          "dataset": "asof.usgs.mined_palladium.asia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_palladium_americas": {
+          "dataset": "asof.usgs.mined_palladium.americas",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_palladium_africa": {
+          "dataset": "asof.usgs.mined_palladium.africa",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_palladium_russia": {
+          "dataset": "asof.usgs.mined_palladium.russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "mined_palladium_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_palladium_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_palladium_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_palladium_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_palladium_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_mined_platinum",
+      "version": 1,
+      "sha256": "7c2904cb76940fe6c7ade4523a91b9c01b7831e7c7af741ab587902935688c91",
+      "suite_id": "base_mined_platinum",
+      "suite_version": 1,
+      "requirements": "Return the published common-year regional mined_platinum in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_mined_platinum_europe_ex_russia": {
+          "dataset": "asof.usgs.mined_platinum.europe_ex_russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_platinum_asia": {
+          "dataset": "asof.usgs.mined_platinum.asia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_platinum_americas": {
+          "dataset": "asof.usgs.mined_platinum.americas",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_platinum_africa": {
+          "dataset": "asof.usgs.mined_platinum.africa",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_platinum_russia": {
+          "dataset": "asof.usgs.mined_platinum.russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "mined_platinum_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_platinum_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_platinum_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_platinum_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_platinum_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_mined_silver",
+      "version": 2,
+      "sha256": "b207c19cd6e092c81553af708757c327e52b1c83ee9e0f694bfecd01513795af",
+      "suite_id": "base_mined_silver",
+      "suite_version": 2,
+      "requirements": "Return the published common-year regional mined_silver in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_mined_silver_europe_ex_russia": {
+          "dataset": "asof.bgs.mined_silver.europe_ex_russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_silver_asia": {
+          "dataset": "asof.bgs.mined_silver.asia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_silver_americas": {
+          "dataset": "asof.bgs.mined_silver.americas",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_silver_africa": {
+          "dataset": "asof.bgs.mined_silver.africa",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_mined_silver_russia": {
+          "dataset": "asof.bgs.mined_silver.russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "mined_silver_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_silver_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_silver_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_silver_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_silver_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_nickel_price",
+      "version": 1,
+      "sha256": "a58886b6fcf85b75942f1d4e99bdaaff772f2ec209aabecdcb93a632ea624dcc",
+      "suite_id": "base_nickel_price",
+      "suite_version": 1,
+      "requirements": "Apply the fractional scenario change to the cutoff World Bank nickel price in USD/t. Zero change keeps the benchmark.",
+      "datasets": {
+        "ref_nickel_usd_per_t": {
+          "dataset": "asof.wb.nickel",
+          "kind": "number",
+          "unit": "USD/t",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "nickel_usd_per_t_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        }
+      },
+      "outputs": {
+        "nickel_usd_per_t": {
+          "kind": "number",
+          "unit": "USD/t",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_nickel_supply_impact",
+      "version": 4,
+      "sha256": "c0f57dbed0ee487e94176400a88df06417fe4115371fcdfdc9ccef47acaa880c",
+      "suite_id": "base_nickel_supply_impact",
+      "suite_version": 4,
+      "requirements": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net. The exact weighted mean of changes lies in [-1,100]. Clamp the computed world fraction to this interval after rounding.",
+      "datasets": {
+        "ref_mined_nickel_other_regions": {
+          "dataset": "asof.usgs.mined_nickel.other_regions",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "mined_nickel_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_nickel_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_nickel_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_nickel_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_nickel_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "nickel_output_change_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "nickel_output_change_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "nickel_output_change_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "nickel_output_change_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "nickel_output_change_other_regions": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "nickel_output_change_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "nickel_usd_per_t_sensitivity": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        }
+      },
+      "outputs": {
+        "nickel_world_output": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 5e-324
+        },
+        "nickel_world_output_delta": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "nickel_world_output_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "nickel_usd_per_t_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "nickel_supply_impact_inputs_valid": {
+          "kind": "bool"
+        },
+        "nickel_subtotal_1": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "nickel_subtotal_2": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "nickel_subtotal_3": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "nickel_subtotal_4": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "nickel_subtotal_5": {
+          "kind": "number",
+          "unit": "t/year"
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_nominal_gdp",
+      "version": 2,
+      "sha256": "c2336ee596db26c84b63a2203b07f7e3ef84a79eb5cb3d2769870cb07aa7dd48",
+      "suite_id": "base_nominal_gdp",
+      "suite_version": 2,
+      "requirements": "Return the published common-year regional nominal_gdp in USD/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_nominal_gdp_europe_ex_russia": {
+          "dataset": "asof.wb.gdp_current_usd.europe_ex_russia",
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 5e-324
+        },
+        "ref_nominal_gdp_asia": {
+          "dataset": "asof.wb.gdp_current_usd.asia",
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 5e-324
+        },
+        "ref_nominal_gdp_americas": {
+          "dataset": "asof.wb.gdp_current_usd.americas",
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 5e-324
+        },
+        "ref_nominal_gdp_africa": {
+          "dataset": "asof.wb.gdp_current_usd.africa",
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 5e-324
+        },
+        "ref_nominal_gdp_russia": {
+          "dataset": "asof.wb.gdp_current_usd.russia",
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 5e-324
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "nominal_gdp_europe_ex_russia": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 5e-324
+        },
+        "nominal_gdp_asia": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 5e-324
+        },
+        "nominal_gdp_americas": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 5e-324
+        },
+        "nominal_gdp_africa": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 5e-324
+        },
+        "nominal_gdp_russia": {
+          "kind": "number",
+          "unit": "USD/year",
+          "minimum": 5e-324
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_oil_supply_impact",
+      "version": 3,
+      "sha256": "820d14d5fbfe453137cd764a716c719b2e2794e8bcb7bb6c1694325b217d64c7",
+      "suite_id": "base_oil_supply_impact",
+      "suite_version": 4,
+      "requirements": "Combine six disjoint annual production quantities and their signed regional changes. Output the baseline daily flow and contribute the annual change divided by the reporting year's length (365 or 366) to available_oil_supply; the reducer also applies transit changes. Each annual quantity is zero or [1e-9,1e18] million bbl/year; each fractional change is zero or has magnitude >=1e-9 and lies in [-1,100]. Reject other production inputs. Sum signed products with rounding error relative to gross movements. The baseline must be positive. The composed price scenario uses oil_price@5: the computed binary64 ratio of net available supply to baseline must be in [0.01,100], elasticity in [0.1,10], base Brent in [1e-6,1e6] USD/bbl and previous Brent in [1e-27,1e27] USD/bbl. Reject runs outside the joint domain, including positive net supply below the ratio floor or above the ceiling.",
+      "datasets": {
+        "ref_crude_oil_production_other_regions": {
+          "dataset": "asof.eia.crude_condensate.other_regions",
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "crude_oil_production_africa": {
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 0
+        },
+        "crude_oil_production_americas": {
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 0
+        },
+        "crude_oil_production_asia": {
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 0
+        },
+        "crude_oil_production_europe_ex_russia": {
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 0
+        },
+        "crude_oil_production_russia": {
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 0
+        },
+        "oil_output_change_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "oil_output_change_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "oil_output_change_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "oil_output_change_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "oil_output_change_other_regions": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "oil_output_change_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "oil_reference_year_days": {
+          "kind": "number",
+          "unit": "day/year",
+          "minimum": 365,
+          "maximum": 366
+        }
+      },
+      "outputs": {
+        "oil_world_output": {
+          "kind": "number",
+          "unit": "million_bbl/year",
+          "minimum": 5e-324
+        },
+        "oil_world_output_delta": {
+          "kind": "number",
+          "unit": "million_bbl/year"
+        },
+        "world_baseline_supply": {
+          "kind": "number",
+          "unit": "million_bbl/day",
+          "minimum": 5e-324
+        },
+        "oil_supply_impact_inputs_valid": {
+          "kind": "bool"
+        },
+        "oil_subtotal_1": {
+          "kind": "number",
+          "unit": "million_bbl/year"
+        },
+        "oil_subtotal_2": {
+          "kind": "number",
+          "unit": "million_bbl/year"
+        },
+        "oil_subtotal_3": {
+          "kind": "number",
+          "unit": "million_bbl/year"
+        },
+        "oil_subtotal_4": {
+          "kind": "number",
+          "unit": "million_bbl/year"
+        },
+        "oil_subtotal_5": {
+          "kind": "number",
+          "unit": "million_bbl/year"
+        }
+      },
+      "contributions": {
+        "available_oil_supply": {
+          "kind": "absolute",
+          "unit": "million_bbl/day"
+        }
+      }
+    },
+    {
+      "id": "base_palladium_price",
+      "version": 1,
+      "sha256": "d59998c24d6487a30e3919b46b2f72cf6d8c2e276882161d37ca24d1452bb220",
+      "suite_id": "base_palladium_price",
+      "suite_version": 1,
+      "requirements": "Apply the fractional scenario change to the cutoff USGS annual palladium price in USD/toz. Zero change keeps the benchmark.",
+      "datasets": {
+        "ref_palladium_usd_per_toz": {
+          "dataset": "asof.usgs.palladium",
+          "kind": "number",
+          "unit": "USD/toz",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "palladium_usd_per_toz_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        }
+      },
+      "outputs": {
+        "palladium_usd_per_toz": {
+          "kind": "number",
+          "unit": "USD/toz",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_palladium_supply_impact",
+      "version": 4,
+      "sha256": "18bf5864e3117f762e12100bde0a15897a534c84f8076c77248b25e86c704641",
+      "suite_id": "base_palladium_supply_impact",
+      "suite_version": 4,
+      "requirements": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net. The exact weighted mean of changes lies in [-1,100]. Clamp the computed world fraction to this interval after rounding.",
+      "datasets": {
+        "ref_mined_palladium_other_regions": {
+          "dataset": "asof.usgs.mined_palladium.other_regions",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "mined_palladium_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_palladium_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_palladium_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_palladium_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_palladium_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "palladium_output_change_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "palladium_output_change_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "palladium_output_change_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "palladium_output_change_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "palladium_output_change_other_regions": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "palladium_output_change_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "palladium_usd_per_toz_sensitivity": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        }
+      },
+      "outputs": {
+        "palladium_world_output": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 5e-324
+        },
+        "palladium_world_output_delta": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "palladium_world_output_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "palladium_usd_per_toz_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "palladium_supply_impact_inputs_valid": {
+          "kind": "bool"
+        },
+        "palladium_subtotal_1": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "palladium_subtotal_2": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "palladium_subtotal_3": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "palladium_subtotal_4": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "palladium_subtotal_5": {
+          "kind": "number",
+          "unit": "t/year"
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_platinum_price",
+      "version": 1,
+      "sha256": "8b6ebab883e992939202b1bce91ec75c8ce24f0156dae178ba40b99ba93723af",
+      "suite_id": "base_platinum_price",
+      "suite_version": 1,
+      "requirements": "Apply the fractional scenario change to the cutoff USGS annual platinum price in USD/toz. Zero change keeps the benchmark.",
+      "datasets": {
+        "ref_platinum_usd_per_toz": {
+          "dataset": "asof.usgs.platinum",
+          "kind": "number",
+          "unit": "USD/toz",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "platinum_usd_per_toz_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        }
+      },
+      "outputs": {
+        "platinum_usd_per_toz": {
+          "kind": "number",
+          "unit": "USD/toz",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_platinum_supply_impact",
+      "version": 4,
+      "sha256": "d450e190d9b0f53f068f2f25f9fcde3bb75af8b3a35c5109bc84d6f86eb1e7d7",
+      "suite_id": "base_platinum_supply_impact",
+      "suite_version": 4,
+      "requirements": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net. The exact weighted mean of changes lies in [-1,100]. Clamp the computed world fraction to this interval after rounding.",
+      "datasets": {
+        "ref_mined_platinum_other_regions": {
+          "dataset": "asof.usgs.mined_platinum.other_regions",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "mined_platinum_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_platinum_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_platinum_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_platinum_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_platinum_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "platinum_output_change_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "platinum_output_change_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "platinum_output_change_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "platinum_output_change_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "platinum_output_change_other_regions": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "platinum_output_change_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "platinum_usd_per_toz_sensitivity": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        }
+      },
+      "outputs": {
+        "platinum_world_output": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 5e-324
+        },
+        "platinum_world_output_delta": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "platinum_world_output_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "platinum_usd_per_toz_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "platinum_supply_impact_inputs_valid": {
+          "kind": "bool"
+        },
+        "platinum_subtotal_1": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "platinum_subtotal_2": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "platinum_subtotal_3": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "platinum_subtotal_4": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "platinum_subtotal_5": {
+          "kind": "number",
+          "unit": "t/year"
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_rare_earth_mine_output",
+      "version": 2,
+      "sha256": "fb689796d38ec3501d163b7b23d87d1d7611208ef049c3e6fbc2fba5600a4531",
+      "suite_id": "base_rare_earth_mine_output",
+      "suite_version": 2,
+      "requirements": "Return the published common-year regional rare_earth_mine_output in t_REO/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_rare_earth_mine_output_europe_ex_russia": {
+          "dataset": "asof.usgs.ree_mine.europe_ex_russia",
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 0
+        },
+        "ref_rare_earth_mine_output_asia": {
+          "dataset": "asof.usgs.ree_mine.asia",
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 0
+        },
+        "ref_rare_earth_mine_output_americas": {
+          "dataset": "asof.usgs.ree_mine.americas",
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 0
+        },
+        "ref_rare_earth_mine_output_africa": {
+          "dataset": "asof.usgs.ree_mine.africa",
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 0
+        },
+        "ref_rare_earth_mine_output_russia": {
+          "dataset": "asof.usgs.ree_mine.russia",
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "rare_earth_mine_output_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 0
+        },
+        "rare_earth_mine_output_asia": {
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 0
+        },
+        "rare_earth_mine_output_americas": {
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 0
+        },
+        "rare_earth_mine_output_africa": {
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 0
+        },
+        "rare_earth_mine_output_russia": {
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_rare_earth_prices",
+      "version": 1,
+      "sha256": "fc421f8d45443a242740309b34e7d3048de82bb7c7f6cbc590005423c0ee30b5",
+      "suite_id": "base_rare_earth_prices",
+      "suite_version": 1,
+      "requirements": "For each named benchmark apply its own fractional scenario price change to its cutoff value: baseline times (1 + change). Keep the original benchmark unit.",
+      "datasets": {
+        "ref_neodymium_oxide_usd_per_kg": {
+          "dataset": "asof.usgs.nd2o3",
+          "kind": "number",
+          "unit": "USD/kg",
+          "minimum": 0
+        },
+        "ref_dysprosium_oxide_usd_per_kg": {
+          "dataset": "asof.usgs.dy2o3",
+          "kind": "number",
+          "unit": "USD/kg",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "dysprosium_oxide_usd_per_kg_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "neodymium_oxide_usd_per_kg_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        }
+      },
+      "outputs": {
+        "neodymium_oxide_usd_per_kg": {
+          "kind": "number",
+          "unit": "USD/kg",
+          "minimum": 0
+        },
+        "dysprosium_oxide_usd_per_kg": {
+          "kind": "number",
+          "unit": "USD/kg",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_rare_earth_supply_impact",
+      "version": 4,
+      "sha256": "e568fc610ca622b559b3825b3437eedc26ff43d3e49b66229151bbbcb7f077c8",
+      "suite_id": "base_rare_earth_supply_impact",
+      "suite_version": 4,
+      "requirements": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net. The exact weighted mean of changes lies in [-1,100]. Clamp the computed world fraction to this interval after rounding.",
+      "datasets": {
+        "ref_rare_earth_mine_output_other_regions": {
+          "dataset": "asof.usgs.ree_mine.other_regions",
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "dysprosium_oxide_usd_per_kg_sensitivity": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        },
+        "neodymium_oxide_usd_per_kg_sensitivity": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        },
+        "rare_earth_mine_output_africa": {
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 0
+        },
+        "rare_earth_mine_output_americas": {
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 0
+        },
+        "rare_earth_mine_output_asia": {
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 0
+        },
+        "rare_earth_mine_output_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 0
+        },
+        "rare_earth_mine_output_russia": {
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 0
+        },
+        "rare_earth_output_change_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "rare_earth_output_change_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "rare_earth_output_change_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "rare_earth_output_change_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "rare_earth_output_change_other_regions": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "rare_earth_output_change_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        }
+      },
+      "outputs": {
+        "rare_earth_world_output": {
+          "kind": "number",
+          "unit": "t_REO/year",
+          "minimum": 5e-324
+        },
+        "rare_earth_world_output_delta": {
+          "kind": "number",
+          "unit": "t_REO/year"
+        },
+        "rare_earth_world_output_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "neodymium_oxide_usd_per_kg_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "dysprosium_oxide_usd_per_kg_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "rare_earth_supply_impact_inputs_valid": {
+          "kind": "bool"
+        },
+        "rare_earth_subtotal_1": {
+          "kind": "number",
+          "unit": "t_REO/year"
+        },
+        "rare_earth_subtotal_2": {
+          "kind": "number",
+          "unit": "t_REO/year"
+        },
+        "rare_earth_subtotal_3": {
+          "kind": "number",
+          "unit": "t_REO/year"
+        },
+        "rare_earth_subtotal_4": {
+          "kind": "number",
+          "unit": "t_REO/year"
+        },
+        "rare_earth_subtotal_5": {
+          "kind": "number",
+          "unit": "t_REO/year"
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_silver",
+      "version": 1,
+      "sha256": "0c741790ccbab9acab4782f5ff62dcdc40e12849544d1d9007e0ae753dc4d89a",
+      "suite_id": "base_silver",
+      "suite_version": 1,
+      "requirements": "For each named benchmark apply its own fractional scenario price change to its cutoff value: baseline times (1 + change). Keep the original benchmark unit.",
+      "datasets": {
+        "ref_silver_usd_per_toz": {
+          "dataset": "asof.wb.silver",
+          "kind": "number",
+          "unit": "USD/toz",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "silver_usd_per_toz_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        }
+      },
+      "outputs": {
+        "silver_usd_per_toz": {
+          "kind": "number",
+          "unit": "USD/toz",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_silver_supply_impact",
+      "version": 4,
+      "sha256": "5ff77d6da91df8d8c5b6637225e92e9251ce44d5b274019daf709ddbb4c3941a",
+      "suite_id": "base_silver_supply_impact",
+      "suite_version": 4,
+      "requirements": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net. The exact weighted mean of changes lies in [-1,100]. Clamp the computed world fraction to this interval after rounding.",
+      "datasets": {
+        "ref_mined_silver_other_regions": {
+          "dataset": "asof.bgs.mined_silver.other_regions",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "mined_silver_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_silver_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_silver_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_silver_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "mined_silver_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "silver_output_change_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "silver_output_change_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "silver_output_change_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "silver_output_change_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "silver_output_change_other_regions": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "silver_output_change_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "silver_usd_per_toz_sensitivity": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        }
+      },
+      "outputs": {
+        "silver_world_output": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 5e-324
+        },
+        "silver_world_output_delta": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "silver_world_output_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "silver_usd_per_toz_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "silver_supply_impact_inputs_valid": {
+          "kind": "bool"
+        },
+        "silver_subtotal_1": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "silver_subtotal_2": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "silver_subtotal_3": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "silver_subtotal_4": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "silver_subtotal_5": {
+          "kind": "number",
+          "unit": "t/year"
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_steel_price",
+      "version": 1,
+      "sha256": "a732e827e987e0f5314c71e2d05d93b74bfa0da8c05ac5f7e1a4dd21d3e3372f",
+      "suite_id": "base_steel_price",
+      "suite_version": 1,
+      "requirements": "Apply the fractional scenario change to the cutoff LME Steel HRC FOB China (Argus), monthly final settlement in USD/t. Zero change keeps the benchmark.",
+      "datasets": {
+        "ref_steel_hrc_china_usd_per_t": {
+          "dataset": "asof.lme.hrc_china_settlement",
+          "kind": "number",
+          "unit": "USD/t",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "steel_hrc_china_usd_per_t_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        }
+      },
+      "outputs": {
+        "steel_hrc_china_usd_per_t": {
+          "kind": "number",
+          "unit": "USD/t",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_steel_supply_impact",
+      "version": 4,
+      "sha256": "0e85ea1085431cb959fd7766fe0509afeb99dde7f429c00e43b9f71cf3db1526",
+      "suite_id": "base_steel_supply_impact",
+      "suite_version": 4,
+      "requirements": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net. The exact weighted mean of changes lies in [-1,100]. Clamp the computed world fraction to this interval after rounding.",
+      "datasets": {
+        "ref_crude_steel_production_other_regions": {
+          "dataset": "asof.worldsteel.crude_steel.other_regions",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "crude_steel_production_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "crude_steel_production_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "crude_steel_production_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "crude_steel_production_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "crude_steel_production_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "steel_hrc_china_usd_per_t_sensitivity": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        },
+        "steel_output_change_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "steel_output_change_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "steel_output_change_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "steel_output_change_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "steel_output_change_other_regions": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "steel_output_change_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        }
+      },
+      "outputs": {
+        "steel_world_output": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 5e-324
+        },
+        "steel_world_output_delta": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "steel_world_output_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "steel_hrc_china_usd_per_t_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "steel_supply_impact_inputs_valid": {
+          "kind": "bool"
+        },
+        "steel_subtotal_1": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "steel_subtotal_2": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "steel_subtotal_3": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "steel_subtotal_4": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "steel_subtotal_5": {
+          "kind": "number",
+          "unit": "t/year"
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_timber_price",
+      "version": 1,
+      "sha256": "56bd14f3ee12eee4a4cdd87222f3f0fab439ea7fc8b4cf89fad728334d9bbb69",
+      "suite_id": "base_timber_price",
+      "suite_version": 2,
+      "requirements": "Apply the fractional scenario change to the cutoff World Bank Logs, Africa in USD/m3. Zero change keeps the benchmark. The scenario must validate a cutoff benchmark in [0,1e9] USD/m3 and a signed fractional change in [-1,1e6] using its observed and field bounds before applying the pricing rule. Out-of-profile observations and changes are rejected.",
+      "datasets": {
+        "ref_logs_africa_usd_per_m3": {
+          "dataset": "asof.wb.logs_africa",
+          "kind": "number",
+          "unit": "USD/m3",
+          "minimum": 0,
+          "maximum": 1000000000.0
+        }
+      },
+      "reads": {
+        "logs_africa_usd_per_m3_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1,
+          "maximum": 1000000.0
+        }
+      },
+      "outputs": {
+        "logs_africa_usd_per_m3": {
+          "kind": "number",
+          "unit": "USD/m3",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_timber_supply_impact",
+      "version": 4,
+      "sha256": "7dcad66a6a28dbfcf179ac255f57ff95ad82ec059c3729918c2be802d307cba4",
+      "suite_id": "base_timber_supply_impact",
+      "suite_version": 4,
+      "requirements": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net. The exact weighted mean of changes lies in [-1,100]. Clamp the computed world fraction to this interval after rounding.",
+      "datasets": {
+        "ref_industrial_roundwood_other_regions": {
+          "dataset": "asof.fao.industrial_roundwood.other_regions",
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "industrial_roundwood_africa": {
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 0
+        },
+        "industrial_roundwood_americas": {
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 0
+        },
+        "industrial_roundwood_asia": {
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 0
+        },
+        "industrial_roundwood_europe_ex_russia": {
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 0
+        },
+        "industrial_roundwood_russia": {
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 0
+        },
+        "logs_africa_usd_per_m3_sensitivity": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        },
+        "timber_output_change_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "timber_output_change_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "timber_output_change_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "timber_output_change_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "timber_output_change_other_regions": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "timber_output_change_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        }
+      },
+      "outputs": {
+        "timber_world_output": {
+          "kind": "number",
+          "unit": "m3/year",
+          "minimum": 5e-324
+        },
+        "timber_world_output_delta": {
+          "kind": "number",
+          "unit": "m3/year"
+        },
+        "timber_world_output_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "logs_africa_usd_per_m3_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "timber_supply_impact_inputs_valid": {
+          "kind": "bool"
+        },
+        "timber_subtotal_1": {
+          "kind": "number",
+          "unit": "m3/year"
+        },
+        "timber_subtotal_2": {
+          "kind": "number",
+          "unit": "m3/year"
+        },
+        "timber_subtotal_3": {
+          "kind": "number",
+          "unit": "m3/year"
+        },
+        "timber_subtotal_4": {
+          "kind": "number",
+          "unit": "m3/year"
+        },
+        "timber_subtotal_5": {
+          "kind": "number",
+          "unit": "m3/year"
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_wheat_harvest",
+      "version": 1,
+      "sha256": "6ef6178b40ef0a70ca879ddc89343c5301fb34278bfe94dad917e855e63dbb37",
+      "suite_id": "base_wheat_harvest",
+      "suite_version": 1,
+      "requirements": "Return the published common-year regional wheat_harvest in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+      "datasets": {
+        "ref_wheat_harvest_europe_ex_russia": {
+          "dataset": "asof.fao.wheat.europe_ex_russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_wheat_harvest_asia": {
+          "dataset": "asof.fao.wheat.asia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_wheat_harvest_americas": {
+          "dataset": "asof.fao.wheat.americas",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_wheat_harvest_africa": {
+          "dataset": "asof.fao.wheat.africa",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "ref_wheat_harvest_russia": {
+          "dataset": "asof.fao.wheat.russia",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {},
+      "outputs": {
+        "wheat_harvest_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "wheat_harvest_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "wheat_harvest_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "wheat_harvest_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "wheat_harvest_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_wheat_price",
+      "version": 1,
+      "sha256": "e05fac09badb1a5ed8e67c3aa6fc1071d2c3889e4f67063c093687ff5e1e546a",
+      "suite_id": "base_wheat_price",
+      "suite_version": 1,
+      "requirements": "Apply the fractional scenario change to the cutoff World Bank US hard red winter wheat in USD/t. Zero change keeps the benchmark.",
+      "datasets": {
+        "ref_wheat_us_hrw_usd_per_t": {
+          "dataset": "asof.wb.wheat_us_hrw",
+          "kind": "number",
+          "unit": "USD/t",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "wheat_us_hrw_usd_per_t_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        }
+      },
+      "outputs": {
+        "wheat_us_hrw_usd_per_t": {
+          "kind": "number",
+          "unit": "USD/t",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "base_wheat_supply_impact",
+      "version": 4,
+      "sha256": "4737201f8e47f2e614ca87a827b0a7a3882a7d2c39b7bd3733c1240822e94f67",
+      "suite_id": "base_wheat_supply_impact",
+      "suite_version": 4,
+      "requirements": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net. The exact weighted mean of changes lies in [-1,100]. Clamp the computed world fraction to this interval after rounding.",
+      "datasets": {
+        "ref_wheat_harvest_other_regions": {
+          "dataset": "asof.fao.wheat.other_regions",
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        }
+      },
+      "reads": {
+        "wheat_harvest_africa": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "wheat_harvest_americas": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "wheat_harvest_asia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "wheat_harvest_europe_ex_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "wheat_harvest_russia": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 0
+        },
+        "wheat_output_change_africa": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "wheat_output_change_americas": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "wheat_output_change_asia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "wheat_output_change_europe_ex_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "wheat_output_change_other_regions": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "wheat_output_change_russia": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "wheat_us_hrw_usd_per_t_sensitivity": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0
+        }
+      },
+      "outputs": {
+        "wheat_world_output": {
+          "kind": "number",
+          "unit": "t/year",
+          "minimum": 5e-324
+        },
+        "wheat_world_output_delta": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "wheat_world_output_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "wheat_us_hrw_usd_per_t_change": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -1
+        },
+        "wheat_supply_impact_inputs_valid": {
+          "kind": "bool"
+        },
+        "wheat_subtotal_1": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "wheat_subtotal_2": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "wheat_subtotal_3": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "wheat_subtotal_4": {
+          "kind": "number",
+          "unit": "t/year"
+        },
+        "wheat_subtotal_5": {
+          "kind": "number",
+          "unit": "t/year"
+        }
+      },
+      "contributions": {}
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "id": "base_military_chain",
+  "version": 2,
+  "target": "base_military_gdp_share",
+  "target_version": 2,
+  "fixture": "regional_asof_v1",
+  "dependencies": [
+    {
+      "library": "base",
+      "id": "base_military_spending",
+      "version": 2,
+      "sha256": "c4d27c5c893e6e0a61c3bafc831a7356e6d8e3d38496161524afe500054ce02b"
+    },
+    {
+      "library": "base",
+      "id": "base_nominal_gdp",
+      "version": 2,
+      "sha256": "c2336ee596db26c84b63a2203b07f7e3ef84a79eb5cb3d2769870cb07aa7dd48"
+    }
+  ],
+  "contract": "Compute each region's annual military expenditure as percentage points of its own positive nominal GDP in the same currency, territory and year. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643). Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+  "test_observations": {
+    "ref_military_spending_europe_ex_russia": {
+      "dataset": "asof.sipri.milex.europe_ex_russia",
+      "unit": "USD/year",
+      "value": 240,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_military_spending_asia": {
+      "dataset": "asof.sipri.milex.asia",
+      "unit": "USD/year",
+      "value": 600,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_military_spending_americas": {
+      "dataset": "asof.sipri.milex.americas",
+      "unit": "USD/year",
+      "value": 750,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_military_spending_africa": {
+      "dataset": "asof.sipri.milex.africa",
+      "unit": "USD/year",
+      "value": 50,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_military_spending_russia": {
+      "dataset": "asof.sipri.milex.russia",
+      "unit": "USD/year",
+      "value": 60,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_nominal_gdp_europe_ex_russia": {
+      "dataset": "asof.wb.gdp_current_usd.europe_ex_russia",
+      "unit": "USD/year",
+      "value": 13800,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    },
+    "ref_nominal_gdp_asia": {
+      "dataset": "asof.wb.gdp_current_usd.asia",
+      "unit": "USD/year",
+      "value": 20000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    },
+    "ref_nominal_gdp_americas": {
+      "dataset": "asof.wb.gdp_current_usd.americas",
+      "unit": "USD/year",
+      "value": 30000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    },
+    "ref_nominal_gdp_africa": {
+      "dataset": "asof.wb.gdp_current_usd.africa",
+      "unit": "USD/year",
+      "value": 2000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    },
+    "ref_nominal_gdp_russia": {
+      "dataset": "asof.wb.gdp_current_usd.russia",
+      "unit": "USD/year",
+      "value": 1200,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "military_spending_europe_ex_russia": {
+      "unit": "USD/year",
+      "minimum": 0
+    },
+    "military_spending_asia": {
+      "unit": "USD/year",
+      "minimum": 0
+    },
+    "military_spending_americas": {
+      "unit": "USD/year",
+      "minimum": 0
+    },
+    "military_spending_africa": {
+      "unit": "USD/year",
+      "minimum": 0
+    },
+    "military_spending_russia": {
+      "unit": "USD/year",
+      "minimum": 0
+    },
+    "nominal_gdp_europe_ex_russia": {
+      "unit": "USD/year",
+      "minimum": 5e-324
+    },
+    "nominal_gdp_asia": {
+      "unit": "USD/year",
+      "minimum": 5e-324
+    },
+    "nominal_gdp_americas": {
+      "unit": "USD/year",
+      "minimum": 5e-324
+    },
+    "nominal_gdp_africa": {
+      "unit": "USD/year",
+      "minimum": 5e-324
+    },
+    "nominal_gdp_russia": {
+      "unit": "USD/year",
+      "minimum": 5e-324
+    },
+    "military_pct_gdp_europe_ex_russia": {
+      "unit": "1",
+      "minimum": 0
+    },
+    "military_pct_gdp_asia": {
+      "unit": "1",
+      "minimum": 0
+    },
+    "military_pct_gdp_americas": {
+      "unit": "1",
+      "minimum": 0
+    },
+    "military_pct_gdp_africa": {
+      "unit": "1",
+      "minimum": 0
+    },
+    "military_pct_gdp_russia": {
+      "unit": "1",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "military_pct_gdp_europe_ex_russia",
+      "field": "military_pct_gdp_europe_ex_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 1.7391304347826086,
+          "2025-03-02": 1.7391304347826086
+        }
+      }
+    },
+    {
+      "name": "military_pct_gdp_asia",
+      "field": "military_pct_gdp_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 3.0,
+          "2025-03-02": 3.0
+        }
+      }
+    },
+    {
+      "name": "military_pct_gdp_americas",
+      "field": "military_pct_gdp_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 2.5,
+          "2025-03-02": 2.5
+        }
+      }
+    },
+    {
+      "name": "military_pct_gdp_africa",
+      "field": "military_pct_gdp_africa",
+      "expected": {
+        "series": {
+          "2025-03-01": 2.5,
+          "2025-03-02": 2.5
+        }
+      }
+    },
+    {
+      "name": "military_pct_gdp_russia",
+      "field": "military_pct_gdp_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 5.0,
+          "2025-03-02": 5.0
+        }
+      }
+    }
+  ]
+}

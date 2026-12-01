@@ -1,0 +1,123 @@
+{
+  "id": "base_nominal_gdp",
+  "version": 2,
+  "fixture": "regional_asof_v1",
+  "contract": "Return the published common-year regional nominal_gdp in USD/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+  "test_observations": {
+    "ref_nominal_gdp_europe_ex_russia": {
+      "dataset": "asof.wb.gdp_current_usd.europe_ex_russia",
+      "unit": "USD/year",
+      "value": 13800,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    },
+    "ref_nominal_gdp_asia": {
+      "dataset": "asof.wb.gdp_current_usd.asia",
+      "unit": "USD/year",
+      "value": 20000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    },
+    "ref_nominal_gdp_americas": {
+      "dataset": "asof.wb.gdp_current_usd.americas",
+      "unit": "USD/year",
+      "value": 30000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    },
+    "ref_nominal_gdp_africa": {
+      "dataset": "asof.wb.gdp_current_usd.africa",
+      "unit": "USD/year",
+      "value": 2000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    },
+    "ref_nominal_gdp_russia": {
+      "dataset": "asof.wb.gdp_current_usd.russia",
+      "unit": "USD/year",
+      "value": 1200,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "nominal_gdp_europe_ex_russia": {
+      "unit": "USD/year",
+      "minimum": 5e-324
+    },
+    "nominal_gdp_asia": {
+      "unit": "USD/year",
+      "minimum": 5e-324
+    },
+    "nominal_gdp_americas": {
+      "unit": "USD/year",
+      "minimum": 5e-324
+    },
+    "nominal_gdp_africa": {
+      "unit": "USD/year",
+      "minimum": 5e-324
+    },
+    "nominal_gdp_russia": {
+      "unit": "USD/year",
+      "minimum": 5e-324
+    }
+  },
+  "cases": [
+    {
+      "name": "nominal_gdp_europe_ex_russia",
+      "field": "nominal_gdp_europe_ex_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 13800,
+          "2025-03-02": 13800
+        }
+      }
+    },
+    {
+      "name": "nominal_gdp_asia",
+      "field": "nominal_gdp_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 20000,
+          "2025-03-02": 20000
+        }
+      }
+    },
+    {
+      "name": "nominal_gdp_americas",
+      "field": "nominal_gdp_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 30000,
+          "2025-03-02": 30000
+        }
+      }
+    },
+    {
+      "name": "nominal_gdp_africa",
+      "field": "nominal_gdp_africa",
+      "expected": {
+        "series": {
+          "2025-03-01": 2000,
+          "2025-03-02": 2000
+        }
+      }
+    },
+    {
+      "name": "nominal_gdp_russia",
+      "field": "nominal_gdp_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 1200,
+          "2025-03-02": 1200
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+schema_version: '1'
+id: base_mean_monthly_earnings
+version: 2
+definition:
+  inputs:
+    ref_mean_monthly_earnings_europe_ex_russia: {dataset: asof.ilo.gross_earnings.europe_ex_russia, kind: number,
+      unit: USD/month}
+    ref_mean_monthly_earnings_asia: {dataset: asof.ilo.gross_earnings.asia, kind: number, unit: USD/month}
+    ref_mean_monthly_earnings_americas: {dataset: asof.ilo.gross_earnings.americas, kind: number, unit: USD/month}
+    ref_mean_monthly_earnings_africa: {dataset: asof.ilo.gross_earnings.africa, kind: number, unit: USD/month}
+    ref_mean_monthly_earnings_russia: {dataset: asof.ilo.gross_earnings.russia, kind: number, unit: USD/month}
+  outputs:
+    mean_monthly_earnings_europe_ex_russia: {op: observed, name: ref_mean_monthly_earnings_europe_ex_russia, days: 1}
+    mean_monthly_earnings_asia: {op: observed, name: ref_mean_monthly_earnings_asia, days: 1}
+    mean_monthly_earnings_americas: {op: observed, name: ref_mean_monthly_earnings_americas, days: 1}
+    mean_monthly_earnings_africa: {op: observed, name: ref_mean_monthly_earnings_africa, days: 1}
+    mean_monthly_earnings_russia: {op: observed, name: ref_mean_monthly_earnings_russia, days: 1}

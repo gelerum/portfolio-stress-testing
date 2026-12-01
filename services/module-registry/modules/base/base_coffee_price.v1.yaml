@@ -1,0 +1,15 @@
+schema_version: '1'
+id: base_coffee_price
+version: 1
+definition:
+  inputs:
+    ref_coffee_composite_cents_per_lb: {dataset: asof.ico.ic_ip, kind: number, unit: US_cent/lb}
+  outputs:
+    coffee_composite_cents_per_lb:
+      op: multiply
+      args:
+      - {op: observed, name: ref_coffee_composite_cents_per_lb, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1, unit: '1'}
+        - {op: current, name: coffee_price_change}

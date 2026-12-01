@@ -1,0 +1,24 @@
+schema_version: '1'
+id: base_electricity_price
+version: 1
+definition:
+  inputs:
+    ref_electricity_usd_mwh_europe: {dataset: asof.power.day_ahead.europe, kind: number, unit: USD/MWh}
+    ref_electricity_usd_mwh_asia: {dataset: asof.power.day_ahead.asia, kind: number, unit: USD/MWh}
+    ref_electricity_usd_mwh_americas: {dataset: asof.power.day_ahead.americas, kind: number, unit: USD/MWh}
+  outputs:
+    electricity_usd_mwh_europe:
+      op: add
+      args:
+      - {op: observed, name: ref_electricity_usd_mwh_europe, days: 1}
+      - {op: current, name: electricity_delta_europe}
+    electricity_usd_mwh_asia:
+      op: add
+      args:
+      - {op: observed, name: ref_electricity_usd_mwh_asia, days: 1}
+      - {op: current, name: electricity_delta_asia}
+    electricity_usd_mwh_americas:
+      op: add
+      args:
+      - {op: observed, name: ref_electricity_usd_mwh_americas, days: 1}
+      - {op: current, name: electricity_delta_americas}

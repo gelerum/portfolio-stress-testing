@@ -1,0 +1,123 @@
+{
+  "id": "base_coal_production",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Return the published common-year regional coal_production in t/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+  "test_observations": {
+    "ref_coal_production_europe_ex_russia": {
+      "dataset": "asof.ei.coal_production.europe_ex_russia",
+      "unit": "t/year",
+      "value": 1400,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_coal_production_asia": {
+      "dataset": "asof.ei.coal_production.asia",
+      "unit": "t/year",
+      "value": 3000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_coal_production_americas": {
+      "dataset": "asof.ei.coal_production.americas",
+      "unit": "t/year",
+      "value": 2100,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_coal_production_africa": {
+      "dataset": "asof.ei.coal_production.africa",
+      "unit": "t/year",
+      "value": 1800,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_coal_production_russia": {
+      "dataset": "asof.ei.coal_production.russia",
+      "unit": "t/year",
+      "value": 1200,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "coal_production_europe_ex_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "coal_production_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "coal_production_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "coal_production_africa": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "coal_production_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "coal_production_europe_ex_russia",
+      "field": "coal_production_europe_ex_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 1400,
+          "2025-03-02": 1400
+        }
+      }
+    },
+    {
+      "name": "coal_production_asia",
+      "field": "coal_production_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 3000,
+          "2025-03-02": 3000
+        }
+      }
+    },
+    {
+      "name": "coal_production_americas",
+      "field": "coal_production_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 2100,
+          "2025-03-02": 2100
+        }
+      }
+    },
+    {
+      "name": "coal_production_africa",
+      "field": "coal_production_africa",
+      "expected": {
+        "series": {
+          "2025-03-01": 1800,
+          "2025-03-02": 1800
+        }
+      }
+    },
+    {
+      "name": "coal_production_russia",
+      "field": "coal_production_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 1200,
+          "2025-03-02": 1200
+        }
+      }
+    }
+  ]
+}

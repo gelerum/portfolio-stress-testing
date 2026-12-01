@@ -1,0 +1,139 @@
+{
+  "id": "base_electricity_price",
+  "version": 2,
+  "fixture": "regional_asof_v1",
+  "contract": "Return each regional covered-market wholesale power benchmark in USD/MWh plus its own absolute delta. Allow negative prices and independent regional changes. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+  "test_observations": {
+    "ref_electricity_usd_mwh_europe_ex_russia": {
+      "dataset": "asof.power.day_ahead.europe_ex_russia",
+      "unit": "USD/MWh",
+      "value": 80
+    },
+    "ref_electricity_usd_mwh_asia": {
+      "dataset": "asof.power.day_ahead.asia",
+      "unit": "USD/MWh",
+      "value": -10
+    },
+    "ref_electricity_usd_mwh_americas": {
+      "dataset": "asof.power.day_ahead.americas",
+      "unit": "USD/MWh",
+      "value": 50
+    },
+    "ref_electricity_usd_mwh_africa": {
+      "dataset": "asof.power.day_ahead.africa",
+      "unit": "USD/MWh",
+      "value": 45
+    },
+    "ref_electricity_usd_mwh_russia": {
+      "dataset": "asof.power.day_ahead.russia",
+      "unit": "USD/MWh",
+      "value": 33
+    }
+  },
+  "test_drivers": {
+    "electricity_delta_europe_ex_russia": {
+      "field": {
+        "unit": "USD/MWh"
+      },
+      "base": 0,
+      "stress": 15
+    },
+    "electricity_delta_asia": {
+      "field": {
+        "unit": "USD/MWh"
+      },
+      "base": 0,
+      "stress": -5
+    },
+    "electricity_delta_americas": {
+      "field": {
+        "unit": "USD/MWh"
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "electricity_delta_africa": {
+      "field": {
+        "unit": "USD/MWh"
+      },
+      "base": 0,
+      "stress": 7
+    },
+    "electricity_delta_russia": {
+      "field": {
+        "unit": "USD/MWh"
+      },
+      "base": 0,
+      "stress": -4
+    }
+  },
+  "test_outputs": {
+    "electricity_usd_mwh_europe_ex_russia": {
+      "unit": "USD/MWh"
+    },
+    "electricity_usd_mwh_asia": {
+      "unit": "USD/MWh"
+    },
+    "electricity_usd_mwh_americas": {
+      "unit": "USD/MWh"
+    },
+    "electricity_usd_mwh_africa": {
+      "unit": "USD/MWh"
+    },
+    "electricity_usd_mwh_russia": {
+      "unit": "USD/MWh"
+    }
+  },
+  "cases": [
+    {
+      "name": "electricity_usd_mwh_europe_ex_russia",
+      "field": "electricity_usd_mwh_europe_ex_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 80,
+          "2025-03-02": 95
+        }
+      }
+    },
+    {
+      "name": "electricity_usd_mwh_asia",
+      "field": "electricity_usd_mwh_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": -10,
+          "2025-03-02": -15
+        }
+      }
+    },
+    {
+      "name": "electricity_usd_mwh_americas",
+      "field": "electricity_usd_mwh_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 50,
+          "2025-03-02": 50
+        }
+      }
+    },
+    {
+      "name": "electricity_usd_mwh_africa",
+      "field": "electricity_usd_mwh_africa",
+      "expected": {
+        "series": {
+          "2025-03-01": 45,
+          "2025-03-02": 52
+        }
+      }
+    },
+    {
+      "name": "electricity_usd_mwh_russia",
+      "field": "electricity_usd_mwh_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 33,
+          "2025-03-02": 29
+        }
+      }
+    }
+  ]
+}

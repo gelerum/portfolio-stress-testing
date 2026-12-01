@@ -1,0 +1,528 @@
+{
+  "schema_version": "1",
+  "fields": {
+    "asset_price_SBER": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "quantity_SBER": {
+      "kind": "number",
+      "unit": "share"
+    },
+    "starting_asset_price_SBER": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "position_value_SBER": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_daily_pnl_SBER": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_pnl_SBER": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "asset_price_T": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "quantity_T": {
+      "kind": "number",
+      "unit": "share"
+    },
+    "starting_asset_price_T": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "position_value_T": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_daily_pnl_T": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_pnl_T": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "asset_price_NLMK": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "quantity_NLMK": {
+      "kind": "number",
+      "unit": "share"
+    },
+    "starting_asset_price_NLMK": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "position_value_NLMK": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_daily_pnl_NLMK": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_pnl_NLMK": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "asset_price_SNGS": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "quantity_SNGS": {
+      "kind": "number",
+      "unit": "share"
+    },
+    "starting_asset_price_SNGS": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "position_value_SNGS": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_daily_pnl_SNGS": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_pnl_SNGS": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "asset_price_GAZP": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "quantity_GAZP": {
+      "kind": "number",
+      "unit": "share"
+    },
+    "starting_asset_price_GAZP": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "position_value_GAZP": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_daily_pnl_GAZP": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_pnl_GAZP": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "asset_price_SIBN": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "quantity_SIBN": {
+      "kind": "number",
+      "unit": "share"
+    },
+    "starting_asset_price_SIBN": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "position_value_SIBN": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_daily_pnl_SIBN": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_pnl_SIBN": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "asset_price_LKOH": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "quantity_LKOH": {
+      "kind": "number",
+      "unit": "share"
+    },
+    "starting_asset_price_LKOH": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "position_value_LKOH": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_daily_pnl_LKOH": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_pnl_LKOH": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "asset_price_TATN": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "quantity_TATN": {
+      "kind": "number",
+      "unit": "share"
+    },
+    "starting_asset_price_TATN": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "position_value_TATN": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_daily_pnl_TATN": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_pnl_TATN": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "asset_price_MTSS": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "quantity_MTSS": {
+      "kind": "number",
+      "unit": "share"
+    },
+    "starting_asset_price_MTSS": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "position_value_MTSS": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_daily_pnl_MTSS": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_pnl_MTSS": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "asset_price_NVTK": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "quantity_NVTK": {
+      "kind": "number",
+      "unit": "share"
+    },
+    "starting_asset_price_NVTK": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "position_value_NVTK": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_daily_pnl_NVTK": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_pnl_NVTK": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "asset_price_TRNFP": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "quantity_TRNFP": {
+      "kind": "number",
+      "unit": "share"
+    },
+    "starting_asset_price_TRNFP": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "position_value_TRNFP": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_daily_pnl_TRNFP": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_pnl_TRNFP": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "asset_price_YDEX": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "quantity_YDEX": {
+      "kind": "number",
+      "unit": "share"
+    },
+    "starting_asset_price_YDEX": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "position_value_YDEX": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_daily_pnl_YDEX": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_pnl_YDEX": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "asset_price_SBMM": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "quantity_SBMM": {
+      "kind": "number",
+      "unit": "share"
+    },
+    "starting_asset_price_SBMM": {
+      "kind": "number",
+      "unit": "RUB/share",
+      "minimum": 5e-324
+    },
+    "position_value_SBMM": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_daily_pnl_SBMM": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "position_pnl_SBMM": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "portfolio_rub": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "portfolio_daily_pnl_rub": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "portfolio_pnl_rub": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "starting_portfolio_rub": {
+      "kind": "number",
+      "unit": "RUB"
+    }
+  },
+  "observed": {},
+  "drivers": {
+    "asset_price_SBER": {
+      "default": 1e+308
+    },
+    "starting_asset_price_SBER": {
+      "default": 1e+308
+    },
+    "quantity_SBER": {
+      "default": -1
+    },
+    "asset_price_T": {
+      "default": 1e+308
+    },
+    "starting_asset_price_T": {
+      "default": 1e+308
+    },
+    "quantity_T": {
+      "default": 1
+    },
+    "asset_price_NLMK": {
+      "default": 1e+308
+    },
+    "starting_asset_price_NLMK": {
+      "default": 1e+308
+    },
+    "quantity_NLMK": {
+      "default": 1
+    },
+    "asset_price_SNGS": {
+      "default": 1e+308
+    },
+    "starting_asset_price_SNGS": {
+      "default": 1e+308
+    },
+    "quantity_SNGS": {
+      "default": -1
+    },
+    "asset_price_GAZP": {
+      "default": 1
+    },
+    "starting_asset_price_GAZP": {
+      "default": 1
+    },
+    "quantity_GAZP": {
+      "default": 0
+    },
+    "asset_price_SIBN": {
+      "default": 1
+    },
+    "starting_asset_price_SIBN": {
+      "default": 1
+    },
+    "quantity_SIBN": {
+      "default": 0
+    },
+    "asset_price_LKOH": {
+      "default": 1
+    },
+    "starting_asset_price_LKOH": {
+      "default": 1
+    },
+    "quantity_LKOH": {
+      "default": 0
+    },
+    "asset_price_TATN": {
+      "default": 1
+    },
+    "starting_asset_price_TATN": {
+      "default": 1
+    },
+    "quantity_TATN": {
+      "default": 0
+    },
+    "asset_price_MTSS": {
+      "default": 1
+    },
+    "starting_asset_price_MTSS": {
+      "default": 1
+    },
+    "quantity_MTSS": {
+      "default": 0
+    },
+    "asset_price_NVTK": {
+      "default": 1
+    },
+    "starting_asset_price_NVTK": {
+      "default": 1
+    },
+    "quantity_NVTK": {
+      "default": 0
+    },
+    "asset_price_TRNFP": {
+      "default": 1
+    },
+    "starting_asset_price_TRNFP": {
+      "default": 1
+    },
+    "quantity_TRNFP": {
+      "default": 0
+    },
+    "asset_price_YDEX": {
+      "default": 1
+    },
+    "starting_asset_price_YDEX": {
+      "default": 1
+    },
+    "quantity_YDEX": {
+      "default": 0
+    },
+    "asset_price_SBMM": {
+      "default": 1
+    },
+    "starting_asset_price_SBMM": {
+      "default": 1
+    },
+    "quantity_SBMM": {
+      "default": 0
+    }
+  },
+  "initial": {
+    "portfolio_rub": [
+      0
+    ],
+    "asset_price_SBER": [
+      1e+308
+    ],
+    "asset_price_T": [
+      1e+308
+    ],
+    "asset_price_NLMK": [
+      1e+308
+    ],
+    "asset_price_SNGS": [
+      1e+308
+    ],
+    "asset_price_GAZP": [
+      1
+    ],
+    "asset_price_SIBN": [
+      1
+    ],
+    "asset_price_LKOH": [
+      1
+    ],
+    "asset_price_TATN": [
+      1
+    ],
+    "asset_price_MTSS": [
+      1
+    ],
+    "asset_price_NVTK": [
+      1
+    ],
+    "asset_price_TRNFP": [
+      1
+    ],
+    "asset_price_YDEX": [
+      1
+    ],
+    "asset_price_SBMM": [
+      1
+    ]
+  },
+  "timeline": {
+    "start": "2026-02-26",
+    "end": "2026-02-26"
+  },
+  "reducers": {}
+}

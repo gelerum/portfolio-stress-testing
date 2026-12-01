@@ -1,0 +1,378 @@
+schema_version: '1'
+id: base_timber_supply_impact
+version: 2
+definition:
+  inputs:
+    ref_industrial_roundwood_other_regions: {dataset: asof.fao.industrial_roundwood.other_regions, unit: m3/year,
+      kind: number}
+  outputs:
+    timber_world_output:
+      op: add
+      args:
+      - op: add
+        args:
+        - {op: current, name: industrial_roundwood_europe_ex_russia}
+        - op: add
+          args:
+          - {op: current, name: industrial_roundwood_asia}
+          - {op: current, name: industrial_roundwood_americas}
+      - op: add
+        args:
+        - {op: current, name: industrial_roundwood_africa}
+        - op: add
+          args:
+          - {op: current, name: industrial_roundwood_russia}
+          - {op: observed, name: ref_industrial_roundwood_other_regions, days: 1}
+    timber_world_output_delta:
+      op: if
+      args:
+      - op: lt
+        args:
+        - {op: current, name: timber_world_output}
+        - {op: literal, value: 1.0e-250, unit: m3/year}
+      - op: divide
+        args:
+        - op: add
+          args:
+          - op: add
+            args:
+            - op: multiply
+              args:
+              - op: multiply
+                args:
+                - {op: current, name: industrial_roundwood_europe_ex_russia}
+                - {op: literal, value: 1.3407807929942597e+154, unit: '1'}
+              - {op: current, name: timber_output_change_europe_ex_russia}
+            - op: add
+              args:
+              - op: multiply
+                args:
+                - op: multiply
+                  args:
+                  - {op: current, name: industrial_roundwood_asia}
+                  - {op: literal, value: 1.3407807929942597e+154, unit: '1'}
+                - {op: current, name: timber_output_change_asia}
+              - op: multiply
+                args:
+                - op: multiply
+                  args:
+                  - {op: current, name: industrial_roundwood_americas}
+                  - {op: literal, value: 1.3407807929942597e+154, unit: '1'}
+                - {op: current, name: timber_output_change_americas}
+          - op: add
+            args:
+            - op: multiply
+              args:
+              - op: multiply
+                args:
+                - {op: current, name: industrial_roundwood_africa}
+                - {op: literal, value: 1.3407807929942597e+154, unit: '1'}
+              - {op: current, name: timber_output_change_africa}
+            - op: add
+              args:
+              - op: multiply
+                args:
+                - op: multiply
+                  args:
+                  - {op: current, name: industrial_roundwood_russia}
+                  - {op: literal, value: 1.3407807929942597e+154, unit: '1'}
+                - {op: current, name: timber_output_change_russia}
+              - op: multiply
+                args:
+                - op: multiply
+                  args:
+                  - {op: observed, name: ref_industrial_roundwood_other_regions, days: 1}
+                  - {op: literal, value: 1.3407807929942597e+154, unit: '1'}
+                - {op: current, name: timber_output_change_other_regions}
+        - {op: literal, value: 1.3407807929942597e+154, unit: '1'}
+      - op: if
+        args:
+        - op: le
+          args:
+          - {op: current, name: timber_world_output}
+          - op: divide
+            args:
+            - {op: literal, value: 1.0e+307, unit: m3/year}
+            - op: max
+              args:
+              - {op: literal, value: 1, unit: '1'}
+              - {op: current, name: timber_output_change_europe_ex_russia}
+              - {op: current, name: timber_output_change_asia}
+              - {op: current, name: timber_output_change_americas}
+              - {op: current, name: timber_output_change_africa}
+              - {op: current, name: timber_output_change_russia}
+              - {op: current, name: timber_output_change_other_regions}
+        - op: add
+          args:
+          - op: add
+            args:
+            - op: multiply
+              args:
+              - {op: current, name: industrial_roundwood_europe_ex_russia}
+              - {op: current, name: timber_output_change_europe_ex_russia}
+            - op: add
+              args:
+              - op: multiply
+                args:
+                - {op: current, name: industrial_roundwood_asia}
+                - {op: current, name: timber_output_change_asia}
+              - op: multiply
+                args:
+                - {op: current, name: industrial_roundwood_americas}
+                - {op: current, name: timber_output_change_americas}
+          - op: add
+            args:
+            - op: multiply
+              args:
+              - {op: current, name: industrial_roundwood_africa}
+              - {op: current, name: timber_output_change_africa}
+            - op: add
+              args:
+              - op: multiply
+                args:
+                - {op: current, name: industrial_roundwood_russia}
+                - {op: current, name: timber_output_change_russia}
+              - op: multiply
+                args:
+                - {op: observed, name: ref_industrial_roundwood_other_regions, days: 1}
+                - {op: current, name: timber_output_change_other_regions}
+        - op: multiply
+          args:
+          - {op: literal, value: 16, unit: '1'}
+          - op: add
+            args:
+            - op: add
+              args:
+              - op: if
+                args:
+                - op: gt
+                  args:
+                  - op: abs
+                    args:
+                    - {op: current, name: timber_output_change_europe_ex_russia}
+                  - {op: literal, value: 1, unit: '1'}
+                - op: multiply
+                  args:
+                  - {op: current, name: industrial_roundwood_europe_ex_russia}
+                  - op: divide
+                    args:
+                    - {op: current, name: timber_output_change_europe_ex_russia}
+                    - {op: literal, value: 16, unit: '1'}
+                - op: divide
+                  args:
+                  - op: multiply
+                    args:
+                    - {op: current, name: industrial_roundwood_europe_ex_russia}
+                    - {op: current, name: timber_output_change_europe_ex_russia}
+                  - {op: literal, value: 16, unit: '1'}
+              - op: add
+                args:
+                - op: if
+                  args:
+                  - op: gt
+                    args:
+                    - op: abs
+                      args:
+                      - {op: current, name: timber_output_change_asia}
+                    - {op: literal, value: 1, unit: '1'}
+                  - op: multiply
+                    args:
+                    - {op: current, name: industrial_roundwood_asia}
+                    - op: divide
+                      args:
+                      - {op: current, name: timber_output_change_asia}
+                      - {op: literal, value: 16, unit: '1'}
+                  - op: divide
+                    args:
+                    - op: multiply
+                      args:
+                      - {op: current, name: industrial_roundwood_asia}
+                      - {op: current, name: timber_output_change_asia}
+                    - {op: literal, value: 16, unit: '1'}
+                - op: if
+                  args:
+                  - op: gt
+                    args:
+                    - op: abs
+                      args:
+                      - {op: current, name: timber_output_change_americas}
+                    - {op: literal, value: 1, unit: '1'}
+                  - op: multiply
+                    args:
+                    - {op: current, name: industrial_roundwood_americas}
+                    - op: divide
+                      args:
+                      - {op: current, name: timber_output_change_americas}
+                      - {op: literal, value: 16, unit: '1'}
+                  - op: divide
+                    args:
+                    - op: multiply
+                      args:
+                      - {op: current, name: industrial_roundwood_americas}
+                      - {op: current, name: timber_output_change_americas}
+                    - {op: literal, value: 16, unit: '1'}
+            - op: add
+              args:
+              - op: if
+                args:
+                - op: gt
+                  args:
+                  - op: abs
+                    args:
+                    - {op: current, name: timber_output_change_africa}
+                  - {op: literal, value: 1, unit: '1'}
+                - op: multiply
+                  args:
+                  - {op: current, name: industrial_roundwood_africa}
+                  - op: divide
+                    args:
+                    - {op: current, name: timber_output_change_africa}
+                    - {op: literal, value: 16, unit: '1'}
+                - op: divide
+                  args:
+                  - op: multiply
+                    args:
+                    - {op: current, name: industrial_roundwood_africa}
+                    - {op: current, name: timber_output_change_africa}
+                  - {op: literal, value: 16, unit: '1'}
+              - op: add
+                args:
+                - op: if
+                  args:
+                  - op: gt
+                    args:
+                    - op: abs
+                      args:
+                      - {op: current, name: timber_output_change_russia}
+                    - {op: literal, value: 1, unit: '1'}
+                  - op: multiply
+                    args:
+                    - {op: current, name: industrial_roundwood_russia}
+                    - op: divide
+                      args:
+                      - {op: current, name: timber_output_change_russia}
+                      - {op: literal, value: 16, unit: '1'}
+                  - op: divide
+                    args:
+                    - op: multiply
+                      args:
+                      - {op: current, name: industrial_roundwood_russia}
+                      - {op: current, name: timber_output_change_russia}
+                    - {op: literal, value: 16, unit: '1'}
+                - op: if
+                  args:
+                  - op: gt
+                    args:
+                    - op: abs
+                      args:
+                      - {op: current, name: timber_output_change_other_regions}
+                    - {op: literal, value: 1, unit: '1'}
+                  - op: multiply
+                    args:
+                    - {op: observed, name: ref_industrial_roundwood_other_regions, days: 1}
+                    - op: divide
+                      args:
+                      - {op: current, name: timber_output_change_other_regions}
+                      - {op: literal, value: 16, unit: '1'}
+                  - op: divide
+                    args:
+                    - op: multiply
+                      args:
+                      - {op: observed, name: ref_industrial_roundwood_other_regions, days: 1}
+                      - {op: current, name: timber_output_change_other_regions}
+                    - {op: literal, value: 16, unit: '1'}
+    timber_world_output_change:
+      op: if
+      args:
+      - op: lt
+        args:
+        - {op: current, name: timber_world_output}
+        - {op: literal, value: 1.0e-250, unit: m3/year}
+      - op: divide
+        args:
+        - op: add
+          args:
+          - op: add
+            args:
+            - op: multiply
+              args:
+              - op: multiply
+                args:
+                - {op: current, name: industrial_roundwood_europe_ex_russia}
+                - {op: literal, value: 1.3407807929942597e+154, unit: '1'}
+              - {op: current, name: timber_output_change_europe_ex_russia}
+            - op: add
+              args:
+              - op: multiply
+                args:
+                - op: multiply
+                  args:
+                  - {op: current, name: industrial_roundwood_asia}
+                  - {op: literal, value: 1.3407807929942597e+154, unit: '1'}
+                - {op: current, name: timber_output_change_asia}
+              - op: multiply
+                args:
+                - op: multiply
+                  args:
+                  - {op: current, name: industrial_roundwood_americas}
+                  - {op: literal, value: 1.3407807929942597e+154, unit: '1'}
+                - {op: current, name: timber_output_change_americas}
+          - op: add
+            args:
+            - op: multiply
+              args:
+              - op: multiply
+                args:
+                - {op: current, name: industrial_roundwood_africa}
+                - {op: literal, value: 1.3407807929942597e+154, unit: '1'}
+              - {op: current, name: timber_output_change_africa}
+            - op: add
+              args:
+              - op: multiply
+                args:
+                - op: multiply
+                  args:
+                  - {op: current, name: industrial_roundwood_russia}
+                  - {op: literal, value: 1.3407807929942597e+154, unit: '1'}
+                - {op: current, name: timber_output_change_russia}
+              - op: multiply
+                args:
+                - op: multiply
+                  args:
+                  - {op: observed, name: ref_industrial_roundwood_other_regions, days: 1}
+                  - {op: literal, value: 1.3407807929942597e+154, unit: '1'}
+                - {op: current, name: timber_output_change_other_regions}
+        - op: multiply
+          args:
+          - {op: current, name: timber_world_output}
+          - {op: literal, value: 1.3407807929942597e+154, unit: '1'}
+      - op: divide
+        args:
+        - {op: current, name: timber_world_output_delta}
+        - {op: current, name: timber_world_output}
+    logs_africa_usd_per_m3_change:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: ge
+          args:
+          - {op: current, name: logs_africa_usd_per_m3_sensitivity}
+          - {op: literal, value: 1, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: timber_world_output_change}
+          - op: divide
+            args:
+            - {op: literal, value: 1, unit: '1'}
+            - {op: current, name: logs_africa_usd_per_m3_sensitivity}
+      - {op: literal, value: -1, unit: '1'}
+      - op: max
+        args:
+        - {op: literal, value: -1}
+        - op: negate
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: logs_africa_usd_per_m3_sensitivity}
+            - {op: current, name: timber_world_output_change}

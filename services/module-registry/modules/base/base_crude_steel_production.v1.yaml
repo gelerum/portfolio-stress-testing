@@ -1,0 +1,18 @@
+schema_version: '1'
+id: base_crude_steel_production
+version: 1
+definition:
+  inputs:
+    ref_crude_steel_production_europe_ex_russia: {dataset: asof.worldsteel.crude_steel.europe_ex_russia, kind: number,
+      unit: t/year}
+    ref_crude_steel_production_asia: {dataset: asof.worldsteel.crude_steel.asia, kind: number, unit: t/year}
+    ref_crude_steel_production_americas: {dataset: asof.worldsteel.crude_steel.americas, kind: number, unit: t/year}
+    ref_crude_steel_production_africa: {dataset: asof.worldsteel.crude_steel.africa, kind: number, unit: t/year}
+    ref_crude_steel_production_russia: {dataset: asof.worldsteel.crude_steel.russia, kind: number, unit: t/year}
+  outputs:
+    crude_steel_production_europe_ex_russia: {op: observed, name: ref_crude_steel_production_europe_ex_russia,
+      days: 1}
+    crude_steel_production_asia: {op: observed, name: ref_crude_steel_production_asia, days: 1}
+    crude_steel_production_americas: {op: observed, name: ref_crude_steel_production_americas, days: 1}
+    crude_steel_production_africa: {op: observed, name: ref_crude_steel_production_africa, days: 1}
+    crude_steel_production_russia: {op: observed, name: ref_crude_steel_production_russia, days: 1}

@@ -1,0 +1,123 @@
+{
+  "id": "base_industrial_roundwood",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Return the published common-year regional industrial_roundwood in m3/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+  "test_observations": {
+    "ref_industrial_roundwood_europe_ex_russia": {
+      "dataset": "asof.fao.industrial_roundwood.europe_ex_russia",
+      "unit": "m3/year",
+      "value": 3000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_industrial_roundwood_asia": {
+      "dataset": "asof.fao.industrial_roundwood.asia",
+      "unit": "m3/year",
+      "value": 4000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_industrial_roundwood_americas": {
+      "dataset": "asof.fao.industrial_roundwood.americas",
+      "unit": "m3/year",
+      "value": 5000,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_industrial_roundwood_africa": {
+      "dataset": "asof.fao.industrial_roundwood.africa",
+      "unit": "m3/year",
+      "value": 1800,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_industrial_roundwood_russia": {
+      "dataset": "asof.fao.industrial_roundwood.russia",
+      "unit": "m3/year",
+      "value": 2200,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "industrial_roundwood_europe_ex_russia": {
+      "unit": "m3/year",
+      "minimum": 0
+    },
+    "industrial_roundwood_asia": {
+      "unit": "m3/year",
+      "minimum": 0
+    },
+    "industrial_roundwood_americas": {
+      "unit": "m3/year",
+      "minimum": 0
+    },
+    "industrial_roundwood_africa": {
+      "unit": "m3/year",
+      "minimum": 0
+    },
+    "industrial_roundwood_russia": {
+      "unit": "m3/year",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "industrial_roundwood_europe_ex_russia",
+      "field": "industrial_roundwood_europe_ex_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 3000,
+          "2025-03-02": 3000
+        }
+      }
+    },
+    {
+      "name": "industrial_roundwood_asia",
+      "field": "industrial_roundwood_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 4000,
+          "2025-03-02": 4000
+        }
+      }
+    },
+    {
+      "name": "industrial_roundwood_americas",
+      "field": "industrial_roundwood_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 5000,
+          "2025-03-02": 5000
+        }
+      }
+    },
+    {
+      "name": "industrial_roundwood_africa",
+      "field": "industrial_roundwood_africa",
+      "expected": {
+        "series": {
+          "2025-03-01": 1800,
+          "2025-03-02": 1800
+        }
+      }
+    },
+    {
+      "name": "industrial_roundwood_russia",
+      "field": "industrial_roundwood_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 2200,
+          "2025-03-02": 2200
+        }
+      }
+    }
+  ]
+}

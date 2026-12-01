@@ -1,0 +1,36 @@
+schema_version: '1'
+id: base_crude_death_rate
+version: 1
+definition:
+  inputs:
+    ref_deaths_europe: {dataset: asof.unwpp.deaths.europe, kind: number, unit: person}
+    ref_midyear_population_europe: {dataset: asof.unwpp.midyear_population.europe, kind: number, unit: person}
+    ref_deaths_asia: {dataset: asof.unwpp.deaths.asia, kind: number, unit: person}
+    ref_midyear_population_asia: {dataset: asof.unwpp.midyear_population.asia, kind: number, unit: person}
+    ref_deaths_americas: {dataset: asof.unwpp.deaths.americas, kind: number, unit: person}
+    ref_midyear_population_americas: {dataset: asof.unwpp.midyear_population.americas, kind: number, unit: person}
+  outputs:
+    deaths_per_1000_europe:
+      op: multiply
+      args:
+      - op: divide
+        args:
+        - {op: observed, name: ref_deaths_europe, days: 1}
+        - {op: observed, name: ref_midyear_population_europe, days: 1}
+      - {op: literal, value: 1000, unit: '1'}
+    deaths_per_1000_asia:
+      op: multiply
+      args:
+      - op: divide
+        args:
+        - {op: observed, name: ref_deaths_asia, days: 1}
+        - {op: observed, name: ref_midyear_population_asia, days: 1}
+      - {op: literal, value: 1000, unit: '1'}
+    deaths_per_1000_americas:
+      op: multiply
+      args:
+      - op: divide
+        args:
+        - {op: observed, name: ref_deaths_americas, days: 1}
+        - {op: observed, name: ref_midyear_population_americas, days: 1}
+      - {op: literal, value: 1000, unit: '1'}

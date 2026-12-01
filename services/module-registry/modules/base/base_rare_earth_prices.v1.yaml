@@ -1,0 +1,24 @@
+schema_version: '1'
+id: base_rare_earth_prices
+version: 1
+definition:
+  inputs:
+    ref_neodymium_oxide_usd_per_kg: {dataset: asof.usgs.nd2o3, kind: number, unit: USD/kg}
+    ref_dysprosium_oxide_usd_per_kg: {dataset: asof.usgs.dy2o3, kind: number, unit: USD/kg}
+  outputs:
+    neodymium_oxide_usd_per_kg:
+      op: multiply
+      args:
+      - {op: observed, name: ref_neodymium_oxide_usd_per_kg, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1, unit: '1'}
+        - {op: current, name: neodymium_oxide_usd_per_kg_change}
+    dysprosium_oxide_usd_per_kg:
+      op: multiply
+      args:
+      - {op: observed, name: ref_dysprosium_oxide_usd_per_kg, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1, unit: '1'}
+        - {op: current, name: dysprosium_oxide_usd_per_kg_change}

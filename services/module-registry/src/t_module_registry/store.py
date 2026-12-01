@@ -63,7 +63,7 @@ def _evidence(raw: str):
         raise ValueError
 
     try:
-        if len(raw.encode()) > 32_768:
+        if len(raw.encode("utf-8")) > 256 * 1024:
             raise ValueError
         value = json.loads(raw, parse_constant=reject_constant)
         if not isinstance(value, dict):
@@ -73,7 +73,7 @@ def _evidence(raw: str):
         if b"\\u0000" in normalized:
             raise ValueError
     except (ValueError, RecursionError):
-        raise RegistryError("INVALID_ARGUMENT", "evidence must be a valid JSON object of at most 32 KiB") from None
+        raise RegistryError("INVALID_ARGUMENT", "evidence must be a valid JSON object of at most 256 KiB") from None
     return value
 
 

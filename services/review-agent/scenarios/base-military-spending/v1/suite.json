@@ -1,0 +1,79 @@
+{
+  "id": "base_military_spending",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Expose the latest published, common reference-year regional military_spending from the as-of snapshot. Keep the same annual statistic on every scenario day, in USD/year.",
+  "test_observations": {
+    "ref_military_spending_europe": {
+      "dataset": "asof.sipri.milex.europe",
+      "unit": "USD/year",
+      "value": 300,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_military_spending_asia": {
+      "dataset": "asof.sipri.milex.asia",
+      "unit": "USD/year",
+      "value": 600,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_military_spending_americas": {
+      "dataset": "asof.sipri.milex.americas",
+      "unit": "USD/year",
+      "value": 750,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "military_spending_europe": {
+      "unit": "USD/year",
+      "minimum": 0
+    },
+    "military_spending_asia": {
+      "unit": "USD/year",
+      "minimum": 0
+    },
+    "military_spending_americas": {
+      "unit": "USD/year",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "military_spending_europe",
+      "field": "military_spending_europe",
+      "expected": {
+        "series": {
+          "2025-03-01": 300,
+          "2025-03-02": 300
+        }
+      }
+    },
+    {
+      "name": "military_spending_asia",
+      "field": "military_spending_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 600,
+          "2025-03-02": 600
+        }
+      }
+    },
+    {
+      "name": "military_spending_americas",
+      "field": "military_spending_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 750,
+          "2025-03-02": 750
+        }
+      }
+    }
+  ]
+}

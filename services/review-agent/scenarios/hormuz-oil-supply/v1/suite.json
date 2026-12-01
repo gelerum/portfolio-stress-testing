@@ -1,0 +1,88 @@
+{
+  "id": "hormuz_oil_supply",
+  "version": 1,
+  "target": "oil_supply",
+  "fixture": "hormuz_market_v1",
+  "contract": "Read transit from the observed day before start. During closure scenario transit is zero. Gross loss is baseline transit minus scenario transit. Compensation is zero. Contribute compensation minus loss to the baseline daily supply reducer. Output supply_ratio as available divided by baseline world supply.",
+  "dependencies": [],
+  "cases": [
+    {
+      "name": "hormuz_baseline_flow",
+      "field": "hormuz_baseline_flow",
+      "expected": {
+        "series": {
+          "2026-02-26": 20,
+          "2026-02-27": 20,
+          "2026-02-28": 20,
+          "2026-03-01": 20,
+          "2026-03-02": 20
+        }
+      }
+    },
+    {
+      "name": "hormuz_scenario_flow",
+      "field": "hormuz_scenario_flow",
+      "expected": {
+        "series": {
+          "2026-02-26": 20,
+          "2026-02-27": 0,
+          "2026-02-28": 0,
+          "2026-03-01": 0,
+          "2026-03-02": 20
+        }
+      }
+    },
+    {
+      "name": "gross_supply_loss",
+      "field": "gross_supply_loss",
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": 20,
+          "2026-02-28": 20,
+          "2026-03-01": 20,
+          "2026-03-02": 0
+        }
+      }
+    },
+    {
+      "name": "supply_compensation",
+      "field": "supply_compensation",
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": 0,
+          "2026-02-28": 0,
+          "2026-03-01": 0,
+          "2026-03-02": 0
+        }
+      }
+    },
+    {
+      "name": "available_oil_supply",
+      "field": "available_oil_supply",
+      "expected": {
+        "series": {
+          "2026-02-26": 100,
+          "2026-02-27": 80,
+          "2026-02-28": 80,
+          "2026-03-01": 80,
+          "2026-03-02": 100
+        }
+      }
+    },
+    {
+      "name": "supply_ratio",
+      "field": "supply_ratio",
+      "expected": {
+        "series": {
+          "2026-02-26": 1,
+          "2026-02-27": 0.8,
+          "2026-02-28": 0.8,
+          "2026-03-01": 0.8,
+          "2026-03-02": 1
+        }
+      }
+    }
+  ]
+}

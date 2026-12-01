@@ -1,0 +1,114 @@
+{
+  "id": "hormuz_oil_price",
+  "version": 1,
+  "target": "oil_price",
+  "fixture": "hormuz_market_v1",
+  "contract": "Calculate Brent in USD/bbl as base Brent times supply_ratio raised to minus one divided by positive demand elasticity. Output fractional daily return versus the previous calendar day; initial Brent is supplied by scenario. The engine uses binary64; within rounding precision, a representable price and daily return must be recovered without avoidable intermediate overflow. Non-representable outputs raise an engine error. For two close positive prices retain the small daily change. Ordinary non-exact comparisons use 1e-12 absolute and relative tolerance; only named exact regression cases require exact equality.",
+  "dependencies": [
+    {
+      "id": "oil_supply",
+      "version": 1,
+      "sha256": "fc07d8474abb5907b6dc87c490612c7da2591d312bcd324559fa7e317ee0c7ba"
+    }
+  ],
+  "cases": [
+    {
+      "name": "available_oil_supply",
+      "field": "available_oil_supply",
+      "expected": {
+        "series": {
+          "2026-02-26": 100,
+          "2026-02-27": 80,
+          "2026-02-28": 80,
+          "2026-03-01": 80,
+          "2026-03-02": 100
+        }
+      }
+    },
+    {
+      "name": "brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2026-02-26": 80,
+          "2026-02-27": 100,
+          "2026-02-28": 100,
+          "2026-03-01": 100,
+          "2026-03-02": 80
+        }
+      }
+    },
+    {
+      "name": "brent_daily_return",
+      "field": "brent_daily_return",
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": 0.25,
+          "2026-02-28": 0,
+          "2026-03-01": 0,
+          "2026-03-02": -0.2
+        }
+      }
+    },
+    {
+      "name": "half_elasticity",
+      "driver_values": {
+        "oil_demand_elasticity": 0.5
+      },
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2026-02-26": 80,
+          "2026-02-27": 125,
+          "2026-02-28": 125,
+          "2026-03-01": 125,
+          "2026-03-02": 80
+        }
+      }
+    },
+    {
+      "name": "finite_price_with_large_multiplier",
+      "standalone_specification": "extreme-scale.json",
+      "snapshot": "no-observations.json",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2026-02-26": 10000000000.0
+        }
+      }
+    },
+    {
+      "name": "near_unity_preserves_price",
+      "standalone_specification": "near-unity.json",
+      "snapshot": "no-observations.json",
+      "field": "brent_daily_return",
+      "exact": true,
+      "expected": {
+        "series": {
+          "2026-02-26": 0
+        }
+      }
+    },
+    {
+      "name": "small_daily_change",
+      "standalone_specification": "adjacent-prices.json",
+      "snapshot": "no-observations.json",
+      "field": "brent_daily_return",
+      "exact": true,
+      "expected": {
+        "series": {
+          "2026-02-26": 1.1102230246251568e-16
+        }
+      }
+    },
+    {
+      "name": "true_price_exceeds_binary64",
+      "standalone_specification": "unrepresentable-price.json",
+      "snapshot": "no-observations.json",
+      "expected": {
+        "error": "numeric_domain"
+      }
+    }
+  ]
+}

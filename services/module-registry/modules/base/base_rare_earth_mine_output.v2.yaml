@@ -1,0 +1,18 @@
+schema_version: '1'
+id: base_rare_earth_mine_output
+version: 2
+definition:
+  inputs:
+    ref_rare_earth_mine_output_europe_ex_russia: {dataset: asof.usgs.ree_mine.europe_ex_russia, kind: number,
+      unit: t_REO/year}
+    ref_rare_earth_mine_output_asia: {dataset: asof.usgs.ree_mine.asia, kind: number, unit: t_REO/year}
+    ref_rare_earth_mine_output_americas: {dataset: asof.usgs.ree_mine.americas, kind: number, unit: t_REO/year}
+    ref_rare_earth_mine_output_africa: {dataset: asof.usgs.ree_mine.africa, kind: number, unit: t_REO/year}
+    ref_rare_earth_mine_output_russia: {dataset: asof.usgs.ree_mine.russia, kind: number, unit: t_REO/year}
+  outputs:
+    rare_earth_mine_output_europe_ex_russia: {op: observed, name: ref_rare_earth_mine_output_europe_ex_russia,
+      days: 1}
+    rare_earth_mine_output_asia: {op: observed, name: ref_rare_earth_mine_output_asia, days: 1}
+    rare_earth_mine_output_americas: {op: observed, name: ref_rare_earth_mine_output_americas, days: 1}
+    rare_earth_mine_output_africa: {op: observed, name: ref_rare_earth_mine_output_africa, days: 1}
+    rare_earth_mine_output_russia: {op: observed, name: ref_rare_earth_mine_output_russia, days: 1}

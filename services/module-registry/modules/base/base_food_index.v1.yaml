@@ -1,0 +1,15 @@
+schema_version: '1'
+id: base_food_index
+version: 1
+definition:
+  inputs:
+    ref_food_price_index: {dataset: asof.fao.food_index, kind: number, unit: index_point}
+  outputs:
+    food_price_index:
+      op: multiply
+      args:
+      - {op: observed, name: ref_food_price_index, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1, unit: '1'}
+        - {op: current, name: food_price_index_change}

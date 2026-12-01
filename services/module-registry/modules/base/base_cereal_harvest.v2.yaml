@@ -1,0 +1,16 @@
+schema_version: '1'
+id: base_cereal_harvest
+version: 2
+definition:
+  inputs:
+    ref_cereal_harvest_europe_ex_russia: {dataset: asof.fao.cereals_primary.europe_ex_russia, kind: number, unit: t/year}
+    ref_cereal_harvest_asia: {dataset: asof.fao.cereals_primary.asia, kind: number, unit: t/year}
+    ref_cereal_harvest_americas: {dataset: asof.fao.cereals_primary.americas, kind: number, unit: t/year}
+    ref_cereal_harvest_africa: {dataset: asof.fao.cereals_primary.africa, kind: number, unit: t/year}
+    ref_cereal_harvest_russia: {dataset: asof.fao.cereals_primary.russia, kind: number, unit: t/year}
+  outputs:
+    cereal_harvest_europe_ex_russia: {op: observed, name: ref_cereal_harvest_europe_ex_russia, days: 1}
+    cereal_harvest_asia: {op: observed, name: ref_cereal_harvest_asia, days: 1}
+    cereal_harvest_americas: {op: observed, name: ref_cereal_harvest_americas, days: 1}
+    cereal_harvest_africa: {op: observed, name: ref_cereal_harvest_africa, days: 1}
+    cereal_harvest_russia: {op: observed, name: ref_cereal_harvest_russia, days: 1}

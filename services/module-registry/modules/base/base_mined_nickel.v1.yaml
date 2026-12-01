@@ -1,0 +1,16 @@
+schema_version: '1'
+id: base_mined_nickel
+version: 1
+definition:
+  inputs:
+    ref_mined_nickel_europe_ex_russia: {dataset: asof.usgs.mined_nickel.europe_ex_russia, kind: number, unit: t/year}
+    ref_mined_nickel_asia: {dataset: asof.usgs.mined_nickel.asia, kind: number, unit: t/year}
+    ref_mined_nickel_americas: {dataset: asof.usgs.mined_nickel.americas, kind: number, unit: t/year}
+    ref_mined_nickel_africa: {dataset: asof.usgs.mined_nickel.africa, kind: number, unit: t/year}
+    ref_mined_nickel_russia: {dataset: asof.usgs.mined_nickel.russia, kind: number, unit: t/year}
+  outputs:
+    mined_nickel_europe_ex_russia: {op: observed, name: ref_mined_nickel_europe_ex_russia, days: 1}
+    mined_nickel_asia: {op: observed, name: ref_mined_nickel_asia, days: 1}
+    mined_nickel_americas: {op: observed, name: ref_mined_nickel_americas, days: 1}
+    mined_nickel_africa: {op: observed, name: ref_mined_nickel_africa, days: 1}
+    mined_nickel_russia: {op: observed, name: ref_mined_nickel_russia, days: 1}

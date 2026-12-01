@@ -1,0 +1,15 @@
+schema_version: '1'
+id: base_gold
+version: 1
+definition:
+  inputs:
+    ref_gold_usd_per_toz: {dataset: asof.wb.gold, kind: number, unit: USD/toz}
+  outputs:
+    gold_usd_per_toz:
+      op: multiply
+      args:
+      - {op: observed, name: ref_gold_usd_per_toz, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1, unit: '1'}
+        - {op: current, name: gold_usd_per_toz_change}

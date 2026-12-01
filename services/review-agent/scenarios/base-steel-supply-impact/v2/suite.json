@@ -1,0 +1,502 @@
+{
+  "id": "base_steel_supply_impact",
+  "version": 2,
+  "fixture": "regional_asof_v1",
+  "contract": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1.",
+  "dependencies": [
+    {
+      "library": "base",
+      "id": "base_crude_steel_production",
+      "version": 1,
+      "sha256": "8a2750726ec99b7f9ad8b4be6574b9f6451dbf5c0914b97f0aa7f55a8952a3b5"
+    },
+    {
+      "library": "base",
+      "id": "base_steel_price",
+      "version": 1,
+      "sha256": "a732e827e987e0f5314c71e2d05d93b74bfa0da8c05ac5f7e1a4dd21d3e3372f"
+    }
+  ],
+  "test_observations": {
+    "ref_crude_steel_production_europe_ex_russia": {
+      "dataset": "asof.worldsteel.crude_steel.europe_ex_russia",
+      "unit": "t/year",
+      "value": 60,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_crude_steel_production_asia": {
+      "dataset": "asof.worldsteel.crude_steel.asia",
+      "unit": "t/year",
+      "value": 250,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_crude_steel_production_americas": {
+      "dataset": "asof.worldsteel.crude_steel.americas",
+      "unit": "t/year",
+      "value": 300,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_crude_steel_production_africa": {
+      "dataset": "asof.worldsteel.crude_steel.africa",
+      "unit": "t/year",
+      "value": 150,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_crude_steel_production_russia": {
+      "dataset": "asof.worldsteel.crude_steel.russia",
+      "unit": "t/year",
+      "value": 200,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_steel_hrc_china_usd_per_t": {
+      "dataset": "asof.lme.hrc_china_settlement",
+      "unit": "USD/t",
+      "value": 500,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_crude_steel_production_other_regions": {
+      "dataset": "asof.worldsteel.crude_steel.other_regions",
+      "unit": "t/year",
+      "value": 40,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "steel_output_change_europe_ex_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "steel_output_change_asia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "steel_output_change_americas": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "steel_output_change_africa": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "steel_output_change_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "steel_output_change_other_regions": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "steel_hrc_china_usd_per_t_sensitivity": {
+      "field": {
+        "unit": "1",
+        "minimum": 0
+      },
+      "base": 2
+    }
+  },
+  "test_outputs": {
+    "crude_steel_production_europe_ex_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "crude_steel_production_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "crude_steel_production_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "crude_steel_production_africa": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "crude_steel_production_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "steel_hrc_china_usd_per_t": {
+      "unit": "USD/t",
+      "minimum": 0
+    },
+    "steel_world_output": {
+      "unit": "t/year",
+      "minimum": 5e-324
+    },
+    "steel_world_output_delta": {
+      "unit": "t/year"
+    },
+    "steel_world_output_change": {
+      "unit": "1",
+      "minimum": -1
+    },
+    "steel_hrc_china_usd_per_t_change": {
+      "unit": "1",
+      "minimum": -1
+    }
+  },
+  "cases": [
+    {
+      "name": "unchanged_steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 500,
+          "2025-03-02": 500
+        }
+      }
+    },
+    {
+      "name": "loss_europe_ex_russia_steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 515.0,
+          "2025-03-02": 500
+        }
+      },
+      "driver_values": {
+        "steel_output_change_europe_ex_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_europe_ex_russia_steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 485.0,
+          "2025-03-02": 500
+        }
+      },
+      "driver_values": {
+        "steel_output_change_europe_ex_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_asia_steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 562.5,
+          "2025-03-02": 500
+        }
+      },
+      "driver_values": {
+        "steel_output_change_asia": -0.25
+      }
+    },
+    {
+      "name": "growth_asia_steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 437.5,
+          "2025-03-02": 500
+        }
+      },
+      "driver_values": {
+        "steel_output_change_asia": 0.25
+      }
+    },
+    {
+      "name": "loss_americas_steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 575.0,
+          "2025-03-02": 500
+        }
+      },
+      "driver_values": {
+        "steel_output_change_americas": -0.25
+      }
+    },
+    {
+      "name": "growth_americas_steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 425.0,
+          "2025-03-02": 500
+        }
+      },
+      "driver_values": {
+        "steel_output_change_americas": 0.25
+      }
+    },
+    {
+      "name": "loss_africa_steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 537.5,
+          "2025-03-02": 500
+        }
+      },
+      "driver_values": {
+        "steel_output_change_africa": -0.25
+      }
+    },
+    {
+      "name": "growth_africa_steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 462.5,
+          "2025-03-02": 500
+        }
+      },
+      "driver_values": {
+        "steel_output_change_africa": 0.25
+      }
+    },
+    {
+      "name": "loss_russia_steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 550.0,
+          "2025-03-02": 500
+        }
+      },
+      "driver_values": {
+        "steel_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_russia_steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 450.0,
+          "2025-03-02": 500
+        }
+      },
+      "driver_values": {
+        "steel_output_change_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_other_regions_steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 510.0,
+          "2025-03-02": 500
+        }
+      },
+      "driver_values": {
+        "steel_output_change_other_regions": -0.25
+      }
+    },
+    {
+      "name": "growth_other_regions_steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 490.0,
+          "2025-03-02": 500
+        }
+      },
+      "driver_values": {
+        "steel_output_change_other_regions": 0.25
+      }
+    },
+    {
+      "name": "offset_steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 500,
+          "2025-03-02": 500
+        }
+      },
+      "driver_values": {
+        "steel_output_change_russia": -0.25,
+        "steel_output_change_asia": 0.2
+      }
+    },
+    {
+      "name": "floor_steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 500
+        }
+      },
+      "driver_values": {
+        "steel_output_change_americas": 2
+      }
+    },
+    {
+      "name": "zero_sensitivity_steel_hrc_china_usd_per_t",
+      "field": "steel_hrc_china_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 500,
+          "2025-03-02": 500
+        }
+      },
+      "driver_values": {
+        "steel_output_change_russia": -0.25,
+        "steel_hrc_china_usd_per_t_sensitivity": 0
+      }
+    },
+    {
+      "name": "russian_loss_steel_world_output",
+      "field": "steel_world_output",
+      "expected": {
+        "series": {
+          "2025-03-01": 1000,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "steel_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "russian_loss_steel_world_output_delta",
+      "field": "steel_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": -50,
+          "2025-03-02": 0
+        }
+      },
+      "driver_values": {
+        "steel_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "loss_beyond_available_output",
+      "driver_values": {
+        "steel_output_change_africa": -1.01
+      },
+      "expected": {
+        "error": "out_of_range"
+      }
+    },
+    {
+      "name": "finite_net_after_large_offsetting_changes",
+      "field": "steel_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": 1.5e+308,
+          "2025-03-02": 0
+        }
+      },
+      "observation_values": {
+        "ref_crude_steel_production_europe_ex_russia": 0,
+        "ref_crude_steel_production_asia": 5e+307,
+        "ref_crude_steel_production_americas": 0,
+        "ref_crude_steel_production_africa": 0,
+        "ref_crude_steel_production_russia": 1e+308,
+        "ref_crude_steel_production_other_regions": 0
+      },
+      "driver_values": {
+        "steel_output_change_russia": 2,
+        "steel_output_change_asia": -1
+      }
+    },
+    {
+      "name": "saturated_change_with_large_sensitivity",
+      "field": "steel_hrc_china_usd_per_t_change",
+      "expected": {
+        "series": {
+          "2025-03-01": -1,
+          "2025-03-02": 0
+        }
+      },
+      "driver_values": {
+        "steel_output_change_russia": 20,
+        "steel_hrc_china_usd_per_t_sensitivity": 1e+308
+      }
+    },
+    {
+      "name": "subnormal_regional_contributions",
+      "field": "steel_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": 5e-324,
+          "2025-03-02": 0
+        }
+      },
+      "observation_values": {
+        "ref_crude_steel_production_europe_ex_russia": 0,
+        "ref_crude_steel_production_asia": 5e-324,
+        "ref_crude_steel_production_americas": 0,
+        "ref_crude_steel_production_africa": 0,
+        "ref_crude_steel_production_russia": 5e-324,
+        "ref_crude_steel_production_other_regions": 0
+      },
+      "driver_values": {
+        "steel_output_change_russia": 0.5,
+        "steel_output_change_asia": 0.5
+      },
+      "exact": true
+    },
+    {
+      "name": "subnormal_world_fraction",
+      "field": "steel_world_output_change",
+      "expected": {
+        "series": {
+          "2025-03-01": 0.5,
+          "2025-03-02": 0
+        }
+      },
+      "observation_values": {
+        "ref_crude_steel_production_europe_ex_russia": 0,
+        "ref_crude_steel_production_asia": 5e-324,
+        "ref_crude_steel_production_americas": 0,
+        "ref_crude_steel_production_africa": 0,
+        "ref_crude_steel_production_russia": 5e-324,
+        "ref_crude_steel_production_other_regions": 0
+      },
+      "driver_values": {
+        "steel_output_change_russia": 0.5,
+        "steel_output_change_asia": 0.5
+      },
+      "exact": true
+    }
+  ]
+}

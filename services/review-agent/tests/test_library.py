@@ -1,0 +1,104 @@
+import json
+
+import pytest
+from simulation_engine import simulate
+from simulation_engine.documents import read_module
+
+from hormuz_fixture import market_fixture
+
+from scenario_runner import LIBRARY, load_suite, run_suite
+from server import SUITES, failure_reason
+
+
+@pytest.mark.parametrize(("name","version"), [("oil_supply",1), ("oil_price",4), ("oil_demand",2),
+                                              ("asset_response",1), ("portfolio",1)])
+def test_library_market_scenario(name, version):
+    report = run_suite((LIBRARY / f"{name}.v{version}.yaml").read_bytes(), SUITES[("hormuz_" + name, 1)])
+    checks = [case for case in report["cases"] if "standalone_specification" not in case]
+    assert checks and all(case["passed"] for case in checks), checks
+
+
+@pytest.mark.parametrize(("name", "version", "failed"), [
+    ("oil_price", 3, ["small_daily_change", "true_price_exceeds_binary64"]),
+    ("oil_price", 4, ["true_price_exceeds_binary64"]),
+    ("oil_demand", 2, ["nearby_prices_high_elasticity"]),
+    ("portfolio", 1, ["offsetting_signed_holdings"]),
+])
+def test_numeric_regressions(name, version, failed):
+    report = run_suite((LIBRARY / f"{name}.v{version}.yaml").read_bytes(), SUITES[("hormuz_" + name, 1)])
+    assert [case["name"] for case in report["cases"] if not case["passed"]] == failed
+
+
+def test_price_reacts_to_dependency_and_detects_wrong_exponent():
+    raw = (LIBRARY / "oil_price.v1.yaml").read_bytes()
+    raw = raw.replace(b"value: -1}", b"value: 1}")
+    report = run_suite(raw, SUITES[("hormuz_oil_price", 1)])
+    assert report["dependencies"][0]["id"] == "oil_supply"
+    assert not report["passed"]
+    price = next(row for row in report["cases"] if row["name"] == "brent_usd")
+    assert price["actual"]["series"]["2026-02-27"] == 64
+
+
+def test_v1_reproduces_intermediate_overflow():
+    report = run_suite((LIBRARY / "oil_price.v1.yaml").read_bytes(), SUITES[("hormuz_oil_price", 1)])
+    failures = [row for row in report["cases"] if not row["passed"]]
+    assert [row["name"] for row in failures] == ["finite_price_with_large_multiplier", "small_daily_change"]
+    assert failures[0]["actual"] == {"error": "numeric_domain"}
+
+
+def test_v2_reproduces_false_negative_return():
+    report = run_suite((LIBRARY / "oil_price.v2.yaml").read_bytes(), SUITES[("hormuz_oil_price", 1)])
+    failures = [row for row in report["cases"] if not row["passed"]]
+    assert [row["name"] for row in failures] == ["near_unity_preserves_price", "small_daily_change", "true_price_exceeds_binary64"]
+    assert failures[0]["actual"]["series"]["2026-02-26"] < 0
+
+
+def test_demand_v1_overflows_before_applying_elasticity():
+    report = run_suite((LIBRARY / "oil_demand.v1.yaml").read_bytes(), SUITES[("hormuz_oil_demand", 1)])
+    failures = [row for row in report["cases"] if not row["passed"]]
+    assert len(failures) == 1
+    assert failures[0]["name"] == "finite_demand_with_extreme_price_ratio"
+    assert failures[0]["actual"] == {"error": "numeric_domain"}
+
+
+def test_fixture_digest_is_verified(tmp_path, monkeypatch):
+    import scenario_runner
+
+    dependency = "oil_supply.v1.yaml"
+    (tmp_path / dependency).write_bytes((LIBRARY / dependency).read_bytes() + b"\n")
+    monkeypatch.setattr(scenario_runner, "LIBRARY", tmp_path)
+    with pytest.raises(ValueError, match="digest mismatch"):
+        run_suite((LIBRARY / "oil_price.v1.yaml").read_bytes(), SUITES[("hormuz_oil_price", 1)])
+
+
+def test_report_points_to_real_difference():
+    result = {"name": "daily_return", "passed": False, "expected": {"series": {"day1": 0.25, "day2": -0.2}},
+              "actual": {"series": {"day1": 0.2500000000000001, "day2": 0.2}}}
+    assert "day2" in failure_reason([result])
+
+
+@pytest.mark.parametrize(("name", "version", "suite_version"), [
+    ("oil_supply", 1, 1), ("oil_price", 5, 3), ("oil_demand", 3, 2),
+    ("asset_response", 2, 2), ("portfolio", 2, 2), ("portfolio", 3, 3),
+])
+def test_current_hormuz_suite(name, version, suite_version):
+    raw = (LIBRARY / f"{name}.v{version}.yaml").read_bytes()
+    report = run_suite(raw, SUITES["hormuz_" + name, suite_version])
+    assert report["passed"], [case for case in report["cases"] if not case["passed"]]
+
+
+@pytest.mark.parametrize("versions", [(1, 4, 2, 1, 1), (1, 5, 3, 2, 3)])
+def test_five_modules_on_one_snapshot(versions):
+    suite, snapshot = load_suite(SUITES["hormuz_portfolio", versions[-1]])
+    spec = suite["specification"]
+    demand_spec, _ = market_fixture("oil_demand")
+    for name in ("world_baseline_consumption", "modeled_oil_demand"):
+        spec["fields"][name] = demand_spec["fields"][name]
+    spec["drivers"]["world_baseline_consumption"] = demand_spec["drivers"]["world_baseline_consumption"]
+    spec["modules"] = {}
+    for name, version in zip(("oil_supply", "oil_price", "oil_demand", "asset_response", "portfolio"), versions):
+        module = read_module((LIBRARY / f"{name}.v{version}.yaml").read_bytes())
+        spec["modules"][name] = module.definition.model_dump(mode="json", exclude_unset=True)
+    result = simulate(json.dumps(spec).encode(), json.dumps(snapshot).encode())
+    assert [d.values["modeled_oil_demand"] for d in result.days] == pytest.approx([100, 80, 80, 80, 100])
+    assert [d.values["portfolio_rub"] for d in result.days] == pytest.approx([1060, 1520, 1520, 1520, 972])

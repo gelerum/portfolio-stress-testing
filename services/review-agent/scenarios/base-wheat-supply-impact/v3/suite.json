@@ -1,0 +1,507 @@
+{
+  "id": "base_wheat_supply_impact",
+  "version": 3,
+  "fixture": "regional_asof_v1",
+  "contract": "Sum baseline annual output and signed regional quantity changes across five disjoint regions and the residual world. Divide the net quantity change by the positive world baseline. Each benchmark's fractional price change is minus that fraction times its own nonnegative scenario sensitivity, floored at -1. The production profile accepts zero or [1e-9,1e18] per regional annual quantity in its native unit; signed output change is zero or has magnitude >=1e-9 and lies in [-1,100]; sensitivities/slopes are zero or [1e-9,1e6]. Validate those limits before evaluating the economic formula, with a simulation error for invalid values. The reported delta is the binary64 sum of regional products: cancellation noise is bounded relative to gross movements, not to a zero net.",
+  "dependencies": [
+    {
+      "library": "base",
+      "id": "base_wheat_harvest",
+      "version": 1,
+      "sha256": "6ef6178b40ef0a70ca879ddc89343c5301fb34278bfe94dad917e855e63dbb37"
+    },
+    {
+      "library": "base",
+      "id": "base_wheat_price",
+      "version": 1,
+      "sha256": "e05fac09badb1a5ed8e67c3aa6fc1071d2c3889e4f67063c093687ff5e1e546a"
+    }
+  ],
+  "test_observations": {
+    "ref_wheat_harvest_europe_ex_russia": {
+      "dataset": "asof.fao.wheat.europe_ex_russia",
+      "unit": "t/year",
+      "value": 60,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_wheat_harvest_asia": {
+      "dataset": "asof.fao.wheat.asia",
+      "unit": "t/year",
+      "value": 250,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_wheat_harvest_americas": {
+      "dataset": "asof.fao.wheat.americas",
+      "unit": "t/year",
+      "value": 300,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_wheat_harvest_africa": {
+      "dataset": "asof.fao.wheat.africa",
+      "unit": "t/year",
+      "value": 150,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_wheat_harvest_russia": {
+      "dataset": "asof.fao.wheat.russia",
+      "unit": "t/year",
+      "value": 200,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_wheat_us_hrw_usd_per_t": {
+      "dataset": "asof.wb.wheat_us_hrw",
+      "unit": "USD/t",
+      "value": 250,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_wheat_harvest_other_regions": {
+      "dataset": "asof.fao.wheat.other_regions",
+      "unit": "t/year",
+      "value": 40,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "wheat_output_change_europe_ex_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "wheat_output_change_asia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "wheat_output_change_americas": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "wheat_output_change_africa": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "wheat_output_change_russia": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "wheat_output_change_other_regions": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": 0
+    },
+    "wheat_us_hrw_usd_per_t_sensitivity": {
+      "field": {
+        "unit": "1",
+        "minimum": 0
+      },
+      "base": 2
+    }
+  },
+  "test_outputs": {
+    "wheat_harvest_europe_ex_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "wheat_harvest_asia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "wheat_harvest_americas": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "wheat_harvest_africa": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "wheat_harvest_russia": {
+      "unit": "t/year",
+      "minimum": 0
+    },
+    "wheat_us_hrw_usd_per_t": {
+      "unit": "USD/t",
+      "minimum": 0
+    },
+    "wheat_world_output": {
+      "unit": "t/year",
+      "minimum": 5e-324
+    },
+    "wheat_world_output_delta": {
+      "unit": "t/year"
+    },
+    "wheat_world_output_change": {
+      "unit": "1",
+      "minimum": -1
+    },
+    "wheat_us_hrw_usd_per_t_change": {
+      "unit": "1",
+      "minimum": -1
+    },
+    "wheat_supply_impact_inputs_valid": {
+      "kind": "bool"
+    },
+    "wheat_subtotal_1": {
+      "unit": "t/year"
+    },
+    "wheat_subtotal_2": {
+      "unit": "t/year"
+    },
+    "wheat_subtotal_3": {
+      "unit": "t/year"
+    },
+    "wheat_subtotal_4": {
+      "unit": "t/year"
+    },
+    "wheat_subtotal_5": {
+      "unit": "t/year"
+    }
+  },
+  "cases": [
+    {
+      "name": "unchanged_wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 250,
+          "2025-03-02": 250
+        }
+      }
+    },
+    {
+      "name": "loss_europe_ex_russia_wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 257.5,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_europe_ex_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_europe_ex_russia_wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 242.5,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_europe_ex_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_asia_wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 281.25,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_asia": -0.25
+      }
+    },
+    {
+      "name": "growth_asia_wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 218.75,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_asia": 0.25
+      }
+    },
+    {
+      "name": "loss_americas_wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 287.5,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_americas": -0.25
+      }
+    },
+    {
+      "name": "growth_americas_wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 212.5,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_americas": 0.25
+      }
+    },
+    {
+      "name": "loss_africa_wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 268.75,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_africa": -0.25
+      }
+    },
+    {
+      "name": "growth_africa_wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 231.25,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_africa": 0.25
+      }
+    },
+    {
+      "name": "loss_russia_wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 275.0,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "growth_russia_wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 225.0,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_russia": 0.25
+      }
+    },
+    {
+      "name": "loss_other_regions_wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 255.0,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_other_regions": -0.25
+      }
+    },
+    {
+      "name": "growth_other_regions_wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 245.0,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_other_regions": 0.25
+      }
+    },
+    {
+      "name": "offset_wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 250,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_russia": -0.25,
+        "wheat_output_change_asia": 0.2
+      }
+    },
+    {
+      "name": "floor_wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_americas": 2
+      }
+    },
+    {
+      "name": "zero_sensitivity_wheat_us_hrw_usd_per_t",
+      "field": "wheat_us_hrw_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 250,
+          "2025-03-02": 250
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_russia": -0.25,
+        "wheat_us_hrw_usd_per_t_sensitivity": 0
+      }
+    },
+    {
+      "name": "russian_loss_wheat_world_output",
+      "field": "wheat_world_output",
+      "expected": {
+        "series": {
+          "2025-03-01": 1000,
+          "2025-03-02": 1000
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "russian_loss_wheat_world_output_delta",
+      "field": "wheat_world_output_delta",
+      "expected": {
+        "series": {
+          "2025-03-01": -50,
+          "2025-03-02": 0
+        }
+      },
+      "driver_values": {
+        "wheat_output_change_russia": -0.25
+      }
+    },
+    {
+      "name": "loss_beyond_available_output",
+      "driver_values": {
+        "wheat_output_change_africa": -1.01
+      },
+      "expected": {
+        "error": "out_of_range"
+      }
+    },
+    {
+      "name": "small_change_between_opposite_large_flows",
+      "field": "wheat_world_output_delta",
+      "observation_values": {
+        "ref_wheat_harvest_europe_ex_russia": 1e+16,
+        "ref_wheat_harvest_asia": 1,
+        "ref_wheat_harvest_americas": 1e+16,
+        "ref_wheat_harvest_africa": 0,
+        "ref_wheat_harvest_russia": 0,
+        "ref_wheat_harvest_other_regions": 0
+      },
+      "driver_values": {
+        "wheat_output_change_europe_ex_russia": -1,
+        "wheat_output_change_asia": 1,
+        "wheat_output_change_americas": 1
+      },
+      "exact": true,
+      "expected": {
+        "series": {
+          "2025-03-01": 1,
+          "2025-03-02": 0
+        }
+      }
+    },
+    {
+      "name": "reject_subnormal_production",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "observation_values": {
+        "ref_wheat_harvest_europe_ex_russia": 5e-324
+      }
+    },
+    {
+      "name": "reject_production_above_domain",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "observation_values": {
+        "ref_wheat_harvest_europe_ex_russia": 1e+308
+      }
+    },
+    {
+      "name": "reject_tiny_signed_change",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "wheat_output_change_russia": -1e-12
+      }
+    },
+    {
+      "name": "reject_unbounded_growth",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "wheat_output_change_russia": 101
+      }
+    },
+    {
+      "name": "reject_unbounded_sensitivity",
+      "expected": {
+        "error": "numeric_domain"
+      },
+      "driver_values": {
+        "wheat_us_hrw_usd_per_t_sensitivity": 100000000.0
+      }
+    }
+  ]
+}

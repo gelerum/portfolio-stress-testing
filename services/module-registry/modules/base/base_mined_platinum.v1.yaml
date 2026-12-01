@@ -1,0 +1,16 @@
+schema_version: '1'
+id: base_mined_platinum
+version: 1
+definition:
+  inputs:
+    ref_mined_platinum_europe_ex_russia: {dataset: asof.usgs.mined_platinum.europe_ex_russia, kind: number, unit: t/year}
+    ref_mined_platinum_asia: {dataset: asof.usgs.mined_platinum.asia, kind: number, unit: t/year}
+    ref_mined_platinum_americas: {dataset: asof.usgs.mined_platinum.americas, kind: number, unit: t/year}
+    ref_mined_platinum_africa: {dataset: asof.usgs.mined_platinum.africa, kind: number, unit: t/year}
+    ref_mined_platinum_russia: {dataset: asof.usgs.mined_platinum.russia, kind: number, unit: t/year}
+  outputs:
+    mined_platinum_europe_ex_russia: {op: observed, name: ref_mined_platinum_europe_ex_russia, days: 1}
+    mined_platinum_asia: {op: observed, name: ref_mined_platinum_asia, days: 1}
+    mined_platinum_americas: {op: observed, name: ref_mined_platinum_americas, days: 1}
+    mined_platinum_africa: {op: observed, name: ref_mined_platinum_africa, days: 1}
+    mined_platinum_russia: {op: observed, name: ref_mined_platinum_russia, days: 1}

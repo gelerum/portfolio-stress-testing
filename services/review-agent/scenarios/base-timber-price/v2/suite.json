@@ -1,0 +1,94 @@
+{
+  "id": "base_timber_price",
+  "version": 2,
+  "fixture": "regional_asof_v1",
+  "contract": "Apply the fractional scenario change to the cutoff World Bank Logs, Africa in USD/m3. Zero change keeps the benchmark. The scenario must validate a cutoff benchmark in [0,1e9] USD/m3 and a signed fractional change in [-1,1e6] using its observed and field bounds before applying the pricing rule. Out-of-profile observations and changes are rejected.",
+  "test_observations": {
+    "ref_logs_africa_usd_per_m3": {
+      "dataset": "asof.wb.logs_africa",
+      "unit": "USD/m3",
+      "value": 400,
+      "bounds": {
+        "minimum": 0,
+        "maximum": 1000000000.0
+      }
+    }
+  },
+  "test_drivers": {
+    "logs_africa_usd_per_m3_change": {
+      "field": {
+        "unit": "1",
+        "minimum": -1,
+        "maximum": 1000000.0
+      },
+      "base": 0,
+      "stress": -0.125
+    }
+  },
+  "test_outputs": {
+    "logs_africa_usd_per_m3": {
+      "unit": "USD/m3",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "logs_africa_usd_per_m3",
+      "field": "logs_africa_usd_per_m3",
+      "expected": {
+        "series": {
+          "2025-03-01": 400,
+          "2025-03-02": 350.0
+        }
+      }
+    },
+    {
+      "name": "full_price_loss",
+      "field": "logs_africa_usd_per_m3",
+      "driver_values": {
+        "logs_africa_usd_per_m3_change": -1
+      },
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": 350
+        }
+      }
+    },
+    {
+      "name": "largest_profile_product",
+      "field": "logs_africa_usd_per_m3",
+      "observation_values": {
+        "ref_logs_africa_usd_per_m3": 1000000000.0
+      },
+      "driver_values": {
+        "logs_africa_usd_per_m3_change": 1000000.0
+      },
+      "expected": {
+        "series": {
+          "2025-03-01": 1000001000000000.0,
+          "2025-03-02": 875000000
+        }
+      }
+    },
+    {
+      "name": "reject_extreme_change",
+      "driver_values": {
+        "logs_africa_usd_per_m3_change": 1e+308
+      },
+      "expected": {
+        "error": "out_of_range"
+      }
+    },
+    {
+      "name": "reject_extreme_benchmark",
+      "observation_values": {
+        "ref_logs_africa_usd_per_m3": 1e+308
+      },
+      "expected": {
+        "error": "out_of_range"
+      }
+    }
+  ],
+  "target_version": 1
+}

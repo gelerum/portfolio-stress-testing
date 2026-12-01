@@ -1,0 +1,55 @@
+schema_version: '1'
+id: base_electricity_supply_impact
+version: 1
+definition:
+  outputs:
+    electricity_delta_europe_ex_russia:
+      op: negate
+      args:
+      - op: multiply
+        args:
+        - {op: current, name: electricity_price_slope_europe_ex_russia}
+        - op: multiply
+          args:
+          - {op: current, name: electricity_generation_europe_ex_russia}
+          - {op: current, name: electricity_output_change_europe_ex_russia}
+    electricity_delta_asia:
+      op: negate
+      args:
+      - op: multiply
+        args:
+        - {op: current, name: electricity_price_slope_asia}
+        - op: multiply
+          args:
+          - {op: current, name: electricity_generation_asia}
+          - {op: current, name: electricity_output_change_asia}
+    electricity_delta_americas:
+      op: negate
+      args:
+      - op: multiply
+        args:
+        - {op: current, name: electricity_price_slope_americas}
+        - op: multiply
+          args:
+          - {op: current, name: electricity_generation_americas}
+          - {op: current, name: electricity_output_change_americas}
+    electricity_delta_africa:
+      op: negate
+      args:
+      - op: multiply
+        args:
+        - {op: current, name: electricity_price_slope_africa}
+        - op: multiply
+          args:
+          - {op: current, name: electricity_generation_africa}
+          - {op: current, name: electricity_output_change_africa}
+    electricity_delta_russia:
+      op: negate
+      args:
+      - op: multiply
+        args:
+        - {op: current, name: electricity_price_slope_russia}
+        - op: multiply
+          args:
+          - {op: current, name: electricity_generation_russia}
+          - {op: current, name: electricity_output_change_russia}

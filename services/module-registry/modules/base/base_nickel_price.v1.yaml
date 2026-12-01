@@ -1,0 +1,15 @@
+schema_version: '1'
+id: base_nickel_price
+version: 1
+definition:
+  inputs:
+    ref_nickel_usd_per_t: {dataset: asof.wb.nickel, kind: number, unit: USD/t}
+  outputs:
+    nickel_usd_per_t:
+      op: multiply
+      args:
+      - {op: observed, name: ref_nickel_usd_per_t, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1, unit: '1'}
+        - {op: current, name: nickel_usd_per_t_change}

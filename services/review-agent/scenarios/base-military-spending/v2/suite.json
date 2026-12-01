@@ -1,0 +1,123 @@
+{
+  "id": "base_military_spending",
+  "version": 2,
+  "fixture": "regional_asof_v1",
+  "contract": "Return the published common-year regional military_spending in USD/year on each simulation day. Use disjoint territories: M49 Europe excluding Russia, Asia, Americas, Africa, and Russia (643).",
+  "test_observations": {
+    "ref_military_spending_europe_ex_russia": {
+      "dataset": "asof.sipri.milex.europe_ex_russia",
+      "unit": "USD/year",
+      "value": 240,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_military_spending_asia": {
+      "dataset": "asof.sipri.milex.asia",
+      "unit": "USD/year",
+      "value": 600,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_military_spending_americas": {
+      "dataset": "asof.sipri.milex.americas",
+      "unit": "USD/year",
+      "value": 750,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_military_spending_africa": {
+      "dataset": "asof.sipri.milex.africa",
+      "unit": "USD/year",
+      "value": 50,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_military_spending_russia": {
+      "dataset": "asof.sipri.milex.russia",
+      "unit": "USD/year",
+      "value": 60,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "military_spending_europe_ex_russia": {
+      "unit": "USD/year",
+      "minimum": 0
+    },
+    "military_spending_asia": {
+      "unit": "USD/year",
+      "minimum": 0
+    },
+    "military_spending_americas": {
+      "unit": "USD/year",
+      "minimum": 0
+    },
+    "military_spending_africa": {
+      "unit": "USD/year",
+      "minimum": 0
+    },
+    "military_spending_russia": {
+      "unit": "USD/year",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "military_spending_europe_ex_russia",
+      "field": "military_spending_europe_ex_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 240,
+          "2025-03-02": 240
+        }
+      }
+    },
+    {
+      "name": "military_spending_asia",
+      "field": "military_spending_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 600,
+          "2025-03-02": 600
+        }
+      }
+    },
+    {
+      "name": "military_spending_americas",
+      "field": "military_spending_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 750,
+          "2025-03-02": 750
+        }
+      }
+    },
+    {
+      "name": "military_spending_africa",
+      "field": "military_spending_africa",
+      "expected": {
+        "series": {
+          "2025-03-01": 50,
+          "2025-03-02": 50
+        }
+      }
+    },
+    {
+      "name": "military_spending_russia",
+      "field": "military_spending_russia",
+      "expected": {
+        "series": {
+          "2025-03-01": 60,
+          "2025-03-02": 60
+        }
+      }
+    }
+  ]
+}

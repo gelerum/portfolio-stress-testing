@@ -1,0 +1,44 @@
+{
+  "id": "base_lithium_price",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Apply the fractional scenario change to the cutoff USGS annual US battery-grade lithium carbonate price in USD/t. Zero change keeps the benchmark.",
+  "test_observations": {
+    "ref_lithium_carbonate_usd_per_t": {
+      "dataset": "asof.usgs.lithium_carbonate",
+      "unit": "USD/t",
+      "value": 12000,
+      "bounds": {
+        "minimum": 0
+      }
+    }
+  },
+  "test_drivers": {
+    "lithium_carbonate_usd_per_t_change": {
+      "field": {
+        "unit": "1",
+        "minimum": -1
+      },
+      "base": 0,
+      "stress": -0.125
+    }
+  },
+  "test_outputs": {
+    "lithium_carbonate_usd_per_t": {
+      "unit": "USD/t",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "lithium_carbonate_usd_per_t",
+      "field": "lithium_carbonate_usd_per_t",
+      "expected": {
+        "series": {
+          "2025-03-01": 12000,
+          "2025-03-02": 10500.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+schema_version: '1'
+id: base_platinum_supply_impact
+version: 1
+definition:
+  inputs:
+    ref_mined_platinum_other_regions: {dataset: asof.usgs.mined_platinum.other_regions, unit: t/year, kind: number}
+  outputs:
+    platinum_world_output:
+      op: add
+      args:
+      - op: add
+        args:
+        - {op: current, name: mined_platinum_europe_ex_russia}
+        - op: add
+          args:
+          - {op: current, name: mined_platinum_asia}
+          - {op: current, name: mined_platinum_americas}
+      - op: add
+        args:
+        - {op: current, name: mined_platinum_africa}
+        - op: add
+          args:
+          - {op: current, name: mined_platinum_russia}
+          - {op: observed, name: ref_mined_platinum_other_regions, days: 1}
+    platinum_world_output_delta:
+      op: add
+      args:
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: mined_platinum_europe_ex_russia}
+          - {op: current, name: platinum_output_change_europe_ex_russia}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: mined_platinum_asia}
+            - {op: current, name: platinum_output_change_asia}
+          - op: multiply
+            args:
+            - {op: current, name: mined_platinum_americas}
+            - {op: current, name: platinum_output_change_americas}
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: mined_platinum_africa}
+          - {op: current, name: platinum_output_change_africa}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: mined_platinum_russia}
+            - {op: current, name: platinum_output_change_russia}
+          - op: multiply
+            args:
+            - {op: observed, name: ref_mined_platinum_other_regions, days: 1}
+            - {op: current, name: platinum_output_change_other_regions}
+    platinum_world_output_change:
+      op: divide
+      args:
+      - {op: current, name: platinum_world_output_delta}
+      - {op: current, name: platinum_world_output}
+    platinum_usd_per_toz_change:
+      op: max
+      args:
+      - {op: literal, value: -1}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: platinum_usd_per_toz_sensitivity}
+          - {op: current, name: platinum_world_output_change}

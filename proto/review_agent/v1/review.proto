@@ -1,0 +1,21 @@
+syntax = "proto3";
+package review_agent.v1;
+
+import "module_registry/v1/registry.proto";
+
+service ReviewAgent {
+  rpc Review(ReviewRequest) returns (ReviewResult);
+}
+
+message ReviewRequest {
+  module_registry.v1.ModuleRef ref = 1;
+  string requirements = 2; // Original calculation requested by the workflow.
+  string suite_id = 3;
+  uint32 suite_version = 4;
+}
+
+message ReviewResult {
+  string review_id = 1; // Receipt from Registry, present for either decision.
+  module_registry.v1.ReviewOutcome outcome = 2;
+  string reason = 3;
+}

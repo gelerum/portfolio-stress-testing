@@ -1,0 +1,74 @@
+schema_version: '1'
+id: base_palladium_supply_impact
+version: 1
+definition:
+  inputs:
+    ref_mined_palladium_other_regions: {dataset: asof.usgs.mined_palladium.other_regions, unit: t/year, kind: number}
+  outputs:
+    palladium_world_output:
+      op: add
+      args:
+      - op: add
+        args:
+        - {op: current, name: mined_palladium_europe_ex_russia}
+        - op: add
+          args:
+          - {op: current, name: mined_palladium_asia}
+          - {op: current, name: mined_palladium_americas}
+      - op: add
+        args:
+        - {op: current, name: mined_palladium_africa}
+        - op: add
+          args:
+          - {op: current, name: mined_palladium_russia}
+          - {op: observed, name: ref_mined_palladium_other_regions, days: 1}
+    palladium_world_output_delta:
+      op: add
+      args:
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: mined_palladium_europe_ex_russia}
+          - {op: current, name: palladium_output_change_europe_ex_russia}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: mined_palladium_asia}
+            - {op: current, name: palladium_output_change_asia}
+          - op: multiply
+            args:
+            - {op: current, name: mined_palladium_americas}
+            - {op: current, name: palladium_output_change_americas}
+      - op: add
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: mined_palladium_africa}
+          - {op: current, name: palladium_output_change_africa}
+        - op: add
+          args:
+          - op: multiply
+            args:
+            - {op: current, name: mined_palladium_russia}
+            - {op: current, name: palladium_output_change_russia}
+          - op: multiply
+            args:
+            - {op: observed, name: ref_mined_palladium_other_regions, days: 1}
+            - {op: current, name: palladium_output_change_other_regions}
+    palladium_world_output_change:
+      op: divide
+      args:
+      - {op: current, name: palladium_world_output_delta}
+      - {op: current, name: palladium_world_output}
+    palladium_usd_per_toz_change:
+      op: max
+      args:
+      - {op: literal, value: -1}
+      - op: negate
+        args:
+        - op: multiply
+          args:
+          - {op: current, name: palladium_usd_per_toz_sensitivity}
+          - {op: current, name: palladium_world_output_change}

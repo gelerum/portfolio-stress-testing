@@ -1,0 +1,17 @@
+{
+  "schema_version": "1",
+  "timeline": {"start": "2026-02-26", "end": "2026-02-26"},
+  "fields": {
+    "base_brent_usd": {"kind": "number", "unit": "USD/bbl", "minimum": 5e-324},
+    "brent_usd": {"kind": "number", "unit": "USD/bbl", "minimum": 5e-324},
+    "oil_demand_elasticity": {"kind": "number", "unit": "1", "minimum": 5e-324},
+    "supply_ratio": {"kind": "number", "unit": "1", "minimum": 5e-324, "maximum": 1},
+    "brent_daily_return": {"kind": "number", "unit": "1"}
+  },
+  "drivers": {
+    "base_brent_usd": {"default": 1e-300},
+    "oil_demand_elasticity": {"default": 1},
+    "supply_ratio": {"default": 1e-310}
+  },
+  "initial": {"brent_usd": [1e10]}
+}

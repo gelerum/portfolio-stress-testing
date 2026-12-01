@@ -1,0 +1,142 @@
+{
+  "fixture": "regional_asof_v1",
+  "version": 1,
+  "id": "base_military_chain",
+  "target": "base_military_gdp_share",
+  "dependencies": [
+    {
+      "library": "base",
+      "id": "base_military_spending",
+      "version": 1,
+      "sha256": "e4949fec22f3eca739b281f8af2b932c7f1a065d9cb8a74fc1d752db5b9e5366"
+    },
+    {
+      "library": "base",
+      "id": "base_nominal_gdp",
+      "version": 1,
+      "sha256": "d218567333edf7179eb115e23c61b3b927e68d3664929f2b2ff0cdae66f3085b"
+    }
+  ],
+  "contract": "Compute each region's annual military expenditure as percentage points of its own positive nominal GDP in the same currency, territory and year.",
+  "test_observations": {
+    "ref_military_spending_europe": {
+      "dataset": "asof.sipri.milex.europe",
+      "unit": "USD/year",
+      "value": 300,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_military_spending_asia": {
+      "dataset": "asof.sipri.milex.asia",
+      "unit": "USD/year",
+      "value": 600,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_military_spending_americas": {
+      "dataset": "asof.sipri.milex.americas",
+      "unit": "USD/year",
+      "value": 750,
+      "bounds": {
+        "minimum": 0
+      }
+    },
+    "ref_nominal_gdp_europe": {
+      "dataset": "asof.wb.gdp_current_usd.europe",
+      "unit": "USD/year",
+      "value": 15000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    },
+    "ref_nominal_gdp_asia": {
+      "dataset": "asof.wb.gdp_current_usd.asia",
+      "unit": "USD/year",
+      "value": 20000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    },
+    "ref_nominal_gdp_americas": {
+      "dataset": "asof.wb.gdp_current_usd.americas",
+      "unit": "USD/year",
+      "value": 30000,
+      "bounds": {
+        "minimum": 5e-324
+      }
+    }
+  },
+  "test_drivers": {},
+  "test_outputs": {
+    "military_spending_europe": {
+      "unit": "USD/year",
+      "minimum": 0
+    },
+    "military_spending_asia": {
+      "unit": "USD/year",
+      "minimum": 0
+    },
+    "military_spending_americas": {
+      "unit": "USD/year",
+      "minimum": 0
+    },
+    "nominal_gdp_europe": {
+      "unit": "USD/year",
+      "minimum": 5e-324
+    },
+    "nominal_gdp_asia": {
+      "unit": "USD/year",
+      "minimum": 5e-324
+    },
+    "nominal_gdp_americas": {
+      "unit": "USD/year",
+      "minimum": 5e-324
+    },
+    "military_pct_gdp_europe": {
+      "unit": "1",
+      "minimum": 0
+    },
+    "military_pct_gdp_asia": {
+      "unit": "1",
+      "minimum": 0
+    },
+    "military_pct_gdp_americas": {
+      "unit": "1",
+      "minimum": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "military_pct_gdp_europe",
+      "field": "military_pct_gdp_europe",
+      "expected": {
+        "series": {
+          "2025-03-01": 2.0,
+          "2025-03-02": 2.0
+        }
+      }
+    },
+    {
+      "name": "military_pct_gdp_asia",
+      "field": "military_pct_gdp_asia",
+      "expected": {
+        "series": {
+          "2025-03-01": 3.0,
+          "2025-03-02": 3.0
+        }
+      }
+    },
+    {
+      "name": "military_pct_gdp_americas",
+      "field": "military_pct_gdp_americas",
+      "expected": {
+        "series": {
+          "2025-03-01": 2.5,
+          "2025-03-02": 2.5
+        }
+      }
+    }
+  ]
+}

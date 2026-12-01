@@ -1,0 +1,17 @@
+schema_version: '1'
+id: base_mined_palladium
+version: 1
+definition:
+  inputs:
+    ref_mined_palladium_europe_ex_russia: {dataset: asof.usgs.mined_palladium.europe_ex_russia, kind: number,
+      unit: t/year}
+    ref_mined_palladium_asia: {dataset: asof.usgs.mined_palladium.asia, kind: number, unit: t/year}
+    ref_mined_palladium_americas: {dataset: asof.usgs.mined_palladium.americas, kind: number, unit: t/year}
+    ref_mined_palladium_africa: {dataset: asof.usgs.mined_palladium.africa, kind: number, unit: t/year}
+    ref_mined_palladium_russia: {dataset: asof.usgs.mined_palladium.russia, kind: number, unit: t/year}
+  outputs:
+    mined_palladium_europe_ex_russia: {op: observed, name: ref_mined_palladium_europe_ex_russia, days: 1}
+    mined_palladium_asia: {op: observed, name: ref_mined_palladium_asia, days: 1}
+    mined_palladium_americas: {op: observed, name: ref_mined_palladium_americas, days: 1}
+    mined_palladium_africa: {op: observed, name: ref_mined_palladium_africa, days: 1}
+    mined_palladium_russia: {op: observed, name: ref_mined_palladium_russia, days: 1}

@@ -1,0 +1,78 @@
+schema_version: '1'
+id: oil_price
+version: 5
+definition:
+  outputs:
+    brent_usd:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: base_brent_usd}
+            - {op: literal, value: 1.0e-06, unit: USD/bbl}
+          - op: le
+            args:
+            - {op: current, name: base_brent_usd}
+            - {op: literal, value: 1000000.0, unit: USD/bbl}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: supply_ratio}
+            - {op: literal, value: 0.01, unit: '1'}
+          - op: le
+            args:
+            - {op: current, name: supply_ratio}
+            - {op: literal, value: 100, unit: '1'}
+        - op: and
+          args:
+          - op: ge
+            args:
+            - {op: current, name: oil_demand_elasticity}
+            - {op: literal, value: 0.1, unit: '1'}
+          - op: le
+            args:
+            - {op: current, name: oil_demand_elasticity}
+            - {op: literal, value: 10, unit: '1'}
+      - op: multiply
+        args:
+        - {op: current, name: base_brent_usd}
+        - op: power
+          args:
+          - {op: current, name: supply_ratio}
+          - op: divide
+            args:
+            - {op: literal, value: -1, unit: '1'}
+            - {op: current, name: oil_demand_elasticity}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: USD/bbl}
+        - {op: literal, value: 0, unit: '1'}
+    brent_daily_return:
+      op: if
+      args:
+      - op: and
+        args:
+        - op: ge
+          args:
+          - {op: lag, name: brent_usd, days: 1}
+          - {op: literal, value: 1.0e-27, unit: USD/bbl}
+        - op: le
+          args:
+          - {op: lag, name: brent_usd, days: 1}
+          - {op: literal, value: 1.0e+27, unit: USD/bbl}
+      - op: divide
+        args:
+        - op: subtract
+          args:
+          - {op: current, name: brent_usd}
+          - {op: lag, name: brent_usd, days: 1}
+        - {op: lag, name: brent_usd, days: 1}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: '1'}
+        - {op: literal, value: 0, unit: '1'}

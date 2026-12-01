@@ -1,0 +1,543 @@
+schema_version: '1'
+id: base_oil_supply_impact
+version: 3
+definition:
+  inputs:
+    ref_crude_oil_production_other_regions: {dataset: asof.eia.crude_condensate.other_regions, unit: million_bbl/year,
+      kind: number}
+  contributions:
+    available_oil_supply:
+      kind: absolute
+      value:
+        op: divide
+        args:
+        - {op: current, name: oil_world_output_delta}
+        - {op: current, name: oil_reference_year_days}
+  outputs:
+    oil_world_output:
+      op: if
+      args:
+      - {op: current, name: oil_supply_impact_inputs_valid}
+      - op: add
+        args:
+        - op: add
+          args:
+          - {op: current, name: crude_oil_production_europe_ex_russia}
+          - op: add
+            args:
+            - {op: current, name: crude_oil_production_asia}
+            - {op: current, name: crude_oil_production_americas}
+        - op: add
+          args:
+          - {op: current, name: crude_oil_production_africa}
+          - op: add
+            args:
+            - {op: current, name: crude_oil_production_russia}
+            - {op: observed, name: ref_crude_oil_production_other_regions, days: 1}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: million_bbl/year}
+        - {op: literal, value: 0, unit: '1'}
+    oil_world_output_delta:
+      op: add
+      args:
+      - {op: current, name: oil_subtotal_5}
+      - op: add
+        args:
+        - op: add
+          args:
+          - op: add
+            args:
+            - op: add
+              args:
+              - op: if
+                args:
+                - op: ge
+                  args:
+                  - op: abs
+                    args:
+                    - op: if
+                      args:
+                      - {op: current, name: oil_supply_impact_inputs_valid}
+                      - op: multiply
+                        args:
+                        - {op: current, name: crude_oil_production_europe_ex_russia}
+                        - {op: current, name: oil_output_change_europe_ex_russia}
+                      - op: divide
+                        args:
+                        - {op: literal, value: 0, unit: million_bbl/year}
+                        - {op: literal, value: 0, unit: '1'}
+                  - op: abs
+                    args:
+                    - op: multiply
+                      args:
+                      - {op: current, name: crude_oil_production_asia}
+                      - {op: current, name: oil_output_change_asia}
+                - op: add
+                  args:
+                  - op: subtract
+                    args:
+                    - op: if
+                      args:
+                      - {op: current, name: oil_supply_impact_inputs_valid}
+                      - op: multiply
+                        args:
+                        - {op: current, name: crude_oil_production_europe_ex_russia}
+                        - {op: current, name: oil_output_change_europe_ex_russia}
+                      - op: divide
+                        args:
+                        - {op: literal, value: 0, unit: million_bbl/year}
+                        - {op: literal, value: 0, unit: '1'}
+                    - {op: current, name: oil_subtotal_1}
+                  - op: multiply
+                    args:
+                    - {op: current, name: crude_oil_production_asia}
+                    - {op: current, name: oil_output_change_asia}
+                - op: add
+                  args:
+                  - op: subtract
+                    args:
+                    - op: multiply
+                      args:
+                      - {op: current, name: crude_oil_production_asia}
+                      - {op: current, name: oil_output_change_asia}
+                    - {op: current, name: oil_subtotal_1}
+                  - op: if
+                    args:
+                    - {op: current, name: oil_supply_impact_inputs_valid}
+                    - op: multiply
+                      args:
+                      - {op: current, name: crude_oil_production_europe_ex_russia}
+                      - {op: current, name: oil_output_change_europe_ex_russia}
+                    - op: divide
+                      args:
+                      - {op: literal, value: 0, unit: million_bbl/year}
+                      - {op: literal, value: 0, unit: '1'}
+              - op: if
+                args:
+                - op: ge
+                  args:
+                  - op: abs
+                    args:
+                    - {op: current, name: oil_subtotal_1}
+                  - op: abs
+                    args:
+                    - op: multiply
+                      args:
+                      - {op: current, name: crude_oil_production_americas}
+                      - {op: current, name: oil_output_change_americas}
+                - op: add
+                  args:
+                  - op: subtract
+                    args:
+                    - {op: current, name: oil_subtotal_1}
+                    - {op: current, name: oil_subtotal_2}
+                  - op: multiply
+                    args:
+                    - {op: current, name: crude_oil_production_americas}
+                    - {op: current, name: oil_output_change_americas}
+                - op: add
+                  args:
+                  - op: subtract
+                    args:
+                    - op: multiply
+                      args:
+                      - {op: current, name: crude_oil_production_americas}
+                      - {op: current, name: oil_output_change_americas}
+                    - {op: current, name: oil_subtotal_2}
+                  - {op: current, name: oil_subtotal_1}
+            - op: if
+              args:
+              - op: ge
+                args:
+                - op: abs
+                  args:
+                  - {op: current, name: oil_subtotal_2}
+                - op: abs
+                  args:
+                  - op: multiply
+                    args:
+                    - {op: current, name: crude_oil_production_africa}
+                    - {op: current, name: oil_output_change_africa}
+              - op: add
+                args:
+                - op: subtract
+                  args:
+                  - {op: current, name: oil_subtotal_2}
+                  - {op: current, name: oil_subtotal_3}
+                - op: multiply
+                  args:
+                  - {op: current, name: crude_oil_production_africa}
+                  - {op: current, name: oil_output_change_africa}
+              - op: add
+                args:
+                - op: subtract
+                  args:
+                  - op: multiply
+                    args:
+                    - {op: current, name: crude_oil_production_africa}
+                    - {op: current, name: oil_output_change_africa}
+                  - {op: current, name: oil_subtotal_3}
+                - {op: current, name: oil_subtotal_2}
+          - op: if
+            args:
+            - op: ge
+              args:
+              - op: abs
+                args:
+                - {op: current, name: oil_subtotal_3}
+              - op: abs
+                args:
+                - op: multiply
+                  args:
+                  - {op: current, name: crude_oil_production_russia}
+                  - {op: current, name: oil_output_change_russia}
+            - op: add
+              args:
+              - op: subtract
+                args:
+                - {op: current, name: oil_subtotal_3}
+                - {op: current, name: oil_subtotal_4}
+              - op: multiply
+                args:
+                - {op: current, name: crude_oil_production_russia}
+                - {op: current, name: oil_output_change_russia}
+            - op: add
+              args:
+              - op: subtract
+                args:
+                - op: multiply
+                  args:
+                  - {op: current, name: crude_oil_production_russia}
+                  - {op: current, name: oil_output_change_russia}
+                - {op: current, name: oil_subtotal_4}
+              - {op: current, name: oil_subtotal_3}
+        - op: if
+          args:
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: oil_subtotal_4}
+            - op: abs
+              args:
+              - op: multiply
+                args:
+                - {op: observed, name: ref_crude_oil_production_other_regions, days: 1}
+                - {op: current, name: oil_output_change_other_regions}
+          - op: add
+            args:
+            - op: subtract
+              args:
+              - {op: current, name: oil_subtotal_4}
+              - {op: current, name: oil_subtotal_5}
+            - op: multiply
+              args:
+              - {op: observed, name: ref_crude_oil_production_other_regions, days: 1}
+              - {op: current, name: oil_output_change_other_regions}
+          - op: add
+            args:
+            - op: subtract
+              args:
+              - op: multiply
+                args:
+                - {op: observed, name: ref_crude_oil_production_other_regions, days: 1}
+                - {op: current, name: oil_output_change_other_regions}
+              - {op: current, name: oil_subtotal_5}
+            - {op: current, name: oil_subtotal_4}
+    world_baseline_supply:
+      op: divide
+      args:
+      - {op: current, name: oil_world_output}
+      - {op: current, name: oil_reference_year_days}
+    oil_supply_impact_inputs_valid:
+      op: and
+      args:
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: crude_oil_production_europe_ex_russia}
+            - {op: literal, value: 0, unit: million_bbl/year}
+          - op: ge
+            args:
+            - {op: current, name: crude_oil_production_europe_ex_russia}
+            - {op: literal, value: 1.0e-09, unit: million_bbl/year}
+        - op: le
+          args:
+          - {op: current, name: crude_oil_production_europe_ex_russia}
+          - {op: literal, value: 1.0e+18, unit: million_bbl/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: crude_oil_production_asia}
+            - {op: literal, value: 0, unit: million_bbl/year}
+          - op: ge
+            args:
+            - {op: current, name: crude_oil_production_asia}
+            - {op: literal, value: 1.0e-09, unit: million_bbl/year}
+        - op: le
+          args:
+          - {op: current, name: crude_oil_production_asia}
+          - {op: literal, value: 1.0e+18, unit: million_bbl/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: crude_oil_production_americas}
+            - {op: literal, value: 0, unit: million_bbl/year}
+          - op: ge
+            args:
+            - {op: current, name: crude_oil_production_americas}
+            - {op: literal, value: 1.0e-09, unit: million_bbl/year}
+        - op: le
+          args:
+          - {op: current, name: crude_oil_production_americas}
+          - {op: literal, value: 1.0e+18, unit: million_bbl/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: crude_oil_production_africa}
+            - {op: literal, value: 0, unit: million_bbl/year}
+          - op: ge
+            args:
+            - {op: current, name: crude_oil_production_africa}
+            - {op: literal, value: 1.0e-09, unit: million_bbl/year}
+        - op: le
+          args:
+          - {op: current, name: crude_oil_production_africa}
+          - {op: literal, value: 1.0e+18, unit: million_bbl/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: crude_oil_production_russia}
+            - {op: literal, value: 0, unit: million_bbl/year}
+          - op: ge
+            args:
+            - {op: current, name: crude_oil_production_russia}
+            - {op: literal, value: 1.0e-09, unit: million_bbl/year}
+        - op: le
+          args:
+          - {op: current, name: crude_oil_production_russia}
+          - {op: literal, value: 1.0e+18, unit: million_bbl/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: observed, name: ref_crude_oil_production_other_regions, days: 1}
+            - {op: literal, value: 0, unit: million_bbl/year}
+          - op: ge
+            args:
+            - {op: observed, name: ref_crude_oil_production_other_regions, days: 1}
+            - {op: literal, value: 1.0e-09, unit: million_bbl/year}
+        - op: le
+          args:
+          - {op: observed, name: ref_crude_oil_production_other_regions, days: 1}
+          - {op: literal, value: 1.0e+18, unit: million_bbl/year}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: oil_output_change_europe_ex_russia}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: oil_output_change_europe_ex_russia}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: oil_output_change_europe_ex_russia}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: oil_output_change_europe_ex_russia}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: oil_output_change_asia}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: oil_output_change_asia}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: oil_output_change_asia}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: oil_output_change_asia}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: oil_output_change_americas}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: oil_output_change_americas}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: oil_output_change_americas}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: oil_output_change_americas}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: oil_output_change_africa}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: oil_output_change_africa}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: oil_output_change_africa}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: oil_output_change_africa}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: oil_output_change_russia}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: oil_output_change_russia}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: oil_output_change_russia}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: oil_output_change_russia}
+          - {op: literal, value: -1, unit: '1'}
+      - op: and
+        args:
+        - op: or
+          args:
+          - op: eq
+            args:
+            - {op: current, name: oil_output_change_other_regions}
+            - {op: literal, value: 0, unit: '1'}
+          - op: ge
+            args:
+            - op: abs
+              args:
+              - {op: current, name: oil_output_change_other_regions}
+            - {op: literal, value: 1.0e-09, unit: '1'}
+        - op: le
+          args:
+          - {op: current, name: oil_output_change_other_regions}
+          - {op: literal, value: 100, unit: '1'}
+        - op: ge
+          args:
+          - {op: current, name: oil_output_change_other_regions}
+          - {op: literal, value: -1, unit: '1'}
+      - op: or
+        args:
+        - op: eq
+          args:
+          - {op: current, name: oil_reference_year_days}
+          - {op: literal, value: 365, unit: day/year}
+        - op: eq
+          args:
+          - {op: current, name: oil_reference_year_days}
+          - {op: literal, value: 366, unit: day/year}
+    oil_subtotal_1:
+      op: add
+      args:
+      - op: if
+        args:
+        - {op: current, name: oil_supply_impact_inputs_valid}
+        - op: multiply
+          args:
+          - {op: current, name: crude_oil_production_europe_ex_russia}
+          - {op: current, name: oil_output_change_europe_ex_russia}
+        - op: divide
+          args:
+          - {op: literal, value: 0, unit: million_bbl/year}
+          - {op: literal, value: 0, unit: '1'}
+      - op: multiply
+        args:
+        - {op: current, name: crude_oil_production_asia}
+        - {op: current, name: oil_output_change_asia}
+    oil_subtotal_2:
+      op: add
+      args:
+      - {op: current, name: oil_subtotal_1}
+      - op: multiply
+        args:
+        - {op: current, name: crude_oil_production_americas}
+        - {op: current, name: oil_output_change_americas}
+    oil_subtotal_3:
+      op: add
+      args:
+      - {op: current, name: oil_subtotal_2}
+      - op: multiply
+        args:
+        - {op: current, name: crude_oil_production_africa}
+        - {op: current, name: oil_output_change_africa}
+    oil_subtotal_4:
+      op: add
+      args:
+      - {op: current, name: oil_subtotal_3}
+      - op: multiply
+        args:
+        - {op: current, name: crude_oil_production_russia}
+        - {op: current, name: oil_output_change_russia}
+    oil_subtotal_5:
+      op: add
+      args:
+      - {op: current, name: oil_subtotal_4}
+      - op: multiply
+        args:
+        - {op: observed, name: ref_crude_oil_production_other_regions, days: 1}
+        - {op: current, name: oil_output_change_other_regions}

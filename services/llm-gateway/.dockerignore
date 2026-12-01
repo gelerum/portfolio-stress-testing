@@ -2,3 +2,5 @@
 !gateway.py
 !codex_backend.py
 !Dockerfile
+!pyproject.toml
+!uv.lock

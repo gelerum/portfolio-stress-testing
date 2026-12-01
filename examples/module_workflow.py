@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+from time import time
 from uuid import uuid4
 
 import grpc
@@ -17,8 +18,9 @@ def auth(variable):
 
 def run_example():
     run_id = uuid4()
+    # Keep the policy-owned role ID; allocate a new version on each distinct second since 2020-01-01.
     task = build_pb.BuildRequest(
-        origin_run_id=str(run_id), module_id="transit_" + run_id.hex, version=1,
+        origin_run_id=str(run_id), module_id="transit", version=int(time()) - 1_577_836_800,
         outputs=["transit_flow"],
         requirements="The only output transit_flow (number, million_bbl/day) is zero when bool driver closed "
         "is true. The scenario has exactly one observed field, whose identifier is 'flow'. "
@@ -29,8 +31,7 @@ def run_example():
         ref = build_rpc.ModuleBuilderStub(ch).Build(task, metadata=auth("BUILDER_WORKFLOW_TOKEN"), timeout=270)
     with grpc.insecure_channel("review-agent:50051") as ch:
         review = review_rpc.ReviewAgentStub(ch).Review(
-            review_pb.ReviewRequest(ref=ref, requirements=task.requirements,
-                                    suite_id="hormuz_transit", suite_version=1),
+            review_pb.ReviewRequest(ref=ref),
             metadata=auth("REVIEW_WORKFLOW_TOKEN"), timeout=155)
     if review.outcome != registry_pb.PASSED:
         raise RuntimeError(f"Review {review.review_id}: {review.reason}")

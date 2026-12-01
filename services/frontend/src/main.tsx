@@ -3,10 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { Phone, ReferenceScreen, type Screen } from './phone';
 import './style.css';
 
-type Candidate = { id: string; title: string; available: boolean; reason: string; endDate: string };
+type Candidate = { id: string; title: string; available: boolean; reason: string; endDate: string; kind?: 'portfolio' | 'global' };
 type Catalog = {
   portfolioSnapshotId: string; portfolioLabel: string; positionCount: number;
-  valuationDate: string; customScenarioSupported: boolean; candidates: Candidate[];
+  valuationDate: string; customScenarioSupported: boolean; candidates: Candidate[]; mode?: 'recommendations';
 };
 type Point = { date: string; baseRub: number; stressRub: number; deltaRub: number; deltaPct: number | null };
 type Report = {
@@ -30,12 +30,13 @@ const errors: Record<string, string> = {
   unsupported_scenario: 'Движок пока не поддерживает этот сценарий. Другой сценарий не был запущен.',
   unknown_portfolio: 'Снимок портфеля изменился. Обновите список сценариев.',
   invalid_request: 'Не удалось отправить сценарий. Проверьте введённые данные.',
+  scenario_catalog_unavailable: 'Не удалось загрузить список сценариев. Попробуйте ещё раз.',
 };
 
 async function request<T>(path: string, body?: object): Promise<T> {
   try {
     const response = await fetch(`/api/v1/${path}`, {
-      signal: AbortSignal.timeout(30_000),
+      signal: AbortSignal.timeout(body ? 30_000 : 610_000),
       ...(body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
     });
     if (!response.ok) {
@@ -174,7 +175,8 @@ function App() {
 
   const candidate = catalog?.candidates.find(c => c.id === selected);
   const candidates = [...(catalog?.candidates ?? [])].sort((a, b) => Number(b.available) - Number(a.available));
-  const allowed = Boolean(catalog && !loading && !running && (custom
+  const recommendations = catalog?.mode === 'recommendations';
+  const allowed = Boolean(catalog && !recommendations && !loading && !running && (custom
     ? catalog.customScenarioSupported && description.trim() : candidate?.available));
 
   async function run() {
@@ -195,27 +197,30 @@ function App() {
       {screen !== 'stress' ? <ReferenceScreen screen={screen} go={go} back={back} account={account} setAccount={setAccount} period={period} setPeriod={setPeriod} group={group} setGroup={setGroup} stress={openStress} /> : report ? <Result report={report} onBack={() => { restoreFocus.current = true; setReport(undefined); }} /> : <>
       <div className="app-toolbar stress-toolbar"><button type="button" disabled={running} aria-label="К аналитике" className="icon-button" onClick={back}>‹</button><span>Аналитика</span></div>
       <h1 tabIndex={-1} ref={heading}>Стресс-тест портфеля</h1>
-      <p className="intro">Проверьте, как событие изменит стоимость портфеля относительно базы.</p>
+      {catalog && <p className="intro">{recommendations ? 'Гипотезы для будущих стресс-тестов. Расчёт для этой подборки пока не подключён.' : 'Проверьте, как событие изменит стоимость портфеля относительно базы.'}</p>}
       {catalog && <p className="context"><strong>{catalog.portfolioLabel}</strong><span>{catalog.positionCount} позиций · Оценка на {date(catalog.valuationDate)}</span></p>}
       <div className="selection-grid">
         <section className="panel candidates" aria-labelledby="scenarios" aria-busy={loading}>
-          <h2 id="scenarios">Сценарии для проверки</h2>
-          <p className="muted">Демонстрационная подборка, не персональные рекомендации.</p>
+          <h2 id="scenarios">{recommendations ? 'Гипотезы для проверки' : 'Сценарии для проверки'}</h2>
+          {catalog && <p className="muted">{recommendations ? 'Не подтверждённые события и не торговые рекомендации.' : 'Демонстрационная подборка, не персональные рекомендации.'}</p>}
           <fieldset disabled={running || loading}>
             <legend className="sr-only">Выбор готового сценария</legend>
             {loading && <p role="status">Загружаем сценарии…</p>}
             {catalogError && <div><p role="alert">{catalogError}</p><button className="secondary" onClick={load}>Повторить загрузку</button></div>}
-            {catalog && !loading && !candidates.length && <p>Нет доступных сценариев.</p>}
-            {(expanded ? candidates : candidates.slice(0, 3)).map(item => <label className="scenario" key={item.id}>
+            {catalog && !loading && !candidates.length && <p>{recommendations ? 'Подходящих гипотез пока нет.' : 'Нет доступных сценариев.'}</p>}
+            {recommendations ? candidates.map(item => <article className="scenario" key={item.id}>
+              <span><strong>{item.title}</strong><small>{item.kind === 'global' ? 'Глобальная гипотеза · Polymarket' : 'Гипотеза по портфелю'}</small>
+                {item.kind !== 'global' && <small>{item.reason}</small>}</span>
+            </article>) : (expanded ? candidates : candidates.slice(0, 3)).map(item => <label className="scenario" key={item.id}>
               <input type="radio" name="scenario" checked={!custom && selected === item.id} disabled={!item.available} onChange={() => {
                 setCustom(false); setSelected(item.id); setRunError('');
               }} />
               <span><strong>{item.title}</strong><small>Допущение: {item.reason}</small><small>{item.available ? `До ${date(item.endDate)}` : 'Нет данных для расчёта'}</small></span>
             </label>)}
-            {catalog && !loading && candidates.length > 0 && !candidates.some(c => c.available) &&
+            {catalog && !recommendations && !loading && candidates.length > 0 && !candidates.some(c => c.available) &&
               <button type="button" className="secondary" onClick={load}>Проверить данные снова</button>}
           </fieldset>
-          <button type="button" className="secondary custom" disabled={running} aria-expanded={custom} aria-controls="custom-editor" onClick={() => {
+          {catalog && !recommendations && <><button type="button" className="secondary custom" disabled={running} aria-expanded={custom} aria-controls="custom-editor" onClick={() => {
             setCustom(!custom); setRunError('');
           }}>Проверить свой сценарий <span aria-hidden="true">{custom ? '−' : '+'}</span></button>
           <div id="custom-editor" hidden={!custom}>
@@ -223,9 +228,9 @@ function App() {
             <textarea id="description" rows={3} maxLength={1000} value={description} disabled={running} aria-describedby="custom-note" placeholder="Например, снижение объёма экспорта нефти" onChange={e => setDescription(e.target.value)} />
             <p className="muted" id="custom-note">{catalog?.customScenarioSupported ? 'Опишите событие и предполагаемый горизонт.' : 'Свободный текст пока не поддерживается: он не будет отправлен и не заменится готовым сценарием.'}</p>
           </div>
-          {candidates.length > 3 && <button className="link more" disabled={running} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? 'Свернуть' : 'Показать ещё'}</button>}
+          {candidates.length > 3 && <button className="link more" disabled={running} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? 'Свернуть' : 'Показать ещё'}</button>}</>}
         </section>
-        <section className="panel launch" aria-labelledby="launch">
+        {catalog && !recommendations && <section className="panel launch" aria-labelledby="launch">
           <h2 id="launch">Условия расчёта</h2>
           <p className="selected">{custom ? 'Свой сценарий' : candidate?.title ?? 'Сценарий не выбран'}</p>
           {candidate?.available && catalog && !custom && <p className="muted">Горизонт: {date(catalog.valuationDate)} — {date(candidate.endDate)}.</p>}
@@ -233,7 +238,7 @@ function App() {
           <button type="button" className="primary" disabled={!allowed} onClick={run}>{running ? 'Выполняем расчёт…' : runError ? 'Повторить расчёт' : 'Рассчитать'}</button>
           {running && <p className="muted launch-note" role="status">Считаем базовую и стрессовую траектории.</p>}
           <p className="muted launch-note">База — модель без выбранного события. Стресс — та же модель с событием. Расчёт не является прогнозом или торговой рекомендацией.</p>
-        </section>
+        </section>}
       </div>
     </>}</main>
   </Phone>;

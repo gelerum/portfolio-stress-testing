@@ -17,7 +17,10 @@ def calculate_risk(
         raise ValueError("Нужна непустая траектория с конечными оценками портфеля.")
 
     worst_value = min(starting_portfolio_rub, min(values))
-    return (starting_portfolio_rub - worst_value) / starting_portfolio_rub
+    loss = (starting_portfolio_rub - worst_value) / starting_portfolio_rub
+    if not isfinite(loss):
+        raise ValueError("Результат расчёта потерь должен быть конечным.")
+    return loss
 
 
 def calculate_var(losses: Iterable[float], confidence: float = 0.95) -> float:

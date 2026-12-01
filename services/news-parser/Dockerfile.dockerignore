@@ -1,0 +1,7 @@
+**
+!proto/news_parser/**
+!services/news-parser/pyproject.toml
+!services/news-parser/uv.lock
+!services/news-parser/*.py
+**/test_*.py
+**/__pycache__

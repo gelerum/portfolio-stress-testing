@@ -1,10 +1,11 @@
 - Код модулей храниться в `services/<модуль или сервис или микросервис>`
 - Все контракты сообщений лежат в корне в `proto`
-- Все поднимается через docker-compose
+- Контейнерные процессы активного прототипа объявлены в корневом `compose.yaml`: по умолчанию фронтенд и демо Gateway; остальные включаются профилями `llm`, `discovery`, `recommendations`, `registry`, `simulation` или `tools`. Пустые каталоги в `services/` — задел, а не работающие сервисы.
 - Документация лежит в `docs` - там лежит схема всего проекта
-- Код парсера лежит в `legacy/alpha/parser`, имеет смысл посмотреть и другие модули из `legacy/alpha/`
-- Каждый сервис поднимает себе отдельный контейнер с БД через docker-compose в корне
+- Alpha-парсер и сервис Qwen перенесены в `services/news-parser/` и `services/news-embeddings/`. Новости и вопросы Polymarket индексируются в одной PostgreSQL/pgvector БД.
+- Отдельная БД нужна только сервису, владеющему постоянными данными (например, Module Registry и новости). Engine не обращается в БД; Risk — библиотека внутри Simulation Service.
 - Dockerfiles лежат внутри сервисов, а их деплой в корне в `compose.yaml`
 - Все секреты лежат в своем сервисе в `.env`. Общий `.env` в корне не использовать
-- Все агенты используют opeanai-совместимую api. Ссылкой на апи будет - ip адрес llm gateway.
-- Используем uv, а не pip и requirements.txt
+- LLM-вызовы Scenario Discovery идут через OpenAI-совместимый HTTP LLM Gateway; прямой путь к GigaChat удалён. Внутри Compose адрес `http://llm-gateway:8080/v1`, на хосте — `http://127.0.0.1:8088/v1` (только с профилем `llm`).
+- Используем uv, а не pip и requirements.txt. Для полного стека Discovery задайте пароль и `NEWS_PARSER_RPC_TOKEN` в `services/news-parser/.env` по `.env.example` и запускайте `docker compose --env-file services/news-parser/.env --profile llm --profile discovery up --build`; без пароля новостная БД не запустится. Для Engine и Registry нужны отдельные токены из сервисных `.env` (см. README сервисов). Risk выполняется внутри Simulation Service, а не в отдельном контейнере.
+- [Живые рекомендации](services/api-gateway/README.md#живые-рекомендации-по-grpc): Gateway → Scenario Discovery → News Parser по gRPC. Discovery формулирует гипотезы через HTTP LLM Gateway. Режим рекомендаций не запускает симуляции.

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1",
+  "version": "hormuz-oil-supply-synthetic-v2",
+  "cutoff": "2026-02-26T00:00:00Z",
+  "series": {
+    "hormuz_flow": {
+      "source": "synthetic_fixture",
+      "dataset": "eia.hormuz_oil_flow",
+      "unit": "million_bbl/day",
+      "rows": [{"day": "2026-02-25", "available_at": "2026-02-25T18:00:00Z", "revision": "1", "value": 20}]
+    }
+  }
+}

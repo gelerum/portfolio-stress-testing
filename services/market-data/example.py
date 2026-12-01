@@ -1,20 +1,19 @@
-"""Пример загрузки рядов FRED, EIA и Т-Инвестиций."""
+"""Пример чтения рядов FRED, EIA и Т-Инвестиций из локального архива."""
 
 from argparse import ArgumentParser
 from datetime import date
 
+from api import get_market_data
 from catalog import get_series
-from snapshots import NoDataAsOf, build_snapshot
 
 
 def print_series(series_id: str, start: date, end: date) -> None:
     """Загружает один ряд и выводит значения с датами их доступности."""
     series = get_series(series_id)
     print(f"{series_id} — {series['description']}")
-    try:
-        snapshot = build_snapshot([series_id], start, end)
-    except NoDataAsOf as error:
-        print(error)
+    snapshot = get_market_data([series_id], start.isoformat(), end.isoformat())
+    if "error" in snapshot:
+        print(snapshot["error"]["message"])
         return
     observations = snapshot["series"][series_id]["observations"]
     print(f"Дата наблюдения | Значение ({series['unit']}) | Доступно с")
@@ -24,9 +23,9 @@ def print_series(series_id: str, start: date, end: date) -> None:
 
 
 def main() -> None:
-    """Показывает открытые ряды и при необходимости загружает котировки Сбера."""
-    parser = ArgumentParser(description="Пример работы загрузчиков Market Data.")
-    parser.add_argument("--tinvest", action="store_true", help="Загрузить также котировки Сбера. Нужен T_INVEST_TOKEN.")
+    """Показывает сохранённые наблюдения."""
+    parser = ArgumentParser(description="Пример чтения архива Market Data.")
+    parser.add_argument("--tinvest", action="store_true", help="Показать также котировки Сбера.")
     args = parser.parse_args()
 
     price_start = date(2026, 2, 20)

@@ -23,8 +23,7 @@ def build_catalog(path, demo):
         request["news_pack"] = discovery.load_news(discovery.DEFAULT_NEWS, discovery.timestamp(snapshot["as_of"]))
         political = discovery.DEMO_EVENTS
     else:
-        discovery.configure(DISCOVERY / "providers.local")
-        political = discovery.political_events(discovery.global_markets())
+        political = discovery.political_events(discovery.load_global_markets())
     try:
         result = discovery.discover(request)
     except discovery.RetrievalUnavailable:
@@ -37,7 +36,7 @@ def build_catalog(path, demo):
     snapshot_id = portfolio["portfolio_snapshot_id"]
     cards = []
     events = [("portfolio", s["title"], s["description"]) for s in result["scenarios"]]
-    events.extend(("global", title, "Учебный пример" if demo else "Событие рынка Polymarket") for title in political)
+    events.extend(("global", title, "Учебный пример" if demo else "Гипотеза рынка Polymarket") for title in political)
     for kind, title, reason in events:
         key = json.dumps([snapshot_id, kind, title], ensure_ascii=False).encode()
         cards.append({"id": hashlib.sha256(key).hexdigest(), "kind": kind, "title": title,

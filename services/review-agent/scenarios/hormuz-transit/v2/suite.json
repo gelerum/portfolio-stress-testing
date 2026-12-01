@@ -1,0 +1,37 @@
+{
+  "id": "hormuz_transit",
+  "version": 2,
+  "target": "transit",
+  "contract": "Output transit_flow (number, million_bbl/day). With bool driver closed=true return zero, otherwise return the observed flow from eia.hormuz_oil_flow exactly one day before simulation start. No other outputs or contributions.",
+  "specification": {
+    "schema_version": "1",
+    "timeline": {"start": "2026-02-28", "end": "2026-03-02"},
+    "fields": {
+      "closed": {"kind": "bool"},
+      "transit_flow": {"kind": "number", "unit": "million_bbl/day"}
+    },
+    "observed": {"flow": {"kind": "number", "unit": "million_bbl/day"}},
+    "drivers": {"closed": {"default": false, "periods": [
+      {"start": "2026-03-01", "end": "2026-03-01", "value": true}
+    ]}}
+  },
+  "cases": [
+    {
+      "name": "open_closed_reopened",
+      "snapshot": "flow-20.json",
+      "field": "transit_flow",
+      "expected": {"series": {"2026-02-28": 20, "2026-03-01": 0, "2026-03-02": 20}}
+    },
+    {
+      "name": "use_observed_flow",
+      "snapshot": "flow-7_5.json",
+      "field": "transit_flow",
+      "expected": {"series": {"2026-02-28": 7.5, "2026-03-01": 0, "2026-03-02": 7.5}}
+    },
+    {
+      "name": "missing_flow",
+      "snapshot": "missing-flow.json",
+      "expected": {"error": "snapshot_fields"}
+    }
+  ]
+}

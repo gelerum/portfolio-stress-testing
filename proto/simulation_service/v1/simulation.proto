@@ -33,4 +33,5 @@ message RunResult {
   string specification_sha256 = 2; // Hex digest of the assembled specification.
   string snapshot_sha256 = 3; // Hex digest of the input snapshot.
   repeated DayResult days = 4;
+  optional double worst_loss_from_initial = 5; // Only when initial.portfolio_rub and daily portfolio_rub are present.
 }

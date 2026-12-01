@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 export type Screen =
   | "home"
@@ -33,33 +33,54 @@ export function Phone({
   children: ReactNode;
   home: boolean;
 }) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const phoneRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    const phone = phoneRef.current;
+    if (!stage || !phone) return;
+    const fit = (width: number) => {
+      stage.style.setProperty(
+        "--phone-scale",
+        String(width / phone.offsetWidth),
+      );
+    };
+    fit(stage.getBoundingClientRect().width);
+    const observer = new ResizeObserver(([entry]) =>
+      fit(entry.contentRect.width),
+    );
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <div className={`phone${home ? " phone-home" : ""}`}>
-      <div className="phone-display">
-        <div className="android-status" aria-hidden="true">
-          <span>12:34</span>
-          <i />
-          <span>◢ ▰</span>
-        </div>
-        {children}
-        {home && (
-          <nav className="app-tabbar" aria-label="Разделы приложения">
-            {tabs.map(([path, label], i) => (
-              <span
-                className={i === 0 ? "current" : ""}
-                key={label}
-                aria-current={i === 0 ? "page" : undefined}
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path d={path} />
-                </svg>
-                {label}
-              </span>
-            ))}
-          </nav>
-        )}
-        <div className="android-gesture" aria-hidden="true">
-          <span />
+    <div className="phone-stage" ref={stageRef}>
+      <div className={`phone${home ? " phone-home" : ""}`} ref={phoneRef}>
+        <div className="phone-display">
+          <div className="android-status" aria-hidden="true">
+            <span>12:34</span>
+            <i />
+            <span>◢ ▰</span>
+          </div>
+          {children}
+          {home && (
+            <nav className="app-tabbar" aria-label="Разделы приложения">
+              {tabs.map(([path, label], i) => (
+                <span
+                  className={i === 0 ? "current" : ""}
+                  key={label}
+                  aria-current={i === 0 ? "page" : undefined}
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d={path} />
+                  </svg>
+                  {label}
+                </span>
+              ))}
+            </nav>
+          )}
+          <div className="android-gesture" aria-hidden="true">
+            <span />
+          </div>
         </div>
       </div>
     </div>
@@ -610,7 +631,7 @@ export function ReferenceScreen({
           <Row
             icon={<span className="round-icon risk-icon">◕</span>}
             title="Стресс-тест портфеля"
-            subtitle="Проверьте эффект события на отдельном демопортфеле"
+            subtitle="Откройте сценарии для отдельного портфеля"
             onClick={stress}
           />
         </section>

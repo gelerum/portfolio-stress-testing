@@ -9,9 +9,8 @@ service ReviewAgent {
 
 message ReviewRequest {
   module_registry.v1.ModuleRef ref = 1;
-  string requirements = 2; // Original calculation requested by the workflow.
-  string suite_id = 3;
-  uint32 suite_version = 4;
+  reserved 2, 3, 4;
+  reserved "requirements", "suite_id", "suite_version";
 }
 
 message ReviewResult {

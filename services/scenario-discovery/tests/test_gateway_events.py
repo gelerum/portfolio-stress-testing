@@ -51,15 +51,6 @@ class GatewayEventTests(unittest.TestCase):
         self.assertEqual(task["existing_events"], [self.first["title"]])
         self.assertEqual(task["articles"], self.articles[1:])
 
-    def test_gigachat_binds_each_title_to_the_selected_article(self):
-        batches = [llm.InvalidModelResponse(), [{"title": self.first["title"]}],
-                   [{"title": self.second["title"]}]]
-        with patch.dict("os.environ", {"DISCOVERY_PROVIDER": "gigachat"}), patch.object(
-                llm, "request_scenarios", side_effect=batches):
-            events = llm.generate_with_llm(self.context, self.articles)
-        self.assertEqual([event["source_ids"] for event in events], [["a"], ["b"]])
-        self.assertEqual([event["title"] for event in events], [self.first["title"], self.second["title"]])
-
     def test_filter_after_one_event_preserves_it(self):
         with patch.object(llm, "request_scenarios", side_effect=[[self.first], llm.GenerationDeclined()]):
             self.assertEqual(llm.generate_with_llm(self.context, self.articles), [self.first])

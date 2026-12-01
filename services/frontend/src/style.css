@@ -45,22 +45,34 @@ h1:focus {
   outline: none;
 }
 #root {
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 12px;
+  overflow: hidden;
 }
-.phone {
+.phone-stage {
   /* Each reference pane is 206 × 440, excluding the white separators. */
   --reference-ratio: 206 / 440;
   --phone-width: 418px;
-  --phone-height: calc(var(--phone-width) / (var(--reference-ratio)));
-  width: var(--phone-width);
-  height: var(--phone-height);
-  zoom: min(
-    calc((100dvw - 24px) / var(--phone-width)),
-    calc((100dvh - 24px) / var(--phone-height))
+  width: max(
+    0px,
+    min(calc(100% - 24px), calc((100vh - 24px) * (var(--reference-ratio))))
   );
+  width: max(
+    0px,
+    min(calc(100% - 24px), calc((100dvh - 24px) * (var(--reference-ratio))))
+  );
+  aspect-ratio: var(--reference-ratio);
+  position: relative;
+}
+.phone {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--phone-width);
+  height: calc(var(--phone-width) / (var(--reference-ratio)));
+  transform: scale(var(--phone-scale, 0));
+  transform-origin: top left;
   padding: calc(9px / (var(--reference-ratio)) - 1px) 8px;
   background: #080808;
   border: 1px solid #4d4d50;

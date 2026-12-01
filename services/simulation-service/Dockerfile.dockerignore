@@ -1,0 +1,12 @@
+**
+!proto/module_registry/**
+!proto/engine_rpc/**
+!proto/simulation_service/**
+!services/simulation-engine/pyproject.toml
+!services/simulation-engine/src/**
+!services/risk/pyproject.toml
+!services/risk/calculate_risk.py
+!services/simulation-service/pyproject.toml
+!services/simulation-service/uv.lock
+!services/simulation-service/src/**
+**/__pycache__

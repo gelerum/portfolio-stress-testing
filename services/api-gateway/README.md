@@ -10,6 +10,19 @@ services/scenario-discovery/.venv/Scripts/python.exe services/api-gateway/connec
 
 Адаптер подбирает события для тестовой книги `oil_portfolio.xlsx`, сохраняет каталог и запускает Gateway. Список доступен по `GET http://127.0.0.1:8000/api/v1/scenarios`. Параметр `--demo` использует учебные события без сетевых запросов. Параметр `--export-only` обновляет каталог для уже работающего процесса; следующий GET читает новую версию. Чтение каталога не вызывает LLM. Карточки содержат `kind=portfolio` или `kind=global` и `available=false`, пока расчёт для них не подключён. Путь к каталогу переопределяется через `SCENARIO_CATALOG_PATH`.
 
+## Живые рекомендации по gRPC
+
+Задайте `NEWS_DB_PASSWORD`, `NEWS_PARSER_RPC_TOKEN` и отдельный `DISCOVERY_RPC_TOKEN` в `services/news-parser/.env`. Настройте [LLM Gateway](../scenario-discovery/README.md#запуск-с-новостями-и-моделью), затем запустите из корня:
+
+```sh
+docker compose --env-file services/news-parser/.env --profile llm --profile discovery --profile recommendations up --build recommendations-gateway
+curl http://127.0.0.1:8001/api/v1/scenarios
+```
+
+Gateway передаёт JSON настроенного портфеля в `ScenarioDiscovery.Recommend` и возвращает карточки гипотез. `DISCOVERY_PORTFOLIO_HOST_PATH` задаёт файл портфеля; по умолчанию используется учебный JSON. Карточки не запускают расчёт (`available=false`), POST в этом режиме возвращает `503`. Обычный фронтенд продолжает использовать демо-Gateway. [Фронтенд гипотез](../frontend/README.md#живые-гипотезы-scenario-discovery) из того же профиля проксирует запросы к `recommendations-gateway`.
+
+## Интерфейс запуска расчёта
+
 Браузер выбирает сценарий. Gateway передаёт выбор в Scenario Agent, но сам не выбирает модули, не готовит снимок и не считает результат.
 
 - `GET /api/v1/scenarios` — список сценариев для текущего снимка портфеля.

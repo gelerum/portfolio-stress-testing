@@ -15,6 +15,7 @@
 !proto/
 !proto/scenario_agent/
 !proto/scenario_agent/**
+!proto/discovery_rpc/**
 !legacy/research_v2/mvp_compat/
 !legacy/research_v2/mvp_compat/t_simulation/
 !legacy/research_v2/mvp_compat/t_simulation/**

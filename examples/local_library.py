@@ -32,7 +32,7 @@ def main():
     entry = next((row for row in entries if row["id"] == args.module), None)
     if entry is None:
         parser.error("unknown module ID")
-    payload = {key: entry[key] for key in ("id", "version", "sha256", "suite_id", "suite_version", "requirements")}
+    payload = {key: entry[key] for key in ("id", "version", "sha256")}
     payload.update(action=args.action, review_id=args.review_id, origin_run_id=ORIGIN, run_id=str(uuid4()))
     if args.action == "register":
         raw = (BASE / f"{entry['id']}.v{entry['version']}.yaml").read_bytes()
@@ -62,8 +62,7 @@ def container_rpc(request):
         review_pb, review_rpc = grpc.protos_and_services("review_agent/v1/review.proto")
         with grpc.insecure_channel("review-agent:50051") as channel:
             result = review_rpc.ReviewAgentStub(channel).Review(review_pb.ReviewRequest(
-                ref=ref, suite_id=request["suite_id"], suite_version=request["suite_version"],
-                requirements=request["requirements"]), metadata=metadata("REVIEW_WORKFLOW_TOKEN"), timeout=155)
+                ref=ref), metadata=metadata("REVIEW_WORKFLOW_TOKEN"), timeout=155)
         print(json.dumps({"outcome": pb.ReviewOutcome.Name(result.outcome), "review_id": result.review_id,
                           "reason": result.reason}, ensure_ascii=False))
         raise SystemExit(0 if result.outcome == pb.PASSED else 1)

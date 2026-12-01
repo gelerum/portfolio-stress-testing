@@ -1,0 +1,28 @@
+syntax = "proto3";
+package scenario_discovery.v1;
+
+service ScenarioDiscovery {
+  rpc Recommend(RecommendRequest) returns (RecommendResponse);
+}
+message RecommendRequest {
+  bytes portfolio_json = 1; // Existing validated portfolio snapshot JSON format.
+}
+message Recommendation {
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    PORTFOLIO = 1;
+    GLOBAL = 2;
+  }
+  Kind kind = 1;
+  string id = 2;
+  string title = 3;
+  string description = 4;
+  repeated string source_ids = 5;
+  repeated string assumptions = 6;
+}
+message RecommendResponse {
+  string portfolio_snapshot_id = 1;
+  string valuation_date = 2;
+  uint32 position_count = 3;
+  repeated Recommendation recommendations = 4;
+}

@@ -10,10 +10,12 @@ from concurrent.futures import ThreadPoolExecutor
 from uuid import UUID
 
 import grpc
-from simulation_engine import SimulationError, simulate
+from calculate_risk import calculate_risk
+from simulation_engine import SimulationError
 from simulation_engine.documents import MAX_SNAPSHOT_BYTES, MAX_YAML_BYTES, _read_yaml, read_module
 
 registry_pb, registry_rpc = grpc.protos_and_services("module_registry/v1/registry.proto")
+engine_pb, engine_rpc = grpc.protos_and_services("engine_rpc/v1/engine.proto")
 pb, rpc = grpc.protos_and_services("simulation_service/v1/simulation.proto")
 MAX_REQUEST = 9 * 1024 * 1024
 MAX_RESPONSE = 16 * 1024 * 1024
@@ -28,12 +30,30 @@ def _bearer(token):
 
 
 class SimulationService(rpc.SimulationServiceServicer):
-    def __init__(self, registry, agent_token, coordinator_token):
-        if agent_token == coordinator_token:
-            raise ValueError("agent and coordinator tokens must differ")
+    def __init__(self, registry, engine, agent_token, coordinator_token, engine_token):
+        if len({agent_token, coordinator_token, engine_token}) != 3:
+            raise ValueError("agent, coordinator and engine tokens must differ")
         self.registry = registry
+        self.engine = engine
         self.agent_auth = _bearer(agent_token).encode("ascii")
         self.registry_metadata = (("authorization", _bearer(coordinator_token)),)
+        self.engine_metadata = (("authorization", _bearer(engine_token)),)
+
+    def _engine_call(self, method, request, context):
+        remaining = context.time_remaining()
+        if remaining is not None and remaining <= 0:
+            context.abort(grpc.StatusCode.DEADLINE_EXCEEDED, "run deadline exceeded")
+        try:
+            return method(request, metadata=self.engine_metadata,
+                          timeout=min(30, remaining) if remaining is not None else 30)
+        except grpc.RpcError as exc:
+            if exc.code() == grpc.StatusCode.INVALID_ARGUMENT:
+                context.abort(grpc.StatusCode.INVALID_ARGUMENT, exc.details() or "invalid Engine input")
+            if exc.code() == grpc.StatusCode.DEADLINE_EXCEEDED:
+                context.abort(grpc.StatusCode.DEADLINE_EXCEEDED, "Engine deadline exceeded")
+            if exc.code() == grpc.StatusCode.RESOURCE_EXHAUSTED:
+                context.abort(grpc.StatusCode.RESOURCE_EXHAUSTED, "Engine result exceeds RPC limit")
+            context.abort(grpc.StatusCode.UNAVAILABLE, "Simulation Engine unavailable")
 
     def _resolve(self, ref, run_id, context):
         remaining = context.time_remaining()
@@ -100,7 +120,16 @@ class SimulationService(rpc.SimulationServiceServicer):
             context.abort(grpc.StatusCode.CANCELLED, "run ended before calculation")
         try:
             spec = json.dumps(scenario, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
-            result = simulate(spec, request.snapshot_json)
+            compiled = self._engine_call(self.engine.CompilePlan,
+                                         engine_pb.CompilePlanRequest(specification_yaml=spec), context)
+            if (compiled.plan.specification_yaml != spec
+                    or compiled.plan.sha256 != hashlib.sha256(spec).digest()):
+                context.abort(grpc.StatusCode.INTERNAL, "Engine returned a different plan")
+            result = self._engine_call(self.engine.ExecutePlan, engine_pb.ExecutePlanRequest(
+                plan=compiled.plan, snapshot_json=request.snapshot_json), context)
+            if (result.specification_sha256 != hashlib.sha256(spec).hexdigest()
+                    or result.snapshot_sha256 != hashlib.sha256(request.snapshot_json).hexdigest()):
+                context.abort(grpc.StatusCode.INTERNAL, "Engine returned mismatched input digests")
         except SimulationError as exc:
             context.abort(grpc.StatusCode.INVALID_ARGUMENT, f"{exc.code}: {exc.location}")
         except ValueError:
@@ -113,17 +142,27 @@ class SimulationService(rpc.SimulationServiceServicer):
         for record in result.days:
             day = response.days.add(day=record.day)
             for name, value in record.values.items():
-                if isinstance(value, bool):
-                    day.values[name].boolean = value
+                if value.WhichOneof("value") == "boolean":
+                    day.values[name].boolean = value.boolean
+                elif value.WhichOneof("value") == "number":
+                    day.values[name].number = value.number
                 else:
-                    day.values[name].number = value
+                    context.abort(grpc.StatusCode.INTERNAL, "Engine returned an empty value")
+        starting = scenario.get("initial", {}).get("portfolio_rub")
+        valuations = [day.values["portfolio_rub"].number for day in result.days
+                      if "portfolio_rub" in day.values and day.values["portfolio_rub"].WhichOneof("value") == "number"]
+        if isinstance(starting, list) and len(starting) == 1 and len(valuations) == len(result.days):
+            try:
+                response.worst_loss_from_initial = calculate_risk(starting[0], valuations)
+            except (TypeError, ValueError):
+                context.abort(grpc.StatusCode.INVALID_ARGUMENT, "invalid portfolio risk inputs")
         if response.ByteSize() > MAX_RESPONSE:
             context.abort(grpc.StatusCode.RESOURCE_EXHAUSTED, "simulation result exceeds RPC limit")
         return response
 
 
-def create_server(registry, agent_token, coordinator_token):
-    service = SimulationService(registry, agent_token, coordinator_token)
+def create_server(registry, engine, agent_token, coordinator_token, engine_token):
+    service = SimulationService(registry, engine, agent_token, coordinator_token, engine_token)
     server = grpc.server(
         ThreadPoolExecutor(max_workers=2),
         maximum_concurrent_rpcs=2,
@@ -134,11 +173,14 @@ def create_server(registry, agent_token, coordinator_token):
 
 
 def main():
-    with grpc.insecure_channel(os.environ.get("REGISTRY_TARGET", "module-registry:50051")) as channel:
+    with (grpc.insecure_channel(os.environ.get("REGISTRY_TARGET", "module-registry:50051")) as registry_channel,
+          grpc.insecure_channel(os.environ.get("ENGINE_TARGET", "simulation-engine:50054")) as engine_channel):
         server = create_server(
-            registry_rpc.ModuleRegistryStub(channel),
+            registry_rpc.ModuleRegistryStub(registry_channel),
+            engine_rpc.SimulationEngineStub(engine_channel),
             os.environ["SIMULATION_AGENT_TOKEN"],
             os.environ["REGISTRY_COORDINATOR_TOKEN"],
+            os.environ["ENGINE_SERVICE_TOKEN"],
         )
         server.add_insecure_port(os.environ.get("SIMULATION_LISTEN", "0.0.0.0:50052"))
         server.start()

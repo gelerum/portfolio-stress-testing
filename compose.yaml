@@ -20,15 +20,194 @@ services:
     volumes:
       - "${SIM_SNAPSHOT_HOST_DIR:-./legacy/research_v2/core/snapshots/2026-11-20}:/snapshot:${SIM_SNAPSHOT_MOUNT_MODE:-ro}"
 
+  frontend-recommendations:
+    profiles: [recommendations]
+    build: ./services/frontend
+    ports:
+      - "127.0.0.1:${RECOMMENDATIONS_FRONTEND_PORT:-8081}:8080"
+    volumes:
+      - ./services/frontend/nginx.recommendations.conf:/etc/nginx/stress-api.conf:ro
+    depends_on:
+      - recommendations-gateway
+
+  recommendations-gateway:
+    profiles: [recommendations]
+    build:
+      context: .
+      dockerfile: services/api-gateway/Dockerfile
+    environment:
+      GATEWAY_MODE: discovery
+      DISCOVERY_RPC_TOKEN: ${DISCOVERY_RPC_TOKEN:-}
+      DISCOVERY_PORTFOLIO_PATH: /portfolio.json
+    volumes:
+      - "${DISCOVERY_PORTFOLIO_HOST_PATH:-./services/scenario-discovery/examples/portfolio.json}:/portfolio.json:ro"
+    ports: ["127.0.0.1:8001:8000"]
+    depends_on:
+      scenario-discovery-rpc:
+        condition: service_started
+
+  simulation-service:
+    profiles: [simulation]
+    build:
+      context: .
+      dockerfile: services/simulation-service/Dockerfile
+    env_file:
+      - path: ./services/simulation-service/.env
+        required: false
+    depends_on:
+      - simulation-engine
+
+  market-data:
+    profiles: [tools]
+    build:
+      context: .
+      dockerfile: services/market-data/Dockerfile
+
+  simulation-engine:
+    profiles: [simulation]
+    build:
+      context: .
+      dockerfile: services/simulation-engine/Dockerfile
+    env_file:
+      - path: ./services/simulation-engine/.env
+        required: false
+
+  scenario-discovery:
+    profiles: [tools]
+    build:
+      context: .
+      dockerfile: services/scenario-discovery/Dockerfile
+
+  scenario-discovery-rpc:
+    profiles: [recommendations]
+    build:
+      context: .
+      dockerfile: services/scenario-discovery/Dockerfile
+    command: [".venv/bin/python", "-m", "scenario_discovery.server"]
+    environment:
+      DISCOVERY_RPC_TOKEN: ${DISCOVERY_RPC_TOKEN:-}
+      NEWS_PARSER_RPC_TOKEN: ${NEWS_PARSER_RPC_TOKEN:-}
+      NEWS_PARSER_RPC_TARGET: news-rpc:50055
+      DISCOVERY_RANKER_URL: http://news-ranker:8000
+      DISCOVERY_LLM_BASE_URL: http://llm-gateway:8080/v1
+      DISCOVERY_LLM_MODEL: ${DISCOVERY_LLM_MODEL:-}
+    depends_on: [news-rpc, news-parser, polymarket-parser, news-ranker, llm-gateway]
+
   llm-gateway:
     profiles: [llm, builder, review]
     build: ./services/llm-gateway
     init: true
+    ports: ["127.0.0.1:8088:8080"]
     env_file:
       - path: ./services/llm-gateway/.env
         required: false
     volumes:
       - llm-codex-home:/codex-home
+
+  polymarket-parser:
+    profiles: [discovery]
+    build:
+      context: .
+      dockerfile: services/news-parser/Dockerfile
+    command: ["python", "polymarket.py", "--watch"]
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://alfa:${NEWS_DB_PASSWORD:-}@news-db:5432/alfa_hack
+    depends_on:
+      news-schema:
+        condition: service_completed_successfully
+
+  news-db:
+    profiles: [discovery]
+    restart: unless-stopped
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_USER: alfa
+      POSTGRES_DB: alfa_hack
+      POSTGRES_PASSWORD: ${NEWS_DB_PASSWORD:-}
+    ports: ["127.0.0.1:55438:5432"]
+    volumes:
+      - discovery-news:/var/lib/postgresql/data
+      - ./services/news-parser/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U alfa -d alfa_hack"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  news-schema:
+    profiles: [discovery]
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      NEWS_DB_PASSWORD: ${NEWS_DB_PASSWORD:-}
+    volumes:
+      - ./services/news-parser/polymarket_schema.sql:/schema/polymarket.sql:ro
+    entrypoint: ["sh", "-ec", "PGPASSWORD=\"$$NEWS_DB_PASSWORD\" psql -v ON_ERROR_STOP=1 -h news-db -U alfa -d alfa_hack -f /schema/polymarket.sql"]
+    depends_on:
+      news-db:
+        condition: service_healthy
+
+  news-embeddings:
+    profiles: [discovery]
+    restart: unless-stopped
+    build: ./services/news-embeddings
+    ports: ["127.0.0.1:8094:8000"]
+    volumes: ["discovery-embeddings:/models"]
+    healthcheck:
+      test: ["CMD", ".venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      start_period: 10m
+      retries: 8
+
+  news-parser:
+    profiles: [discovery]
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: services/news-parser/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://alfa:${NEWS_DB_PASSWORD:-}@news-db:5432/alfa_hack
+      EMBEDDING_BASE_URL: http://news-embeddings:8000
+    depends_on:
+      news-schema:
+        condition: service_completed_successfully
+      news-embeddings:
+        condition: service_healthy
+
+  news-rpc:
+    profiles: [discovery]
+    build:
+      context: .
+      dockerfile: services/news-parser/Dockerfile
+    command: ["python", "news_rpc.py"]
+    environment:
+      DATABASE_URL: postgresql://alfa:${NEWS_DB_PASSWORD:-}@news-db:5432/alfa_hack
+      EMBEDDING_BASE_URL: http://news-embeddings:8000
+      NEWS_PARSER_RPC_TOKEN: ${NEWS_PARSER_RPC_TOKEN:-}
+    ports: ["127.0.0.1:50055:50055"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 50055), 2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    depends_on:
+      news-schema:
+        condition: service_completed_successfully
+      news-embeddings:
+        condition: service_healthy
+
+  news-ranker:
+    profiles: [discovery]
+    restart: unless-stopped
+    build: ./legacy/alpha/retrieval-ranking
+    environment:
+      RETR_RANK_DATABASE_URL: postgresql://alfa:${NEWS_DB_PASSWORD:-}@news-db:5432/alfa_hack
+    ports: ["127.0.0.1:8095:8000"]
+    volumes: ["discovery-ranker:/app/.cache/huggingface"]
+    depends_on:
+      news-db:
+        condition: service_healthy
 
   module-registry:
     profiles: [registry, builder, review]
@@ -106,3 +285,6 @@ networks:
 volumes:
   registry-data:
   llm-codex-home:
+  discovery-news:
+  discovery-embeddings:
+  discovery-ranker:

@@ -1,0 +1,10 @@
+**
+!services/scenario-discovery/pyproject.toml
+!services/scenario-discovery/uv.lock
+!services/scenario-discovery/src/**
+!services/scenario-discovery/run_scenarios.py
+!services/scenario-discovery/examples/**
+!proto/news_parser/**
+!proto/discovery_rpc/**
+!services/news-parser/collect_news.py
+**/__pycache__

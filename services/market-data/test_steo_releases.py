@@ -5,8 +5,7 @@ import unittest
 from datetime import date
 from unittest.mock import patch
 
-from api import check_coverage, get_market_data
-from snapshots import build_snapshot
+from snapshots import NoDataAsOf, build_snapshot
 from steo_releases import NoSteoRelease, _archive_releases, get_steo_release
 
 
@@ -36,19 +35,17 @@ class SteoReleaseTests(unittest.TestCase):
         start, cutoff = date(2026, 11, 1), date(2027, 1, 12)
         with patch("snapshots.load_observations", return_value=[(start, 100.0, cutoff)]) as loader:
             result = build_snapshot([series_id], start, cutoff, through=start)["series"][series_id]
-            coverage = check_coverage([series_id], start.isoformat(), cutoff.isoformat())
         self.assertEqual(loader.call_args_list[0].args[1]["params"]["edition"], "jan27")
         self.assertTrue(result["source_url"].endswith("/archives/jan27_base.xlsx"))
         self.assertEqual(result["published_at"], "2027-01-12")
         self.assertEqual(result["observations"][0]["available_at"], "2027-01-12")
-        self.assertEqual(coverage["series"][series_id]["count"], 1)
 
     def test_archive_failure(self):
         """Ошибка архива отличается от отсутствия выпуска на дату оценки."""
         series_id = "eia.steo.world_consumption"
-        result = get_market_data([series_id], "2026-12-01", "2026-12-07")
-        self.assertEqual(result["error"]["code"], "no_data_as_of")
+        start, cutoff = date(2026, 12, 1), date(2026, 12, 7)
+        with self.assertRaises(NoDataAsOf):
+            build_snapshot([series_id], start, cutoff)
         _archive_releases.cache_clear()
-        with patch("steo_releases.urlopen", side_effect=TimeoutError):
-            result = check_coverage([series_id], "2026-12-01", "2026-12-07")
-        self.assertEqual(result["series"][series_id]["status"], "source_error")
+        with patch("steo_releases.urlopen", side_effect=TimeoutError), self.assertRaises(TimeoutError):
+            build_snapshot([series_id], start, cutoff)

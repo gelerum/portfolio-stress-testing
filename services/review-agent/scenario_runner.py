@@ -14,7 +14,11 @@ LIBRARY = Path(__file__).resolve().parents[1] / "module-registry/modules/hormuz"
 
 
 def load_suite(path):
-    suite = json.loads(path.read_bytes())
+    return _load_suite(path.read_bytes())
+
+
+def _load_suite(raw):
+    suite = json.loads(raw)
     snapshot = None
     if suite.get("fixture") in ("hormuz_market_v1", "hormuz_market_v2", "hormuz_market_v3"):
         suite["specification"], snapshot = market_fixture(suite["target"])
@@ -61,9 +65,15 @@ def matches(actual, expected):
 
 
 def run_suite(raw: bytes, suite_path: Path) -> dict:
-    suite, fixture_snapshot = load_suite(suite_path)
+    suite_bytes = suite_path.read_bytes()
+    suite, fixture_snapshot = _load_suite(suite_bytes)
     if not suite["cases"]:
         raise ValueError("suite must contain at least one case")
+    default_snapshot = json.dumps(fixture_snapshot).encode() if fixture_snapshot is not None else None
+    if pinned_snapshot := suite.get("snapshot"):
+        default_snapshot = (suite_path.parent / pinned_snapshot["file"]).read_bytes()
+        if hashlib.sha256(default_snapshot).hexdigest() != pinned_snapshot["sha256"]:
+            raise ValueError("fixture snapshot digest mismatch")
     module = read_module(raw)
     spec = dict(suite["specification"])
     refs = suite.get("dependencies", [])
@@ -82,10 +92,10 @@ def run_suite(raw: bytes, suite_path: Path) -> dict:
         key = (snapshot_file, tuple(sorted(overrides.items())), tuple(sorted(observations.items())),
                json.dumps(initials, sort_keys=True), isolated_spec)
         if key not in simulations:
-            if snapshot_file is None and fixture_snapshot is None:
-                raise ValueError("missing case snapshot")
-            snapshot = (json.dumps(fixture_snapshot).encode() if snapshot_file is None
+            snapshot = (default_snapshot if snapshot_file is None
                         else (suite_path.parent / snapshot_file).read_bytes())
+            if snapshot is None:
+                raise ValueError("missing case snapshot")
             if observations:
                 updated = json.loads(snapshot)
                 for name, value in observations.items():
@@ -107,10 +117,12 @@ def run_suite(raw: bytes, suite_path: Path) -> dict:
                     case_spec["drivers"][name] = dict(case_spec["drivers"][name], default=value)
             spec_bytes = json.dumps(case_spec, allow_nan=False).encode()
             try:
-                simulations[key] = simulate(spec_bytes, snapshot)
+                simulation = simulate(spec_bytes, snapshot)
             except SimulationError as exc:
-                simulations[key] = exc
-        simulation = simulations[key]
+                simulation = exc
+            simulations[key] = (simulation, hashlib.sha256(spec_bytes).hexdigest(),
+                                hashlib.sha256(snapshot).hexdigest())
+        simulation, specification_sha256, snapshot_sha256 = simulations[key]
         expected = case["expected"]
         if set(expected) == {"series"} and expected["series"]:
             field = case["field"]
@@ -134,11 +146,10 @@ def run_suite(raw: bytes, suite_path: Path) -> dict:
             check["initial_values"] = initials
         if isolated_spec:
             check["standalone_specification"] = isolated_spec
-        if not isinstance(simulation, SimulationError):
-            check["specification_sha256"] = simulation.specification_sha256
-            check["snapshot_sha256"] = simulation.snapshot_sha256
+        check.update(specification_sha256=specification_sha256, snapshot_sha256=snapshot_sha256)
         results.append(check)
     return {"suite": suite["id"], "version": suite["version"],
+            "suite_sha256": hashlib.sha256(suite_bytes).hexdigest(),
             "module": {"id": module.id, "version": module.version, "sha256": hashlib.sha256(raw).hexdigest()},
             "dependencies": refs, "cases": results, "passed": all(row["passed"] for row in results)}
 
@@ -146,8 +157,20 @@ def run_suite(raw: bytes, suite_path: Path) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("module", type=Path, help="standalone YAML module")
-    parser.add_argument("suite", type=Path, help="versioned suite JSON")
+    parser.add_argument("suite", type=Path, nargs="?", help="explicit versioned suite JSON for diagnostics")
     args = parser.parse_args()
-    report = run_suite(args.module.read_bytes(), args.suite)
+    raw = args.module.read_bytes()
+    if args.suite is not None:
+        report = run_suite(raw, args.suite)
+    else:
+        from review_policy import POLICY_SHA256, REVIEW_POLICY
+
+        role = read_module(raw).id
+        paths = REVIEW_POLICY.get(role)
+        if not paths:
+            parser.error(f"no approved test suites for {role}")
+        reports = [run_suite(raw, path) for path in paths]
+        report = {"role": role, "policy_sha256": POLICY_SHA256, "suites": reports,
+                  "passed": all(suite["passed"] for suite in reports)}
     print(json.dumps(report, indent=2, ensure_ascii=False))
     raise SystemExit(0 if report["passed"] else 1)

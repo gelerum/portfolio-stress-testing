@@ -1,0 +1,6 @@
+**
+!proto/engine_rpc/**
+!services/simulation-engine/pyproject.toml
+!services/simulation-engine/uv.lock
+!services/simulation-engine/src/**
+**/__pycache__

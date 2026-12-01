@@ -4,31 +4,17 @@ import json
 import os
 import re
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 from urllib.error import HTTPError, URLError
 
 import grpc
 from simulation_engine.documents import read_module
 
+from review_policy import POLICY_SHA256, REVIEW_POLICY
 from scenario_runner import load_suite, run_suite, value_matches
 from semantic_review import InvalidVerdict, assess
 
 pb, rpc = grpc.protos_and_services("review_agent/v1/review.proto")
 registry_pb, registry_rpc = grpc.protos_and_services("module_registry/v1/registry.proto")
-
-
-def suite_catalog():
-    catalog = {}
-    for path in Path(__file__).parent.glob("scenarios/*/v*/suite.json"):
-        suite = json.loads(path.read_bytes())
-        key = (suite["id"], suite["version"])
-        if key in catalog:
-            raise ValueError(f"duplicate scenario suite: {key}")
-        catalog[key] = path
-    return catalog
-
-
-SUITES = suite_catalog()
 
 
 def remaining(context, limit):
@@ -73,23 +59,28 @@ class Reviewer(rpc.ReviewAgentServicer):
         auth = [v for k, v in context.invocation_metadata() if k == "authorization"]
         if len(auth) != 1 or not hmac.compare_digest(auth[0].encode(), self.workflow_auth):
             context.abort(grpc.StatusCode.PERMISSION_DENIED, "workflow capability required")
-        path = SUITES.get((request.suite_id, request.suite_version))
-        if not path or not request.requirements.strip() or len(request.requirements.encode()) > 8192:
-            context.abort(grpc.StatusCode.INVALID_ARGUMENT, "known suite/version and original requirements required")
+        if not request.ref.id or request.ref.version < 1 or len(request.ref.sha256) != 32:
+            context.abort(grpc.StatusCode.INVALID_ARGUMENT, "expected exact module id, version and SHA-256")
+        paths = REVIEW_POLICY.get(request.ref.id)
+        if not paths:
+            context.abort(grpc.StatusCode.FAILED_PRECONDITION, "no approved test suites for this module role")
         saved = self.registry_call(self.registry.GetForReview, registry_pb.GetForReviewRequest(ref=request.ref), context)
         if saved.ref != request.ref or hashlib.sha256(saved.yaml).digest() != request.ref.sha256:
             context.abort(grpc.StatusCode.DATA_LOSS, "module digest or reference mismatch")
         doc = read_module(saved.yaml)
         if (doc.id, doc.version) != (request.ref.id, request.ref.version):
             context.abort(grpc.StatusCode.DATA_LOSS, "module identity mismatch")
-        tests = run_suite(saved.yaml, path)
+        reports = []
+        for path in paths:
+            remaining(context, 125)
+            reports.append(run_suite(saved.yaml, path))
         semantic = None
-        if tests["passed"]:
-            suite, _ = load_suite(path)
+        failed = next((report for report in reports if not report["passed"]), None)
+        if failed is None:
             try:
-                semantic = assess(self.url, self.model, request.requirements, suite,
-                                  doc.definition.model_dump(mode="json", exclude_unset=True),
-                                  tests["cases"], remaining(context, 125))
+                semantic = assess(self.url, self.model, doc.definition.model_dump(mode="json", exclude_unset=True),
+                                  [(load_suite(path)[0], report["cases"])
+                                   for path, report in zip(paths, reports, strict=True)], remaining(context, 125))
             except HTTPError as exc:
                 code = {429: grpc.StatusCode.RESOURCE_EXHAUSTED, 504: grpc.StatusCode.DEADLINE_EXCEEDED}
                 context.abort(code.get(exc.code, grpc.StatusCode.UNAVAILABLE), f"LLM Gateway HTTP {exc.code}")
@@ -99,8 +90,10 @@ class Reviewer(rpc.ReviewAgentServicer):
                 context.abort(grpc.StatusCode.UNAVAILABLE, f"semantic review unavailable ({type(exc).__name__})")
             passed, reason = semantic["passed"], semantic["reason"]
         else:
-            passed, reason = False, failure_reason(tests["cases"])
-        evidence = {"requirements": request.requirements, "tests": tests, "semantic": semantic,
+            passed = False
+            reason = f'{failed["suite"]}@{failed["version"]}: {failure_reason(failed["cases"])}'
+        evidence = {"role": doc.id, "policy_sha256": POLICY_SHA256,
+                    "tests": {"passed": failed is None, "suites": reports}, "semantic": semantic,
                     "model": self.model if semantic else None, "reason": reason}
         outcome = registry_pb.PASSED if passed else registry_pb.FAILED
         receipt = self.registry_call(self.registry.RecordReview, registry_pb.RecordReviewRequest(

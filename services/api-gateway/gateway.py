@@ -105,7 +105,36 @@ def _encode(payload):
     return json.dumps(payload, ensure_ascii=False, allow_nan=False).encode()
 
 
-def handler_for(client, catalog_path):
+class DiscoveryClient:
+    def __init__(self, channel, token, portfolio_path):
+        import grpc
+
+        self.pb, rpc = grpc.protos_and_services("discovery_rpc/v1/discovery.proto")
+        self.stub = rpc.ScenarioDiscoveryStub(channel)
+        self.metadata = (("authorization", f"Bearer {token}"),)
+        self.portfolio_path = portfolio_path
+
+    def catalog(self):
+        import grpc
+
+        with self.portfolio_path.open("rb") as stream:
+            raw = stream.read(256 * 1024 + 1)
+        if not 0 < len(raw) <= 256 * 1024:
+            raise ValueError("Invalid configured portfolio size")
+        try:
+            response = self.stub.Recommend(self.pb.RecommendRequest(portfolio_json=raw),
+                                           metadata=self.metadata, timeout=600)
+        except grpc.RpcError as error:
+            raise ValueError(f"Scenario Discovery unavailable: {error.code().name}") from error
+        kinds = {self.pb.Recommendation.PORTFOLIO: "portfolio", self.pb.Recommendation.GLOBAL: "global"}
+        return {"portfolioSnapshotId": response.portfolio_snapshot_id, "portfolioLabel": self.portfolio_path.stem,
+                "positionCount": response.position_count, "valuationDate": response.valuation_date,
+                "candidates": [{"id": item.id, "kind": kinds.get(item.kind), "title": item.title,
+                                "reason": item.description, "endDate": "не задан", "available": False}
+                               for item in response.recommendations]}
+
+
+def handler_for(client, catalog_path, discovery=None):
     class Gateway(BaseHTTPRequestHandler):
         def setup(self):
             self.request.settimeout(5)
@@ -123,11 +152,14 @@ def handler_for(client, catalog_path):
             self._send(status, _encode({"code": code}))
 
         def _catalog(self):
-            with catalog_path.open("rb") as stream:
-                raw = stream.read(64 * 1024 + 1)
-            if len(raw) > 64 * 1024:
-                raise ValueError("catalog too large")
-            catalog = json.loads(raw, object_pairs_hook=_unique_object)
+            if discovery is not None:
+                catalog = discovery.catalog()
+            else:
+                with catalog_path.open("rb") as stream:
+                    raw = stream.read(64 * 1024 + 1)
+                if len(raw) > 64 * 1024:
+                    raise ValueError("catalog too large")
+                catalog = json.loads(raw, object_pairs_hook=_unique_object)
             portfolio_fields = ("portfolioSnapshotId", "portfolioLabel", "valuationDate")
             if (
                 not isinstance(catalog, dict)
@@ -153,6 +185,7 @@ def handler_for(client, catalog_path):
                 **{key: catalog[key] for key in portfolio_fields},
                 "positionCount": catalog["positionCount"],
                 "customScenarioSupported": False,
+                **({"mode": "recommendations"} if discovery is not None else {}),
                 "candidates": [
                     {**{key: item[key] for key in (*candidate_fields, "available")},
                      **({"kind": item["kind"]} if item.get("kind") in ("portfolio", "global") else {})}
@@ -189,6 +222,8 @@ def handler_for(client, catalog_path):
                     raise ValueError("invalid ID")
             except (OSError, ValueError, RecursionError):
                 return self._error(400, "invalid_request")
+            if discovery is not None:
+                return self._error(503, "data_unavailable")
             try:
                 catalog = self._catalog()
             except (OSError, ValueError, RecursionError):
@@ -229,9 +264,17 @@ def main():
         with ThreadingHTTPServer((address, port), Gateway) as server:
             server.serve_forever()
         return
-    if mode != "agent":
-        raise ValueError("GATEWAY_MODE must be demo, agent or catalog")
+    if mode not in ("agent", "discovery"):
+        raise ValueError("GATEWAY_MODE must be demo, agent, catalog or discovery")
     import grpc
+
+    if mode == "discovery":
+        with grpc.insecure_channel(os.getenv("DISCOVERY_RPC_TARGET", "scenario-discovery-rpc:50056")) as channel:
+            discovery = DiscoveryClient(channel, os.environ["DISCOVERY_RPC_TOKEN"],
+                                        Path(os.environ["DISCOVERY_PORTFOLIO_PATH"]))
+            with ThreadingHTTPServer((address, port), handler_for(None, None, discovery)) as server:
+                server.serve_forever()
+        return
 
     with grpc.insecure_channel(os.environ.get("SCENARIO_AGENT_TARGET", "scenario-agent:50053")) as channel:
         client = ScenarioClient(channel, os.environ["SCENARIO_AGENT_GATEWAY_TOKEN"])

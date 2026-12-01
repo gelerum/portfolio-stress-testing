@@ -1,0 +1,25 @@
+[project]
+name = "t-news-parser"
+version = "0.1.0"
+description = "News and Polymarket ingestion with Qwen document embeddings"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "requests>=2.34,<3",
+    "beautifulsoup4>=4.15,<5",
+    "psycopg[binary]>=3.3,<4",
+    "python-dotenv>=1.2,<2",
+    "feedparser>=6.0,<7",
+    "grpcio-tools>=1.70,<2",
+    "trafilatura>=2.3,<3",
+    "pypdf>=6.21,<7",
+    "python-docx>=1.2,<2",
+    "openpyxl>=3.1,<4",
+    "pypdfium2>=5.14,<6",
+    "numpy>=2.5,<3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.uv]
+package = false

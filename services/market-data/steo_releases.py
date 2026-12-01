@@ -38,9 +38,16 @@ def _archive_releases(cache_interval):
     return sorted(releases, reverse=True)
 
 
+def list_steo_releases(as_of: date):
+    """Перечисляет XLSX, опубликованные к as_of, от новых к старым."""
+    for published, url, code in _archive_releases(int(monotonic() // 300)):
+        if published <= as_of:
+            yield {"published_at": published, "source_url": url, "edition": code}
+
+
 def get_steo_release(as_of: date, *, edition: str | None = None) -> dict:
     """Выбирает последний XLSX, опубликованный к as_of, либо указанный архивный выпуск."""
-    for published, url, code in _archive_releases(int(monotonic() // 300)):
-        if published <= as_of and (edition is None or edition == code):
-            return {"published_at": published, "source_url": url, "edition": code}
+    for release in list_steo_releases(as_of):
+        if edition is None or edition == release["edition"]:
+            return release
     raise NoSteoRelease(f"В архиве EIA нет подходящего выпуска XLSX на {as_of}.")

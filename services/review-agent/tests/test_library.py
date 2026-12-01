@@ -1,3 +1,4 @@
+import hashlib
 import json
 
 import pytest
@@ -7,7 +8,8 @@ from simulation_engine.documents import read_module
 from hormuz_fixture import market_fixture
 
 from scenario_runner import LIBRARY, load_suite, run_suite
-from server import SUITES, failure_reason
+from review_policy import SUITES
+from server import failure_reason
 
 
 @pytest.mark.parametrize(("name","version"), [("oil_supply",1), ("oil_price",4), ("oil_demand",2),
@@ -78,13 +80,41 @@ def test_report_points_to_real_difference():
 
 
 @pytest.mark.parametrize(("name", "version", "suite_version"), [
-    ("oil_supply", 1, 1), ("oil_price", 5, 3), ("oil_demand", 3, 2),
+    ("oil_supply", 1, 2), ("oil_price", 5, 3), ("oil_demand", 3, 2),
     ("asset_response", 2, 2), ("portfolio", 2, 2), ("portfolio", 3, 3),
 ])
 def test_current_hormuz_suite(name, version, suite_version):
     raw = (LIBRARY / f"{name}.v{version}.yaml").read_bytes()
     report = run_suite(raw, SUITES["hormuz_" + name, suite_version])
     assert report["passed"], [case for case in report["cases"] if not case["passed"]]
+
+
+def test_oil_supply_v2_accepts_new_module_version_but_rejects_wrong_formula():
+    suite_path = SUITES["hormuz_oil_supply", 2]
+    raw = (LIBRARY / "oil_supply.v1.yaml").read_bytes().replace(b"version: 1\n", b"version: 2\n", 1)
+    report = run_suite(raw, suite_path)
+    assert report["passed"] and report["module"]["version"] == 2
+    assert report["suite_sha256"] == hashlib.sha256(suite_path.read_bytes()).hexdigest()
+    snapshot_sha256 = hashlib.sha256(suite_path.with_name("snapshot.json").read_bytes()).hexdigest()
+    assert report["cases"][0]["snapshot_sha256"] == snapshot_sha256
+    assert report["cases"][-1]["snapshot_sha256"] != snapshot_sha256
+
+    wrong = raw.replace(b"value: 0, unit:", b"value: 5, unit:", 1)
+    report = run_suite(wrong, suite_path)
+    case = next(row for row in report["cases"] if row["name"] == "available_supply_tracks_loss")
+    assert not report["passed"] and not case["passed"]
+    assert case["expected"]["series"]["2026-02-27"] == 80
+    assert case["actual"]["series"]["2026-02-27"] == 85
+
+
+def test_oil_supply_v2_rejects_changed_snapshot(tmp_path):
+    suite = SUITES["hormuz_oil_supply", 2]
+    raw = (LIBRARY / "oil_supply.v1.yaml").read_bytes()
+    (tmp_path / suite.name).write_bytes(suite.read_bytes())
+    snapshot = suite.with_name("snapshot.json")
+    (tmp_path / snapshot.name).write_bytes(snapshot.read_bytes().replace(b'"value": 20', b'"value": 21'))
+    with pytest.raises(ValueError, match="snapshot digest mismatch"):
+        run_suite(raw, tmp_path / suite.name)
 
 
 @pytest.mark.parametrize("versions", [(1, 4, 2, 1, 1), (1, 5, 3, 2, 3)])

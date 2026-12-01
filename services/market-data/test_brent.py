@@ -2,12 +2,13 @@
 
 import io
 import unittest
+from datetime import date
 from urllib.parse import parse_qs
 from unittest.mock import patch
 from zipfile import ZipFile
 
 from alfred_data import _archive_info
-from api import check_coverage, get_market_data
+from snapshots import build_snapshot
 
 
 SERIES = "fred.brent_spot"
@@ -39,7 +40,7 @@ class BrentTest(unittest.TestCase):
     def test_as_of_and_publication_date(self):
         rows = "2026-02-17,69.77,2026-02-19,\n"
         with patch("alfred_data.urlopen", side_effect=[io.BytesIO(FORM), archive(rows)]) as request:
-            snapshot = get_market_data([SERIES], "2026-02-17", "2026-02-24")
+            snapshot = build_snapshot([SERIES], date(2026, 2, 17), date(2026, 2, 24))
         fields = parse_qs(request.call_args.kwargs["data"].decode())
         self.assertEqual(fields["form[entered_vintage_dates]"], ["2026-02-19"])
         brent = snapshot["series"][SERIES]
@@ -57,14 +58,12 @@ class BrentTest(unittest.TestCase):
 
                 with patch("alfred_data.urlopen", side_effect=urlopen):
                     with self.assertRaises(ValueError):
-                        get_market_data([SERIES], "2026-02-17", "2026-02-24")
-                    coverage = check_coverage([SERIES], "2026-02-17", "2026-02-24")
-                self.assertEqual(coverage["series"][SERIES]["status"], "source_error")
+                        build_snapshot([SERIES], date(2026, 2, 17), date(2026, 2, 24))
 
     def test_after_latest_release(self):
         rows = "2026-02-23,71.90,2026-02-25,\n"
         with patch("alfred_data.urlopen", side_effect=[io.BytesIO(FORM), archive(rows)]) as request:
-            snapshot = get_market_data([SERIES], "2026-02-23", "2026-02-27")
+            snapshot = build_snapshot([SERIES], date(2026, 2, 23), date(2026, 2, 27))
         fields = parse_qs(request.call_args.kwargs["data"].decode())
         self.assertEqual(fields["form[entered_vintage_dates]"], ["2026-02-25"])
         self.assertEqual(fields["form[obs_end_date]"], ["2026-02-23"])

@@ -1,0 +1,27 @@
+syntax = "proto3";
+package news_parser.v1;
+
+service NewsParser {
+  // One ordered batch of matching publications per query, in request order.
+  rpc Search(SearchRequest) returns (SearchResponse);
+  rpc SelectMarkets(SelectMarketsRequest) returns (SelectMarketsResponse);
+}
+message SearchRequest {
+  repeated string queries = 1;
+  string as_of = 2;  // ISO 8601 with timezone
+}
+message Publication {
+  string article_id = 1;
+  string title = 2;
+  string text = 3;
+  string published_at = 4;
+  string source_name = 5;
+}
+message Matches { repeated Publication publications = 1; }
+message SearchResponse { repeated Matches batches = 1; }
+message SelectMarketsRequest {}
+message Market {
+  string id = 1;
+  string question = 2;
+}
+message SelectMarketsResponse { repeated Market markets = 1; }

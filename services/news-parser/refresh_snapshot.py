@@ -2,7 +2,6 @@
 import json
 import os
 import sqlite3
-import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
@@ -10,7 +9,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
-sys.path.insert(0, str(HERE.parents[1] / "legacy/alpha/parser"))
 from sources import ALL_PARSERS
 from rss_parser import RSSParser
 from telegram_parser import TelegramParser

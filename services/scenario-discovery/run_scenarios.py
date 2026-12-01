@@ -11,19 +11,27 @@ SERVICE_DIR = Path(__file__).resolve().parent
 
 # Support running this file directly from PyCharm before installing the package.
 sys.path.insert(0, str(SERVICE_DIR / "src"))
+sys.path.append(str(SERVICE_DIR.parents[1] / "proto"))
 sys.path.insert(0, str(SERVICE_DIR.parent / "news-parser"))
 
-from polymarket import global_markets
 from collect_news import update_snapshot
 from scenario_discovery.stack import start_stack
 from scenario_discovery.scenarios.global_events import DEMO_EVENTS, political_events
-from scenario_discovery.scenarios.providers import configure
-from scenario_discovery.scenarios.retrieval import RetrievalUnavailable
+from scenario_discovery.scenarios.retrieval import RetrievalUnavailable, select_markets
 from scenario_discovery.input_files.news_client import DEFAULT_NEWS, load_news
 from scenario_discovery.input_files.portfolio_file import load_portfolio
 from scenario_discovery.input_files.validation import timestamp
 from scenario_discovery.scenarios.discovery import discover, user_scenario
 from scenario_discovery.scenarios.llm import GenerationDeclined
+
+
+def load_global_markets():
+    """Use the same database as indexed news, without blocking a local news fallback."""
+    try:
+        return select_markets()
+    except RetrievalUnavailable as error:
+        print(f"Polymarket недоступен: {error}", file=sys.stderr)
+        return []
 
 
 def main() -> int:
@@ -49,8 +57,7 @@ def main() -> int:
         status = 0
         full_stack = False
         if live:
-            configure(SERVICE_DIR / "providers.local")
-            configured_services = any(os.getenv(k) for k in ("DISCOVERY_NEWS_DSN", "DISCOVERY_EMBEDDINGS_URL", "DISCOVERY_RANKER_URL"))
+            configured_services = any(os.getenv(k) for k in ("NEWS_PARSER_RPC_TARGET", "DISCOVERY_RANKER_URL"))
             full_stack = args.full_stack or (not args.local and not args.news and not args.as_of
                                              and not configured_services and bool(shutil.which("docker")))
             if full_stack:
@@ -58,7 +65,7 @@ def main() -> int:
                     raise ValueError("--full-stack использует PostgreSQL и несовместим с --news")
                 start_stack()
             try:
-                global_titles = political_events(global_markets())
+                global_titles = political_events(load_global_markets())
             except (OSError, ValueError, KeyError) as error:
                 print(f"Глобальные события недоступны: {error}", file=sys.stderr)
                 global_titles = []
@@ -103,7 +110,7 @@ def main() -> int:
                         assessment = as_of = datetime.now(UTC)
                         request["as_of"] = as_of.isoformat()
                     if not archive.is_file():
-                        raise ValueError("Поиск недоступен и локальный архив отсутствует. Запустите сервисы из compose.discovery.yaml или укажите --news.")
+                        raise ValueError("Поиск недоступен и локальный архив отсутствует. Запустите сервисы из корневого compose.yaml или укажите --news.")
                     pack = load_news(archive, as_of)
                     if not pack["articles"]:
                         raise ValueError("Поиск недоступен, в локальном архиве нет публикаций за выбранные 14 дней.")
@@ -117,11 +124,11 @@ def main() -> int:
                 status = 1
             else:
                 print_result(path.name, result)
-            print("\nГлобальная политика" + (" (учебные примеры)" if not live else " · Polymarket"))
+            print("\nГлобальная политика" + (" (учебные примеры)" if not live else " · гипотезы Polymarket"))
             for number, title in enumerate(global_titles, 1):
                 print(f"{number}. {title}")
             if len(global_titles) < 2:
-                print(f"Подтверждено глобальных сценариев: {len(global_titles)} из 2.")
+                print(f"Подобрано глобальных сценариев: {len(global_titles)} из 2.")
     except (ValueError, OSError) as error:
         print(f"Ошибка: {error}", file=sys.stderr)
         return 1

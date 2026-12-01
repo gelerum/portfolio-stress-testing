@@ -8,6 +8,10 @@ DEMO_EVENTS = ["Объявление Россией перемирия с Укр
 
 
 def political_events(markets):
+    return [title for _, title in normalized_markets(markets)]
+
+
+def normalized_markets(markets):
     selected = {m["id"]: m["question"] for m in markets[:2]}
     translations = {}
     item = {"type": "object", "additionalProperties": False, "required": ["id", "translation"],
@@ -48,4 +52,4 @@ def political_events(markets):
                     and "?" not in title and not re.search(r"\bли\b|^(?:если|что если|что будет)\b", title, re.I)
                     and set(re.findall(r"\b\d{4}\b", pending[key])) == set(re.findall(r"\b\d{4}\b", title))):
                 translations[key] = title
-    return [translations[key] for key in selected if key in translations]
+    return [(key, translations[key]) for key in selected if key in translations]

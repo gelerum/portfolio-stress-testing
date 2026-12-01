@@ -12,6 +12,17 @@ DEMO_UID="$(id -u)" DEMO_GID="$(id -g)" docker compose --env-file /dev/null up -
 
 По умолчанию Gateway получает `legacy/research_v2/core/snapshots/2026-11-20` как том только на чтение. CSV не входят в Git: на чистом клоне получите согласованный снимок у команды и передайте его каталог (с `manifest.json` и всеми CSV) через `SIM_SNAPSHOT_HOST_DIR`. `/snapshot` — путь внутри контейнера, не на хосте. Пользователь контейнера должен иметь права на чтение каталога и файлов. При отсутствии или повреждении файлов карточка сообщает о недоступности данных.
 
+## Живые гипотезы Scenario Discovery
+
+После настройки [News Parser и LLM Gateway](../api-gateway/README.md#живые-рекомендации-по-grpc) запустите из корня:
+
+```sh
+docker compose --env-file services/news-parser/.env \
+  --profile llm --profile discovery --profile recommendations up --build frontend-recommendations
+```
+
+Откройте <http://localhost:8081> и перейдите в **Стресс-тест портфеля**. Карточки используют портфель из `DISCOVERY_PORTFOLIO_HOST_PATH` (по умолчанию учебный), а не иллюстративный брокерский экран. Порт меняется через `RECOMMENDATIONS_FRONTEND_PORT`. Этот режим только показывает гипотезы, не запускает расчёт и не подменяет данные демо. Для Vite используйте `API_GATEWAY_URL=http://127.0.0.1:8001 npm run dev` с запущенным `recommendations-gateway`.
+
 ## Rootless Podman
 
 Из корня репозитория:

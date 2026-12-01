@@ -1,0 +1,9 @@
+[project]
+name = "t-llm-gateway"
+version = "0.1.0"
+description = "Internal HTTP gateway (Python standard library; Codex CLI installed separately)"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false

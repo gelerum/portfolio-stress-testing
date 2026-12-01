@@ -1,0 +1,127 @@
+"""Read the shared news index over gRPC; ingestion remains a separate process."""
+
+import hmac
+import json
+import math
+import os
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta
+from urllib.request import Request, urlopen
+
+import grpc
+import psycopg
+from psycopg.rows import dict_row
+
+from embedder import DEFAULT_CONFIG_KEY
+from polymarket import global_markets
+
+pb, rpc = grpc.protos_and_services("news_parser/v1/news.proto")
+NEIGHBORS = """
+    SELECT r.article_id, left(r.title, 800) AS title,
+           left(coalesce(nullif(r.body,''), r.description, r.title), 3000) AS text,
+           r.published_at, left(n.source_name, 200) AS source_name
+    FROM news_embeddings e
+    JOIN news_revisions r USING (article_id, content_version)
+    JOIN news n USING (article_id)
+    WHERE e.embedding_config_id = %(config)s AND n.duplicate_of_id IS NULL
+      AND r.published_at BETWEEN %(since)s AND %(as_of)s
+      AND e.created_at <= %(as_of)s AND r.recorded_at <= %(as_of)s
+      AND NOT EXISTS (SELECT 1 FROM news_revisions newer WHERE newer.article_id = r.article_id
+                      AND newer.recorded_at <= %(as_of)s AND (newer.recorded_at, newer.content_version)
+                                                        > (r.recorded_at, r.content_version))
+    ORDER BY e.embedding <=> %(vector)s::vector, r.article_id
+    LIMIT 16
+"""
+
+
+def search(dsn, queries, as_of):
+    base = os.environ.get("EMBEDDING_BASE_URL", "http://news-embeddings:8000").rstrip("/")
+    vectors, configs = [], set()
+    for start in range(0, len(queries), 8):  # The embedding API accepts at most eight inputs.
+        encoded, batch = embed_queries(base, queries[start:start + 8])
+        configs.add((encoded["model"], encoded["revision"]))
+        vectors.extend(batch)
+    if len(configs) != 1:
+        raise ValueError("Embedding configuration changed during query")
+    model, revision = configs.pop()
+    with psycopg.connect(dsn, row_factory=dict_row, connect_timeout=8) as db:
+        db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+        config = db.execute("""
+            SELECT embedding_config_id FROM embedding_configs
+            WHERE config_key=%s AND model_id=%s AND model_revision=%s AND dimensions=1024 AND normalize
+            """, (os.getenv("EMBEDDING_CONFIG_KEY", DEFAULT_CONFIG_KEY), model, revision)).fetchone()
+        if not config:
+            return [[] for _ in queries]
+        return [db.execute(NEIGHBORS, {"config": config["embedding_config_id"], "vector": json.dumps(v),
+                                      "as_of": as_of, "since": as_of - timedelta(days=14)}).fetchall()
+                for v in vectors]
+
+
+def embed_queries(base, queries):
+    request = Request(base + "/embed", data=json.dumps({"role": "query", "inputs": queries}).encode(),
+                      headers={"Content-Type": "application/json"})
+    with urlopen(request, timeout=300) as response:
+        encoded = json.load(response)
+    vectors = encoded.get("embeddings") if isinstance(encoded, dict) else None
+    if (not isinstance(vectors, list) or len(vectors) != len(queries) or encoded.get("role") != "query"
+            or encoded.get("normalized") is not True
+            or any(not isinstance(encoded.get(k), str) or not encoded[k] for k in ("model", "revision"))
+            or any(not isinstance(v, list) or len(v) != 1024
+                   or any(type(x) not in (int, float) or not math.isfinite(x) for x in v) for v in vectors)):
+        raise ValueError("Invalid query embeddings")
+    return encoded, vectors
+
+
+class NewsService(rpc.NewsParserServicer):
+    def __init__(self, dsn, token):
+        if not token.isascii() or not token.isalnum() or len(token) < 32:
+            raise ValueError("Set NEWS_PARSER_RPC_TOKEN to 32+ ASCII letters/digits")
+        self.dsn = dsn
+        self.auth = f"Bearer {token}".encode()
+
+    def authorize(self, context):
+        values = [value for key, value in context.invocation_metadata() if key == "authorization"]
+        if len(values) != 1 or not hmac.compare_digest(values[0].encode(), self.auth):
+            context.abort(grpc.StatusCode.PERMISSION_DENIED, "News Parser capability required")
+
+    def Search(self, request, context):
+        self.authorize(context)
+        try:
+            as_of = datetime.fromisoformat(request.as_of)
+            if as_of.utcoffset() is None or as_of.year < 2 or not 1 <= len(request.queries) <= 16:
+                raise ValueError
+            if any(not q.strip() or len(q) > 4000 for q in request.queries):
+                raise ValueError
+        except ValueError:
+            context.abort(grpc.StatusCode.INVALID_ARGUMENT, "Expected 1–16 queries and a timezone-aware date")
+        try:
+            batches = search(self.dsn, list(request.queries), as_of)
+        except (psycopg.Error, OSError, ValueError, OverflowError):
+            context.abort(grpc.StatusCode.UNAVAILABLE, "News index unavailable")
+        return pb.SearchResponse(batches=[pb.Matches(publications=[pb.Publication(
+            **{**row, "published_at": row["published_at"].isoformat()}) for row in batch]) for batch in batches])
+
+    def SelectMarkets(self, request, context):
+        self.authorize(context)
+        try:
+            markets = global_markets(self.dsn)
+        except (psycopg.Error, OSError, ValueError, KeyError):
+            context.abort(grpc.StatusCode.UNAVAILABLE, "Polymarket unavailable")
+        return pb.SelectMarketsResponse(markets=[pb.Market(id=m["id"], question=m["question"][:4000]) for m in markets])
+
+
+def create_server(dsn, token):
+    server = grpc.server(ThreadPoolExecutor(max_workers=4), maximum_concurrent_rpcs=4)
+    rpc.add_NewsParserServicer_to_server(NewsService(dsn, token), server)
+    return server
+
+
+def main():
+    server = create_server(os.environ["DATABASE_URL"], os.environ["NEWS_PARSER_RPC_TOKEN"])
+    server.add_insecure_port(os.getenv("NEWS_PARSER_RPC_LISTEN", "0.0.0.0:50055"))
+    server.start()
+    server.wait_for_termination()
+
+
+if __name__ == "__main__":
+    main()

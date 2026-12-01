@@ -5,12 +5,18 @@ description = "Strict offline daily simulation interpreter"
 requires-python = ">=3.12"
 dependencies = ["numpy>=2,<3", "pydantic>=2.10,<3", "pyyaml>=6.0.2,<7"]
 
+[project.optional-dependencies]
+rpc = ["grpcio-tools>=1.70,<2"]
+
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = ["../../proto"]
 
 [tool.ruff]
 line-length = 110

@@ -7,7 +7,7 @@ from simulation_engine.documents import read_module
 from hormuz_fixture import market_fixture
 from export_catalog import build_catalog
 from scenario_runner import LIBRARY, load_suite, pinned_modules, run_suite
-from server import SUITES
+from review_policy import SUITES
 
 
 BASE = LIBRARY.parent / "base"

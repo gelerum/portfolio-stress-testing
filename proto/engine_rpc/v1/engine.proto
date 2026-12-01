@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package engine_rpc.v1;
+
+// Internal transport. No Registry, provider or snapshot loading in Engine.
+service SimulationEngine {
+  rpc CompilePlan(CompilePlanRequest) returns (CompilePlanResult);
+  rpc ExecutePlan(ExecutePlanRequest) returns (ExecutePlanResult);
+}
+
+message CompilePlanRequest {
+  bytes specification_yaml = 1; // Fully assembled, pinned by the caller.
+}
+
+message Plan {
+  bytes specification_yaml = 1; // Revalidated on execute; no server-side state.
+  bytes sha256 = 2; // Digest of the exact specification bytes.
+}
+
+message DataRequirement {
+  string alias = 1;
+  string dataset = 2;
+}
+
+message CompilePlanResult {
+  Plan plan = 1;
+  repeated DataRequirement requirements = 2;
+}
+
+message ExecutePlanRequest {
+  Plan plan = 1;
+  bytes snapshot_json = 2; // Fixed point-in-time snapshot from the caller.
+}
+
+message Value {
+  oneof value {
+    double number = 1;
+    bool boolean = 2;
+  }
+}
+
+message DayResult {
+  string day = 1;
+  map<string, Value> values = 2;
+}
+
+message ExecutePlanResult {
+  string specification_sha256 = 1;
+  string snapshot_sha256 = 2;
+  repeated DayResult days = 3;
+}

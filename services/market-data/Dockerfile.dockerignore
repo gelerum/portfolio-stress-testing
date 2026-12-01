@@ -1,0 +1,4 @@
+**
+!services/market-data/pyproject.toml
+!services/market-data/uv.lock
+!services/market-data/*.py

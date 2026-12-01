@@ -4,6 +4,7 @@ import csv
 import io
 import re
 from datetime import date
+from math import isfinite
 from functools import lru_cache
 from time import monotonic
 from urllib.parse import urlencode
@@ -11,7 +12,54 @@ from urllib.request import urlopen
 from zipfile import ZipFile, is_zipfile
 
 
+import requests
+
+
 ALFRED_URL = "https://alfred.stlouisfed.org/series/downloaddata"
+FRED_OBSERVATIONS_URL = "https://api.stlouisfed.org/fred/series/observations"
+
+
+def load_alfred_history(fred_id: str, start: date, end: date, *, api_key: str):
+    """Загружает все интервалы действия версий, а не один винтаж."""
+    params = {
+        "api_key": api_key, "series_id": fred_id, "file_type": "json", "output_type": 1,
+        "observation_start": start.isoformat(), "observation_end": end.isoformat(),
+        "realtime_start": start.isoformat(), "realtime_end": end.isoformat(),
+        "limit": 100000,
+    }
+    offset = 0
+    rows = []
+    with requests.Session() as session:
+        while True:
+            try:
+                response = session.get(FRED_OBSERVATIONS_URL, params={**params, "offset": offset}, timeout=60)
+                response.raise_for_status()
+                page = response.json()
+            except (requests.RequestException, ValueError):
+                # URL ответа может содержать ключ API.
+                raise RuntimeError(f"Не удалось загрузить историю FRED для {fred_id}.") from None
+            batch = page["observations"]
+            for row in batch:
+                day, first, last = (date.fromisoformat(row[key]) for key in (
+                    "date", "realtime_start", "realtime_end",
+                ))
+                value = None if row["value"] == "." else float(row["value"])
+                if not (start <= day <= end and day <= first <= last) or (
+                    value is not None and not isfinite(value)
+                ):
+                    raise ValueError(f"FRED вернул некорректный интервал или значение для {fred_id}.")
+                if first <= end:
+                    rows.append((day, value, first, min(last, end)))
+            offset += len(batch)
+            if offset >= page["count"]:
+                break
+            if not batch:
+                raise ValueError(f"История FRED для {fred_id} неполная.")
+    rows.sort(key=lambda row: (row[0], row[2]))
+    for previous, current in zip(rows, rows[1:]):
+        if previous[0] == current[0] and previous[3] >= current[2]:
+            raise ValueError(f"FRED вернул пересекающиеся версии для {fred_id}.")
+    return rows
 
 
 @lru_cache(maxsize=4)

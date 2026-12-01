@@ -3,7 +3,8 @@
 from datetime import date
 
 from catalog import CATALOG
-from snapshots import NoDataAsOf, build_snapshot, map_series
+from history import HISTORY_START, HistoryUnavailable, open_history, read_series
+from snapshots import NoDataAsOf
 
 
 def list_series() -> list[dict]:
@@ -32,6 +33,8 @@ def _parse_request(series_ids, start, as_of):
         cutoff = date.fromisoformat(as_of)
     except (TypeError, ValueError):
         raise ValueError("Передайте даты в формате ГГГГ-ММ-ДД.") from None
+    if first_day < HISTORY_START:
+        raise ValueError(f"Дата start должна быть не раньше {HISTORY_START}.")
     if first_day > cutoff:
         raise ValueError("Дата start должна быть не позже as_of.")
     return list(dict.fromkeys(series_ids)), first_day, cutoff
@@ -40,9 +43,7 @@ def _parse_request(series_ids, start, as_of):
 def get_market_data(series_ids: list[str], start: str, as_of: str) -> dict:
     """Возвращает снимок всех запрошенных рядов на дату оценки.
 
-    Даты передаются строками в формате ГГГГ-ММ-ДД. При ошибке запроса
-    результат содержит поле error с кодом и пояснением. Ошибки загрузчика
-    передаются вызывающей стороне как исключения.
+    Читает только локальный архив. При ошибке возвращает код и пояснение.
     """
     try:
         ids, first_day, cutoff = _parse_request(series_ids, start, as_of)
@@ -53,7 +54,12 @@ def get_market_data(series_ids: list[str], start: str, as_of: str) -> dict:
             return {"error": {"code": "unknown_series", "series_id": series_id, "message": "Ряд отсутствует в каталоге."}}
 
     try:
-        return build_snapshot(ids, first_day, cutoff)
+        archive = open_history(cutoff)
+        series = {key: read_series(archive, key, first_day, cutoff, cutoff) for key in ids}
+        return {"start": first_day.isoformat(), "as_of": cutoff.isoformat(),
+                "through": cutoff.isoformat(), "series": series}
+    except HistoryUnavailable as error:
+        return {"error": {"code": "history_unavailable", "message": str(error)}}
     except NoDataAsOf as error:
         return {"error": {"code": "no_data_as_of", "series_id": error.series_id, "message": str(error)}}
 
@@ -65,19 +71,20 @@ def check_coverage(series_ids: list[str], start: str, as_of: str) -> dict:
     except ValueError as error:
         return {"error": {"code": "invalid_request", "message": str(error)}}
 
+    try:
+        archive = open_history(cutoff) if any(key in CATALOG for key in ids) else None
+    except HistoryUnavailable as error:
+        return {"error": {"code": "history_unavailable", "message": str(error)}}
+
     def read(series_id):
         if series_id not in CATALOG:
             return {"status": "unknown_series"}
         try:
-            snapshot = build_snapshot([series_id], first_day, cutoff)
+            rows = read_series(archive, series_id, first_day, cutoff, cutoff)["observations"]
         except NoDataAsOf as error:
             if error.published_at is not None:
                 return {"status": "not_yet_published", "published_at": error.published_at.isoformat()}
             return {"status": "no_data_as_of", "count": 0}
-        except Exception:
-            # Ошибка отдельного загрузчика должна позволять проверить остальные ряды.
-            return {"status": "source_error", "provider": CATALOG[series_id]["provider"]}
-        rows = snapshot["series"][series_id]["observations"]
         return {
             "status": "available",
             "count": len(rows),
@@ -85,4 +92,5 @@ def check_coverage(series_ids: list[str], start: str, as_of: str) -> dict:
             "last_date": rows[-1]["date"],
         }
 
-    return {"start": first_day.isoformat(), "as_of": cutoff.isoformat(), "series": map_series(ids, read)}
+    return {"start": first_day.isoformat(), "as_of": cutoff.isoformat(),
+            "series": {key: read(key) for key in ids}}

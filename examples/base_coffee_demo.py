@@ -7,7 +7,6 @@ from pathlib import Path
 from uuid import uuid4
 
 import grpc
-
 from regional_fixture import regional_fixture
 from scenario_runner import LIBRARY, load_suite
 
@@ -16,7 +15,7 @@ simulation_pb, simulation_rpc = grpc.protos_and_services("simulation_service/v1/
 
 
 def run():
-    catalog = json.loads(Path("/catalog/base.json").read_bytes())
+    catalog = json.loads(Path("/catalog/modules.json").read_bytes())
     entries = {item["id"]: item for item in catalog["modules"]}
     suite = json.loads(Path("scenarios/base-coffee-chain/v2/suite.json").read_bytes())
     dependencies = {item["id"]: item for item in suite["dependencies"]}

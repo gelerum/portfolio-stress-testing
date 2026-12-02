@@ -2,14 +2,56 @@ syntax = "proto3";
 
 package scenario_agent.v1;
 
-// Internal API used by Gateway. The workflow owns modules and data inputs.
+// Gateway lists eligible scenarios here. RunScenario is retained for direct legacy callers.
 service ScenarioAgent {
   rpc RunScenario(RunScenarioRequest) returns (ScenarioReport);
+  rpc ListSupported(SupportedRequest) returns (SupportedResponse);
+}
+
+// Implemented by Simulation Service; the Gateway submits IDs, never plans.
+service ScenarioRunner {
+  rpc RunScenario(RunScenarioRequest) returns (ScenarioReport);
+  rpc GetSavedReport(SavedReportRequest) returns (ScenarioReport);
+}
+
+message SavedReportRequest {
+  string run_id = 1;
+  bytes portfolio_sha256 = 2;
+}
+
+message SupportedRequest {
+  string portfolio_snapshot_id = 1;
+  bytes portfolio_sha256 = 2;
+}
+
+message SupportedResponse {
+  repeated SupportedScenario scenarios = 1;
+  bool custom_oil_supply_supported = 2;
+  string custom_start_date = 3;
+  string custom_end_date = 4;
+}
+
+message SupportedScenario {
+  string scenario_id = 1;
+  string end_date = 2;
+  string title = 3;
+  string description = 4;
+  repeated string source_ids = 5;
+  repeated string assumptions = 6;
+  bool available = 7;
+  string kind = 8; // portfolio or global
+  string variant_group = 9;
+  string group_title = 10;
+  string group_description = 11;
+  string variant_label = 12;
 }
 
 message RunScenarioRequest {
   string scenario_id = 1;
   string portfolio_snapshot_id = 2;
+  bytes portfolio_sha256 = 3; // SHA-256 of the exact snapshot read by Gateway.
+  string custom_description = 4; // Mutually exclusive with scenario_id.
+  bytes recommendation_json = 5; // Exact server-issued Discovery hypothesis, not a plan.
 }
 
 message ComparisonPoint {
@@ -42,4 +84,84 @@ message ScenarioReport {
   Coverage coverage = 7;
   string source = 8;
   repeated string limitations = 9;
+  string run_id = 10; // UUID of the saved RunReport.
+  DecisionComparison decision = 11; // Absent for scenarios without a vetted rebalance.
+  ReportPassport passport = 12;
+}
+
+message ReportPassport {
+  string selection_reason = 1;
+  repeated string source_ids = 2;
+  repeated string scenario_assumptions = 3;
+  string market_cutoff = 4;
+  repeated string market_observations = 5;
+  string snapshot_sha256 = 6;
+  repeated PassportModule modules = 7;
+  string comparison_key = 8; // Only for like-for-like comparisons without generated modules.
+  string stress_sha256 = 9;
+  repeated string shock_overrides = 10;
+}
+
+message PassportModule {
+  string id = 1;
+  int32 version = 2;
+  string sha256 = 3;
+}
+
+message DecisionComparison {
+  string execution_model = 1;
+  string mark_date = 2;
+  string sell_ticker = 3;
+  string buy_ticker = 4;
+  uint32 target_weight_bp = 5;
+  uint32 fee_bp = 6;
+  uint32 sell_lot = 7;
+  uint32 buy_lot = 8;
+  DecisionExecution execution = 9;
+  DecisionWorld base = 10;
+  DecisionWorld stress = 11;
+  repeated SensitivityPoint sensitivity = 12;
+  repeated string limitations = 13;
+}
+
+message DecisionExecution {
+  string status = 1; // filled, partial, skipped.
+  string reason = 2;
+  double fees_rub = 3;
+  double cash_rub = 4;
+  double start_rub = 5;
+  repeated DecisionPosition positions = 6;
+}
+
+message DecisionPosition {
+  string ticker = 1;
+  double initial_shares = 2;
+  double shares = 3;
+  double mark_rub = 4;
+  double weight_pct = 5;
+}
+
+message DecisionPoint {
+  string date = 1;
+  double hold_rub = 2;
+  double rebalance_rub = 3;
+  double delta_rub = 4;
+}
+
+message DecisionWorld {
+  repeated DecisionPoint series = 1;
+  double hold_drawdown_pct = 2;
+  double rebalance_drawdown_pct = 3;
+  DecisionPoint worst = 4; // Minimum signed gap, even if it is nonnegative.
+  repeated PositionContribution worst_positions = 5;
+  double worst_cash_rub = 6;
+}
+
+message SensitivityPoint {
+  uint32 amplitude_pct = 1; // Scales the price-path difference, not model parameters.
+  uint32 fee_bp = 2;
+  double base_end_delta_rub = 3;
+  double stress_end_delta_rub = 4;
+  double stress_worst_delta_rub = 5;
+  string execution_status = 6;
 }

@@ -1,0 +1,75 @@
+{
+  "id": "ofz_zero_coupon",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Instantaneous RUB mark-to-market of a hypothetical zero-coupon position with fixed positive remaining maturity (0.01 to 30 years). Use annual effective discounting, original yield in percent per annum (-50 to 100), independent curve shock in basis points (-500 to 500), and nonnegative original market value in RUB. No carry, cashflows, trade or elapsed time. The caller must enforce the field bounds declared here.",
+  "test_observations": {},
+  "test_drivers": {
+    "ofz_start_value_rub": {"field": {"unit": "RUB", "minimum": 0}, "base": 1000},
+    "ofz_maturity_years": {"field": {"unit": "1", "minimum": 0.01, "maximum": 30}, "base": 1},
+    "ofz_yield_pct": {"field": {"unit": "pct", "minimum": -50, "maximum": 100}, "base": 10},
+    "ofz_shock_bp": {"field": {"unit": "bp", "minimum": -500, "maximum": 500}, "base": 0, "stress": 100}
+  },
+  "test_outputs": {
+    "ofz_position_value_rub": {"unit": "RUB", "minimum": 0}
+  },
+  "cases": [
+    {
+      "name": "one_year_redeems_1100_rub_after_up_shock",
+      "field": "ofz_position_value_rub",
+      "expected": {"series": {"2025-03-01": 1000, "2025-03-02": 990.990990990991}}
+    },
+    {
+      "name": "two_year_redeems_1210_rub_after_down_shock",
+      "field": "ofz_position_value_rub",
+      "driver_values": {"ofz_maturity_years": 2, "ofz_shock_bp": -100},
+      "expected": {"series": {"2025-03-01": 1018.4327918525377, "2025-03-02": 982.0631442253064}}
+    },
+    {
+      "name": "fractional_year_uses_annual_effective_discounting",
+      "field": "ofz_position_value_rub",
+      "driver_values": {"ofz_start_value_rub": 900, "ofz_maturity_years": 0.5,
+                        "ofz_yield_pct": 4.04, "ofz_shock_bp": -404},
+      "expected": {"series": {"2025-03-01": 918, "2025-03-02": 895.705672607982}}
+    },
+    {
+      "name": "negative_shocked_yield_is_valid",
+      "field": "ofz_position_value_rub",
+      "driver_values": {"ofz_start_value_rub": 9801, "ofz_maturity_years": 2,
+                        "ofz_yield_pct": 2, "ofz_shock_bp": -300},
+      "expected": {"series": {"2025-03-01": 10404, "2025-03-02": 9611.613158638892}}
+    },
+    {
+      "name": "zero_position_remains_zero",
+      "field": "ofz_position_value_rub",
+      "driver_values": {"ofz_start_value_rub": 0},
+      "expected": {"series": {"2025-03-01": 0, "2025-03-02": 0}}
+    },
+    {
+      "name": "reject_out_of_scope_shock",
+      "driver_values": {"ofz_shock_bp": -501},
+      "expected": {"error": "out_of_range"}
+    },
+    {
+      "name": "reject_matured_instrument",
+      "driver_values": {"ofz_maturity_years": 0},
+      "expected": {"error": "out_of_range"}
+    },
+    {
+      "name": "reject_negative_start_value",
+      "driver_values": {"ofz_start_value_rub": -1},
+      "expected": {"error": "out_of_range"}
+    },
+    {
+      "name": "reject_yield_below_supported_range",
+      "driver_values": {"ofz_yield_pct": -99},
+      "expected": {"error": "out_of_range"}
+    },
+    {
+      "name": "reject_overflow_within_driver_bounds",
+      "driver_values": {"ofz_start_value_rub": 1e307, "ofz_maturity_years": 30,
+                        "ofz_yield_pct": -50, "ofz_shock_bp": -500},
+      "expected": {"error": "numeric_domain"}
+    }
+  ]
+}

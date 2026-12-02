@@ -1,5 +1,6 @@
 """Assemble a completed comparison for storage and the Gateway."""
 
+import hashlib
 import math
 import re
 from datetime import date
@@ -38,13 +39,61 @@ def _portfolio_values(branch: pb.Branch) -> dict[str, float]:
     return values
 
 
+def compare_branches(context: pb.ReportContext, base: pb.Branch, stress: pb.Branch,
+                     tickers: tuple[str, ...], *, unmodeled_positions: int = 0) -> pb.RunReport:
+    """Calculate signed portfolio effects and worst-day position contributions."""
+    if not tickers or len(set(tickers)) != len(tickers):
+        raise ValueError("a nonempty portfolio with unique tickers is required")
+    if {ref.id: (ref.version, ref.sha256) for ref in base.modules} != {
+        ref.id: (ref.version, ref.sha256) for ref in stress.modules
+    }:
+        raise ValueError("base and stress must use the same module versions")
+    base_values, stress_values = _portfolio_values(base), _portfolio_values(stress)
+    if base_values.keys() != stress_values.keys():
+        raise ValueError("base and stress must use the same dates")
+    dates = sorted(base_values)
+    deltas = {day: stress_values[day] - base_values[day] for day in dates}
+    worst = min(dates, key=deltas.__getitem__)
+    chosen = worst if deltas[worst] < 0 else dates[-1]
+    risk = pb.RiskInput(base_specification_sha256=base.result.specification_sha256,
+                        stress_specification_sha256=stress.result.specification_sha256,
+                        snapshot_sha256=base.result.snapshot_sha256, contribution_date=chosen)
+    if deltas[worst] < 0:
+        risk.worst_date = worst
+    for day in dates:
+        effect = risk.effects.add(date=day, delta_rub=deltas[day])
+        if base_values[day] > 0:
+            effect.delta_pct = (deltas[day] / base_values[day]) * 100
+    left, right = (next(row.values for row in branch.result.days if row.day == chosen)
+                   for branch in (base, stress))
+    for ticker in tickers:
+        field = f"position_value_{ticker}"
+        l, r = left.get(field), right.get(field)
+        if any(value is None or value.WhichOneof("value") != "number" or not math.isfinite(value.number)
+               for value in (l, r)):
+            raise ValueError(f"missing or invalid {field} on {chosen}")
+        risk.positions.add(ticker=ticker, delta_rub=r.number - l.number)
+    if not math.isclose(math.fsum(item.delta_rub for item in risk.positions), deltas[chosen],
+                        rel_tol=1e-12, abs_tol=1e-7):
+        raise ValueError("position contributions do not match portfolio delta")
+    risk.coverage.modeled_positions = len(tickers)
+    risk.coverage.total_positions = len(tickers) + unmodeled_positions
+    risk.coverage.comparison_dates = len(dates)
+    return assemble_report(context, base, stress, risk)
+
+
 def assemble_report(context: pb.ReportContext, base: pb.Branch, stress: pb.Branch,
                     risk: pb.RiskInput) -> pb.RunReport:
     """Join both branches and the supplied risk metrics on their common daily timeline."""
-    UUID(context.run_id)
+    run_id = str(UUID(context.run_id))
     if not all(value.strip() for value in (context.scenario_id, context.title,
                                            context.portfolio_snapshot_id, context.source)):
         raise ValueError("incomplete report context")
+    payload = context.selected_recommendation_json
+    if (payload or context.scenario_id.startswith("rec-")) and (
+            not 0 < len(payload) <= 16 * 1024 or len(context.portfolio_sha256) != 32
+            or context.scenario_id != "rec-" + hashlib.sha256(context.portfolio_sha256 + payload).hexdigest()):
+        raise ValueError("report does not match the selected recommendation")
     base_values = _portfolio_values(base)
     stress_values = _portfolio_values(stress)
     if not (base.result.snapshot_sha256 == stress.result.snapshot_sha256 == risk.snapshot_sha256):
@@ -69,6 +118,7 @@ def assemble_report(context: pb.ReportContext, base: pb.Branch, stress: pb.Branc
     assembled = pb.RunReport(context=context, base=base, stress=stress)
     report = assembled.report
     report.scenario_id = context.scenario_id
+    report.run_id = run_id
     report.title = context.title
     report.source = context.source
     report.limitations.extend(context.assumptions)

@@ -1,0 +1,19 @@
+schema_version: '1'
+id: bond_default_recovery
+version: 1
+definition:
+  outputs:
+    bond_credit_price_rub:
+      op: if
+      args:
+        - {op: current, name: issuer_default}
+        - op: multiply
+          args:
+            - {op: current, name: bond_outstanding_rub}
+            - {op: current, name: bond_recovery_pv_fraction}
+        - {op: current, name: bond_dirty_price_rub}
+    bond_credit_position_rub:
+      op: multiply
+      args:
+        - {op: current, name: bond_credit_price_rub}
+        - {op: current, name: bond_quantity}

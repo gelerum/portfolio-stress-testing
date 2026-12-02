@@ -1,0 +1,16 @@
+**
+!proto/scenario_agent/**
+!proto/result_delivery/**
+!proto/simulation_service/**
+!proto/module_registry/**
+!proto/module_builder/**
+!proto/review_agent/**
+!proto/market_data/**
+!proto/portfolio/**
+!services/portfolio/portfolio_client.py
+!services/scenario-agent/Dockerfile
+!services/scenario-agent/pyproject.toml
+!services/scenario-agent/uv.lock
+!services/scenario-agent/scenario_workflow.py
+!services/portfolio/portfolio_snapshot.py
+**/__pycache__

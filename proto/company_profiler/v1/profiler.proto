@@ -1,0 +1,19 @@
+syntax = "proto3";
+package company_profiler.v1;
+
+service CompanyProfiler {
+  rpc GetProfiles(ProfileRequest) returns (Profiles);
+}
+message Instrument {
+  string uid = 1;
+  string ticker = 2;
+  string instrument_type = 3; // "share" (default for older clients) or "bond".
+}
+message ProfileRequest {
+  string as_of = 1;
+  repeated Instrument instruments = 2;
+}
+message Profiles {
+  // Map from exact instrument UID to a source-backed profile, as JSON.
+  bytes profiles_json = 1;
+}

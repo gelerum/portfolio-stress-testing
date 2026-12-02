@@ -2,6 +2,7 @@
 
 import hmac
 import json
+import logging
 import math
 import os
 from concurrent.futures import ThreadPoolExecutor
@@ -10,16 +11,16 @@ from urllib.request import Request, urlopen
 
 import grpc
 import psycopg
-from psycopg.rows import dict_row
-
 from embedder import DEFAULT_CONFIG_KEY
 from polymarket import global_markets
+from psycopg.rows import dict_row
 
 pb, rpc = grpc.protos_and_services("news_parser/v1/news.proto")
-NEIGHBORS = """
-    SELECT r.article_id, left(r.title, 800) AS title,
+LOG = logging.getLogger(__name__)
+PUBLICATION = """r.article_id, left(r.title, 800) AS title,
            left(coalesce(nullif(r.body,''), r.description, r.title), 3000) AS text,
-           r.published_at, left(n.source_name, 200) AS source_name
+           r.published_at, left(n.source_name, 200) AS source_name"""
+NEIGHBOR_FILTER = """
     FROM news_embeddings e
     JOIN news_revisions r USING (article_id, content_version)
     JOIN news n USING (article_id)
@@ -32,6 +33,26 @@ NEIGHBORS = """
     ORDER BY e.embedding <=> %(vector)s::vector, r.article_id
     LIMIT 16
 """
+
+
+def _nearby_publications(db, params):
+    try:
+        with db.transaction():
+            return db.execute(f"SELECT {PUBLICATION} {NEIGHBOR_FILTER}", params).fetchall()
+    except psycopg.errors.CharacterNotInRepertoire:
+        # Do not let one damaged RSS revision break every portfolio search.
+        neighbors = db.execute(f"SELECT r.article_id, r.content_version {NEIGHBOR_FILTER}", params).fetchall()
+        rows = []
+        for neighbor in neighbors:
+            try:
+                with db.transaction():
+                    row = db.execute(f"""SELECT {PUBLICATION} FROM news_revisions r JOIN news n USING (article_id)
+                        WHERE (r.article_id, r.content_version) = (%(article_id)s, %(content_version)s)""", neighbor).fetchone()
+                if row is not None:
+                    rows.append(row)
+            except psycopg.errors.CharacterNotInRepertoire:
+                LOG.warning("Ignoring news revision with invalid text encoding")
+        return rows
 
 
 def search(dsn, queries, as_of):
@@ -52,9 +73,8 @@ def search(dsn, queries, as_of):
             """, (os.getenv("EMBEDDING_CONFIG_KEY", DEFAULT_CONFIG_KEY), model, revision)).fetchone()
         if not config:
             return [[] for _ in queries]
-        return [db.execute(NEIGHBORS, {"config": config["embedding_config_id"], "vector": json.dumps(v),
-                                      "as_of": as_of, "since": as_of - timedelta(days=14)}).fetchall()
-                for v in vectors]
+        return [_nearby_publications(db, {"config": config["embedding_config_id"], "vector": json.dumps(v),
+                                          "as_of": as_of, "since": as_of - timedelta(days=14)}) for v in vectors]
 
 
 def embed_queries(base, queries):

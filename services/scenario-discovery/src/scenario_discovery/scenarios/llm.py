@@ -32,7 +32,18 @@ def generate_with_llm(context, articles):
     model = os.getenv("DISCOVERY_LLM_MODEL") or os.getenv("LLM_CODEX_MODEL") or "gpt-6.2-sol"
     evidence = [{key: a[key] for key in ("article_id", "title", "text", "published_at", "factor_ids")} for a in articles]
     system = (
-        "Предложи requested_count различных событий для стресс-теста портфеля на русском языке. "
+        "Предложи requested_count различных новостных событий для стресс-теста портфеля на русском языке. "
+        "Одна карточка на событие, а не на размер одного шока. В title используй вопрос о самом событии, "
+        "например «Что будет с портфелем, если переговоры состоятся?», а не о конкретном исходе. "
+        "В event_context кратко перескажи только то, "
+        "что написано в источниках, сохраняя различие между предварительными сообщениями и подтверждением. "
+        "Для события дай 2–4 качественно разных условных outcomes, например соглашение, частичное смягчение, "
+        "сохранение статус-кво или срыв переговоров, если это уместно по источнику. "
+        "В portfolio_channel укажи экономический механизм и затрагиваемый фактор портфеля, без выдуманных цифр, "
+        "вероятностей и рекомендаций. Не превращай исходы в утверждения о будущем. "
+        "issuer_groups подтверждает общего эмитента, но не одинаковую реакцию инструментов. "
+        "Отличай плановую дату купона от факта выплаты, задержки или реструктуризации; "
+        "не приписывай плановому купону положительную реакцию акции. "
         f"{PORTFOLIO_PROMPT} "
         "Объясни связь с портфелем в description. Бери factor_ids из цитируемых статей, "
         "сохраняй направление поставок. Отделяй факты от допущений, не давай прогноз доходности. "
@@ -42,7 +53,11 @@ def generate_with_llm(context, articles):
     )
     strings = {"type": "array", "items": {"type": "string"}}
     fields = {"title": {"type": "string"}, "description": {"type": "string"},
-              "factor_ids": strings, "source_ids": strings, "assumptions": strings}
+              "factor_ids": strings, "source_ids": strings, "assumptions": strings,
+              "event_context": {"type": "string"}, "outcomes": {"type": "array", "items": {
+                  "type": "object", "additionalProperties": False, "required": ["title", "portfolio_channel"],
+                  "properties": {"title": {"type": "string"}, "portfolio_channel": {"type": "string"}},
+              }}}
     item = {"type": "object", "properties": fields, "additionalProperties": False, "required": list(fields)}
     schema = {"type": "object", "additionalProperties": False, "required": ["scenarios"],
               "properties": {"scenarios": {"type": "array", "items": item}}}
@@ -113,7 +128,7 @@ def prepare_scenario(candidate, context, articles):
         raise ValueError("Нужно условие стресс-теста портфеля")
     condition = title[len(QUESTION):].rstrip("?").strip()
     predicate = re.search(r"\b[а-яё]+(?:[еёиуюая]т|ут|ют|ат|ят)(?:ся)?\b|\b(?:станут|будут|придётся)\b",
-                          condition, re.I)
+                          condition, re.IGNORECASE)
     if len(condition.split()) < 2 or "?" in condition or not predicate:
         raise ValueError("Не задано конкретное изменение")
     title = QUESTION + condition + "?"
@@ -144,7 +159,25 @@ def validate_scenarios(scenarios, context, articles):
         assumptions = scenario.get("assumptions")
         if not isinstance(assumptions, list) or any(not isinstance(a, str) for a in assumptions):
             raise ValueError("Некорректные допущения")
-        if any(WEB_LINK.search(text) for text in (scenario["title"], scenario["description"], *assumptions)):
+        context_text = scenario.get("event_context", "")
+        outcomes = scenario.get("outcomes", [])
+        if "event_context" in scenario or "outcomes" in scenario:
+            if (not isinstance(context_text, str) or not 1 <= len(context_text.strip()) <= 500
+                    or not isinstance(outcomes, list) or not 2 <= len(outcomes) <= 4):
+                raise ValueError("Некорректный контекст или число исходов")
+            keys = set()
+            for outcome in outcomes:
+                if (not isinstance(outcome, dict) or set(outcome) != {"title", "portfolio_channel"}
+                        or not all(isinstance(outcome[k], str) and 1 <= len(outcome[k].strip()) <= limit
+                                   for k, limit in (("title", 140), ("portfolio_channel", 320)))):
+                    raise ValueError("Некорректное описание исхода")
+                key = " ".join(re.findall(r"\w+", outcome["title"].casefold().replace("ё", "е")))
+                if not key or key in keys:
+                    raise ValueError("Исходы повторяются")
+                keys.add(key)
+        outcome_text = [value for outcome in outcomes for value in outcome.values()]
+        if any(WEB_LINK.search(text) for text in (scenario["title"], scenario["description"], context_text,
+                                                  *assumptions, *outcome_text)):
             raise ValueError("LLM добавила веб-ссылку в текст сценария")
         cited_factors = set().union(*(by_source[key] for key in scenario["source_ids"]))
         declared = set(scenario["factor_ids"])

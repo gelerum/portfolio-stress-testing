@@ -16,7 +16,7 @@ from .gateway import Gateway, InvalidDraft
 pb, rpc = grpc.protos_and_services("module_builder/v1/builder.proto")
 registry_pb, registry_rpc = grpc.protos_and_services("module_registry/v1/registry.proto")
 NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]{0,63}")
-EXAMPLE = Path(__file__).resolve().parents[3] / "module-registry/modules/hormuz/oil_supply.v1.yaml"
+EXAMPLE = Path(__file__).resolve().parents[3] / "module-registry/modules/base/oil_supply.v1.yaml"
 
 
 def bearer(token):
@@ -36,8 +36,49 @@ def task_for(request):
     for names in (request.outputs, request.contributions):
         if len(names) > 64 or len(set(names)) != len(names) or any(not NAME.fullmatch(n) for n in names):
             raise ValueError("invalid or duplicate field name")
-    return run_id, {"id": request.module_id, "version": request.version, "requirements": request.requirements,
-                    "outputs": list(request.outputs), "contributions": list(request.contributions)}
+    task = {"id": request.module_id, "version": request.version, "requirements": request.requirements,
+            "outputs": list(request.outputs), "contributions": list(request.contributions)}
+    if request.HasField("scope"):
+        fields = set(request.scope.fields)
+        observed = request.scope.observed
+        if (len(fields) != len(request.scope.fields) or not 1 <= len(fields) <= 256 or len(observed) > 128
+                or any(not NAME.fullmatch(name) for name in fields | observed.keys())
+                or not (set(request.outputs) | set(request.contributions)) <= fields
+                or any(not NAME.fullmatch(item.dataset) or item.kind not in ("number", "bool")
+                       or not 1 <= len(item.unit) <= 96 or (item.kind == "bool" and item.unit != "1")
+                       for item in observed.values())):
+            raise ValueError("invalid scenario scope")
+        task["scenario_scope"] = {"fields": sorted(fields), "observed": {
+            key: {"dataset": item.dataset, "kind": item.kind, "unit": item.unit}
+            for key, item in observed.items()}}
+    return run_id, task
+
+
+def check_scope(definition, scope):
+    fields = set(scope["fields"])
+    observed = scope["observed"]
+    inputs = definition.get("inputs") or {}
+    for name, binding in inputs.items():
+        if observed.get(name) != binding:
+            raise InvalidDraft(f"input {name} differs from its declared scenario binding")
+    pending = [definition]
+    while pending:
+        node = pending.pop()
+        if isinstance(node, dict):
+            operation = node.get("op")
+            if operation in ("current", "lag") and node["name"] not in fields:
+                raise InvalidDraft(f"field {node['name']} is outside the scenario scope")
+            if operation == "observed" and node["name"] not in inputs:
+                raise InvalidDraft(f"observed input {node['name']} is not declared in the module")
+            if operation == "linear_regression":
+                for series in (node["target"], *node["features"]):
+                    if series.get("observed") is not None and series["observed"] not in inputs:
+                        raise InvalidDraft(f"training input {series['observed']} is not declared in the module")
+                    if series.get("simulated") is not None and series["simulated"] not in fields:
+                        raise InvalidDraft(f"training field {series['simulated']} is outside the scenario scope")
+            pending.extend(node.values())
+        elif isinstance(node, list):
+            pending.extend(node)
 
 
 def timeout_for(context, limit):
@@ -78,6 +119,8 @@ class Builder(rpc.ModuleBuilderServicer):
                     raise InvalidDraft("output names differ from request")
                 if set(doc.definition.contributions) != set(request.contributions):
                     raise InvalidDraft("contribution names differ from request")
+                if "scenario_scope" in task:
+                    check_scope(doc.definition.model_dump(mode="json", exclude_unset=True), task["scenario_scope"])
                 break
             except (InvalidDraft, SimulationError) as exc:
                 feedback = str(exc)[:512]

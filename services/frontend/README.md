@@ -1,11 +1,11 @@
 # Стресс-тест портфеля MOEX
 
-## Запуск через Compose
+## Старое демо через Compose
 
 Из корня репозитория (Linux, Docker Compose v2):
 
 ```sh
-DEMO_UID="$(id -u)" DEMO_GID="$(id -g)" docker compose --env-file /dev/null up --build
+DEMO_UID="$(id -u)" DEMO_GID="$(id -g)" docker compose --env-file /dev/null --profile legacy-demo up --build
 ```
 
 Откройте <http://localhost:8080>. `--env-file /dev/null` не загружает корневой `.env`. Порт можно изменить через `FRONTEND_PORT`. Gateway доступен только внутри сети Compose.
@@ -17,11 +17,13 @@ DEMO_UID="$(id -u)" DEMO_GID="$(id -g)" docker compose --env-file /dev/null up -
 После настройки [News Parser и LLM Gateway](../api-gateway/README.md#живые-рекомендации-по-grpc) запустите из корня:
 
 ```sh
-docker compose --env-file services/news-parser/.env \
+docker compose \
   --profile llm --profile discovery --profile recommendations up --build frontend-recommendations
 ```
 
-Откройте <http://localhost:8081> и перейдите в **Стресс-тест портфеля**. Карточки используют портфель из `DISCOVERY_PORTFOLIO_HOST_PATH` (по умолчанию учебный), а не иллюстративный брокерский экран. Порт меняется через `RECOMMENDATIONS_FRONTEND_PORT`. Этот режим только показывает гипотезы, не запускает расчёт и не подменяет данные демо. Для Vite используйте `API_GATEWAY_URL=http://127.0.0.1:8001 npm run dev` с запущенным `recommendations-gateway`.
+Откройте <http://localhost:8081> и перейдите в **Стресс-тест портфеля**. Карточки используют [Portfolio RPC](../portfolio/README.md) (по умолчанию учебный снимок), а не иллюстративный брокерский экран. Порт меняется через `RECOMMENDATIONS_FRONTEND_PORT`. Без Scenario Agent этот режим только показывает гипотезы. Для запуска утверждённых карточек включите [Scenario Agent](../scenario-agent/README.md); отчёт открывается на том же экране, без обращения к демо. Для Vite используйте `API_GATEWAY_URL=http://127.0.0.1:8001 npm run dev` с запущенным `recommendations-gateway`.
+
+Основная главная, брокерский экран и аналитика используют светлый дизайн по предоставленным скриншотам. В `public/instruments/` сохранены только круглые значки, вырезанные из `Screenshot_20261202_093227.jpg`; для SNGS используется буквенный значок: этой акции нет на исходном снимке. `examples/prepare_public_demo.py` готовит учебный снимок из 12 акций без SBMM и сценарный манифест по архиву Market Data. График переоценивает одни и те же условные позиции по архивным ценам без учёта выплат или операций. Выплаты и прогнозы со скриншотов не копируются. Стресс-тест остаётся внутри аналитики.
 
 ## Rootless Podman
 
@@ -30,7 +32,7 @@ docker compose --env-file services/news-parser/.env \
 ```sh
 export PODMAN_USERNS=keep-id DEMO_UID="$(id -u)" DEMO_GID="$(id -g)"
 export SIM_SNAPSHOT_HOST_DIR="$PWD/legacy/research_v2/core/snapshots/2026-11-20"
-test -r "$SIM_SNAPSHOT_HOST_DIR/manifest.json" && podman-compose --env-file /dev/null up --build
+test -r "$SIM_SNAPSHOT_HOST_DIR/manifest.json" && podman-compose --env-file /dev/null --profile legacy-demo up --build
 ```
 
 На хосте с enforcing SELinux при необходимости задайте `SIM_SNAPSHOT_MOUNT_MODE=ro,Z` перед запуском: это добавит флаг `Z` для выделенного каталога снимка (Podman изменит его SELinux-метку).
@@ -54,7 +56,7 @@ npm run preview
 
 Откройте <http://localhost:4173>. Для разработки можно использовать `npm run dev` вместо сборки и предпросмотра. Оба режима проксируют `/api` на локальный Gateway (порт 8000).
 
-## Что работает
+## Что работает в старом демо
 
 Главный экран — макет Android-приложения. Откройте **Портфель → Аналитика → Риск портфеля → Стресс-тест портфеля**. Балансы, бумага и графики обычного портфеля иллюстративные; стресс-тест использует отдельный расчётный демопортфель. Торговые и социальные функции не подключены.
 

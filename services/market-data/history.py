@@ -1,24 +1,24 @@
 """Отдельное обновление архива и чтение снимков без сети."""
 
 import argparse
+import hashlib
+import hmac
 import json
+import re
 import os
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from dotenv import dotenv_values
-
 from alfred_data import load_alfred_history
-from catalog import CATALOG
-from loaders import load_observations
+from catalog import CATALOG, CBR_RATE_SERIES, ISSUER_CREDIT_ARCHIVE
+from loaders import load_cbr_rate_observations, load_observations
+from market_settings import market_settings
 from snapshots import NoDataAsOf, map_series
 from steo_releases import list_steo_releases
 
-
 HISTORY_START = date(2022, 1, 1)
-ENV_FILE = Path(__file__).with_name(".env")
 
 
 class HistoryUnavailable(ValueError):
@@ -38,13 +38,34 @@ def _version(spec, rows):
     }
 
 
-def refresh_history(path: Path, *, through: date | None = None):
-    """Загружает каталог целиком; заменяет JSON только после успешной загрузки."""
+def _cbr_versions(through):
+    result = {}
+    for series_id, observations in load_cbr_rate_observations(HISTORY_START, through).items():
+        if not observations:
+            raise ValueError(f"Банк России не вернул историю для {series_id}.")
+        result[series_id] = [_version(CATALOG[series_id], [
+            [day.isoformat(), value, known.isoformat(), None] for day, value, known in observations
+        ])]
+    return result
+
+
+def refresh_history(path: Path, *, through: date | None = None, rates_only: bool = False):
+    """Загружает каталог целиком или отдельный архив ставок; заменяет JSON атомарно."""
     today = date.today()
     through = today if through is None else through
     if not HISTORY_START <= through <= today:
         raise ValueError(f"Дата загрузки должна быть между {HISTORY_START} и {today}.")
-    key = os.getenv("FRED_API_KEY") or dotenv_values(ENV_FILE).get("FRED_API_KEY")
+    if path.exists():
+        with path.open(encoding="utf-8") as file:
+            existing_ids = json.load(file)["series"].keys()
+        if existing_ids & ISSUER_CREDIT_ARCHIVE.keys():
+            raise ValueError("Импортированный кредитный архив нельзя заменять обновлением провайдеров.")
+        if rates_only and existing_ids - CBR_RATE_SERIES.keys():
+            raise ValueError("Для --rates-only укажите отдельный путь, не полный архив.")
+    if rates_only:
+        _write_history(path, through, _cbr_versions(through))
+        return
+    key = market_settings().get("FRED_API_KEY")
     if not key:
         raise ValueError("Укажите FRED_API_KEY для загрузки истории ALFRED.")
 
@@ -81,7 +102,13 @@ def refresh_history(path: Path, *, through: date | None = None):
                                              for d, v, known in rows]))
         return result
 
-    series = map_series(CATALOG, load)
+    series = map_series((series_id for series_id in CATALOG
+                         if series_id not in CBR_RATE_SERIES and series_id not in ISSUER_CREDIT_ARCHIVE), load)
+    series.update(_cbr_versions(through))
+    _write_history(path, through, series)
+
+
+def _write_history(path, through, series):
     archive = {"schema_version": 1, "start": HISTORY_START.isoformat(), "through": through.isoformat(),
                "series": series}
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -98,19 +125,29 @@ def refresh_history(path: Path, *, through: date | None = None):
 
 
 @lru_cache(maxsize=2)
-def _read_history(path, identity):
-    with path.open(encoding="utf-8") as file:
-        archive = json.load(file)
+def _read_history(path, identity, pinned_sha256=None):
+    if pinned_sha256 is not None:
+        with path.open("rb") as file:
+            raw = file.read(4 * 1024 * 1024 + 1)
+        if (len(raw) > 4 * 1024 * 1024 or not re.fullmatch(r"[0-9a-f]{64}", pinned_sha256)
+                or not hmac.compare_digest(hashlib.sha256(raw).hexdigest(), pinned_sha256)):
+            raise ValueError("Pinned Market Data archive digest mismatch.")
+        archive = json.loads(raw)
+    else:
+        with path.open(encoding="utf-8") as file:
+            archive = json.load(file)
     if archive["schema_version"] != 1 or archive["start"] != HISTORY_START.isoformat():
         raise ValueError("Неподдерживаемый формат локального архива Market Data.")
     return archive
 
 
 def open_history(as_of: date, *, path: Path | None = None):
+    pinned_sha256 = os.getenv("MARKET_DATA_HISTORY_SHA256") if path is None else None
     path = (history_path() if path is None else path).resolve()
     try:
         stat = path.stat()
-        archive = _read_history(path, (stat.st_dev, stat.st_ino, stat.st_mtime_ns, stat.st_size))
+        archive = _read_history(path, (stat.st_dev, stat.st_ino, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size),
+                                pinned_sha256)
     except (OSError, ValueError, KeyError) as error:
         raise HistoryUnavailable(f"Локальный архив {path} недоступен. Запустите обновление Market Data.") from error
     if as_of.isoformat() > archive["through"]:
@@ -140,11 +177,13 @@ def read_series(archive, series_id, start: date, as_of: date, through: date):
 
 def main():
     parser = argparse.ArgumentParser(description="Загрузить локальный архив Market Data с 2022-01-01")
-    parser.add_argument("--path", type=Path, default=history_path())
+    parser.add_argument("--path", type=Path)
     parser.add_argument("--through", type=date.fromisoformat, default=None)
+    parser.add_argument("--rates-only", action="store_true", help="Отдельный архив ставки и кривой ОФЗ")
     args = parser.parse_args()
-    refresh_history(args.path, through=args.through)
-    print(f"Архив сохранён: {args.path}")
+    path = args.path or (history_path().with_name("cbr-rates-history.json") if args.rates_only else history_path())
+    refresh_history(path, through=args.through, rates_only=args.rates_only)
+    print(f"Архив сохранён: {path}")
 
 
 if __name__ == "__main__":

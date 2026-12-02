@@ -8,9 +8,12 @@ dependencies = [
     "requests>=2.32,<3",
 ]
 
+[project.optional-dependencies]
+rpc = ["grpcio-tools>=1.70,<2"]
+
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-py-modules = ["alfred_data", "api", "catalog", "history", "loaders", "snapshots", "steo_releases"]
+py-modules = ["alfred_data", "api", "bond_evidence", "catalog", "cbr_rates", "engine_snapshot", "history", "loaders", "market_rpc", "market_settings", "snapshots", "steo_releases"]

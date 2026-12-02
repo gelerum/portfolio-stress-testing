@@ -19,7 +19,9 @@ message Plan {
 
 message DataRequirement {
   string alias = 1;
-  string dataset = 2;
+  string dataset = 2; // Empty if the plan only specifies alias/unit.
+  string unit = 3;
+  repeated uint32 lags = 4;
 }
 
 message CompilePlanResult {

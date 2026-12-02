@@ -8,7 +8,12 @@ service ModuleRegistry {
   rpc RecordReview(RecordReviewRequest) returns (ReviewReceipt);
   rpc Approve(ApproveRequest) returns (ModuleVersion);
   rpc Resolve(ResolveRequest) returns (ModuleVersion);
+  rpc FindApproved(FindApprovedRequest) returns (FindApprovedResult);
 }
+
+// Search by the library's role ID; results are candidates, not an admission receipt.
+message FindApprovedRequest { string module_id = 1; }
+message FindApprovedResult { repeated ModuleRef refs = 1; }
 
 message ModuleRef {
   string id = 1;

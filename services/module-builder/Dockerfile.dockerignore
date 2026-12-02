@@ -11,8 +11,8 @@
 !services/simulation-engine/src/**
 !services/module-registry/
 !services/module-registry/modules/
-!services/module-registry/modules/hormuz/
-!services/module-registry/modules/hormuz/oil_supply.v1.yaml
+!services/module-registry/modules/base/
+!services/module-registry/modules/base/oil_supply.v1.yaml
 !services/module-builder/
 !services/module-builder/pyproject.toml
 !services/module-builder/uv.lock

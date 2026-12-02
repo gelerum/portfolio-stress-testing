@@ -17,7 +17,10 @@ class Gateway:
         self.instructions = (
             "Write one standalone YAML module for Simulation Engine. Return its complete source in "
             "module_yaml. Use the exact requested identity, outputs and contributions. Use only declared "
-            "datasets and scenario fields. Use the engine DSL with explicit units. "
+            "datasets and scenario fields. If scenario_scope is present, it is the closed set of "
+            "current/lag fields and exact alias → dataset/kind/unit bindings; never invent inputs. "
+            "Use the supplied rule and engine DSL with explicit units. The library example is syntax only; "
+            "do not copy its instrument, fields, constants or economic assumptions into a different task. "
             "The following JSON Schema describes the YAML document:\n"
             + json.dumps(ModuleDocument.model_json_schema())
             + "\nLibrary example:\n" + example

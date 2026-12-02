@@ -1,0 +1,359 @@
+{
+  "archive_sha256": "25852d605f97f7827975fe53177fa22fdd8257a20982351fb1e1e7fd14febac7",
+  "weekends": {
+    "pass": true,
+    "windows": {
+      "2023-H2": {
+        "start": "2023-07-03",
+        "end": "2023-12-29",
+        "trimmed_edge_marks": 0,
+        "weekend_marks_removed": 0,
+        "full_leaders": [
+          "hold"
+        ],
+        "weekday_leaders": [
+          "hold"
+        ],
+        "strategies": {
+          "hold": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "upfront": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "staggered": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "monthly": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "drift-band": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          }
+        },
+        "pass": true
+      },
+      "2024-H1": {
+        "start": "2024-01-03",
+        "end": "2024-06-28",
+        "trimmed_edge_marks": 0,
+        "weekend_marks_removed": 1,
+        "full_leaders": [
+          "monthly"
+        ],
+        "weekday_leaders": [
+          "monthly"
+        ],
+        "strategies": {
+          "hold": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "upfront": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "staggered": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "monthly": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "drift-band": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          }
+        },
+        "pass": true
+      },
+      "2024-H2": {
+        "start": "2024-07-01",
+        "end": "2024-12-30",
+        "trimmed_edge_marks": 0,
+        "weekend_marks_removed": 2,
+        "full_leaders": [
+          "drift-band"
+        ],
+        "weekday_leaders": [
+          "drift-band"
+        ],
+        "strategies": {
+          "hold": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "upfront": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "staggered": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "monthly": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "drift-band": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          }
+        },
+        "pass": true
+      },
+      "2025-H1": {
+        "start": "2025-01-03",
+        "end": "2025-06-30",
+        "trimmed_edge_marks": 0,
+        "weekend_marks_removed": 0,
+        "full_leaders": [
+          "drift-band"
+        ],
+        "weekday_leaders": [
+          "drift-band"
+        ],
+        "strategies": {
+          "hold": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "upfront": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "staggered": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "monthly": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "drift-band": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          }
+        },
+        "pass": true
+      },
+      "2025-H2": {
+        "start": "2025-07-01",
+        "end": "2025-12-30",
+        "trimmed_edge_marks": 0,
+        "weekend_marks_removed": 1,
+        "full_leaders": [
+          "drift-band"
+        ],
+        "weekday_leaders": [
+          "drift-band"
+        ],
+        "strategies": {
+          "hold": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "upfront": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "staggered": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "monthly": {
+            "end_delta_rub": -541.0066430388251,
+            "shared_drawdown_delta_pp": 0.04368786691975046,
+            "native_drawdown_delta_pp": 0.04368786691975046,
+            "turnover_delta_rub": -361.99096488568466
+          },
+          "drift-band": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          }
+        },
+        "pass": true
+      },
+      "2026-H1": {
+        "start": "2026-01-05",
+        "end": "2026-06-30",
+        "trimmed_edge_marks": 0,
+        "weekend_marks_removed": 34,
+        "full_leaders": [
+          "upfront"
+        ],
+        "weekday_leaders": [
+          "upfront"
+        ],
+        "strategies": {
+          "hold": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "upfront": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": -0.1609667064345821,
+            "turnover_delta_rub": 0.0
+          },
+          "staggered": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": 0.0,
+            "turnover_delta_rub": 0.0
+          },
+          "monthly": {
+            "end_delta_rub": 127.74119159090333,
+            "shared_drawdown_delta_pp": 0.04752655460685773,
+            "native_drawdown_delta_pp": -0.12069383611816775,
+            "turnover_delta_rub": 25991.92075144907
+          },
+          "drift-band": {
+            "end_delta_rub": 0.0,
+            "shared_drawdown_delta_pp": 0.0,
+            "native_drawdown_delta_pp": -0.1591246859468427,
+            "turnover_delta_rub": 0.0
+          }
+        },
+        "pass": true
+      }
+    }
+  },
+  "forward": {
+    "rows": [
+      {
+        "prior": "2023-H2",
+        "window": "2024-H1",
+        "selected": "hold",
+        "window_leaders": [
+          "monthly"
+        ],
+        "delta_end_rub": {
+          "hold": 0.0,
+          "upfront": -3011.201414767187
+        },
+        "delta_drawdown_vs_upfront_pp": 3.348330109111119
+      },
+      {
+        "prior": "2024-H1",
+        "window": "2024-H2",
+        "selected": "monthly",
+        "window_leaders": [
+          "drift-band"
+        ],
+        "delta_end_rub": {
+          "hold": 24645.38690210192,
+          "upfront": 3197.437576021184
+        },
+        "delta_drawdown_vs_upfront_pp": 0.19739368447261363
+      },
+      {
+        "prior": "2024-H2",
+        "window": "2025-H1",
+        "selected": "drift-band",
+        "window_leaders": [
+          "drift-band"
+        ],
+        "delta_end_rub": {
+          "hold": 43501.54155727825,
+          "upfront": 264.17632035550196
+        },
+        "delta_drawdown_vs_upfront_pp": 0.0
+      },
+      {
+        "prior": "2025-H1",
+        "window": "2025-H2",
+        "selected": "drift-band",
+        "window_leaders": [
+          "drift-band"
+        ],
+        "delta_end_rub": {
+          "hold": 33117.33677935193,
+          "upfront": 2677.7201283972245
+        },
+        "delta_drawdown_vs_upfront_pp": 0.6071052642429358
+      },
+      {
+        "prior": "2025-H2",
+        "window": "2026-H1",
+        "selected": "drift-band",
+        "window_leaders": [
+          "upfront"
+        ],
+        "delta_end_rub": {
+          "hold": 56787.65098015056,
+          "upfront": -2304.695581986336
+        },
+        "delta_drawdown_vs_upfront_pp": 0.9557330653795724
+      }
+    ],
+    "baseline_comparison": {
+      "hold": {
+        "wins": 4,
+        "median_end_delta_rub": 33117.33677935193
+      },
+      "upfront": {
+        "wins": 3,
+        "median_end_delta_rub": 264.17632035550196
+      }
+    },
+    "median_drawdown_vs_upfront_pp": 0.6071052642429358,
+    "pass": false
+  }
+}

@@ -1,0 +1,362 @@
+schema_version: '1'
+id: asset_response
+version: 6
+definition:
+  inputs:
+    train_asset_SBER: {dataset: derived.moex_session_return.SBER, kind: number, unit: '1'}
+    train_brent_SBER: {dataset: derived.brent_return_before_moex_close.SBER, kind: number, unit: '1'}
+    train_asset_T: {dataset: derived.moex_session_return.T, kind: number, unit: '1'}
+    train_brent_T: {dataset: derived.brent_return_before_moex_close.T, kind: number, unit: '1'}
+    train_asset_NLMK: {dataset: derived.moex_session_return.NLMK, kind: number, unit: '1'}
+    train_brent_NLMK: {dataset: derived.brent_return_before_moex_close.NLMK, kind: number, unit: '1'}
+    train_asset_SNGS: {dataset: derived.moex_session_return.SNGS, kind: number, unit: '1'}
+    train_brent_SNGS: {dataset: derived.brent_return_before_moex_close.SNGS, kind: number, unit: '1'}
+    train_asset_GAZP: {dataset: derived.moex_session_return.GAZP, kind: number, unit: '1'}
+    train_brent_GAZP: {dataset: derived.brent_return_before_moex_close.GAZP, kind: number, unit: '1'}
+    train_asset_SIBN: {dataset: derived.moex_session_return.SIBN, kind: number, unit: '1'}
+    train_brent_SIBN: {dataset: derived.brent_return_before_moex_close.SIBN, kind: number, unit: '1'}
+    train_asset_LKOH: {dataset: derived.moex_session_return.LKOH, kind: number, unit: '1'}
+    train_brent_LKOH: {dataset: derived.brent_return_before_moex_close.LKOH, kind: number, unit: '1'}
+    train_asset_TATN: {dataset: derived.moex_session_return.TATN, kind: number, unit: '1'}
+    train_brent_TATN: {dataset: derived.brent_return_before_moex_close.TATN, kind: number, unit: '1'}
+    train_asset_MTSS: {dataset: derived.moex_session_return.MTSS, kind: number, unit: '1'}
+    train_brent_MTSS: {dataset: derived.brent_return_before_moex_close.MTSS, kind: number, unit: '1'}
+    train_asset_NVTK: {dataset: derived.moex_session_return.NVTK, kind: number, unit: '1'}
+    train_brent_NVTK: {dataset: derived.brent_return_before_moex_close.NVTK, kind: number, unit: '1'}
+    train_asset_TRNFP: {dataset: derived.moex_session_return.TRNFP, kind: number, unit: '1'}
+    train_brent_TRNFP: {dataset: derived.brent_return_before_moex_close.TRNFP, kind: number, unit: '1'}
+    train_asset_YDEX: {dataset: derived.moex_session_return.YDEX, kind: number, unit: '1'}
+    train_brent_YDEX: {dataset: derived.brent_return_before_moex_close.YDEX, kind: number, unit: '1'}
+    train_asset_SBMM: {dataset: derived.moex_session_return.SBMM, kind: number, unit: '1'}
+  outputs:
+    valuation_sequence:
+      op: add
+      args:
+      - {op: lag, name: valuation_sequence, days: 1}
+      - {op: literal, value: 1}
+    valuation_step:
+      op: gt
+      args:
+      - {op: current, name: valuation_sequence}
+      - {op: lag, name: valuation_sequence, days: 1}
+    last_traded_brent_usd: {op: current, name: brent_usd}
+    brent_return_applied_to_stocks:
+      # Positive Brent levels have a finite difference. When the prior level
+      # is at least 1 USD/bbl the quotient is bounded by that difference.
+      # Cap the anchor used for the guard so the bound itself cannot overflow.
+      op: if
+      args:
+      - op: and
+        args:
+        - op: gt
+          args:
+          - {op: lag, name: last_traded_brent_usd, days: 1}
+          - {op: literal, value: 0, unit: USD/bbl}
+        - op: le
+          args:
+          - op: subtract
+            args:
+            - {op: current, name: last_traded_brent_usd}
+            - {op: lag, name: last_traded_brent_usd, days: 1}
+          - op: multiply
+            args:
+            - op: min
+              args:
+              - {op: lag, name: last_traded_brent_usd, days: 1}
+              - {op: literal, value: 1, unit: USD/bbl}
+            - {op: literal, value: 1.7976931348623157e+308, unit: '1'}
+      - op: divide
+        args:
+        - op: subtract
+          args:
+          - {op: current, name: last_traded_brent_usd}
+          - {op: lag, name: last_traded_brent_usd, days: 1}
+        - {op: lag, name: last_traded_brent_usd, days: 1}
+      - op: divide
+        args:
+        - {op: literal, value: 0, unit: '1'}
+        - {op: literal, value: 0, unit: '1'}
+    asset_fitted_return_SBER:
+      op: linear_regression
+      target: {observed: train_asset_SBER}
+      features:
+      - {observed: train_brent_SBER}
+      predict:
+      - {op: current, name: brent_return_applied_to_stocks}
+      fit: {start: '2024-01-01', min_samples: 30, alignment: exact}
+    asset_daily_return_SBER:
+      op: if
+      args:
+      - {op: current, name: valuation_step}
+      - {op: current, name: asset_fitted_return_SBER}
+      - {op: literal, value: 0}
+    asset_price_SBER:
+      op: multiply
+      args:
+      - {op: lag, name: asset_price_SBER, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1}
+        - {op: current, name: asset_daily_return_SBER}
+    asset_fitted_return_T:
+      op: linear_regression
+      target: {observed: train_asset_T}
+      features:
+      - {observed: train_brent_T}
+      predict:
+      - {op: current, name: brent_return_applied_to_stocks}
+      fit: {start: '2024-01-01', min_samples: 30, alignment: exact}
+    asset_daily_return_T:
+      op: if
+      args:
+      - {op: current, name: valuation_step}
+      - {op: current, name: asset_fitted_return_T}
+      - {op: literal, value: 0}
+    asset_price_T:
+      op: multiply
+      args:
+      - {op: lag, name: asset_price_T, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1}
+        - {op: current, name: asset_daily_return_T}
+    asset_fitted_return_NLMK:
+      op: linear_regression
+      target: {observed: train_asset_NLMK}
+      features:
+      - {observed: train_brent_NLMK}
+      predict:
+      - {op: current, name: brent_return_applied_to_stocks}
+      fit: {start: '2024-01-01', min_samples: 30, alignment: exact}
+    asset_daily_return_NLMK:
+      op: if
+      args:
+      - {op: current, name: valuation_step}
+      - {op: current, name: asset_fitted_return_NLMK}
+      - {op: literal, value: 0}
+    asset_price_NLMK:
+      op: multiply
+      args:
+      - {op: lag, name: asset_price_NLMK, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1}
+        - {op: current, name: asset_daily_return_NLMK}
+    asset_fitted_return_SNGS:
+      op: linear_regression
+      target: {observed: train_asset_SNGS}
+      features:
+      - {observed: train_brent_SNGS}
+      predict:
+      - {op: current, name: brent_return_applied_to_stocks}
+      fit: {start: '2024-01-01', min_samples: 30, alignment: exact}
+    asset_daily_return_SNGS:
+      op: if
+      args:
+      - {op: current, name: valuation_step}
+      - {op: current, name: asset_fitted_return_SNGS}
+      - {op: literal, value: 0}
+    asset_price_SNGS:
+      op: multiply
+      args:
+      - {op: lag, name: asset_price_SNGS, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1}
+        - {op: current, name: asset_daily_return_SNGS}
+    asset_fitted_return_GAZP:
+      op: linear_regression
+      target: {observed: train_asset_GAZP}
+      features:
+      - {observed: train_brent_GAZP}
+      predict:
+      - {op: current, name: brent_return_applied_to_stocks}
+      fit: {start: '2024-01-01', min_samples: 30, alignment: exact}
+    asset_daily_return_GAZP:
+      op: if
+      args:
+      - {op: current, name: valuation_step}
+      - {op: current, name: asset_fitted_return_GAZP}
+      - {op: literal, value: 0}
+    asset_price_GAZP:
+      op: multiply
+      args:
+      - {op: lag, name: asset_price_GAZP, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1}
+        - {op: current, name: asset_daily_return_GAZP}
+    asset_fitted_return_SIBN:
+      op: linear_regression
+      target: {observed: train_asset_SIBN}
+      features:
+      - {observed: train_brent_SIBN}
+      predict:
+      - {op: current, name: brent_return_applied_to_stocks}
+      fit: {start: '2024-01-01', min_samples: 30, alignment: exact}
+    asset_daily_return_SIBN:
+      op: if
+      args:
+      - {op: current, name: valuation_step}
+      - {op: current, name: asset_fitted_return_SIBN}
+      - {op: literal, value: 0}
+    asset_price_SIBN:
+      op: multiply
+      args:
+      - {op: lag, name: asset_price_SIBN, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1}
+        - {op: current, name: asset_daily_return_SIBN}
+    asset_fitted_return_LKOH:
+      op: linear_regression
+      target: {observed: train_asset_LKOH}
+      features:
+      - {observed: train_brent_LKOH}
+      predict:
+      - {op: current, name: brent_return_applied_to_stocks}
+      fit: {start: '2024-01-01', min_samples: 30, alignment: exact}
+    asset_daily_return_LKOH:
+      op: if
+      args:
+      - {op: current, name: valuation_step}
+      - {op: current, name: asset_fitted_return_LKOH}
+      - {op: literal, value: 0}
+    asset_price_LKOH:
+      op: multiply
+      args:
+      - {op: lag, name: asset_price_LKOH, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1}
+        - {op: current, name: asset_daily_return_LKOH}
+    asset_fitted_return_TATN:
+      op: linear_regression
+      target: {observed: train_asset_TATN}
+      features:
+      - {observed: train_brent_TATN}
+      predict:
+      - {op: current, name: brent_return_applied_to_stocks}
+      fit: {start: '2024-01-01', min_samples: 30, alignment: exact}
+    asset_daily_return_TATN:
+      op: if
+      args:
+      - {op: current, name: valuation_step}
+      - {op: current, name: asset_fitted_return_TATN}
+      - {op: literal, value: 0}
+    asset_price_TATN:
+      op: multiply
+      args:
+      - {op: lag, name: asset_price_TATN, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1}
+        - {op: current, name: asset_daily_return_TATN}
+    asset_fitted_return_MTSS:
+      op: linear_regression
+      target: {observed: train_asset_MTSS}
+      features:
+      - {observed: train_brent_MTSS}
+      predict:
+      - {op: current, name: brent_return_applied_to_stocks}
+      fit: {start: '2024-01-01', min_samples: 30, alignment: exact}
+    asset_daily_return_MTSS:
+      op: if
+      args:
+      - {op: current, name: valuation_step}
+      - {op: current, name: asset_fitted_return_MTSS}
+      - {op: literal, value: 0}
+    asset_price_MTSS:
+      op: multiply
+      args:
+      - {op: lag, name: asset_price_MTSS, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1}
+        - {op: current, name: asset_daily_return_MTSS}
+    asset_fitted_return_NVTK:
+      op: linear_regression
+      target: {observed: train_asset_NVTK}
+      features:
+      - {observed: train_brent_NVTK}
+      predict:
+      - {op: current, name: brent_return_applied_to_stocks}
+      fit: {start: '2024-01-01', min_samples: 30, alignment: exact}
+    asset_daily_return_NVTK:
+      op: if
+      args:
+      - {op: current, name: valuation_step}
+      - {op: current, name: asset_fitted_return_NVTK}
+      - {op: literal, value: 0}
+    asset_price_NVTK:
+      op: multiply
+      args:
+      - {op: lag, name: asset_price_NVTK, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1}
+        - {op: current, name: asset_daily_return_NVTK}
+    asset_fitted_return_TRNFP:
+      op: linear_regression
+      target: {observed: train_asset_TRNFP}
+      features:
+      - {observed: train_brent_TRNFP}
+      predict:
+      - {op: current, name: brent_return_applied_to_stocks}
+      fit: {start: '2024-01-01', min_samples: 30, alignment: exact}
+    asset_daily_return_TRNFP:
+      op: if
+      args:
+      - {op: current, name: valuation_step}
+      - {op: current, name: asset_fitted_return_TRNFP}
+      - {op: literal, value: 0}
+    asset_price_TRNFP:
+      op: multiply
+      args:
+      - {op: lag, name: asset_price_TRNFP, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1}
+        - {op: current, name: asset_daily_return_TRNFP}
+    asset_fitted_return_YDEX:
+      op: linear_regression
+      target: {observed: train_asset_YDEX}
+      features:
+      - {observed: train_brent_YDEX}
+      predict:
+      - {op: current, name: brent_return_applied_to_stocks}
+      fit: {start: '2024-01-01', min_samples: 30, alignment: exact}
+    asset_daily_return_YDEX:
+      op: if
+      args:
+      - {op: current, name: valuation_step}
+      - {op: current, name: asset_fitted_return_YDEX}
+      - {op: literal, value: 0}
+    asset_price_YDEX:
+      op: multiply
+      args:
+      - {op: lag, name: asset_price_YDEX, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1}
+        - {op: current, name: asset_daily_return_YDEX}
+    asset_fitted_return_SBMM:
+      op: linear_regression
+      target: {observed: train_asset_SBMM}
+      features: []
+      predict: []
+      fit: {start: '2024-01-01', min_samples: 1, alignment: exact}
+    asset_daily_return_SBMM:
+      op: if
+      args:
+      - {op: current, name: valuation_step}
+      - {op: current, name: asset_fitted_return_SBMM}
+      - {op: literal, value: 0}
+    asset_price_SBMM:
+      op: multiply
+      args:
+      - {op: lag, name: asset_price_SBMM, days: 1}
+      - op: add
+        args:
+        - {op: literal, value: 1}
+        - {op: current, name: asset_daily_return_SBMM}

@@ -1,20 +1,19 @@
 services:
   frontend:
+    profiles: [legacy-demo]
     build: ./services/frontend
     ports:
       - "127.0.0.1:${FRONTEND_PORT:-8080}:8080"
     depends_on:
       - api-gateway
   api-gateway:
+    profiles: [legacy-demo]
     build:
       context: .
       dockerfile: services/api-gateway/Dockerfile
       args:
         DEMO_UID: ${DEMO_UID:-1000}
         DEMO_GID: ${DEMO_GID:-1000}
-    env_file:
-      - path: ./services/api-gateway/.env
-        required: false
     environment:
       SIM_SNAPSHOT_DIR: /snapshot
     volumes:
@@ -34,46 +33,91 @@ services:
     profiles: [recommendations]
     build:
       context: .
-      dockerfile: services/api-gateway/Dockerfile
+      dockerfile: services/api-gateway/Dockerfile.recommendations
     environment:
       GATEWAY_MODE: discovery
+      SCENARIO_AGENT_GATEWAY_TOKEN: ${SCENARIO_AGENT_GATEWAY_TOKEN:-}
+      SIMULATION_GATEWAY_TARGET: simulation-service:50052
+      SIMULATION_GATEWAY_TOKEN: ${SIMULATION_GATEWAY_TOKEN:-}
       DISCOVERY_RPC_TOKEN: ${DISCOVERY_RPC_TOKEN:-}
-      DISCOVERY_PORTFOLIO_PATH: /portfolio.json
-    volumes:
-      - "${DISCOVERY_PORTFOLIO_HOST_PATH:-./services/scenario-discovery/examples/portfolio.json}:/portfolio.json:ro"
+      PORTFOLIO_RPC_TARGET: portfolio:50058
+      PORTFOLIO_RPC_TOKEN: ${PORTFOLIO_RPC_TOKEN:-}
     ports: ["127.0.0.1:8001:8000"]
     depends_on:
       scenario-discovery-rpc:
         condition: service_started
+      portfolio:
+        condition: service_started
+
+  portfolio:
+    profiles: [recommendations, simulation]
+    build:
+      context: .
+      dockerfile: services/portfolio/Dockerfile
+    user: "${PORTFOLIO_READER_UID:-1000}:${PORTFOLIO_READER_GID:-1000}"
+    environment:
+      PORTFOLIO_RPC_TOKEN: ${PORTFOLIO_RPC_TOKEN:-}
+      PORTFOLIO_PATH: /holdings/${PORTFOLIO_FILE:-portfolio.json}
+    volumes:
+      - "${PORTFOLIO_HOST_DIR:-./services/scenario-discovery/examples}:/holdings:ro"
+
+  scenario-agent:
+    profiles: [simulation]
+    build:
+      context: .
+      dockerfile: services/scenario-agent/Dockerfile
+    user: "${SCENARIO_INPUT_UID:-1000}:${SCENARIO_INPUT_GID:-1000}"
+    environment:
+      SCENARIO_AGENT_GATEWAY_TOKEN: ${SCENARIO_AGENT_GATEWAY_TOKEN:-}
+      SCENARIO_PLAN_TOKEN: ${SCENARIO_PLAN_TOKEN:-}
+      BUILDER_WORKFLOW_TOKEN: ${BUILDER_WORKFLOW_TOKEN:-}
+      REVIEW_WORKFLOW_TOKEN: ${REVIEW_WORKFLOW_TOKEN:-}
+      MARKET_DATA_PROBE_TOKEN: ${MARKET_DATA_PROBE_TOKEN:-}
+      PORTFOLIO_RPC_TARGET: portfolio:50058
+      PORTFOLIO_RPC_TOKEN: ${PORTFOLIO_RPC_TOKEN:-}
+      SCENARIO_MANIFEST_PATH: /scenarios.json
+    volumes:
+      - "${SCENARIO_MANIFEST_HOST_PATH:-./services/scenario-agent/scenarios.empty.json}:/scenarios.json:ro"
+    depends_on:
+      - market-data-rpc
+      - portfolio
+      - module-builder
+      - review-agent
 
   simulation-service:
     profiles: [simulation]
     build:
       context: .
       dockerfile: services/simulation-service/Dockerfile
-    env_file:
-      - path: ./services/simulation-service/.env
-        required: false
-      - path: ./services/simulation-service/postgres/.env
-        required: false
     environment:
+      SIMULATION_AGENT_TOKEN: ${SIMULATION_AGENT_TOKEN:-}
+      SIMULATION_GATEWAY_TOKEN: ${SIMULATION_GATEWAY_TOKEN:-}
+      SCENARIO_PLAN_TOKEN: ${SCENARIO_PLAN_TOKEN:-}
+      REGISTRY_COORDINATOR_TOKEN: ${REGISTRY_COORDINATOR_TOKEN:-}
+      ENGINE_SERVICE_TOKEN: ${ENGINE_SERVICE_TOKEN:-}
+      MARKET_DATA_SNAPSHOT_TOKEN: ${MARKET_DATA_SNAPSHOT_TOKEN:-}
+      POSTGRES_PASSWORD: ${RUN_RESULTS_DB_PASSWORD:-}
       PGHOST: run-results-db
       PGDATABASE: run_results
       PGUSER: simulation
     networks: [default, run-results]
     depends_on:
+      scenario-agent:
+        condition: service_started
       simulation-engine:
+        condition: service_started
+      module-registry:
         condition: service_started
       run-results-db:
         condition: service_healthy
+      market-data-rpc:
+        condition: service_started
 
   run-results-db:
     profiles: [simulation]
     image: postgres:17
-    env_file:
-      - path: ./services/simulation-service/postgres/.env
-        required: false
     environment:
+      POSTGRES_PASSWORD: ${RUN_RESULTS_DB_PASSWORD:-}
       POSTGRES_DB: run_results
       POSTGRES_USER: simulation
     networks: [run-results]
@@ -90,15 +134,31 @@ services:
     build:
       context: .
       dockerfile: services/market-data/Dockerfile
+    environment:
+      FRED_API_KEY: ${FRED_API_KEY:-}
+      T_INVEST_TOKEN: ${T_INVEST_TOKEN:-}
+
+  market-data-rpc:
+    profiles: [simulation]
+    build:
+      context: .
+      dockerfile: services/market-data/Dockerfile
+    command: [".venv/bin/python", "-m", "market_rpc"]
+    user: "${MARKET_DATA_READER_UID:-1000}:${MARKET_DATA_READER_GID:-1000}"
+    environment:
+      MARKET_DATA_SNAPSHOT_TOKEN: ${MARKET_DATA_SNAPSHOT_TOKEN:-}
+      MARKET_DATA_PROBE_TOKEN: ${MARKET_DATA_PROBE_TOKEN:-}
+      MARKET_DATA_HISTORY_PATH: /market-data/market-history.json
+    volumes:
+      - "${MARKET_DATA_HISTORY_HOST_DIR:-./services/market-data/data}:/market-data:ro"
 
   simulation-engine:
     profiles: [simulation]
     build:
       context: .
       dockerfile: services/simulation-engine/Dockerfile
-    env_file:
-      - path: ./services/simulation-engine/.env
-        required: false
+    environment:
+      ENGINE_SERVICE_TOKEN: ${ENGINE_SERVICE_TOKEN:-}
 
   scenario-discovery:
     profiles: [tools]
@@ -119,21 +179,73 @@ services:
       DISCOVERY_RANKER_URL: http://news-ranker:8000
       DISCOVERY_LLM_BASE_URL: http://llm-gateway:8080/v1
       DISCOVERY_LLM_MODEL: ${DISCOVERY_LLM_MODEL:-}
-    depends_on: [news-rpc, news-parser, polymarket-parser, news-ranker, llm-gateway]
+      COMPANY_PROFILER_RPC_TARGET: company-profiler:50059
+      COMPANY_PROFILER_RPC_TOKEN: ${COMPANY_PROFILER_RPC_TOKEN:-}
+      MARKET_DATA_RPC_TARGET: ${DISCOVERY_MARKET_DATA_RPC_TARGET:-market-data-rpc:50057}
+      MARKET_DATA_PROBE_TOKEN: ${MARKET_DATA_PROBE_TOKEN:-}
+    depends_on:
+      news-rpc:
+        condition: service_started
+      news-parser:
+        condition: service_started
+      polymarket-parser:
+        condition: service_started
+      news-ranker:
+        condition: service_healthy
+      llm-gateway:
+        condition: service_started
+      company-profiler:
+        condition: service_started
+
+  company-profiler:
+    profiles: [recommendations]
+    build:
+      context: .
+      dockerfile: services/company-profiler/Dockerfile
+    environment:
+      COMPANY_PROFILER_RPC_TOKEN: ${COMPANY_PROFILER_RPC_TOKEN:-}
+      PGHOST: company-profiles-db
+      PGUSER: profiler
+      PGDATABASE: profiles
+      PGPASSWORD: ${COMPANY_PROFILES_DB_PASSWORD:-}
+    networks: [default, company-profiles]
+    depends_on:
+      company-profiles-db:
+        condition: service_healthy
+
+  company-profiles-db:
+    profiles: [recommendations]
+    image: postgres:17
+    environment:
+      POSTGRES_DB: profiles
+      POSTGRES_USER: profiler
+      POSTGRES_PASSWORD: ${COMPANY_PROFILES_DB_PASSWORD:-}
+    networks: [company-profiles]
+    volumes:
+      - company-profiles-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "profiler", "-d", "profiles"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
 
   llm-gateway:
-    profiles: [llm, builder, review]
+    profiles: [llm, builder, review, simulation, recommendations]
     build: ./services/llm-gateway
     init: true
     ports: ["127.0.0.1:8088:8080"]
-    env_file:
-      - path: ./services/llm-gateway/.env
-        required: false
+    environment:
+      LLM_BACKEND: ${LLM_BACKEND:-openai}
+      LLM_UPSTREAM_BASE_URL: ${LLM_UPSTREAM_BASE_URL:-}
+      LLM_UPSTREAM_API_KEY: ${LLM_UPSTREAM_API_KEY:-}
+      LLM_UPSTREAM_TIMEOUT: ${LLM_UPSTREAM_TIMEOUT:-30}
+      LLM_CODEX_MODEL: ${LLM_CODEX_MODEL:-}
+      LLM_CODEX_REASONING_EFFORT: ${LLM_CODEX_REASONING_EFFORT:-medium}
     volumes:
       - llm-codex-home:/codex-home
 
   polymarket-parser:
-    profiles: [discovery]
+    profiles: [discovery, recommendations]
     build:
       context: .
       dockerfile: services/news-parser/Dockerfile
@@ -146,7 +258,7 @@ services:
         condition: service_completed_successfully
 
   news-db:
-    profiles: [discovery]
+    profiles: [discovery, recommendations]
     restart: unless-stopped
     image: pgvector/pgvector:0.8.1-pg17
     environment:
@@ -156,7 +268,6 @@ services:
     ports: ["127.0.0.1:55438:5432"]
     volumes:
       - discovery-news:/var/lib/postgresql/data
-      - ./services/news-parser/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U alfa -d alfa_hack"]
       interval: 5s
@@ -164,19 +275,29 @@ services:
       retries: 30
 
   news-schema:
-    profiles: [discovery]
+    profiles: [discovery, recommendations]
     image: pgvector/pgvector:0.8.1-pg17
     environment:
       NEWS_DB_PASSWORD: ${NEWS_DB_PASSWORD:-}
     volumes:
+      - ./services/news-parser/schema.sql:/schema/news.sql:ro
       - ./services/news-parser/polymarket_schema.sql:/schema/polymarket.sql:ro
-    entrypoint: ["sh", "-ec", "PGPASSWORD=\"$$NEWS_DB_PASSWORD\" psql -v ON_ERROR_STOP=1 -h news-db -U alfa -d alfa_hack -f /schema/polymarket.sql"]
+    entrypoint:
+      - sh
+      - -ec
+      - |
+        export PGPASSWORD="$$NEWS_DB_PASSWORD"
+        pg() { psql -v ON_ERROR_STOP=1 -h news-db -U alfa -d alfa_hack "$$@"; }
+        if [ "$$(pg -Atc "SELECT to_regclass('public.news') IS NULL")" = t ]; then
+          pg -f /schema/news.sql
+        fi
+        pg -f /schema/polymarket.sql
     depends_on:
       news-db:
         condition: service_healthy
 
   news-embeddings:
-    profiles: [discovery]
+    profiles: [discovery, recommendations]
     restart: unless-stopped
     build: ./services/news-embeddings
     ports: ["127.0.0.1:8094:8000"]
@@ -189,7 +310,7 @@ services:
       retries: 8
 
   news-parser:
-    profiles: [discovery]
+    profiles: [discovery, recommendations]
     restart: unless-stopped
     build:
       context: .
@@ -204,7 +325,7 @@ services:
         condition: service_healthy
 
   news-rpc:
-    profiles: [discovery]
+    profiles: [discovery, recommendations]
     build:
       context: .
       dockerfile: services/news-parser/Dockerfile
@@ -226,36 +347,43 @@ services:
         condition: service_healthy
 
   news-ranker:
-    profiles: [discovery]
+    profiles: [discovery, recommendations]
     restart: unless-stopped
-    build: ./legacy/alpha/retrieval-ranking
+    build: ./services/news-ranker
     environment:
       RETR_RANK_DATABASE_URL: postgresql://alfa:${NEWS_DB_PASSWORD:-}@news-db:5432/alfa_hack
+      RETR_RANK_TORCH_THREADS: ${RETR_RANK_TORCH_THREADS:-6}
     ports: ["127.0.0.1:8095:8000"]
     volumes: ["discovery-ranker:/app/.cache/huggingface"]
     depends_on:
-      news-db:
-        condition: service_healthy
+      news-schema:
+        condition: service_completed_successfully
 
   module-registry:
-    profiles: [registry, builder, review]
+    profiles: [registry, builder, review, simulation]
     build:
       context: .
       dockerfile: services/module-registry/Dockerfile
-    env_file:
-      - path: ./services/module-registry/.env
-        required: false
+    environment:
+      POSTGRES_DB: ${REGISTRY_DB_NAME:-simulation_registry}
+      POSTGRES_USER: ${REGISTRY_DB_USER:-simulation_registry}
+      POSTGRES_PASSWORD: ${REGISTRY_DB_PASSWORD:-}
+      REGISTRY_BUILDER_TOKEN: ${REGISTRY_BUILDER_TOKEN:-}
+      REGISTRY_REVIEWER_TOKEN: ${REGISTRY_REVIEWER_TOKEN:-}
+      REGISTRY_DEVELOPER_TOKEN: ${REGISTRY_DEVELOPER_TOKEN:-}
+      REGISTRY_COORDINATOR_TOKEN: ${REGISTRY_COORDINATOR_TOKEN:-}
     depends_on:
       module-registry-db:
         condition: service_healthy
     networks: [default, registry-db]
 
   module-registry-db:
-    profiles: [registry, builder, review]
+    profiles: [registry, builder, review, simulation]
     image: postgres:17
-    env_file:
-      - path: ./services/module-registry/.env
-        required: false
+    environment:
+      POSTGRES_DB: ${REGISTRY_DB_NAME:-simulation_registry}
+      POSTGRES_USER: ${REGISTRY_DB_USER:-simulation_registry}
+      POSTGRES_PASSWORD: ${REGISTRY_DB_PASSWORD:-}
     networks: [registry-db]
     volumes:
       - registry-data:/var/lib/postgresql/data
@@ -266,19 +394,25 @@ services:
       retries: 15
 
   module-builder:
-    profiles: [builder]
+    profiles: [builder, simulation]
     build:
       context: .
       dockerfile: services/module-builder/Dockerfile
-    env_file: ./services/module-builder/.env
+    environment:
+      BUILDER_MODEL: ${BUILDER_MODEL:-}
+      BUILDER_WORKFLOW_TOKEN: ${BUILDER_WORKFLOW_TOKEN:-}
+      REGISTRY_BUILDER_TOKEN: ${REGISTRY_BUILDER_TOKEN:-}
     depends_on: [llm-gateway, module-registry]
 
   review-agent:
-    profiles: [review]
+    profiles: [review, simulation]
     build:
       context: .
       dockerfile: services/review-agent/Dockerfile
-    env_file: ./services/review-agent/.env
+    environment:
+      REVIEW_MODEL: ${REVIEW_MODEL:-}
+      REVIEW_WORKFLOW_TOKEN: ${REVIEW_WORKFLOW_TOKEN:-}
+      REGISTRY_REVIEWER_TOKEN: ${REGISTRY_REVIEWER_TOKEN:-}
     depends_on: [llm-gateway, module-registry]
 
   module-workflow-example:
@@ -286,7 +420,10 @@ services:
     build:
       context: .
       dockerfile: services/review-agent/Dockerfile
-    env_file: ./examples/.env
+    environment:
+      BUILDER_WORKFLOW_TOKEN: ${BUILDER_WORKFLOW_TOKEN:-}
+      REVIEW_WORKFLOW_TOKEN: ${REVIEW_WORKFLOW_TOKEN:-}
+      REGISTRY_COORDINATOR_TOKEN: ${REGISTRY_COORDINATOR_TOKEN:-}
     volumes:
       - ./proto:/app/proto:ro
       - ./examples/module_workflow.py:/app/module_workflow.py:ro
@@ -296,24 +433,27 @@ services:
     profiles: [workflow-example]
     image: ${COMPOSE_PROJECT_NAME:-t-simulation}-review-agent
     pull_policy: never
-    env_file: ./examples/.env
     environment:
+      SIMULATION_AGENT_TOKEN: ${SIMULATION_AGENT_TOKEN:-}
       PYTHONPATH: /app/proto:/app/services/review-agent:/app/simulation-service
     volumes:
       - ./proto:/app/proto:ro
       - ./services/simulation-service/src:/app/simulation-service:ro
-      - ./services/module-registry/modules/base/catalog.json:/catalog/base.json:ro
+      - ./services/module-registry/modules/catalog.json:/catalog/modules.json:ro
       - ./examples/base_coffee_demo.py:/app/base_coffee_demo.py:ro
       - ./services/simulation-service/examples/hormuz_report.py:/app/hormuz_report.py:ro
     command: [".venv/bin/python", "/app/base_coffee_demo.py"]
 
 networks:
+  company-profiles:
+    internal: true
   run-results:
     internal: true
   registry-db:
     internal: true
 
 volumes:
+  company-profiles-data:
   run-results-data:
   registry-data:
   llm-codex-home:

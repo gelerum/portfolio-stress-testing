@@ -100,6 +100,43 @@ def test_invalid_draft_never_registered(service, monkeypatch, draft):
     registry.Register.assert_not_called()
 
 
+@pytest.mark.parametrize("draft", [DRAFT.replace("name: closed", "name: unknown_flag"),
+                                   DRAFT.replace("eia.hormuz_oil_flow", "fake.series"),
+                                   DRAFT.replace("kind: number", "kind: bool").replace("unit: million_bbl/day}", "unit: '1'}", 1)])
+def test_scope_blocks_invented_fields_and_bindings(service, monkeypatch, draft):
+    stub, registry, request = service
+    request.scope.fields.extend(["closed", "transit_flow"])
+    request.scope.observed["flow"].CopyFrom(pb.ObservedInput(dataset="eia.hormuz_oil_flow", kind="number",
+                                                            unit="million_bbl/day"))
+    model = Mock(side_effect=lambda *a, **kw: completion(json.dumps({"module_yaml": draft})))
+    monkeypatch.setattr("t_module_builder.gateway.urlopen", model)
+    with pytest.raises(grpc.RpcError) as exc:
+        stub.Build(request, metadata=AUTH, timeout=10)
+    assert exc.value.code() == grpc.StatusCode.FAILED_PRECONDITION
+    assert model.call_count == 2
+    registry.Register.assert_not_called()
+
+
+def test_scope_accepts_new_bond_role_with_no_external_inputs(service, monkeypatch):
+    stub, registry, request = service
+    request.module_id = "fixed_bond_two_flows"
+    request.requirements = "Discount each of two dated RUB payments and multiply by the fixed quantity."
+    raw = (EXAMPLE.parent / "fixed_bond_two_flows.v1.yaml").read_bytes()
+    doc = read_module(raw)
+    request.outputs[:] = sorted(doc.definition.outputs)
+    request.scope.fields.extend([*request.outputs, "bond_flow_1_rub", "bond_flow_2_rub", "bond_flow_1_years",
+                                 "bond_flow_2_years", "bond_quantity", "bond_ytm_pct", "bond_yield_shock_bp"])
+    model = Mock(return_value=completion(json.dumps({"module_yaml": raw.decode()})))
+    monkeypatch.setattr("t_module_builder.gateway.urlopen", model)
+    expected = registry_pb.ModuleRef(id=request.module_id, version=1, sha256=hashlib.sha256(raw).digest())
+    registry.Register.return_value = registry_pb.ModuleVersion(ref=expected, status=registry_pb.UNVERIFIED)
+    assert stub.Build(request, metadata=AUTH, timeout=10) == expected
+    payload = json.loads(model.call_args.args[0].data)
+    sent = json.loads(payload["messages"][1]["content"])
+    assert sent["scenario_scope"] == {"fields": sorted(request.scope.fields), "observed": {}}
+    assert registry.Register.call_args.args[0].yaml == raw
+
+
 def test_reject_before_llm(service, monkeypatch):
     stub, registry, request = service
     model = Mock()

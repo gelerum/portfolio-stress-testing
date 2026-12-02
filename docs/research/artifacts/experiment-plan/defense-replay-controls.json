@@ -1,0 +1,176 @@
+{
+  "dividend": {
+    "price_only_leaders": [
+      "drift-band"
+    ],
+    "with_entitlement_leaders": [
+      "drift-band"
+    ],
+    "strategies": {
+      "hold": {
+        "shares": 112.32799775344006,
+        "gross_entitlement_rub": 60769.44678461107,
+        "price_only_end_rub": 929262.6560728548,
+        "with_entitlement_end_rub": 990032.1028574659,
+        "price_only_max_drawdown_pct": 15.483696001849435,
+        "with_entitlement_max_drawdown_pct": 15.06842580447737
+      },
+      "upfront": {
+        "shares": 84.21229317472591,
+        "gross_entitlement_rub": 45558.85060752672,
+        "price_only_end_rub": 972500.0213097775,
+        "with_entitlement_end_rub": 1018058.8719173042,
+        "price_only_max_drawdown_pct": 10.745582458403147,
+        "with_entitlement_max_drawdown_pct": 10.745582458403147
+      },
+      "staggered": {
+        "shares": 83.48297537345115,
+        "gross_entitlement_rub": 45164.28967703707,
+        "price_only_end_rub": 972371.0007258034,
+        "with_entitlement_end_rub": 1017535.2904028405,
+        "price_only_max_drawdown_pct": 10.64669594360651,
+        "with_entitlement_max_drawdown_pct": 10.64669594360651
+      },
+      "monthly": {
+        "shares": 89.14000736320507,
+        "gross_entitlement_rub": 48224.74398349394,
+        "price_only_end_rub": 969673.6692634174,
+        "with_entitlement_end_rub": 1017898.4132469113,
+        "price_only_max_drawdown_pct": 10.84776873431057,
+        "with_entitlement_max_drawdown_pct": 10.84776873431057
+      },
+      "drift-band": {
+        "shares": 84.21229317472591,
+        "gross_entitlement_rub": 45558.85060752672,
+        "price_only_end_rub": 972764.197630133,
+        "with_entitlement_end_rub": 1018323.0482376597,
+        "price_only_max_drawdown_pct": 10.745582458403147,
+        "with_entitlement_max_drawdown_pct": 10.745582458403147
+      }
+    }
+  },
+  "delay": [
+    {
+      "signal_date": "2026-07-01",
+      "scheduled_date": "2026-07-02",
+      "next_date": "2026-07-03",
+      "terminal_date": "2026-07-10",
+      "signal_close": [
+        307.04,
+        101.03
+      ],
+      "scheduled_close": [
+        301.05,
+        97.05
+      ],
+      "terminal_close": [
+        290.85,
+        92.77
+      ],
+      "first_minute": [
+        {
+          "ticker": "SBER",
+          "begin": "2026-07-03 06:59:00",
+          "open": 301.65,
+          "volume": 792,
+          "url": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/SBER/candles.json?from=2026-07-03&till=2026-07-03&interval=1&iss.meta=off&start=0"
+        },
+        {
+          "ticker": "GAZP",
+          "begin": "2026-07-03 06:59:00",
+          "open": 97.2,
+          "volume": 3730,
+          "url": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/GAZP/candles.json?from=2026-07-03&till=2026-07-03&interval=1&iss.meta=off&start=0"
+        }
+      ],
+      "order_quantity": [
+        -652.162741042216,
+        1978.0260120122614
+      ],
+      "on_close": {
+        "prices": [
+          301.05,
+          97.05
+        ],
+        "cash_rub": 3977.867707312631,
+        "turnover_rub": 388301.0176565491,
+        "fees_rub": 388.3010176565491,
+        "partial_fill": false,
+        "end_rub": 939262.8000013705
+      },
+      "next_open": {
+        "prices": [
+          301.65,
+          97.2
+        ],
+        "cash_rub": 4071.7734485896653,
+        "turnover_rub": 388989.01920297625,
+        "fees_rub": 388.98901920297624,
+        "partial_fill": false,
+        "end_rub": 939356.7057426474
+      },
+      "delta_end_rub": 93.90574127691798
+    },
+    {
+      "signal_date": "2026-07-03",
+      "scheduled_date": "2026-07-04",
+      "next_date": "2026-07-05",
+      "terminal_date": "2026-07-10",
+      "signal_close": [
+        301.19,
+        96.84
+      ],
+      "scheduled_close": [
+        300.76,
+        96.91
+      ],
+      "terminal_close": [
+        290.85,
+        92.77
+      ],
+      "first_minute": [
+        {
+          "ticker": "SBER",
+          "begin": "2026-07-05 09:59:00",
+          "open": 304.42,
+          "volume": 174348,
+          "url": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/SBER/candles.json?from=2026-07-05&till=2026-07-05&interval=1&iss.meta=off&start=0"
+        },
+        {
+          "ticker": "GAZP",
+          "begin": "2026-07-05 09:59:00",
+          "open": 98.7,
+          "volume": 263440,
+          "url": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/GAZP/candles.json?from=2026-07-05&till=2026-07-05&interval=1&iss.meta=off&start=0"
+        }
+      ],
+      "order_quantity": [
+        -664.829669011594,
+        2063.6097479718997
+      ],
+      "on_close": {
+        "prices": [
+          300.76,
+          96.91
+        ],
+        "cash_rub": 0.0,
+        "turnover_rub": 399508.8336701839,
+        "fees_rub": 399.5088336701839,
+        "partial_fill": true,
+        "end_rub": 961793.9593622126
+      },
+      "next_open": {
+        "prices": [
+          304.42,
+          98.7
+        ],
+        "cash_rub": 0.0,
+        "turnover_rub": 404370.525155863,
+        "fees_rub": 404.37052515586305,
+        "partial_fill": true,
+        "end_rub": 960612.0032075718
+      },
+      "delta_end_rub": -1181.956154640764
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "signal_date": "2026-07-01",
+      "scheduled_date": "2026-07-02",
+      "next_date": "2026-07-03",
+      "terminal_date": "2026-07-10",
+      "signal_close": [
+        307.04,
+        101.03
+      ],
+      "scheduled_close": [
+        301.05,
+        97.05
+      ],
+      "terminal_close": [
+        290.85,
+        92.77
+      ],
+      "first_minute": [
+        {
+          "ticker": "SBER",
+          "begin": "2026-07-03 06:59:00",
+          "open": 301.65,
+          "volume": 792,
+          "url": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/SBER/candles.json?from=2026-07-03&till=2026-07-03&interval=1&iss.meta=off&start=0"
+        },
+        {
+          "ticker": "GAZP",
+          "begin": "2026-07-03 06:59:00",
+          "open": 97.2,
+          "volume": 3730,
+          "url": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/GAZP/candles.json?from=2026-07-03&till=2026-07-03&interval=1&iss.meta=off&start=0"
+        }
+      ]
+    },
+    {
+      "signal_date": "2026-07-03",
+      "scheduled_date": "2026-07-04",
+      "next_date": "2026-07-05",
+      "terminal_date": "2026-07-10",
+      "signal_close": [
+        301.19,
+        96.84
+      ],
+      "scheduled_close": [
+        300.76,
+        96.91
+      ],
+      "terminal_close": [
+        290.85,
+        92.77
+      ],
+      "first_minute": [
+        {
+          "ticker": "SBER",
+          "begin": "2026-07-05 09:59:00",
+          "open": 304.42,
+          "volume": 174348,
+          "url": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/SBER/candles.json?from=2026-07-05&till=2026-07-05&interval=1&iss.meta=off&start=0"
+        },
+        {
+          "ticker": "GAZP",
+          "begin": "2026-07-05 09:59:00",
+          "open": 98.7,
+          "volume": 263440,
+          "url": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/GAZP/candles.json?from=2026-07-05&till=2026-07-05&interval=1&iss.meta=off&start=0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "A": {
+    "scenario": "brent-level-15",
+    "rule": "staggered",
+    "worst_vs_hold": {
+      "date": "2026-03-15",
+      "net_rub": -22940.41,
+      "lkoh_rub": -221493.5,
+      "sbmm_rub": 198553.09,
+      "cash_rub": 0.0
+    },
+    "terminal_rub": 3002.93,
+    "largest_negative_component": "lkoh_rub"
+  },
+  "B": {
+    "scenario": "supply-30d-none",
+    "rule": "monthly",
+    "worst_vs_hold": {
+      "date": "2026-03-30",
+      "net_rub": -14812.79,
+      "lkoh_rub": -225701.52,
+      "sbmm_rub": 210888.53,
+      "cash_rub": 0.21
+    },
+    "terminal_rub": 35445.66,
+    "largest_negative_component": "lkoh_rub"
+  }
+}

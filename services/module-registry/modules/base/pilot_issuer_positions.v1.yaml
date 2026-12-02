@@ -1,0 +1,20 @@
+schema_version: '1'
+id: pilot_issuer_positions
+version: 1
+definition:
+  outputs:
+    bond_quantity: {op: current, name: quantity_RU000A107RZ0}
+    position_value_SMLT:
+      op: multiply
+      args:
+        - op: multiply
+          args:
+            - {op: current, name: equity_mark}
+            - {op: current, name: equity_ratio}
+        - {op: current, name: quantity_SMLT}
+    position_value_RU000A107RZ0: {op: current, name: bond_credit_position_rub}
+    portfolio_rub:
+      op: add
+      args:
+        - {op: current, name: position_value_SMLT}
+        - {op: current, name: position_value_RU000A107RZ0}

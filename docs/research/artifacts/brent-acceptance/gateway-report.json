@@ -1,0 +1,60 @@
+{
+  "status": 200,
+  "body": {
+    "scenarioId": "e7841a0fa09a9aaeea01885ce692585a6e24603a8e4914b47a53aecee14c3c77",
+    "runId": "97550624-b89d-401c-8911-1480c5981835",
+    "title": "Мировая цена нефти Brent вырастет",
+    "currency": "RUB",
+    "startDate": "2026-11-30",
+    "endDate": "2026-11-30",
+    "series": [
+      {
+        "date": "2026-11-30",
+        "baseRub": 59092.557441245444,
+        "stressRub": 59098.39035714439,
+        "deltaRub": 5.832915898943611,
+        "deltaPct": 0.009870813096460013
+      }
+    ],
+    "end": {
+      "date": "2026-11-30",
+      "baseRub": 59092.557441245444,
+      "stressRub": 59098.39035714439,
+      "deltaRub": 5.832915898943611,
+      "deltaPct": 0.009870813096460013
+    },
+    "worst": null,
+    "contributionDate": "2026-11-30",
+    "positions": [
+      {
+        "ticker": "LKOH",
+        "deltaRub": 5.832915898943611
+      }
+    ],
+    "coverage": {
+      "modeledPositions": 1,
+      "totalPositions": 1,
+      "comparisonDates": 1
+    },
+    "source": "news:1b6d3f993ffc30fbd5f4879ee7ff9f2b",
+    "limitations": [
+      "Условный шок доступного предложения −5%, эластичность спроса 1; параметры не извлечены из новости.",
+      "Одна сессия; фиксированные позиции учебного портфеля; прогнозом не является.",
+      "Brent дорожает на фоне риска перебоев с поставками через Ормузский пролив. Степень переноса роста Brent на цены реализации нефти «Лукойла» не задана.",
+      "GAZP: moex.close.GAZP (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "LKOH: moex.close.LKOH (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "MTSS: moex.close.MTSS (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "NLMK: moex.close.NLMK (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "NVTK: moex.close.NVTK (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "SBER: moex.close.SBER (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "SBMM: moex.close.SBMM (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "SIBN: moex.close.SIBN (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "SNGS: moex.close.SNGS (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "T: moex.close.T (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "TATN: moex.close.TATN (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "TRNFP: moex.close.TRNFP (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "YDEX: moex.close.YDEX (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "brent: fred.brent_spot (2026-11-24); https://alfred.stlouisfed.org/series/downloaddata?seid=DCOILBRENTEU"
+    ]
+  }
+}

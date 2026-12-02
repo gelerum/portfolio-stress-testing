@@ -84,7 +84,10 @@ class Gateway(BaseHTTPRequestHandler):
         self.send_json(status, {'code': code})
 
     def do_GET(self):
-        if urlsplit(self.path).path != '/api/v1/scenarios':
+        path = urlsplit(self.path).path
+        if path == '/api/v1/portfolio':
+            return self.error(404, 'portfolio_unsupported')
+        if path != '/api/v1/scenarios':
             return self.error(404, 'not_found')
         try:
             Snapshot.load(SNAPSHOT)

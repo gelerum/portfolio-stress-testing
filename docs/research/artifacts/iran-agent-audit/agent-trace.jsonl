@@ -1,0 +1,8 @@
+{"stage": "start", "origin": "2d292ab3-eee7-4005-9614-84ae920b0373", "version": 218336197}
+{"stage": "build", "elapsed": 6.96, "module": "transit", "version": 218336197, "sha256": "9f15c7bd0b0d1c01ccf92b7d6ac34753b531ebcbe8dae77f043dea0431dbba37"}
+{"stage": "draft", "status": "UNVERIFIED", "yaml": "schema_version: '1'\nid: transit\nversion: 218336197\ndefinition:\n  inputs:\n    flow: {dataset: eia.hormuz_oil_flow, kind: number, unit: million_bbl/day}\n  outputs:\n    transit_flow:\n      op: if\n      args:\n        - {op: current, name: closed}\n        - {op: literal, value: 0, unit: million_bbl/day}\n        - {op: observed, name: flow, days: 1}\n  contributions: {}\n"}
+{"stage": "before_review", "status": "FAILED_PRECONDITION"}
+{"stage": "foreign_before", "status": "FAILED_PRECONDITION"}
+{"stage": "review", "elapsed": 5.46, "outcome": "PASSED", "id": "2535c9ec-b68f-4b6a-953c-244f3f52da9d", "reason": "При closed=true модуль возвращает 0 в million_bbl/day, иначе берёт значение eia.hormuz_oil_flow ровно за день до старта симуляции. Формула применима к любому допустимому значению потока и не создаёт дополнительных выходов или вкладов."}
+{"stage": "origin_after", "status": "AUTO_VERIFIED"}
+{"stage": "foreign_after", "status": "FAILED_PRECONDITION"}

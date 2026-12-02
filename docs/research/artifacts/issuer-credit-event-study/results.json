@@ -1,0 +1,706 @@
+{
+  "raw_rows": {
+    "share": 484,
+    "bond": 484,
+    "market": 484,
+    "sector": 484
+  },
+  "valid_rows": {
+    "share": 484,
+    "bond": 484,
+    "market": 484,
+    "sector": 484
+  },
+  "common_sessions": 484,
+  "first_common": "2025-01-03",
+  "last_common": "2026-11-27",
+  "events": [
+    {
+      "scheduled": "2025-01-04",
+      "t0": "2025-01-06",
+      "shift_calendar_days": 2,
+      "one_session": {
+        "share_pct": -2.278355621594852,
+        "ex_market_pp": -1.8456174211352483,
+        "ex_sector_pp": 0.031599248574154526,
+        "bond_clean_return_pct": 1.1472275334607929,
+        "zspread_change": null
+      },
+      "two_sessions": {
+        "share_pct": 1.1391778107974204,
+        "ex_market_pp": 0.704671888930708,
+        "ex_sector_pp": 3.071155495377409,
+        "bond_clean_return_pct": 1.5168897386870661,
+        "zspread_change": null
+      }
+    },
+    {
+      "scheduled": "2025-02-03",
+      "t0": "2025-02-03",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": -0.07651109410864443,
+        "ex_market_pp": 0.6673578384241652,
+        "ex_sector_pp": 1.5241333426071924,
+        "bond_clean_return_pct": 0.0474270808631605,
+        "zspread_change": null
+      },
+      "two_sessions": {
+        "share_pct": -2.5248661055853105,
+        "ex_market_pp": -1.4940326874515963,
+        "ex_sector_pp": -1.483979840142824,
+        "bond_clean_return_pct": -0.4149869575527765,
+        "zspread_change": null
+      }
+    },
+    {
+      "scheduled": "2025-03-05",
+      "t0": "2025-03-05",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": -0.4553415061295918,
+        "ex_market_pp": -1.1337039349076927,
+        "ex_sector_pp": -3.5560253398132624,
+        "bond_clean_return_pct": 0.033730604902193484,
+        "zspread_change": null
+      },
+      "two_sessions": {
+        "share_pct": 1.0157618213660236,
+        "ex_market_pp": 2.06245746522421,
+        "ex_sector_pp": 0.7557885535505848,
+        "bond_clean_return_pct": -0.15740948954351408,
+        "zspread_change": null
+      }
+    },
+    {
+      "scheduled": "2025-04-04",
+      "t0": "2025-04-04",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": -8.897959183673464,
+        "ex_market_pp": -6.18392425546722,
+        "ex_sector_pp": -8.140790863206025,
+        "bond_clean_return_pct": -0.6171454219030648,
+        "zspread_change": null
+      },
+      "two_sessions": {
+        "share_pct": -12.897959183673468,
+        "ex_market_pp": -8.362677778711902,
+        "ex_sector_pp": -4.426935495353845,
+        "bond_clean_return_pct": -2.1431777378815187,
+        "zspread_change": null
+      }
+    },
+    {
+      "scheduled": "2025-05-04",
+      "t0": "2025-05-05",
+      "shift_calendar_days": 1,
+      "one_session": {
+        "share_pct": -2.2121896162528243,
+        "ex_market_pp": 1.2390036717226272,
+        "ex_sector_pp": 3.488113008591143,
+        "bond_clean_return_pct": -0.033325927571647984,
+        "zspread_change": null
+      },
+      "two_sessions": {
+        "share_pct": 2.0316027088036037,
+        "ex_market_pp": 2.6178472887732784,
+        "ex_sector_pp": 2.337819539055319,
+        "bond_clean_return_pct": 0.7220617640524285,
+        "zspread_change": null
+      }
+    },
+    {
+      "scheduled": "2025-06-03",
+      "t0": "2025-06-03",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": 3.462321792260692,
+        "ex_market_pp": 3.3071800266131213,
+        "ex_sector_pp": -0.40883061285796884,
+        "bond_clean_return_pct": 0.11252391133114159,
+        "zspread_change": null
+      },
+      "two_sessions": {
+        "share_pct": 1.9959266802443976,
+        "ex_market_pp": 1.7496082049451633,
+        "ex_sector_pp": -0.7436605726428125,
+        "bond_clean_return_pct": 0.42759086305839134,
+        "zspread_change": null
+      }
+    },
+    {
+      "scheduled": "2025-07-03",
+      "t0": "2025-07-03",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": 1.828524989841518,
+        "ex_market_pp": 1.541517750723287,
+        "ex_sector_pp": -1.1526389858533381,
+        "bond_clean_return_pct": 0.11978656212565664,
+        "zspread_change": null
+      },
+      "two_sessions": {
+        "share_pct": 0.12190166598944341,
+        "ex_market_pp": 0.605338364553698,
+        "ex_sector_pp": -1.1590538508530646,
+        "bond_clean_return_pct": 0.6424915604922088,
+        "zspread_change": null
+      }
+    },
+    {
+      "scheduled": "2025-08-02",
+      "t0": "2025-08-04",
+      "shift_calendar_days": 2,
+      "one_session": {
+        "share_pct": 1.8052057094878338,
+        "ex_market_pp": 0.12374176913636514,
+        "ex_sector_pp": 1.0117723996949435,
+        "bond_clean_return_pct": -0.4345127250155234,
+        "zspread_change": null
+      },
+      "two_sessions": {
+        "share_pct": 1.4693534844668399,
+        "ex_market_pp": -0.6710581021283746,
+        "ex_sector_pp": 0.5659951335303726,
+        "bond_clean_return_pct": -0.5172770535899041,
+        "zspread_change": null
+      }
+    },
+    {
+      "scheduled": "2025-09-01",
+      "t0": "2025-09-01",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": 1.2118679481821992,
+        "ex_market_pp": 1.6398904909327272,
+        "ex_sector_pp": 0.8362084104126088,
+        "bond_clean_return_pct": 0.20844189682125425,
+        "zspread_change": null
+      },
+      "two_sessions": {
+        "share_pct": 0.04178854993732717,
+        "ex_market_pp": 1.9039107967625202,
+        "ex_sector_pp": 1.969345699895697,
+        "bond_clean_return_pct": 0.05211047420530246,
+        "zspread_change": null
+      }
+    },
+    {
+      "scheduled": "2025-10-01",
+      "t0": "2025-10-01",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": -1.4042126379137376,
+        "ex_market_pp": -0.012943920041430523,
+        "ex_sector_pp": 0.17887282252857517,
+        "bond_clean_return_pct": 0.0725990458411152,
+        "zspread_change": null
+      },
+      "two_sessions": {
+        "share_pct": -2.6579739217653,
+        "ex_market_pp": -0.7012578374324452,
+        "ex_sector_pp": -0.024272875924447046,
+        "bond_clean_return_pct": -0.062227753578103506,
+        "zspread_change": null
+      }
+    },
+    {
+      "scheduled": "2025-10-31",
+      "t0": "2025-10-31",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": -2.2753128555176305,
+        "ex_market_pp": -1.0131328971210718,
+        "ex_sector_pp": 0.1421000620807633,
+        "bond_clean_return_pct": 0.020550760378146293,
+        "zspread_change": null
+      },
+      "two_sessions": {
+        "share_pct": -2.8441410693970437,
+        "ex_market_pp": -1.873654496677013,
+        "ex_sector_pp": -0.6480361744240493,
+        "bond_clean_return_pct": 0.07192766132346762,
+        "zspread_change": null
+      }
+    },
+    {
+      "scheduled": "2025-11-30",
+      "t0": "2025-12-01",
+      "shift_calendar_days": 1,
+      "one_session": {
+        "share_pct": -0.8081896551724088,
+        "ex_market_pp": -1.200878396102445,
+        "ex_sector_pp": -1.1288606459494477,
+        "bond_clean_return_pct": -0.1841243862520492,
+        "zspread_change": null
+      },
+      "two_sessions": {
+        "share_pct": -1.5625,
+        "ex_market_pp": -1.2180099722763904,
+        "ex_sector_pp": -0.9842698443438214,
+        "bond_clean_return_pct": -0.49099836333879043,
+        "zspread_change": null
+      }
+    },
+    {
+      "scheduled": "2025-12-30",
+      "t0": "2025-12-30",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": 0.356597045338769,
+        "ex_market_pp": -0.5401838068036069,
+        "ex_sector_pp": -0.5376936077760464,
+        "bond_clean_return_pct": 0.9319950839819624,
+        "zspread_change": -9.400000000000002
+      },
+      "two_sessions": {
+        "share_pct": -1.4773306164034605,
+        "ex_market_pp": -2.026558743010398,
+        "ex_sector_pp": -0.38210817818757903,
+        "bond_clean_return_pct": 0.778369520688238,
+        "zspread_change": -5.68
+      }
+    },
+    {
+      "scheduled": "2026-01-29",
+      "t0": "2026-01-29",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": -1.6549648946840523,
+        "ex_market_pp": -2.0046766962916407,
+        "ex_sector_pp": -1.475370845007662,
+        "bond_clean_return_pct": 0.1908205282715736,
+        "zspread_change": -15.410000000000004
+      },
+      "two_sessions": {
+        "share_pct": -4.914744232698098,
+        "ex_market_pp": -4.7257205204445425,
+        "ex_sector_pp": -3.4747915220327714,
+        "bond_clean_return_pct": 0.3213819423521169,
+        "zspread_change": 15.490000000000002
+      }
+    },
+    {
+      "scheduled": "2026-02-28",
+      "t0": "2026-03-02",
+      "shift_calendar_days": 2,
+      "one_session": {
+        "share_pct": -1.719730420636778,
+        "ex_market_pp": -3.0240596074584625,
+        "ex_sector_pp": -0.8309476859744591,
+        "bond_clean_return_pct": 0.43566362715297124,
+        "zspread_change": -0.7099999999999991
+      },
+      "two_sessions": {
+        "share_pct": -2.207762026493143,
+        "ex_market_pp": -3.1366187467715245,
+        "ex_sector_pp": -0.6880736538762644,
+        "bond_clean_return_pct": 0.8105369807497542,
+        "zspread_change": -1.379999999999999
+      }
+    },
+    {
+      "scheduled": "2026-03-30",
+      "t0": "2026-03-30",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": -3.2815198618307395,
+        "ex_market_pp": -3.6787079992406158,
+        "ex_sector_pp": -1.216550723115395,
+        "bond_clean_return_pct": 0.0,
+        "zspread_change": 0.0600000000000005
+      },
+      "two_sessions": {
+        "share_pct": -4.490500863557845,
+        "ex_market_pp": -4.015882547735917,
+        "ex_sector_pp": -2.2151758395965726,
+        "bond_clean_return_pct": -0.17400204708291067,
+        "zspread_change": 0.3899999999999988
+      }
+    },
+    {
+      "scheduled": "2026-04-29",
+      "t0": "2026-04-29",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": 2.9247910863509974,
+        "ex_market_pp": 5.029679500564543,
+        "ex_sector_pp": 3.5088996989795174,
+        "bond_clean_return_pct": -0.14307613694429788,
+        "zspread_change": 0.27999999999999936
+      },
+      "two_sessions": {
+        "share_pct": 0.17409470752089984,
+        "ex_market_pp": 1.5970081756916943,
+        "ex_sector_pp": 0.9216931798855077,
+        "bond_clean_return_pct": -0.15329586101174852,
+        "zspread_change": 0.41999999999999993
+      }
+    },
+    {
+      "scheduled": "2026-05-29",
+      "t0": "2026-05-29",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": -4.264494489698123,
+        "ex_market_pp": -3.5570340327901406,
+        "ex_sector_pp": -2.5761151254459214,
+        "bond_clean_return_pct": -0.21831791246490484,
+        "zspread_change": 0.5100000000000016
+      },
+      "two_sessions": {
+        "share_pct": -2.92285577383804,
+        "ex_market_pp": -2.3868422438503067,
+        "ex_sector_pp": -1.6495073863677212,
+        "bond_clean_return_pct": -0.04158436427902368,
+        "zspread_change": 0.14000000000000057
+      }
+    },
+    {
+      "scheduled": "2026-06-28",
+      "t0": "2026-06-29",
+      "shift_calendar_days": 1,
+      "one_session": {
+        "share_pct": 12.313167259786484,
+        "ex_market_pp": 9.504289104720677,
+        "ex_sector_pp": 7.584706133374963,
+        "bond_clean_return_pct": 0.7268387936645526,
+        "zspread_change": -1.9399999999999977
+      },
+      "two_sessions": {
+        "share_pct": 9.181494661921707,
+        "ex_market_pp": 6.445244820522689,
+        "ex_sector_pp": 2.6742469520248946,
+        "bond_clean_return_pct": 1.7899761336515496,
+        "zspread_change": -4.57
+      }
+    },
+    {
+      "scheduled": "2026-07-28",
+      "t0": "2026-07-28",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": 2.2727272727272707,
+        "ex_market_pp": 3.4337975864959347,
+        "ex_sector_pp": 2.090434088054738,
+        "bond_clean_return_pct": 0.17782426778243376,
+        "zspread_change": -0.3200000000000003
+      },
+      "two_sessions": {
+        "share_pct": 13.506493506493511,
+        "ex_market_pp": 12.59306406384335,
+        "ex_sector_pp": 11.80093939350353,
+        "bond_clean_return_pct": 0.9309623430962422,
+        "zspread_change": -2.3699999999999974
+      }
+    },
+    {
+      "scheduled": "2026-08-27",
+      "t0": "2026-08-27",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": 2.2870211549456787,
+        "ex_market_pp": 1.2200583779457208,
+        "ex_sector_pp": 2.7120355400479412,
+        "bond_clean_return_pct": 0.33985581874358406,
+        "zspread_change": -1.0399999999999991
+      },
+      "two_sessions": {
+        "share_pct": -0.6861063464837169,
+        "ex_market_pp": -2.7925129510315783,
+        "ex_sector_pp": 0.5138727297311685,
+        "bond_clean_return_pct": -0.1029866117404632,
+        "zspread_change": 0.629999999999999
+      }
+    },
+    {
+      "scheduled": "2026-09-26",
+      "t0": "2026-09-28",
+      "shift_calendar_days": 2,
+      "one_session": {
+        "share_pct": -1.19236883942766,
+        "ex_market_pp": 0.020101530470340023,
+        "ex_sector_pp": 0.06621580381451775,
+        "bond_clean_return_pct": -2.944812858266832,
+        "zspread_change": 18.49000000000001
+      },
+      "two_sessions": {
+        "share_pct": -4.3720190779014345,
+        "ex_market_pp": -3.764684445754485,
+        "ex_sector_pp": -0.6760807384231016,
+        "bond_clean_return_pct": -14.577947622794197,
+        "zspread_change": 120.25000000000001
+      }
+    },
+    {
+      "scheduled": "2026-10-26",
+      "t0": "2026-10-26",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": 1.8456375838926231,
+        "ex_market_pp": 0.935685207568393,
+        "ex_sector_pp": -2.410753333531246,
+        "bond_clean_return_pct": 2.7621416415761324,
+        "zspread_change": -36.31
+      },
+      "two_sessions": {
+        "share_pct": 0.6711409395973034,
+        "ex_market_pp": -1.544007924885804,
+        "ex_sector_pp": -7.226978739225909,
+        "bond_clean_return_pct": 6.440633590784128,
+        "zspread_change": -79.77000000000001
+      }
+    },
+    {
+      "scheduled": "2026-11-25",
+      "t0": "2026-11-25",
+      "shift_calendar_days": 0,
+      "one_session": {
+        "share_pct": 3.7509377344336015,
+        "ex_market_pp": 2.296833700134293,
+        "ex_sector_pp": 2.5987250004880114,
+        "bond_clean_return_pct": -0.3765060240964013,
+        "zspread_change": 23.589999999999975
+      },
+      "two_sessions": {
+        "share_pct": 6.076519129782443,
+        "ex_market_pp": 5.702877240566395,
+        "ex_sector_pp": -0.1676374884707954,
+        "bond_clean_return_pct": -2.648092369477928,
+        "zspread_change": 120.32999999999998
+      }
+    }
+  ],
+  "summary": {
+    "one_session": {
+      "calendar": {
+        "share_pct": {
+          "n": 24,
+          "positive": 11,
+          "zero": 0,
+          "median": -0.2659263001191181,
+          "wilson_95_positive": [
+            0.2789133373121099,
+            0.6492513464108051
+          ]
+        },
+        "ex_market_pp": {
+          "n": 24,
+          "positive": 13,
+          "zero": 0,
+          "median": 0.07192164980335258,
+          "wilson_95_positive": [
+            0.3507486535891948,
+            0.72108666268789
+          ]
+        },
+        "ex_sector_pp": {
+          "n": 24,
+          "positive": 13,
+          "zero": 0,
+          "median": 0.04890752619433614,
+          "wilson_95_positive": [
+            0.3507486535891948,
+            0.72108666268789
+          ]
+        },
+        "bond_clean_return_pct": {
+          "n": 24,
+          "positive": 15,
+          "zero": 1,
+          "median": 0.06001306335213785,
+          "wilson_95_positive": [
+            0.42709962442674276,
+            0.7884063244045122
+          ]
+        },
+        "zspread_change": {
+          "n": 12,
+          "positive": 5,
+          "zero": 0,
+          "median": -0.5149999999999997,
+          "wilson_95_positive": [
+            0.19326031365875665,
+            0.6804886874504503
+          ]
+        },
+        "sector_adjusted_stock_credit_direction": {
+          "n": 12,
+          "same_direction": 5
+        }
+      },
+      "controls": {
+        "share_pct": {
+          "n": 412,
+          "positive": 176,
+          "zero": 4,
+          "median": -0.4105319980160116,
+          "wilson_95_positive": [
+            0.3803079688717945,
+            0.4754062733536992
+          ]
+        },
+        "ex_market_pp": {
+          "n": 412,
+          "positive": 177,
+          "zero": 0,
+          "median": -0.2856438158896524,
+          "wilson_95_positive": [
+            0.38267929121836464,
+            0.47784447626627935
+          ]
+        },
+        "ex_sector_pp": {
+          "n": 412,
+          "positive": 172,
+          "zero": 0,
+          "median": -0.33498687529169846,
+          "wilson_95_positive": [
+            0.3708342884133259,
+            0.465641852775567
+          ]
+        },
+        "bond_clean_return_pct": {
+          "n": 412,
+          "positive": 208,
+          "zero": 5,
+          "median": 0.010273276109440399,
+          "wilson_95_positive": [
+            0.4567550407963371,
+            0.5528640097219634
+          ]
+        },
+        "zspread_change": {
+          "n": 208,
+          "positive": 128,
+          "zero": 1,
+          "median": 0.3150000000000004,
+          "wilson_95_positive": [
+            0.5477456006690379,
+            0.6788389416920869
+          ]
+        },
+        "sector_adjusted_stock_credit_direction": {
+          "n": 207,
+          "same_direction": 126
+        }
+      }
+    },
+    "two_sessions": {
+      "calendar": {
+        "share_pct": {
+          "n": 24,
+          "positive": 12,
+          "zero": 0,
+          "median": -0.3221588982731949,
+          "wilson_95_positive": [
+            0.3142742581957335,
+            0.6857257418042665
+          ]
+        },
+        "ex_market_pp": {
+          "n": 24,
+          "positive": 10,
+          "zero": 0,
+          "median": -0.9596339048544178,
+          "wilson_95_positive": [
+            0.24467602609811764,
+            0.6116533413477124
+          ]
+        },
+        "ex_sector_pp": {
+          "n": 24,
+          "positive": 9,
+          "zero": 0,
+          "median": -0.5150721763058141,
+          "wilson_95_positive": [
+            0.21159367559548778,
+            0.5729003755732572
+          ]
+        },
+        "bond_clean_return_pct": {
+          "n": 24,
+          "positive": 12,
+          "zero": 0,
+          "median": 0.005263054963139391,
+          "wilson_95_positive": [
+            0.3142742581957335,
+            0.6857257418042665
+          ]
+        },
+        "zspread_change": {
+          "n": 12,
+          "positive": 7,
+          "zero": 0,
+          "median": 0.2649999999999997,
+          "wilson_95_positive": [
+            0.31951131254954973,
+            0.8067396863412435
+          ]
+        },
+        "sector_adjusted_stock_credit_direction": {
+          "n": 12,
+          "same_direction": 7
+        }
+      },
+      "controls": {
+        "share_pct": {
+          "n": 388,
+          "positive": 174,
+          "zero": 0,
+          "median": -0.5193792803946773,
+          "wilson_95_positive": [
+            0.3997135621075545,
+            0.49820433529823316
+          ]
+        },
+        "ex_market_pp": {
+          "n": 388,
+          "positive": 163,
+          "zero": 0,
+          "median": -0.6014971205166697,
+          "wilson_95_positive": [
+            0.3720096555139485,
+            0.4697630854650222
+          ]
+        },
+        "ex_sector_pp": {
+          "n": 388,
+          "positive": 165,
+          "zero": 0,
+          "median": -0.33214581352880024,
+          "wilson_95_positive": [
+            0.37703466698290716,
+            0.47494628425548474
+          ]
+        },
+        "bond_clean_return_pct": {
+          "n": 388,
+          "positive": 206,
+          "zero": 1,
+          "median": 0.030939437005306214,
+          "wilson_95_positive": [
+            0.48121192299863524,
+            0.5800373385578922
+          ]
+        },
+        "zspread_change": {
+          "n": 196,
+          "positive": 122,
+          "zero": 2,
+          "median": 0.41000000000000103,
+          "wilson_95_positive": [
+            0.552842279277374,
+            0.6873481210692707
+          ]
+        },
+        "sector_adjusted_stock_credit_direction": {
+          "n": 194,
+          "same_direction": 119
+        }
+      }
+    }
+  },
+  "inputs_sha256": "76fa235819dd4b4b75f0e55a8d2f5274023c1e6b98948db7d6db838f90dbee1b"
+}

@@ -61,7 +61,7 @@ def test_exact_version_admission():
         assert error.value.code() == code
 
     pb = server.registry_pb
-    library = Path(server.__file__).resolve().parents[1] / "module-registry/modules/hormuz"
+    library = Path(server.__file__).resolve().parents[1] / "module-registry/modules/base"
     with ExitStack() as stack:
         pool = stack.enter_context(ConnectionPool(dsn, min_size=1, max_size=2, open=False))
         store = Store(pool)
@@ -79,19 +79,23 @@ def test_exact_version_admission():
         server.rpc.add_ReviewAgentServicer_to_server(reviewer, review_server)
         review = server.rpc.ReviewAgentStub(channel(stack, review_server)).Review
 
-        def register(role, original_version, *, bad=False):
+        def register(role, original_version, *, bad=False, origin=None):
             raw = (library / f"{role}.v{original_version}.yaml").read_bytes()
             version = 100 + uuid4().int % 2_000_000_000
             raw = raw.replace(f"version: {original_version}\n".encode(), f"version: {version}\n".encode(), 1)
             if bad:
                 raw = raw.replace(b"value: 0, unit:", b"value: 5, unit:", 1)
-            return registry.Register(pb.RegisterRequest(yaml=raw, origin_run_id=str(uuid4())),
+            return registry.Register(pb.RegisterRequest(yaml=raw, origin_run_id=origin or str(uuid4())),
                                      metadata=md("builder"), timeout=10).ref
 
         for role, version in (("oil_supply", 1), ("oil_price", 5)):
-            ref = register(role, version)
+            origin = str(uuid4())
+            ref = register(role, version, origin=origin)
+            own_run = pb.ResolveRequest(ref=ref, run_id=origin)
+            rejects(grpc.StatusCode.FAILED_PRECONDITION, registry.Resolve, own_run, "coordinator")
             result = review(server.pb.ReviewRequest(ref=ref), metadata=md("workflow"), timeout=10)
             assert result.outcome == pb.PASSED
+            assert registry.Resolve(own_run, metadata=md("coordinator"), timeout=10).status == pb.AUTO_VERIFIED
             resolve = pb.ResolveRequest(ref=ref, run_id=str(uuid4()))
             rejects(grpc.StatusCode.FAILED_PRECONDITION, registry.Resolve, resolve, "coordinator")
             other_version = register(role, version)

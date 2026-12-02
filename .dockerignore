@@ -1,0 +1,6 @@
+# Never send local configuration to an image build context.
+**/.env
+**/.env.*
+**/.venv
+**/__pycache__
+.git

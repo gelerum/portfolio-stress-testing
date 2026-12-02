@@ -1,0 +1,20 @@
+schema_version: '1'
+id: bond_coupon_cash
+version: 1
+definition:
+  outputs:
+    bond_coupon_cash_today_rub:
+      op: multiply
+      args:
+        - {op: current, name: bond_coupon_paid_per_bond_rub}
+        - {op: current, name: bond_quantity}
+    bond_coupon_cash_total_rub:
+      op: add
+      args:
+        - {op: lag, name: bond_coupon_cash_total_rub, days: 1}
+        - {op: current, name: bond_coupon_cash_today_rub}
+    bond_wealth_rub:
+      op: add
+      args:
+        - {op: current, name: bond_credit_position_rub}
+        - {op: current, name: bond_coupon_cash_total_rub}

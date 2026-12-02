@@ -144,6 +144,17 @@ class Store:
                 raise RegistryError("ALREADY_EXISTS", "version was approved against another review")
             return _lookup(conn, ref)[0]
 
+    def find_approved(self, module_id: str) -> list[Ref]:
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.-]{0,63}", module_id):
+            raise RegistryError("INVALID_ARGUMENT", "invalid module id")
+        with self.pool.connection() as conn:
+            rows = conn.execute(
+                "SELECT v.version, v.sha256 FROM module_versions v JOIN module_approvals a "
+                "USING (module_id, version) WHERE module_id = %s ORDER BY version DESC LIMIT 32",
+                (module_id,),
+            ).fetchall()
+        return [Ref(module_id, version, digest) for version, digest in rows]
+
     def resolve(self, ref: Ref, run_id: UUID) -> Version:
         with self.pool.connection() as conn:
             version, origin = _lookup(conn, ref)

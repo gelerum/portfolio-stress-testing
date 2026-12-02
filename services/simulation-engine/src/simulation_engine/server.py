@@ -40,8 +40,12 @@ class EngineService(rpc.SimulationEngineServicer):
         plan = pb.Plan(specification_yaml=request.specification_yaml,
                        sha256=hashlib.sha256(request.specification_yaml).digest())
         response = pb.CompilePlanResult(plan=plan)
-        for alias, dataset in sorted(model.datasets.items()):
-            response.requirements.add(alias=alias, dataset=dataset)
+        lags = {}
+        for alias, lag in sorted(model.observed_reads):
+            lags.setdefault(alias, []).append(lag)
+        for alias, field in sorted(model.spec.observed.items()):
+            response.requirements.add(alias=alias, dataset=model.datasets.get(alias, ""),
+                                      unit=field.unit, lags=lags.get(alias, ()))
         return response
 
     def ExecutePlan(self, request, context):

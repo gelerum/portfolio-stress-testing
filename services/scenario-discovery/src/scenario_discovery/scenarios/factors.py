@@ -1,7 +1,7 @@
 """Demo company mappings and portfolio factor weights."""
 
-from decimal import Decimal
 import re
+from decimal import Decimal
 
 # Demo editorial mappings, not calibrated financial sensitivities.
 FACTORS = {
@@ -18,6 +18,9 @@ FACTORS = {
     "bond_rates": {"name": "Рыночные ставки и доходность облигаций",
                    "pattern": r"\b(?:облигаци\w*|офз|купон\w*|(?:ключев\w*|процентн\w*)\s+ставк\w*)\b",
                    "event": "Что будет с портфелем, если рыночная доходность облигаций вырастет?"},
+    "issuer_credit": {"name": "Кредитный риск эмитента облигаций",
+                      "pattern": r"\b(?:дефолт\w*|просроч\w*|реструктуризац\w*|рефинансировани\w*|кредитн\w*\s+спред\w*)\b",
+                      "event": "Что будет с портфелем, если эмитенту станет сложнее обслуживать долг?"},
     "fx": {"name": "Курс валют",
            "pattern": r"\b(?:курс\w*\s+(?:рубл|доллар|юан|валют)|валютн\w*\s+курс|девальвац|(?:укреп\w*|ослаб\w*)\s+рубл|рубль\s+(?:укреп|ослаб|подешев|подорож))",
            "event": "Что будет с портфелем, если рубль ослабнет к доллару?"},
@@ -39,24 +42,58 @@ def topics(text):
     return {key for key, factor in FACTORS.items() if re.search(factor["pattern"], text)}
 
 
-def context_for(snapshot):
+def context_for(snapshot, profiles=None):
+    profiles = profiles or {}
     positions = snapshot["positions"]
+    issuer_groups = {}
+    issuer_by_uid = {}
+    for position in positions:
+        uid = position["instrument_uid"]
+        profile = profiles.get(uid, {})
+        metadata = profile.get("market_metadata", {})
+        issuer_id = metadata.get("moex_emitter_id")
+        if (issuer_id and position["instrument_type"] in {"share", "bond"}
+                and metadata.get("security_type") != "ofz_bond"):
+            issuer_groups.setdefault(issuer_id, []).append(position)
+            issuer_by_uid[uid] = issuer_id
+    credit_groups = {key: items for key, items in issuer_groups.items()
+                     if any(p["instrument_type"] == "bond" for p in items)}
     assigned = []
     for position in positions:
         kind = position["instrument_type"]
-        ids = COMPANIES.get(position["ticker"].upper(), []) if kind == "share" else []
+        profile = profiles.get(position["instrument_uid"])
+        if kind == "share" and profile and profile["factors"]:
+            ids = profile["factors"]
+            if not set(ids) <= FACTORS.keys():
+                raise ValueError("unsupported factor in issuer profile")
+        else:
+            ids = COMPANIES.get(position["ticker"].upper(), []) if kind == "share" else []
         if kind == "bond":
             ids = ["bond_rates"]
+        if issuer_by_uid.get(position["instrument_uid"]) in credit_groups and "issuer_credit" not in ids:
+            ids = [*ids, "issuer_credit"]
         assigned.append((position, ids))
     factors = []
     for factor_id, config in FACTORS.items():
         affected = [p for p, ids in assigned if factor_id in ids]
         weight = sum((Decimal(p["weight"]) for p in affected), Decimal(0))
         if weight:
-            factors.append({"id": factor_id, "name": config["name"], "weight": float(weight),
-                            "tickers": [p["ticker"] for p in affected]})
+            factor = {"id": factor_id, "name": config["name"], "weight": float(weight),
+                      "tickers": [p["ticker"] for p in affected]}
+            context = [profiles[p["instrument_uid"]]["factors"][factor_id]
+                       for p in sorted(affected, key=lambda p: -Decimal(p["weight"]))
+                       if p["instrument_uid"] in profiles and factor_id in profiles[p["instrument_uid"]]["factors"]]
+            if factor_id == "issuer_credit":
+                factor["issuer_groups"] = [
+                    {"moex_emitter_id": key,
+                     "shares": sorted({p["ticker"] for p in items if p["instrument_type"] == "share"}),
+                     "bonds": sorted({p["ticker"] for p in items if p["instrument_type"] == "bond"})}
+                    for key, items in sorted(credit_groups.items())]
+            if context:
+                factor["profile_context"] = " ".join(dict.fromkeys(context[:3]))
+            factors.append(factor)
     factors.sort(key=lambda f: (-f["weight"], f["id"]))
     return {"factors": factors,
             "coverage": float(sum((Decimal(p["weight"]) for p, ids in assigned if ids), Decimal(0))),
             "unmapped": [p["ticker"] for p, ids in assigned if not ids],
-            "mapping_notice": "Связи компаний и факторов заданы вручную для демонстрации; они не являются измеренной чувствительностью акций."}
+            "mapping_notice": "Использованы профили эмитентов и/или статический справочник. Это не измеренные чувствительности инструментов."}

@@ -10,7 +10,8 @@ import grpc
 from simulation_engine.documents import read_module
 
 from review_policy import POLICY_SHA256, REVIEW_POLICY
-from scenario_runner import load_suite, run_suite, value_matches
+from price_level_policy import ROLE as PRICE_LEVEL_ROLE, suite_for
+from scenario_runner import load_suite, run_suite, run_suite_bytes, value_matches
 from semantic_review import InvalidVerdict, assess
 
 pb, rpc = grpc.protos_and_services("review_agent/v1/review.proto")
@@ -62,7 +63,7 @@ class Reviewer(rpc.ReviewAgentServicer):
         if not request.ref.id or request.ref.version < 1 or len(request.ref.sha256) != 32:
             context.abort(grpc.StatusCode.INVALID_ARGUMENT, "expected exact module id, version and SHA-256")
         paths = REVIEW_POLICY.get(request.ref.id)
-        if not paths:
+        if not paths and request.ref.id != PRICE_LEVEL_ROLE:
             context.abort(grpc.StatusCode.FAILED_PRECONDITION, "no approved test suites for this module role")
         saved = self.registry_call(self.registry.GetForReview, registry_pb.GetForReviewRequest(ref=request.ref), context)
         if saved.ref != request.ref or hashlib.sha256(saved.yaml).digest() != request.ref.sha256:
@@ -70,17 +71,30 @@ class Reviewer(rpc.ReviewAgentServicer):
         doc = read_module(saved.yaml)
         if (doc.id, doc.version) != (request.ref.id, request.ref.version):
             context.abort(grpc.StatusCode.DATA_LOSS, "module identity mismatch")
-        reports = []
-        for path in paths:
-            remaining(context, 125)
-            reports.append(run_suite(saved.yaml, path))
+        definition = doc.definition.model_dump(mode="json", exclude_unset=True)
+        reports, suites = [], []
+        if doc.id == PRICE_LEVEL_ROLE:
+            raw_suite = suite_for(definition)
+            if raw_suite is None:
+                evidence = {"role": doc.id, "contract": "equity_price_level@1", "reason": "invalid price contract"}
+                receipt = self.registry_call(self.registry.RecordReview, registry_pb.RecordReviewRequest(
+                    ref=request.ref, outcome=registry_pb.FAILED, evidence_json=json.dumps(evidence)), context)
+                return pb.ReviewResult(review_id=receipt.review_id, outcome=registry_pb.FAILED,
+                                       reason="invalid price contract")
+            reports.append(run_suite_bytes(saved.yaml, raw_suite))
+            suites.append(json.loads(raw_suite))
+        else:
+            for path in paths:
+                remaining(context, 125)
+                reports.append(run_suite(saved.yaml, path))
+                suites.append(load_suite(path)[0])
         semantic = None
         failed = next((report for report in reports if not report["passed"]), None)
         if failed is None:
             try:
-                semantic = assess(self.url, self.model, doc.definition.model_dump(mode="json", exclude_unset=True),
-                                  [(load_suite(path)[0], report["cases"])
-                                   for path, report in zip(paths, reports, strict=True)], remaining(context, 125))
+                semantic = assess(self.url, self.model, definition,
+                                  [(suite, report["cases"])
+                                   for suite, report in zip(suites, reports, strict=True)], remaining(context, 125))
             except HTTPError as exc:
                 code = {429: grpc.StatusCode.RESOURCE_EXHAUSTED, 504: grpc.StatusCode.DEADLINE_EXCEEDED}
                 context.abort(code.get(exc.code, grpc.StatusCode.UNAVAILABLE), f"LLM Gateway HTTP {exc.code}")

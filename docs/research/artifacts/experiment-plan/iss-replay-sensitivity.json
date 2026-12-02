@@ -1,0 +1,447 @@
+{
+  "archive_sha256": "25852d605f97f7827975fe53177fa22fdd8257a20982351fb1e1e7fd14febac7",
+  "updates": {
+    "2025-04-10": {
+      "oil": [
+        6375.5,
+        6393
+      ]
+    }
+  },
+  "leaders": [
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 0,
+      "archive": "drift-band",
+      "iss": "drift-band"
+    },
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 10,
+      "archive": "drift-band",
+      "iss": "drift-band"
+    },
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 30,
+      "archive": "drift-band",
+      "iss": "drift-band"
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 0,
+      "archive": "drift-band",
+      "iss": "drift-band"
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 10,
+      "archive": "drift-band",
+      "iss": "drift-band"
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 30,
+      "archive": "drift-band",
+      "iss": "drift-band"
+    }
+  ],
+  "rows": [
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 0,
+      "strategy": "hold",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1965.7399606851395
+    },
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 0,
+      "strategy": "upfront",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1474.3049705139128
+    },
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 0,
+      "strategy": "staggered",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1471.5631693361793
+    },
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 0,
+      "strategy": "monthly",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1522.9171401269268
+    },
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 0,
+      "strategy": "drift-band",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1474.3049705139128
+    },
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 10,
+      "strategy": "hold",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1965.7399606851395
+    },
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 10,
+      "strategy": "upfront",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1473.7151305577718
+    },
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 10,
+      "strategy": "staggered",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1470.9717578911223
+    },
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 10,
+      "strategy": "monthly",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1522.237887778785
+    },
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 10,
+      "strategy": "drift-band",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1473.7151305577718
+    },
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 30,
+      "strategy": "hold",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1965.7399606851395
+    },
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 30,
+      "strategy": "upfront",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1472.5347424123902
+    },
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 30,
+      "strategy": "staggered",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1469.7882378476206
+    },
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 30,
+      "strategy": "monthly",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1520.8788924599066
+    },
+    {
+      "window": "2025-H1",
+      "execution": "target-at-close",
+      "cost_bp": 30,
+      "strategy": "drift-band",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1472.5347424123902
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 0,
+      "strategy": "hold",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1965.7399606851395
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 0,
+      "strategy": "upfront",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1474.3049705139128
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 0,
+      "strategy": "staggered",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1461.5528876793105
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 0,
+      "strategy": "monthly",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1512.1204494519625
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 0,
+      "strategy": "drift-band",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1474.3049705139128
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 10,
+      "strategy": "hold",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1965.7399606851395
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 10,
+      "strategy": "upfront",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1473.7151305577718
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 10,
+      "strategy": "staggered",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1460.9520690354984
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 10,
+      "strategy": "monthly",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1511.4199540393893
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 10,
+      "strategy": "drift-band",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1473.7151305577718
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 30,
+      "strategy": "hold",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1965.7399606851395
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 30,
+      "strategy": "upfront",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1472.5347424123902
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 30,
+      "strategy": "staggered",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1459.749744220404
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 30,
+      "strategy": "monthly",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1510.0185266488697
+    },
+    {
+      "window": "2025-H1",
+      "execution": "fixed-quantity",
+      "cost_bp": 30,
+      "strategy": "drift-band",
+      "delta": {
+        "end_rub": 0.0,
+        "max_drawdown_pct": 0.0,
+        "turnover_rub": 0.0,
+        "rebalance_count": 0
+      },
+      "max_daily_abs_delta_rub": 1472.5347424123902
+    }
+  ]
+}

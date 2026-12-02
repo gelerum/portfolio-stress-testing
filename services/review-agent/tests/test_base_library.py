@@ -1,16 +1,14 @@
 import json
 
 import pytest
+from export_catalog import CATALOG, build_catalog
+from hormuz_fixture import market_fixture
+from review_policy import REVIEW_POLICY, SUITES
+from scenario_runner import LIBRARY, load_suite, pinned_modules, run_suite
 from simulation_engine import SimulationError, simulate
 from simulation_engine.documents import read_module
 
-from hormuz_fixture import market_fixture
-from export_catalog import build_catalog
-from scenario_runner import LIBRARY, load_suite, pinned_modules, run_suite
-from review_policy import SUITES
-
-
-BASE = LIBRARY.parent / "base"
+BASE = LIBRARY
 BASE_SUITES = sorted(key for key in SUITES if key[0].startswith("base_"))
 
 
@@ -28,16 +26,74 @@ def test_versioned_suite(key):
     assert report["passed"], [case for case in report["cases"] if not case["passed"]]
 
 
-def test_all_basic_modules_have_a_review_suite():
+def test_ofz_review_rejects_wrong_pricing_formulas():
+    raw = (BASE / "ofz_zero_coupon.v1.yaml").read_bytes()
+    (suite,) = REVIEW_POLICY["ofz_zero_coupon"]
+    assert run_suite(raw, suite)["passed"]
+    for old, new, count, case in (
+        (b"value: 10000, unit: bp", b"value: 100, unit: bp", 1, "one_year_redeems_1100_rub_after_up_shock"),
+        (b"op: power", b"op: multiply", 1, "two_year_redeems_1210_rub_after_down_shock"),
+        (b"op: current, name: ofz_yield_pct", b"op: literal, value: 0, unit: pct", 2,
+         "one_year_redeems_1100_rub_after_up_shock"),
+    ):
+        assert raw.count(old) == count
+        report = run_suite(raw.replace(old, new), suite)
+        rejected = next(row for row in report["cases"] if row["name"] == case)
+        assert "series" in rejected["actual"] and not rejected["passed"]
+
+
+def test_fixed_bond_review_rejects_wrong_discount_and_cashflow():
+    raw = (BASE / "fixed_bond_two_flows.v1.yaml").read_bytes()
+    (suite,) = REVIEW_POLICY["fixed_bond_two_flows"]
+    report = run_suite(raw, suite)
+    assert report["passed"]
+    negative = next(row for row in report["cases"] if row["name"] == "negative_shock_raises_price_at_fixed_cashflows")
+    assert negative["field"] == "bond_dirty_price_rub"
+    for wrong in (
+        raw.replace(b"value: 10000, unit: bp", b"value: 1000, unit: bp"),
+        raw.replace(b"name: bond_flow_2_years", b"name: bond_flow_1_years"),
+        raw.replace(b"op: current, name: bond_flow_1_rub", b"op: literal, value: 0, unit: RUB"),
+        raw.replace(b"op: current, name: bond_quantity", b"op: literal, value: 2"),
+    ):
+        report = run_suite(wrong, suite)
+        assert not report["passed"]
+        assert any(not row["passed"] and "series" in row["actual"] for row in report["cases"])
+
+
+def test_bond_coupon_cash_review_rejects_double_counted_coupon():
+    raw = (BASE / "bond_coupon_cash.v1.yaml").read_bytes()
+    (suite,) = REVIEW_POLICY["bond_coupon_cash"]
+    assert run_suite(raw, suite)["passed"]
+    wrong = raw.replace(b"op: current, name: bond_quantity", b"op: literal, value: 6")
+    report = run_suite(wrong, suite)
+    parity = next(row for row in report["cases"] if row["name"] == "coupon_exactly_offsets_equal_dirty_mark_drop")
+    assert not parity["passed"] and "series" in parity["actual"]
+
+
+def test_bond_recovery_review_rejects_recovering_from_dirty_mark():
+    raw = (BASE / "bond_default_recovery.v1.yaml").read_bytes()
+    (suite,) = REVIEW_POLICY["bond_default_recovery"]
+    assert run_suite(raw, suite)["passed"]
+    report = run_suite(raw.replace(b"name: bond_outstanding_rub", b"name: bond_dirty_price_rub"), suite)
+    assert not report["passed"]
+    assert any(not row["passed"] and "series" in row["actual"] for row in report["cases"])
+
+
+def test_all_library_modules_have_role_review_policy():
     files = list(BASE.glob("*.v*.yaml"))
     assert files
     for path in files:
         module = read_module(path.read_bytes())
-        assert (module.id, module.version) in SUITES
+        assert REVIEW_POLICY.get(module.id), module.id
 
 
 def test_planner_catalog_matches_the_latest_module_bytes_and_contracts():
-    assert json.loads((BASE / "catalog.json").read_bytes()) == build_catalog()
+    catalog = json.loads(CATALOG.read_bytes())
+    assert catalog == build_catalog()
+    modules = {entry["id"]: entry for entry in catalog["modules"]}
+    assert {"base_coffee_price", "oil_price", "oil_supply", "oil_demand", "asset_response", "portfolio"} <= modules.keys()
+    assert all((CATALOG.parent / entry["file"]).parent == LIBRARY for entry in modules.values())
+    assert modules["oil_price"]["required_suites"] == [{"id": "hormuz_oil_price", "version": 3}]
 
 
 def test_coffee_counts_each_territory_once():

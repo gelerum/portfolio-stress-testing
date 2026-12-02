@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "isin": "RU000A107RZ0",
+  "board": "TQCB",
+  "currency": "RUB",
+  "captured_at": "2026-12-02T06:14:54Z",
+  "sources": [
+    "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQCB/securities/RU000A107RZ0.json?from=2026-11-27&till=2026-11-27",
+    "https://iss.moex.com/iss/statistics/engines/stock/markets/bonds/bondization/RU000A107RZ0.json?start=0",
+    "https://iss.moex.com/iss/statistics/engines/stock/markets/bonds/bondization/RU000A107RZ0.json?start=20"
+  ],
+  "source_response_sha256": [
+    "c01e7135cc19b64ba12f0c8486a44f40a5a26855aafa891f8353ee9a40329500",
+    "8153836ac6ba9a3b81c8dcebbb1328c9601f0f3b34ee060db6553822cda96baf",
+    "d3b80e2b4246f2364b6deae63786f42223257d9103ce8ea2ce6d81bdc148328b"
+  ],
+  "mark": {
+    "trade_date": "2026-11-27",
+    "close_percent_of_par": "78.14",
+    "accrued_rub": "1.15",
+    "outstanding_rub": "1000",
+    "num_trades": 2289
+  },
+  "schedule_status": "contractual_not_payment_confirmation",
+  "coupons": [
+    {"payment_date": "2026-12-25", "record_date": "2026-12-24", "rub_per_bond": "17.26"},
+    {"payment_date": "2027-01-24", "record_date": "2027-01-22", "rub_per_bond": "17.26"}
+  ],
+  "principal": [
+    {"payment_date": "2027-01-24", "rub_per_bond": "1000"}
+  ],
+  "future_offers_in_capture": [],
+  "coverage": "one mark and remaining schedule as captured; no historical schedule vintages or actual payment status"
+}

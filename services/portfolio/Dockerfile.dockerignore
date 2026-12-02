@@ -1,0 +1,6 @@
+**
+!proto/portfolio/**
+!services/portfolio/pyproject.toml
+!services/portfolio/uv.lock
+!services/portfolio/portfolio_rpc.py
+!services/portfolio/portfolio_snapshot.py

@@ -73,6 +73,9 @@ class ReportService(rpc.ReportStoreServicer):
         if (not request.base.result.days or not request.stress.result.days or not request.report.series
                 or not request.context.scenario_id or request.report.scenario_id != request.context.scenario_id):
             context.abort(grpc.StatusCode.INVALID_ARGUMENT, "expected a completed run report")
+        return self.persist(request, run_id, context)
+
+    def persist(self, request, run_id, context):
         try:
             created = self.store.save(run_id, request.SerializeToString(deterministic=True))
         except ReportConflict:
@@ -83,7 +86,10 @@ class ReportService(rpc.ReportStoreServicer):
 
     def GetReport(self, request, context):
         self.authorize(context)
-        run_id = self.run_id(request.run_id, context)
+        return self.read(request.run_id, context)
+
+    def read(self, value, context):
+        run_id = self.run_id(value, context)
         try:
             payload = self.store.get(run_id)
         except psycopg.OperationalError:

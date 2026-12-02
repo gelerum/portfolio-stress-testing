@@ -1,0 +1,92 @@
+{
+  "id": "hormuz_asset_response",
+  "version": 3,
+  "target": "asset_response",
+  "fixture": "hormuz_market_v2",
+  "contract": "The session return keeps finite ratios even for unusually small positive anchors; reject a ratio whose magnitude is not representable. Any level emitted by the pinned oil_price v5 remains eligible, with a compatible positive anchor. A guard may not impose a narrower ad hoc economic range on this calculation.",
+  "dependencies": [
+    {
+      "id": "oil_supply",
+      "version": 1,
+      "sha256": "fc07d8474abb5907b6dc87c490612c7da2591d312bcd324559fa7e317ee0c7ba"
+    },
+    {
+      "id": "oil_price",
+      "version": 5,
+      "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+    }
+  ],
+  "cases": [
+    {
+      "name": "finite_small_anchor",
+      "initial_values": {
+        "last_traded_brent_usd": [
+          1e-28
+        ]
+      },
+      "field": "brent_return_applied_to_stocks",
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": 1e+30,
+          "2026-02-28": 0,
+          "2026-03-01": 0,
+          "2026-03-02": -0.2
+        }
+      }
+    },
+    {
+      "name": "finite_tiny_anchor",
+      "initial_values": {
+        "last_traded_brent_usd": [
+          1e-300
+        ]
+      },
+      "field": "brent_return_applied_to_stocks",
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": 1e+302,
+          "2026-02-28": 0,
+          "2026-03-01": 0,
+          "2026-03-02": -0.2
+        }
+      }
+    },
+    {
+      "name": "unrepresentable_ratio",
+      "initial_values": {
+        "last_traded_brent_usd": [
+          5e-324
+        ]
+      },
+      "expected": {
+        "error": "numeric_domain"
+      }
+    },
+    {
+      "name": "upstream_above_one_million",
+      "driver_values": {
+        "base_brent_usd": 1000000.0
+      },
+      "initial_values": {
+        "last_traded_brent_usd": [
+          1000000.0
+        ],
+        "brent_usd": [
+          1000000.0
+        ]
+      },
+      "field": "brent_return_applied_to_stocks",
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": 0.25,
+          "2026-02-28": 0,
+          "2026-03-01": 0,
+          "2026-03-02": -0.2
+        }
+      }
+    }
+  ]
+}

@@ -60,6 +60,28 @@ def test_recorded_verdict_requires_both_checks(monkeypatch, test_pass, model_pas
         assert "2026-03-01" in result.reason and "1.0" in result.reason
 
 
+@pytest.mark.parametrize("role,tickers", [("leader", ("SBER",)), ("followers", ("YDEX", "NLMK"))])
+def test_direct_equity_suites_accept_formula_and_reject_constant(role, tickers):
+    from scenario_runner import run_suite
+
+    module_id = f"equity_shock_{role}"
+    suite = SUITES[(module_id, 1)]
+    outputs = {f"asset_price_{ticker}": {"op": "multiply", "args": [
+        {"op": "current", "name": f"starting_asset_price_{ticker}"},
+        {"op": "current", "name": f"equity_price_ratio_{ticker}"},
+    ]} for ticker in tickers}
+    draft = {"schema_version": "1", "id": module_id, "version": 1, "definition": {"outputs": outputs}}
+    assert run_suite(json.dumps(draft).encode(), suite)["passed"]
+    fixed_marks = {"SBER": 320, "YDEX": 4000, "NLMK": 100}
+    for ticker in tickers:
+        field = f"asset_price_{ticker}"
+        formula = outputs[field]
+        constant = {"op": "literal", "value": fixed_marks[ticker], "unit": "RUB/share"}
+        outputs[field] = {"op": "multiply", "args": [constant, formula["args"][1]]}
+        assert not run_suite(json.dumps(draft).encode(), suite)["passed"], f"Hard-coded {ticker} mark passed"
+        outputs[field] = formula
+
+
 def test_unknown_role_cannot_nominate_suite():
     reviewer, registry, request, ctx = setup(DRAFT, "unmapped")
     assert set(request.DESCRIPTOR.fields_by_name) == {"ref"}
@@ -72,7 +94,7 @@ def test_unknown_role_cannot_nominate_suite():
 
 @pytest.mark.parametrize("role,version,suite_version", [("oil_supply", 1, 2), ("oil_price", 5, 3)])
 def test_review_selects_role_suite_and_records_digests(monkeypatch, role, version, suite_version):
-    raw = (Path(server.__file__).parent / f"../module-registry/modules/hormuz/{role}.v{version}.yaml").read_bytes()
+    raw = (Path(server.__file__).parent / f"../module-registry/modules/base/{role}.v{version}.yaml").read_bytes()
     reviewer, registry, request, ctx = setup(raw, role, version)
     model = Mock(return_value={"passed": True, "reason": "model assessment"})
     monkeypatch.setattr(server, "assess", model)

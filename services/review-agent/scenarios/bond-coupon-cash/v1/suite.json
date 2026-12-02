@@ -1,0 +1,30 @@
+{
+  "id": "bond_coupon_cash",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Fixed entitled quantity over the window; zero initial coupon cash. Caller supplies a daily confirmed or explicitly hypothetical per-bond coupon cash amount, zero on every other day, and an independent dirty position mark ex any entitlement already paid. Output today's cash, accumulated coupon cash, and wealth = dirty mark + accumulated cash, with no reinvestment. This module does not turn a contractual schedule into actual cash, handle redemption, decide settlement eligibility, or produce an equity price response. Do not separately add its intermediate cash outputs to aggregate wealth.",
+  "test_observations": {},
+  "test_drivers": {
+    "bond_coupon_paid_per_bond_rub": {"field": {"unit": "RUB", "minimum": 0, "maximum": 1000000000}, "base": 0, "stress": 20},
+    "bond_quantity": {"field": {"unit": "1", "minimum": 0, "maximum": 1000000000}, "base": 3},
+    "bond_credit_position_rub": {"field": {"unit": "RUB", "minimum": 0}, "base": 3000, "stress": 2940}
+  },
+  "test_outputs": {
+    "bond_coupon_cash_today_rub": {"unit": "RUB", "minimum": 0},
+    "bond_coupon_cash_total_rub": {"unit": "RUB", "minimum": 0},
+    "bond_wealth_rub": {"unit": "RUB", "minimum": 0}
+  },
+  "initial": {"bond_coupon_cash_total_rub": [0]},
+  "cases": [
+    {"name": "coupon_exactly_offsets_equal_dirty_mark_drop", "field": "bond_wealth_rub",
+     "expected": {"series": {"2025-03-01": 3000, "2025-03-02": 3000}}},
+    {"name": "cash_is_accumulated_separately_from_mark", "field": "bond_coupon_cash_total_rub",
+     "driver_values": {"bond_quantity": 2, "bond_coupon_paid_per_bond_rub": 15},
+     "expected": {"series": {"2025-03-01": 30, "2025-03-02": 70}}},
+    {"name": "no_entitled_position_no_coupon", "field": "bond_coupon_cash_today_rub",
+     "driver_values": {"bond_quantity": 0},
+     "expected": {"series": {"2025-03-01": 0, "2025-03-02": 0}}},
+    {"name": "negative_coupon_rejected", "driver_values": {"bond_coupon_paid_per_bond_rub": -1},
+     "expected": {"error": "out_of_range"}}
+  ]
+}

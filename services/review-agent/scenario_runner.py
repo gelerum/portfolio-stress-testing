@@ -10,7 +10,7 @@ from simulation_engine.documents import read_module
 from hormuz_fixture import market_fixture
 from regional_fixture import regional_fixture
 
-LIBRARY = Path(__file__).resolve().parents[1] / "module-registry/modules/hormuz"
+LIBRARY = Path(__file__).resolve().parents[1] / "module-registry/modules/base"
 
 
 def load_suite(path):
@@ -37,8 +37,8 @@ def pinned_modules(refs):
     modules = {}
     for ref in refs:
         name, version = ref["id"], ref["version"]
-        directory = {"hormuz": LIBRARY, "base": LIBRARY.parent / "base"}[ref.get("library", "hormuz")]
-        raw = (directory / f"{name}.v{version}.yaml").read_bytes()
+        # Old fixture metadata may include a `library` label; identity is id/version/digest only.
+        raw = (LIBRARY / f"{name}.v{version}.yaml").read_bytes()
         if hashlib.sha256(raw).hexdigest() != ref["sha256"]:
             raise ValueError(f"fixture dependency digest mismatch: {name} v{version}")
         doc = read_module(raw)
@@ -65,13 +65,21 @@ def matches(actual, expected):
 
 
 def run_suite(raw: bytes, suite_path: Path) -> dict:
-    suite_bytes = suite_path.read_bytes()
+    return run_suite_bytes(raw, suite_path.read_bytes(), suite_dir=suite_path.parent)
+
+
+def run_suite_bytes(raw: bytes, suite_bytes: bytes, *, suite_dir: Path | None = None) -> dict:
     suite, fixture_snapshot = _load_suite(suite_bytes)
+
+    def fixture_file(name):
+        if suite_dir is None:
+            raise ValueError("generated suites cannot reference files")
+        return (suite_dir / name).read_bytes()
     if not suite["cases"]:
         raise ValueError("suite must contain at least one case")
     default_snapshot = json.dumps(fixture_snapshot).encode() if fixture_snapshot is not None else None
     if pinned_snapshot := suite.get("snapshot"):
-        default_snapshot = (suite_path.parent / pinned_snapshot["file"]).read_bytes()
+        default_snapshot = fixture_file(pinned_snapshot["file"])
         if hashlib.sha256(default_snapshot).hexdigest() != pinned_snapshot["sha256"]:
             raise ValueError("fixture snapshot digest mismatch")
     module = read_module(raw)
@@ -93,7 +101,7 @@ def run_suite(raw: bytes, suite_path: Path) -> dict:
                json.dumps(initials, sort_keys=True), isolated_spec)
         if key not in simulations:
             snapshot = (default_snapshot if snapshot_file is None
-                        else (suite_path.parent / snapshot_file).read_bytes())
+                        else fixture_file(snapshot_file))
             if snapshot is None:
                 raise ValueError("missing case snapshot")
             if observations:
@@ -106,7 +114,7 @@ def run_suite(raw: bytes, suite_path: Path) -> dict:
                 snapshot = json.dumps(updated, allow_nan=False).encode()
             case_spec = dict(spec)
             if isolated_spec:
-                case_spec = json.loads((suite_path.parent / isolated_spec).read_bytes())
+                case_spec = json.loads(fixture_file(isolated_spec))
                 case_spec["fields"].update(suite.get("additional_fields", {}))
                 case_spec["modules"] = {module.id: spec["modules"][module.id]}
             if initials:
@@ -138,6 +146,8 @@ def run_suite(raw: bytes, suite_path: Path) -> dict:
         exact = case.get("exact", suite.get("fixture") is None)
         check = {"name": case["name"], "expected": expected, "actual": actual,
                  "exact": exact, "passed": actual == expected if exact else matches(actual, expected)}
+        if "series" in expected:
+            check["field"] = case["field"]
         if overrides:
             check["driver_values"] = overrides
         if observations:

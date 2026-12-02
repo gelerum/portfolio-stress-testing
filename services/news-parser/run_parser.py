@@ -3,6 +3,7 @@ import os
 import signal
 import sys
 import time
+from pathlib import Path
 
 from dotenv import load_dotenv
 
@@ -24,7 +25,9 @@ def run_once(mp: Master_Parser, embedder: Embedder | None):
 
 
 def main():
-    load_dotenv()
+    root = next((p for p in Path(__file__).resolve().parents if (p / "compose.yaml").is_file()), None)
+    if root:
+        load_dotenv(root / ".env")
     dsn = os.environ['DATABASE_URL']
     days = int(os.environ.get('PARSE_WINDOW_DAYS', 7))
     if days < 1:

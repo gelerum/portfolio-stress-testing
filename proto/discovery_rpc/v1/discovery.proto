@@ -19,6 +19,12 @@ message Recommendation {
   string description = 4;
   repeated string source_ids = 5;
   repeated string assumptions = 6;
+  string event_context = 7; // Reported context; alternative outcomes are always hypotheses.
+  repeated Outcome outcomes = 8;
+}
+message Outcome {
+  string title = 1;
+  string portfolio_channel = 2;
 }
 message RecommendResponse {
   string portfolio_snapshot_id = 1;

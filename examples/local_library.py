@@ -1,22 +1,22 @@
-"""Use the local Compose services to register, review, approve or resolve an exact base module."""
+"""Use the local Compose services to register, review, approve or resolve an exact module from the shared catalog."""
 import argparse
 import base64
 import hashlib
 import inspect
 import json
-from pathlib import Path
 import subprocess
+from pathlib import Path
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
-
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "services/module-registry/modules/base"
+MODULES = ROOT / "services/module-registry/modules"
 ORIGIN = str(uuid5(NAMESPACE_URL, "t-simulation/local-base-admission-v1"))
 
 
 def local_rpc(service, payload):
     source = inspect.getsource(container_rpc) + "\ncontainer_rpc(" + repr(payload) + ")\n"
-    subprocess.run(["docker", "compose", "exec", "-T", service, ".venv/bin/python", "-"],
+    profile = "review" if service == "review-agent" else "registry"
+    subprocess.run(["docker", "compose", "--profile", profile, "exec", "-T", service, ".venv/bin/python", "-"],
                    input=source.encode(), cwd=ROOT, check=True)
 
 
@@ -25,17 +25,28 @@ def main():
     parser.add_argument("action", choices=["register", "review", "approve", "resolve"])
     parser.add_argument("module")
     parser.add_argument("--review-id", help="passed review of this exact module version")
+    parser.add_argument("--version", type=int, help="exact version, including a Builder draft outside the catalog")
+    parser.add_argument("--sha256", help="digest of the exact version")
     args = parser.parse_args()
     if args.action == "approve" and not args.review_id:
         parser.error("approve requires --review-id")
-    entries = json.loads((BASE / "catalog.json").read_bytes())["modules"]
-    entry = next((row for row in entries if row["id"] == args.module), None)
-    if entry is None:
-        parser.error("unknown module ID")
+    if args.version is not None or args.sha256 is not None:
+        try:
+            digest = bytes.fromhex(args.sha256 or "")
+        except ValueError:
+            parser.error("invalid SHA-256")
+        if args.action == "register" or not 1 <= (args.version or 0) <= 0xFFFFFFFF or len(digest) != 32:
+            parser.error("provide a version and SHA-256 for review, approve or resolve")
+        entry = {"id": args.module, "version": args.version, "sha256": digest.hex()}
+    else:
+        entries = json.loads((MODULES / "catalog.json").read_bytes())["modules"]
+        entry = next((row for row in entries if row["id"] == args.module), None)
+        if entry is None:
+            parser.error("unknown module ID")
     payload = {key: entry[key] for key in ("id", "version", "sha256")}
     payload.update(action=args.action, review_id=args.review_id, origin_run_id=ORIGIN, run_id=str(uuid4()))
     if args.action == "register":
-        raw = (BASE / f"{entry['id']}.v{entry['version']}.yaml").read_bytes()
+        raw = (MODULES / entry["file"]).read_bytes()
         if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
             raise ValueError("catalog and local file have different digests")
         payload["yaml"] = base64.b64encode(raw).decode("ascii")

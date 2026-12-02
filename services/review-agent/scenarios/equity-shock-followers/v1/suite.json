@@ -1,0 +1,25 @@
+{
+  "id": "equity_shock_followers",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Validate two independent direct equity price level shocks, one for YDEX and one for NLMK. Each output equals its own starting mark times its own ratio at each session. No cross-ticker effects or history. Caller enforces bounds.",
+  "test_observations": {},
+  "test_drivers": {
+    "starting_asset_price_YDEX": {"field": {"unit": "RUB/share", "minimum": 0.01, "maximum": 1000000000}, "base": 4000},
+    "equity_price_ratio_YDEX": {"field": {"unit": "1", "minimum": 0.5, "maximum": 1.5}, "base": 1, "stress": 0.8},
+    "starting_asset_price_NLMK": {"field": {"unit": "RUB/share", "minimum": 0.01, "maximum": 1000000000}, "base": 100},
+    "equity_price_ratio_NLMK": {"field": {"unit": "1", "minimum": 0.5, "maximum": 1.5}, "base": 1, "stress": 0.9}
+  },
+  "test_outputs": {
+    "asset_price_YDEX": {"unit": "RUB/share", "minimum": 0.005, "maximum": 1500000000},
+    "asset_price_NLMK": {"unit": "RUB/share", "minimum": 0.005, "maximum": 1500000000}
+  },
+  "cases": [
+    {"name": "ydex_uses_own_ratio", "field": "asset_price_YDEX", "expected": {"series": {"2025-03-01": 4000, "2025-03-02": 3200}}},
+    {"name": "nlmk_uses_own_ratio", "field": "asset_price_NLMK", "expected": {"series": {"2025-03-01": 100, "2025-03-02": 90}}},
+    {"name": "ydex_reprices_from_starting_mark", "field": "asset_price_YDEX", "driver_values": {"starting_asset_price_YDEX": 5000, "equity_price_ratio_YDEX": 1.2}, "expected": {"series": {"2025-03-01": 6000, "2025-03-02": 4000}}},
+    {"name": "nlmk_does_not_move_with_ydex", "field": "asset_price_NLMK", "driver_values": {"equity_price_ratio_NLMK": 1, "equity_price_ratio_YDEX": 0.75}, "expected": {"series": {"2025-03-01": 100, "2025-03-02": 90}}},
+    {"name": "maximum_nlmk_mark", "field": "asset_price_NLMK", "driver_values": {"starting_asset_price_NLMK": 1000000000, "equity_price_ratio_NLMK": 1.5}, "expected": {"series": {"2025-03-01": 1500000000, "2025-03-02": 900000000}}},
+    {"name": "reject_nlmk_ratio_outside_contract", "driver_values": {"equity_price_ratio_NLMK": 1.51}, "expected": {"error": "out_of_range"}}
+  ]
+}

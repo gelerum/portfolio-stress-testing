@@ -1,0 +1,12 @@
+{
+  "request": {
+    "portfolioSnapshotId": "example-oil-portfolio",
+    "scenarioId": "1f4b7bb745276c9ce71a5324c5508f2807ba249d372813870bdaeb8d680f0c6b"
+  },
+  "before": 6,
+  "after": 6,
+  "status": 422,
+  "body": {
+    "code": "unsupported_scenario"
+  }
+}

@@ -1,0 +1,12 @@
+syntax = "proto3";
+package portfolio.v1;
+
+service Portfolio {
+  // Read the current operator-published snapshot; no broker request is made here.
+  rpc GetSnapshot(SnapshotRequest) returns (Snapshot);
+}
+message SnapshotRequest {}
+message Snapshot {
+  bytes holdings_json = 1;
+  bytes sha256 = 2;
+}

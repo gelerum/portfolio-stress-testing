@@ -1,0 +1,31 @@
+{
+  "id": "bond_default_recovery",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Conditional mark for a fixed long bond position. If the scenario sets issuer_default, replace the entire performing mark, including remaining coupons, with outstanding principal times a supplied present-value recovery fraction in [0,1]. Otherwise pass through the dirty mark. Recovery already includes any delay discount; it is not guaranteed cash and must not also be added as coupon cash. This is a conditional stress, not a probability, a prediction or a model of payment delay, restructuring or equity value.",
+  "test_observations": {},
+  "test_drivers": {
+    "issuer_default": {"field": {"kind": "bool"}, "base": false, "stress": true},
+    "bond_outstanding_rub": {"field": {"unit": "RUB", "minimum": 0, "maximum": 1000000000}, "base": 1000},
+    "bond_recovery_pv_fraction": {"field": {"unit": "1", "minimum": 0, "maximum": 1}, "base": 0.4},
+    "bond_dirty_price_rub": {"field": {"unit": "RUB", "minimum": 0, "maximum": 1000000000}, "base": 782.55},
+    "bond_quantity": {"field": {"unit": "1", "minimum": 0, "maximum": 1000000000}, "base": 50}
+  },
+  "test_outputs": {
+    "bond_credit_price_rub": {"unit": "RUB", "minimum": 0},
+    "bond_credit_position_rub": {"unit": "RUB", "minimum": 0}
+  },
+  "cases": [
+    {"name": "recovery_replaces_dirty_mark", "field": "bond_credit_position_rub",
+     "expected": {"series": {"2025-03-01": 39127.5, "2025-03-02": 20000}}},
+    {"name": "zero_recovery_has_no_coupon_residue", "field": "bond_credit_price_rub",
+     "driver_values": {"bond_recovery_pv_fraction": 0},
+     "expected": {"series": {"2025-03-01": 782.55, "2025-03-02": 0}}},
+    {"name": "use_outstanding_not_clean_price_or_original_face", "field": "bond_credit_position_rub",
+     "driver_values": {"bond_outstanding_rub": 500, "bond_dirty_price_rub": 320,
+                       "bond_quantity": 3, "bond_recovery_pv_fraction": 0.6},
+     "expected": {"series": {"2025-03-01": 960, "2025-03-02": 900}}},
+    {"name": "out_of_range_recovery_rejected", "driver_values": {"bond_recovery_pv_fraction": 1.01},
+     "expected": {"error": "out_of_range"}}
+  ]
+}

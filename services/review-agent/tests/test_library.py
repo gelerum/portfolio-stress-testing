@@ -2,12 +2,12 @@ import hashlib
 import json
 
 import pytest
-from simulation_engine import simulate
+from simulation_engine import SimulationError, simulate
 from simulation_engine.documents import read_module
 
 from hormuz_fixture import market_fixture
 
-from scenario_runner import LIBRARY, load_suite, run_suite
+from scenario_runner import LIBRARY, load_suite, pinned_modules, run_suite
 from review_policy import SUITES
 from server import failure_reason
 
@@ -81,12 +81,28 @@ def test_report_points_to_real_difference():
 
 @pytest.mark.parametrize(("name", "version", "suite_version"), [
     ("oil_supply", 1, 2), ("oil_price", 5, 3), ("oil_demand", 3, 2),
-    ("asset_response", 2, 2), ("portfolio", 2, 2), ("portfolio", 3, 3),
+    ("asset_response", 2, 2), ("asset_response", 6, 2), ("asset_response", 6, 3),
+    ("portfolio", 2, 2), ("portfolio", 3, 3),
 ])
 def test_current_hormuz_suite(name, version, suite_version):
     raw = (LIBRARY / f"{name}.v{version}.yaml").read_bytes()
     report = run_suite(raw, SUITES["hormuz_" + name, suite_version])
     assert report["passed"], [case for case in report["cases"] if not case["passed"]]
+
+
+def test_asset_response_rejects_nonrepresentable_return_before_dividing_market_values():
+    suite, snapshot = load_suite(SUITES["hormuz_asset_response", 3])
+    spec = suite["specification"]
+    spec["modules"] = pinned_modules(suite["dependencies"])
+    spec["initial"]["last_traded_brent_usd"] = [5e-324]
+    for version, path_end in ((2, "brent_return_applied_to_stocks"),
+                              (6, "brent_return_applied_to_stocks.args.2")):
+        raw = (LIBRARY / f"asset_response.v{version}.yaml").read_bytes()
+        spec["modules"]["asset_response"] = read_module(raw).definition.model_dump(mode="json", exclude_unset=True)
+        with pytest.raises(SimulationError) as error:
+            simulate(json.dumps(spec).encode(), json.dumps(snapshot).encode())
+        assert error.value.code == "numeric_domain"
+        assert error.value.location.endswith(path_end)
 
 
 def test_oil_supply_v2_accepts_new_module_version_but_rejects_wrong_formula():

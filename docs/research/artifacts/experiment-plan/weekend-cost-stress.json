@@ -1,0 +1,2564 @@
+{
+  "archive_sha256": "25852d605f97f7827975fe53177fa22fdd8257a20982351fb1e1e7fd14febac7",
+  "base_bp": 10,
+  "comparisons": 24,
+  "pass": true,
+  "windows": {
+    "2023-H2": {
+      "marks": 130,
+      "weekend_marks": 0,
+      "cases": [
+        {
+          "surcharge_bp": 0,
+          "leaders": [
+            "hold"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 1269645.4987778848,
+              "max_drawdown_pct": 10.270798845372598,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 1216264.7039620061,
+              "max_drawdown_pct": 7.812911517403931,
+              "turnover_rub": 400080.01600320084,
+              "fees_rub": 400.08001600320085,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 1223900.191526343,
+              "max_drawdown_pct": 7.568887296469318,
+              "turnover_rub": 446246.12608462514,
+              "fees_rub": 446.2461260846252,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 1216789.6527913474,
+              "max_drawdown_pct": 6.847331138901613,
+              "turnover_rub": 606807.1132755753,
+              "fees_rub": 606.8071132755754,
+              "partial_fills": 3,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 1215863.1828893274,
+              "max_drawdown_pct": 7.008933382645655,
+              "turnover_rub": 533401.1941764588,
+              "fees_rub": 533.4011941764587,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 10,
+          "leaders": [
+            "hold"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 1269645.4987778848,
+              "max_drawdown_pct": 10.270798845372598,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 1216264.7039620061,
+              "max_drawdown_pct": 7.812911517403931,
+              "turnover_rub": 400080.01600320084,
+              "fees_rub": 400.08001600320085,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 1223900.191526343,
+              "max_drawdown_pct": 7.568887296469318,
+              "turnover_rub": 446246.12608462514,
+              "fees_rub": 446.2461260846252,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 1216789.6527913474,
+              "max_drawdown_pct": 6.847331138901613,
+              "turnover_rub": 606807.1132755753,
+              "fees_rub": 606.8071132755754,
+              "partial_fills": 3,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 1215863.1828893274,
+              "max_drawdown_pct": 7.008933382645655,
+              "turnover_rub": 533401.1941764588,
+              "fees_rub": 533.4011941764587,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 30,
+          "leaders": [
+            "hold"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 1269645.4987778848,
+              "max_drawdown_pct": 10.270798845372598,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 1216264.7039620061,
+              "max_drawdown_pct": 7.812911517403931,
+              "turnover_rub": 400080.01600320084,
+              "fees_rub": 400.08001600320085,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 1223900.191526343,
+              "max_drawdown_pct": 7.568887296469318,
+              "turnover_rub": 446246.12608462514,
+              "fees_rub": 446.2461260846252,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 1216789.6527913474,
+              "max_drawdown_pct": 6.847331138901613,
+              "turnover_rub": 606807.1132755753,
+              "fees_rub": 606.8071132755754,
+              "partial_fills": 3,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 1215863.1828893274,
+              "max_drawdown_pct": 7.008933382645655,
+              "turnover_rub": 533401.1941764588,
+              "fees_rub": 533.4011941764587,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 60,
+          "leaders": [
+            "hold"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 1269645.4987778848,
+              "max_drawdown_pct": 10.270798845372598,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 1216264.7039620061,
+              "max_drawdown_pct": 7.812911517403931,
+              "turnover_rub": 400080.01600320084,
+              "fees_rub": 400.08001600320085,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 1223900.191526343,
+              "max_drawdown_pct": 7.568887296469318,
+              "turnover_rub": 446246.12608462514,
+              "fees_rub": 446.2461260846252,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 1216789.6527913474,
+              "max_drawdown_pct": 6.847331138901613,
+              "turnover_rub": 606807.1132755753,
+              "fees_rub": 606.8071132755754,
+              "partial_fills": 3,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 1215863.1828893274,
+              "max_drawdown_pct": 7.008933382645655,
+              "turnover_rub": 533401.1941764588,
+              "fees_rub": 533.4011941764587,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 90,
+          "leaders": [
+            "hold"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 1269645.4987778848,
+              "max_drawdown_pct": 10.270798845372598,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 1216264.7039620061,
+              "max_drawdown_pct": 7.812911517403931,
+              "turnover_rub": 400080.01600320084,
+              "fees_rub": 400.08001600320085,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 1223900.191526343,
+              "max_drawdown_pct": 7.568887296469318,
+              "turnover_rub": 446246.12608462514,
+              "fees_rub": 446.2461260846252,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 1216789.6527913474,
+              "max_drawdown_pct": 6.847331138901613,
+              "turnover_rub": 606807.1132755753,
+              "fees_rub": 606.8071132755754,
+              "partial_fills": 3,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 1215863.1828893274,
+              "max_drawdown_pct": 7.008933382645655,
+              "turnover_rub": 533401.1941764588,
+              "fees_rub": 533.4011941764587,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "2024-H1": {
+      "marks": 124,
+      "weekend_marks": 1,
+      "cases": [
+        {
+          "surcharge_bp": 0,
+          "leaders": [
+            "monthly"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 1063333.6373756872,
+              "max_drawdown_pct": 12.360141702461258,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 1066344.8387904544,
+              "max_drawdown_pct": 9.011811593350139,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 1068429.666062931,
+              "max_drawdown_pct": 8.998328151640933,
+              "turnover_rub": 404065.81162973057,
+              "fees_rub": 404.06581162973055,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 1068995.7077477707,
+              "max_drawdown_pct": 8.650855389928935,
+              "turnover_rub": 520430.45978592103,
+              "fees_rub": 520.430459785921,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 1066344.8387904544,
+              "max_drawdown_pct": 9.011811593350139,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 10,
+          "leaders": [
+            "monthly"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 1063333.6373756872,
+              "max_drawdown_pct": 12.360141702461258,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 1066344.8387904544,
+              "max_drawdown_pct": 9.011811593350139,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 1068429.666062931,
+              "max_drawdown_pct": 8.998328151640933,
+              "turnover_rub": 404065.81162973057,
+              "fees_rub": 404.06581162973055,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 1068995.7077477707,
+              "max_drawdown_pct": 8.650855389928935,
+              "turnover_rub": 520430.45978592103,
+              "fees_rub": 520.430459785921,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 1066344.8387904544,
+              "max_drawdown_pct": 9.011811593350139,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 30,
+          "leaders": [
+            "monthly"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 1063333.6373756872,
+              "max_drawdown_pct": 12.360141702461258,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 1066344.8387904544,
+              "max_drawdown_pct": 9.011811593350139,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 1068429.666062931,
+              "max_drawdown_pct": 8.998328151640933,
+              "turnover_rub": 404065.81162973057,
+              "fees_rub": 404.06581162973055,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 1068995.7077477707,
+              "max_drawdown_pct": 8.650855389928935,
+              "turnover_rub": 520430.45978592103,
+              "fees_rub": 520.430459785921,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 1066344.8387904544,
+              "max_drawdown_pct": 9.011811593350139,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 60,
+          "leaders": [
+            "monthly"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 1063333.6373756872,
+              "max_drawdown_pct": 12.360141702461258,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 1066344.8387904544,
+              "max_drawdown_pct": 9.011811593350139,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 1068429.666062931,
+              "max_drawdown_pct": 8.998328151640933,
+              "turnover_rub": 404065.81162973057,
+              "fees_rub": 404.06581162973055,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 1068995.7077477707,
+              "max_drawdown_pct": 8.650855389928935,
+              "turnover_rub": 520430.45978592103,
+              "fees_rub": 520.430459785921,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 1066344.8387904544,
+              "max_drawdown_pct": 9.011811593350139,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 90,
+          "leaders": [
+            "monthly"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 1063333.6373756872,
+              "max_drawdown_pct": 12.360141702461258,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 1066344.8387904544,
+              "max_drawdown_pct": 9.011811593350139,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 1068429.666062931,
+              "max_drawdown_pct": 8.998328151640933,
+              "turnover_rub": 404065.81162973057,
+              "fees_rub": 404.06581162973055,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 1068995.7077477707,
+              "max_drawdown_pct": 8.650855389928935,
+              "turnover_rub": 520430.45978592103,
+              "fees_rub": 520.430459785921,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 1066344.8387904544,
+              "max_drawdown_pct": 9.011811593350139,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "2024-H2": {
+      "marks": 132,
+      "weekend_marks": 2,
+      "cases": [
+        {
+          "surcharge_bp": 0,
+          "leaders": [
+            "drift-band"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 1009439.0392614172,
+              "max_drawdown_pct": 12.650916042702454,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 1030886.988587498,
+              "max_drawdown_pct": 8.896238471062023,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 1022546.4944525297,
+              "max_drawdown_pct": 9.769515103221394,
+              "turnover_rub": 364654.8942998458,
+              "fees_rub": 364.6548942998458,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 1034084.4261635192,
+              "max_drawdown_pct": 9.093632155534637,
+              "turnover_rub": 554485.627605722,
+              "fees_rub": 554.485627605722,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 1035630.2894389706,
+              "max_drawdown_pct": 8.896238471062023,
+              "turnover_rub": 493170.51526994904,
+              "fees_rub": 493.1705152699491,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 10,
+          "leaders": [
+            "drift-band"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 1009439.0392614172,
+              "max_drawdown_pct": 12.650916042702454,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 1030886.988587498,
+              "max_drawdown_pct": 8.896238471062023,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 1022546.4944525297,
+              "max_drawdown_pct": 9.769515103221394,
+              "turnover_rub": 364654.8942998458,
+              "fees_rub": 364.6548942998458,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 1034084.4261635192,
+              "max_drawdown_pct": 9.093632155534637,
+              "turnover_rub": 554485.627605722,
+              "fees_rub": 554.485627605722,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 1035630.2894389706,
+              "max_drawdown_pct": 8.896238471062023,
+              "turnover_rub": 493170.51526994904,
+              "fees_rub": 493.1705152699491,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 30,
+          "leaders": [
+            "drift-band"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 1009439.0392614172,
+              "max_drawdown_pct": 12.650916042702454,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 1030886.988587498,
+              "max_drawdown_pct": 8.896238471062023,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 1022546.4944525297,
+              "max_drawdown_pct": 9.769515103221394,
+              "turnover_rub": 364654.8942998458,
+              "fees_rub": 364.6548942998458,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 1034084.4261635192,
+              "max_drawdown_pct": 9.093632155534637,
+              "turnover_rub": 554485.627605722,
+              "fees_rub": 554.485627605722,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 1035630.2894389706,
+              "max_drawdown_pct": 8.896238471062023,
+              "turnover_rub": 493170.51526994904,
+              "fees_rub": 493.1705152699491,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 60,
+          "leaders": [
+            "drift-band"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 1009439.0392614172,
+              "max_drawdown_pct": 12.650916042702454,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 1030886.988587498,
+              "max_drawdown_pct": 8.896238471062023,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 1022546.4944525297,
+              "max_drawdown_pct": 9.769515103221394,
+              "turnover_rub": 364654.8942998458,
+              "fees_rub": 364.6548942998458,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 1034084.4261635192,
+              "max_drawdown_pct": 9.093632155534637,
+              "turnover_rub": 554485.627605722,
+              "fees_rub": 554.485627605722,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 1035630.2894389706,
+              "max_drawdown_pct": 8.896238471062023,
+              "turnover_rub": 493170.51526994904,
+              "fees_rub": 493.1705152699491,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 90,
+          "leaders": [
+            "drift-band"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 1009439.0392614172,
+              "max_drawdown_pct": 12.650916042702454,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 1030886.988587498,
+              "max_drawdown_pct": 8.896238471062023,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 1022546.4944525297,
+              "max_drawdown_pct": 9.769515103221394,
+              "turnover_rub": 364654.8942998458,
+              "fees_rub": 364.6548942998458,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 1034084.4261635192,
+              "max_drawdown_pct": 9.093632155534637,
+              "turnover_rub": 554485.627605722,
+              "fees_rub": 554.485627605722,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 1035630.2894389706,
+              "max_drawdown_pct": 8.896238471062023,
+              "turnover_rub": 493170.51526994904,
+              "fees_rub": 493.1705152699491,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "2025-H1": {
+      "marks": 123,
+      "weekend_marks": 0,
+      "cases": [
+        {
+          "surcharge_bp": 0,
+          "leaders": [
+            "drift-band"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 929262.6560728548,
+              "max_drawdown_pct": 15.483696001849435,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 972500.0213097775,
+              "max_drawdown_pct": 10.745582458403147,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 972371.0007258034,
+              "max_drawdown_pct": 10.64669594360651,
+              "turnover_rub": 409989.1469934969,
+              "fees_rub": 409.98914699349695,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 969673.6692634174,
+              "max_drawdown_pct": 10.84776873431057,
+              "turnover_rub": 499907.9772075256,
+              "fees_rub": 499.90797720752556,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 972764.197630133,
+              "max_drawdown_pct": 10.745582458403147,
+              "turnover_rub": 502338.2028531877,
+              "fees_rub": 502.3382028531877,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 10,
+          "leaders": [
+            "drift-band"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 929262.6560728548,
+              "max_drawdown_pct": 15.483696001849435,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 972500.0213097775,
+              "max_drawdown_pct": 10.745582458403147,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 972371.0007258034,
+              "max_drawdown_pct": 10.64669594360651,
+              "turnover_rub": 409989.1469934969,
+              "fees_rub": 409.98914699349695,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 969673.6692634174,
+              "max_drawdown_pct": 10.84776873431057,
+              "turnover_rub": 499907.9772075256,
+              "fees_rub": 499.90797720752556,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 972764.197630133,
+              "max_drawdown_pct": 10.745582458403147,
+              "turnover_rub": 502338.2028531877,
+              "fees_rub": 502.3382028531877,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 30,
+          "leaders": [
+            "drift-band"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 929262.6560728548,
+              "max_drawdown_pct": 15.483696001849435,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 972500.0213097775,
+              "max_drawdown_pct": 10.745582458403147,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 972371.0007258034,
+              "max_drawdown_pct": 10.64669594360651,
+              "turnover_rub": 409989.1469934969,
+              "fees_rub": 409.98914699349695,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 969673.6692634174,
+              "max_drawdown_pct": 10.84776873431057,
+              "turnover_rub": 499907.9772075256,
+              "fees_rub": 499.90797720752556,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 972764.197630133,
+              "max_drawdown_pct": 10.745582458403147,
+              "turnover_rub": 502338.2028531877,
+              "fees_rub": 502.3382028531877,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 60,
+          "leaders": [
+            "drift-band"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 929262.6560728548,
+              "max_drawdown_pct": 15.483696001849435,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 972500.0213097775,
+              "max_drawdown_pct": 10.745582458403147,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 972371.0007258034,
+              "max_drawdown_pct": 10.64669594360651,
+              "turnover_rub": 409989.1469934969,
+              "fees_rub": 409.98914699349695,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 969673.6692634174,
+              "max_drawdown_pct": 10.84776873431057,
+              "turnover_rub": 499907.9772075256,
+              "fees_rub": 499.90797720752556,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 972764.197630133,
+              "max_drawdown_pct": 10.745582458403147,
+              "turnover_rub": 502338.2028531877,
+              "fees_rub": 502.3382028531877,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 90,
+          "leaders": [
+            "drift-band"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 929262.6560728548,
+              "max_drawdown_pct": 15.483696001849435,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 972500.0213097775,
+              "max_drawdown_pct": 10.745582458403147,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 972371.0007258034,
+              "max_drawdown_pct": 10.64669594360651,
+              "turnover_rub": 409989.1469934969,
+              "fees_rub": 409.98914699349695,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 969673.6692634174,
+              "max_drawdown_pct": 10.84776873431057,
+              "turnover_rub": 499907.9772075256,
+              "fees_rub": 499.90797720752556,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "drift-band": {
+              "end_rub": 972764.197630133,
+              "max_drawdown_pct": 10.745582458403147,
+              "turnover_rub": 502338.2028531877,
+              "fees_rub": 502.3382028531877,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "2025-H2": {
+      "marks": 131,
+      "weekend_marks": 1,
+      "cases": [
+        {
+          "surcharge_bp": 0,
+          "leaders": [
+            "drift-band"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 967803.9492325181,
+              "max_drawdown_pct": 20.464837721936448,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 998243.5658834728,
+              "max_drawdown_pct": 14.631540662828534,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 988541.6217363066,
+              "max_drawdown_pct": 15.108246031113115,
+              "turnover_rub": 363188.1198025892,
+              "fees_rub": 363.1881198025892,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 999182.0465920956,
+              "max_drawdown_pct": 15.369268055774732,
+              "turnover_rub": 560931.5643571682,
+              "fees_rub": 560.9315643571682,
+              "partial_fills": 3,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 57067.00102428507
+            },
+            "drift-band": {
+              "end_rub": 1000921.28601187,
+              "max_drawdown_pct": 15.23864592707147,
+              "turnover_rub": 509304.3782962437,
+              "fees_rub": 509.3043782962438,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 10,
+          "leaders": [
+            "drift-band"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 967803.9492325181,
+              "max_drawdown_pct": 20.464837721936448,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 998243.5658834728,
+              "max_drawdown_pct": 14.631540662828534,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 988541.6217363066,
+              "max_drawdown_pct": 15.108246031113115,
+              "turnover_rub": 363188.1198025892,
+              "fees_rub": 363.1881198025892,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 999121.6387079897,
+              "max_drawdown_pct": 15.374385281675218,
+              "turnover_rub": 560920.2244562554,
+              "fees_rub": 617.9758167137975,
+              "partial_fills": 3,
+              "delta": {
+                "end_rub": -60.407884105923586,
+                "max_drawdown_pct": 0.005117225900486133,
+                "turnover_rub": -11.339900912716985,
+                "fees_rub": 57.04425235662927,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 57055.59225754212
+            },
+            "drift-band": {
+              "end_rub": 1000921.28601187,
+              "max_drawdown_pct": 15.23864592707147,
+              "turnover_rub": 509304.3782962437,
+              "fees_rub": 509.3043782962438,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 30,
+          "leaders": [
+            "drift-band"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 967803.9492325181,
+              "max_drawdown_pct": 20.464837721936448,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 998243.5658834728,
+              "max_drawdown_pct": 14.631540662828534,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 988541.6217363066,
+              "max_drawdown_pct": 15.108246031113115,
+              "turnover_rub": 363188.1198025892,
+              "fees_rub": 363.1881198025892,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 999000.8953708522,
+              "max_drawdown_pct": 15.384613597749341,
+              "turnover_rub": 560897.5582506778,
+              "fees_rub": 731.9959234603219,
+              "partial_fills": 3,
+              "delta": {
+                "end_rub": -181.1512212434318,
+                "max_drawdown_pct": 0.015345541974609134,
+                "turnover_rub": -34.00610649038572,
+                "fees_rub": 171.06435910315372,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 57032.78840321473
+            },
+            "drift-band": {
+              "end_rub": 1000921.28601187,
+              "max_drawdown_pct": 15.23864592707147,
+              "turnover_rub": 509304.3782962437,
+              "fees_rub": 509.3043782962438,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 60,
+          "leaders": [
+            "drift-band"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 967803.9492325181,
+              "max_drawdown_pct": 20.464837721936448,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 998243.5658834728,
+              "max_drawdown_pct": 14.631540662828534,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 988541.6217363066,
+              "max_drawdown_pct": 15.108246031113115,
+              "turnover_rub": 363188.1198025892,
+              "fees_rub": 363.1881198025892,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 998819.9612258489,
+              "max_drawdown_pct": 15.39994075092438,
+              "turnover_rub": 560863.592892212,
+              "fees_rub": 902.8552935640927,
+              "partial_fills": 3,
+              "delta": {
+                "end_rub": -362.08536624675617,
+                "max_drawdown_pct": 0.03067269514964721,
+                "turnover_rub": -67.97146495617926,
+                "fees_rub": 341.92372920692446,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 56998.61677864676
+            },
+            "drift-band": {
+              "end_rub": 1000921.28601187,
+              "max_drawdown_pct": 15.23864592707147,
+              "turnover_rub": 509304.3782962437,
+              "fees_rub": 509.3043782962438,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 90,
+          "leaders": [
+            "drift-band"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 967803.9492325181,
+              "max_drawdown_pct": 20.464837721936448,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 998243.5658834728,
+              "max_drawdown_pct": 14.631540662828534,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 988541.6217363066,
+              "max_drawdown_pct": 15.108246031113115,
+              "turnover_rub": 363188.1198025892,
+              "fees_rub": 363.1881198025892,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 998639.24376714,
+              "max_drawdown_pct": 15.415249548332689,
+              "turnover_rub": 560829.6682085898,
+              "fees_rub": 1073.5100429011,
+              "partial_fills": 3,
+              "delta": {
+                "end_rub": -542.8028249556664,
+                "max_drawdown_pct": 0.04598149255795647,
+                "turnover_rub": -101.89614857838023,
+                "fees_rub": 512.5784785439317,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 56964.486076945585
+            },
+            "drift-band": {
+              "end_rub": 1000921.28601187,
+              "max_drawdown_pct": 15.23864592707147,
+              "turnover_rub": 509304.3782962437,
+              "fees_rub": 509.3043782962438,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "2026-H1": {
+      "marks": 160,
+      "weekend_marks": 34,
+      "cases": [
+        {
+          "surcharge_bp": 0,
+          "leaders": [
+            "upfront"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 834805.651380243,
+              "max_drawdown_pct": 23.441619591806106,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 893897.9979423799,
+              "max_drawdown_pct": 16.48236011006,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 878041.8824359034,
+              "max_drawdown_pct": 17.615716505934987,
+              "turnover_rub": 350066.6656443078,
+              "fees_rub": 350.0666656443078,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 886526.9408220928,
+              "max_drawdown_pct": 17.883097263794244,
+              "turnover_rub": 533304.567381569,
+              "fees_rub": 533.304567381569,
+              "partial_fills": 3,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 52636.042289773126
+            },
+            "drift-band": {
+              "end_rub": 891593.3023603936,
+              "max_drawdown_pct": 17.438093175439572,
+              "turnover_rub": 587961.1296889228,
+              "fees_rub": 587.9611296889227,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 10,
+          "leaders": [
+            "upfront"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 834805.651380243,
+              "max_drawdown_pct": 23.441619591806106,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 893897.9979423799,
+              "max_drawdown_pct": 16.48236011006,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 878041.8824359034,
+              "max_drawdown_pct": 17.615716505934987,
+              "turnover_rub": 350066.6656443078,
+              "fees_rub": 350.0666656443078,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 886477.7311766202,
+              "max_drawdown_pct": 17.883097263787583,
+              "turnover_rub": 533289.8227481165,
+              "fees_rub": 585.9155937398183,
+              "partial_fills": 3,
+              "delta": {
+                "end_rub": -49.20964547258336,
+                "max_drawdown_pct": -6.661338147750939e-12,
+                "turnover_rub": -14.744633452501148,
+                "fees_rub": 52.61102635824932,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 52625.77099170174
+            },
+            "drift-band": {
+              "end_rub": 891593.3023603936,
+              "max_drawdown_pct": 17.438093175439572,
+              "turnover_rub": 587961.1296889228,
+              "fees_rub": 587.9611296889227,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 30,
+          "leaders": [
+            "upfront"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 834805.651380243,
+              "max_drawdown_pct": 23.441619591806106,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 893897.9979423799,
+              "max_drawdown_pct": 16.48236011006,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 878041.8824359034,
+              "max_drawdown_pct": 17.615716505934987,
+              "turnover_rub": 350066.6656443078,
+              "fees_rub": 350.0666656443078,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 886379.3694928647,
+              "max_drawdown_pct": 17.883097263774406,
+              "turnover_rub": 533260.3513358019,
+              "fees_rub": 691.0760743761138,
+              "partial_fills": 3,
+              "delta": {
+                "end_rub": -147.57132922811434,
+                "max_drawdown_pct": -1.9838353182421997e-11,
+                "turnover_rub": -44.21604576706886,
+                "fees_rub": 157.77150699454478,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 52605.24101343728
+            },
+            "drift-band": {
+              "end_rub": 891593.3023603936,
+              "max_drawdown_pct": 17.438093175439572,
+              "turnover_rub": 587961.1296889228,
+              "fees_rub": 587.9611296889227,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 60,
+          "leaders": [
+            "upfront"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 834805.651380243,
+              "max_drawdown_pct": 23.441619591806106,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 893897.9979423799,
+              "max_drawdown_pct": 16.48236011006,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 878041.8824359034,
+              "max_drawdown_pct": 17.615716505934987,
+              "turnover_rub": 350066.6656443078,
+              "fees_rub": 350.0666656443078,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 886231.9708084294,
+              "max_drawdown_pct": 17.883097263755012,
+              "turnover_rub": 533216.1888008395,
+              "fees_rub": 848.6630541239011,
+              "partial_fills": 3,
+              "delta": {
+                "end_rub": -294.97001366340555,
+                "max_drawdown_pct": -3.923261715499393e-11,
+                "turnover_rub": -88.37858072947711,
+                "fees_rub": 315.35848674233216,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 52574.47755384361
+            },
+            "drift-band": {
+              "end_rub": 891593.3023603936,
+              "max_drawdown_pct": 17.438093175439572,
+              "turnover_rub": 587961.1296889228,
+              "fees_rub": 587.9611296889227,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        },
+        {
+          "surcharge_bp": 90,
+          "leaders": [
+            "upfront"
+          ],
+          "same_leaders": true,
+          "strategies": {
+            "hold": {
+              "end_rub": 834805.651380243,
+              "max_drawdown_pct": 23.441619591806106,
+              "turnover_rub": 0.0,
+              "fees_rub": 0.0,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "upfront": {
+              "end_rub": 893897.9979423799,
+              "max_drawdown_pct": 16.48236011006,
+              "turnover_rub": 400080.0160032006,
+              "fees_rub": 400.0800160032006,
+              "partial_fills": 0,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "staggered": {
+              "end_rub": 878041.8824359034,
+              "max_drawdown_pct": 17.615716505934987,
+              "turnover_rub": 350066.6656443078,
+              "fees_rub": 350.0666656443078,
+              "partial_fills": 2,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            },
+            "monthly": {
+              "end_rub": 886084.7444510881,
+              "max_drawdown_pct": 17.88309726373599,
+              "turnover_rub": 533172.079681504,
+              "fees_rub": 1006.0658462837353,
+              "partial_fills": 3,
+              "delta": {
+                "end_rub": -442.1963710046839,
+                "max_drawdown_pct": -5.825384619129181e-11,
+                "turnover_rub": -132.4877000648994,
+                "fees_rub": 472.7612789021663,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 52543.75184469235
+            },
+            "drift-band": {
+              "end_rub": 891593.3023603936,
+              "max_drawdown_pct": 17.438093175439572,
+              "turnover_rub": 587961.1296889228,
+              "fees_rub": 587.9611296889227,
+              "partial_fills": 1,
+              "delta": {
+                "end_rub": 0.0,
+                "max_drawdown_pct": 0.0,
+                "turnover_rub": 0.0,
+                "fees_rub": 0.0,
+                "partial_fills": 0
+              },
+              "weekend_turnover_rub": 0.0
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "pilot_issuer_positions",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Adapter for the fixed SMLT and BO-P13 educational pair only. Multiply SMLT mark by the independent scenario ratio and its fixed quantity; pass through the already aggregated bond RUB value, do not multiply it again. Sum the two positions. Forward the fixed BO-P13 quantity to the bond pricer without any equity dependence. No coupon, price prediction or implicit equity effect is produced here.",
+  "test_observations": {},
+  "test_drivers": {
+    "equity_mark": {"field": {"unit": "RUB", "minimum": 0}, "base": 300},
+    "equity_ratio": {"field": {"unit": "1", "minimum": 0, "maximum": 1}, "base": 1, "stress": 0.9},
+    "quantity_SMLT": {"field": {"unit": "1", "minimum": 0}, "base": 100},
+    "quantity_RU000A107RZ0": {"field": {"unit": "1", "minimum": 0}, "base": 50},
+    "bond_credit_position_rub": {"field": {"unit": "RUB", "minimum": 0}, "base": 39000}
+  },
+  "test_outputs": {
+    "bond_quantity": {"unit": "1", "minimum": 0},
+    "position_value_SMLT": {"unit": "RUB", "minimum": 0},
+    "position_value_RU000A107RZ0": {"unit": "RUB", "minimum": 0},
+    "portfolio_rub": {"unit": "RUB", "minimum": 0}
+  },
+  "cases": [
+    {"name": "independent_equity_shock_in_total", "field": "portfolio_rub", "expected": {"series": {"2025-03-01": 69000, "2025-03-02": 66000}}},
+    {"name": "bond_position_not_scaled_by_equity_shock_or_quantity", "field": "position_value_RU000A107RZ0",
+     "driver_values": {"bond_credit_position_rub": 8700, "quantity_RU000A107RZ0": 11},
+     "expected": {"series": {"2025-03-01": 8700, "2025-03-02": 8700}}},
+    {"name": "equity_position_uses_both_mark_and_quantity", "field": "position_value_SMLT",
+     "driver_values": {"equity_mark": 800, "quantity_SMLT": 3, "bond_credit_position_rub": 0},
+     "expected": {"series": {"2025-03-01": 2400, "2025-03-02": 2160}}},
+    {"name": "bond_quantity_forwarded", "field": "bond_quantity", "driver_values": {"quantity_RU000A107RZ0": 12},
+     "expected": {"series": {"2025-03-01": 12, "2025-03-02": 12}}}
+  ]
+}

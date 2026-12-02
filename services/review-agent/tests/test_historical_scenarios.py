@@ -3,16 +3,14 @@ from datetime import date
 from pathlib import Path
 
 import pytest
-
 from historical.compare import DATA, compare
-
 
 CASES = json.loads((DATA / "scenarios.json").read_bytes())
 OBSERVED = json.loads((DATA / "observations.json").read_bytes())
 
 
 def test_catalog_is_complete_and_module_references_exist():
-    catalog = Path(__file__).resolve().parents[2] / "module-registry/modules/base/catalog.json"
+    catalog = Path(__file__).resolve().parents[2] / "module-registry/modules/catalog.json"
     module_ids = {row["id"] for row in json.loads(catalog.read_bytes())["modules"]}
     assert [row["document_number"] for row in CASES] == list(range(2, 11))
     assert len(OBSERVED) == len(CASES) and set(OBSERVED) == {row["id"] for row in CASES}

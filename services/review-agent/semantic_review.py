@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from scenario_runner import pinned_modules
+from scenario_runner import LIBRARY, pinned_modules
 
 
 class InvalidVerdict(ValueError):
@@ -22,7 +22,6 @@ def assess(url, model, definition, reviews, timeout):
     schema = {"type": "object", "additionalProperties": False, "required": ["passed", "reason"],
               "properties": {"passed": {"type": "boolean"}, "reason": {"type": "string"}}}
     task = {"definition": definition, "suites": []}
-    library = Path(__file__).resolve().parents[1] / "module-registry/modules"
     conventions = set()
     for suite, cases in reviews:
         record = {"id": suite["id"], "version": suite["version"], "suite_contract": suite["contract"],
@@ -36,12 +35,12 @@ def assess(url, model, definition, reviews, timeout):
                 key: {"dataset": item["dataset"], "unit": item["unit"]}
                 for key, item in suite["test_observations"].items()
             }
-            conventions.add("base")
+            conventions.add(LIBRARY / "README.md")
         if fixture.startswith("hormuz_market_"):
-            conventions.add("hormuz")
+            conventions.add(Path(__file__).resolve().with_name("scenarios") / "HORMUZ.md")
         task["suites"].append(record)
-    for name in sorted(conventions):
-        instructions += "\nLibrary conventions:\n" + (library / name / "README.md").read_text(encoding="utf-8")
+    for path in sorted(conventions):
+        instructions += "\nFixture conventions:\n" + path.read_text(encoding="utf-8")
     payload = {"model": model, "messages": [
         {"role": "system", "content": instructions},
         {"role": "user", "content": json.dumps(task, ensure_ascii=False, separators=(",", ":"))}],

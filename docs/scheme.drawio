@@ -10,7 +10,7 @@
         <mxCell id="svc-api-gateway" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;API Gateway&lt;/b&gt;&lt;br&gt;services/api-gateway&lt;br&gt;HTTP для фронта, gRPC к бэкендам.&lt;br&gt;Без собственной БД.">
           <mxGeometry x="60" y="145" width="715" height="164" as="geometry" />
         </mxCell>
-        <mxCell id="svc-portfolio" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;Portfolio Service&lt;/b&gt;&lt;br&gt;services/portfolio&lt;br&gt;Общий снимок для Scenario Discovery и Simulation.&lt;br&gt;Пока без постоянной БД: снимки временные.">
+        <mxCell id="svc-portfolio" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;Portfolio Service&lt;/b&gt;&lt;br&gt;services/portfolio&lt;br&gt;Общий снимок для Scenario Discovery и Simulation.&lt;br&gt;Явный импорт T-Invest; снимок без БД.">
           <mxGeometry x="820" y="145" width="715" height="164" as="geometry" />
         </mxCell>
         <mxCell id="svc-scenario-discovery" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;Scenario Discovery&lt;/b&gt;&lt;br&gt;services/scenario-discovery&lt;br&gt;Ранжирование кандидатов и адаптер Polymarket.&lt;br&gt;Читает новости и профили по gRPC. Пока без БД.">
@@ -22,7 +22,7 @@
         <mxCell id="svc-simulation" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;Simulation Service&lt;/b&gt;&lt;br&gt;services/simulation&lt;br&gt;Run Workflow, Data Preparation, Portfolio Risk, Result Delivery.&lt;br&gt;Координирует Engine по gRPC. БД: результаты прогонов.">
           <mxGeometry x="60" y="545" width="715" height="164" as="geometry" />
         </mxCell>
-        <mxCell id="svc-market-data" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;Market Data&lt;/b&gt;&lt;br&gt;services/market-data&lt;br&gt;Адаптеры источников, каталог рядов, нормализация и кэш.&lt;br&gt;Если хранит ряды постоянно — только в своей БД.">
+        <mxCell id="svc-market-data" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;Market Data&lt;/b&gt;&lt;br&gt;services/market-data&lt;br&gt;Каталог и локальный архив рядов.&lt;br&gt;Явное обновление; gRPC только читает архив.">
           <mxGeometry x="820" y="545" width="715" height="164" as="geometry" />
         </mxCell>
         <mxCell id="svc-scenario-agent" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;Scenario Agent&lt;/b&gt;&lt;br&gt;services/scenario-agent&lt;br&gt;Выбирает модули и составляет Document.&lt;br&gt;При необходимости вызывает Module Builder. Без БД.">
@@ -40,7 +40,7 @@
         <mxCell id="svc-news-parser" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;News Parser&lt;/b&gt;&lt;br&gt;services/news-parser&lt;br&gt;Фоновый импорт; сервис выдаёт публикации по gRPC.&lt;br&gt;БД: новости и состояние загрузки.">
           <mxGeometry x="60" y="1145" width="715" height="164" as="geometry" />
         </mxCell>
-        <mxCell id="svc-llm-gateway" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;LLM Gateway&lt;/b&gt;&lt;br&gt;services/llm-gateway&lt;br&gt;Внутренний gRPC API модели; сменный бэкенд.&lt;br&gt;Хранит доступ к провайдеру. Пока без БД.">
+        <mxCell id="svc-llm-gateway" vertex="1" parent="1" style="rounded=1;arcSize=10;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=3;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;LLM Gateway&lt;/b&gt;&lt;br&gt;services/llm-gateway&lt;br&gt;OpenAI-совместимый HTTP API; сменный бэкенд.&lt;br&gt;Хранит доступ к провайдеру. Пока без БД.">
           <mxGeometry x="820" y="1145" width="715" height="164" as="geometry" />
         </mxCell>
         <mxCell id="map-rules" vertex="1" parent="1" style="shape=label;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;fontSize=18;fontColor=#0F172A;" value="&lt;b&gt;Границы&lt;/b&gt;&lt;br&gt;Межсервисные вызовы — gRPC. Браузер обращается к API Gateway по HTTP.&lt;br&gt;У каждого постоянного хранилища один владелец. Другие сервисы обращаются через его API.">
@@ -162,7 +162,7 @@
         <mxCell id="db" parent="1" style="shape=cylinder3;boundedLbl=1;size=13;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;fillColor=#F5F3FF;strokeColor=#8B5CF6;" value="&lt;b&gt;Company Context DB&lt;/b&gt;&lt;br&gt;Владелец: Company Profiler&lt;br&gt;Контекст, источники, дата" vertex="1">
           <mxGeometry height="120" width="300" x="2700" y="240" as="geometry" />
         </mxCell>
-        <mxCell id="company-profiler" parent="1" vertex="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;fillColor=#F5F3FF;strokeWidth=3;strokeColor=#4338CA;" value="&lt;b&gt;Company Profiler&lt;/b&gt;&lt;br&gt;Получает профиль по UID&lt;br&gt;Заполняет недостающий контекст">
+        <mxCell id="company-profiler" parent="1" vertex="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;fillColor=#F5F3FF;strokeWidth=3;strokeColor=#4338CA;" value="&lt;b&gt;Company Profiler&lt;/b&gt;&lt;br&gt;Выдаёт датированный профиль по UID&lt;br&gt;Проверенные источники и ShareBy">
           <mxGeometry height="120" width="335" x="3120" y="240" as="geometry" />
         </mxCell>
         <mxCell id="instrument-metadata" parent="1" vertex="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;fillColor=#F8FAFC;strokeColor=#64748B;" value="&lt;b&gt;Instrument Metadata&lt;/b&gt;&lt;br&gt;ShareBy: UID → имя и тикер&lt;br&gt;Публичные источники о компании">
@@ -195,7 +195,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="llm-gateway" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;fillColor=#F5F3FF;strokeColor=#8B5CF6;strokeWidth=3;strokeColor=#4338CA;" value="&lt;b&gt;LLM Gateway&lt;/b&gt;&lt;br&gt;Общий внутренний gRPC API для агентов&lt;br&gt;Учётные данные, лимиты и таймауты" vertex="1">
+        <mxCell id="llm-gateway" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;fillColor=#F5F3FF;strokeColor=#8B5CF6;strokeWidth=3;strokeColor=#4338CA;" value="&lt;b&gt;LLM Gateway&lt;/b&gt;&lt;br&gt;OpenAI-совместимый HTTP API для агентов&lt;br&gt;Учётные данные, лимиты и таймауты" vertex="1">
           <mxGeometry height="120" width="480" x="1020" y="1760" as="geometry" />
         </mxCell>
         <mxCell id="codex-backend" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;fillColor=#F8FAFC;strokeColor=#64748B;" value="&lt;b&gt;Codex Backend&lt;/b&gt;&lt;br&gt;Вход через аккаунт ChatGPT" vertex="1">
@@ -210,7 +210,7 @@
         <mxCell id="polymarket" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;fillColor=#F8FAFC;strokeColor=#64748B;" value="&lt;b&gt;Polymarket API&lt;/b&gt;" vertex="1">
           <mxGeometry height="120" width="335" x="3120" y="575" as="geometry" />
         </mxCell>
-        <mxCell id="info" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;fillColor=#ECFDF5;strokeColor=#10B981;strokeWidth=3;strokeColor=#4338CA;" value="&lt;b&gt;Market Data&lt;/b&gt;&lt;br&gt;Загрузка, нормализация и кэш&lt;br&gt;Ряды по запросу сценария" vertex="1">
+        <mxCell id="info" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;fillColor=#ECFDF5;strokeColor=#10B981;strokeWidth=3;strokeColor=#4338CA;" value="&lt;b&gt;Market Data&lt;/b&gt;&lt;br&gt;Локальный архив; явное обновление&lt;br&gt;Один point-in-time снимок для двух веток" vertex="1">
           <mxGeometry height="120" width="335" x="2200" y="800" as="geometry" />
         </mxCell>
         <mxCell id="sources" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;fillColor=#F8FAFC;strokeColor=#64748B;" value="&lt;b&gt;External Data Sources&lt;/b&gt;&lt;br&gt;Рыночные, экономические&lt;br&gt;и отраслевые данные" vertex="1">
@@ -262,7 +262,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="prep-info-label" parent="1" style="shape=label;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;" value="&lt;b&gt;gRPC · ряды&lt;/b&gt;" vertex="1">
+        <mxCell id="prep-info-label" parent="1" style="shape=label;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;" value="&lt;b&gt;gRPC · PrepareSnapshot&lt;/b&gt;" vertex="1">
           <mxGeometry height="28" width="182" x="1934" y="591" as="geometry" />
         </mxCell>
         <mxCell id="info-sources" edge="1" parent="1" source="info" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#475569;jumpStyle=arc;jumpSize=10;exitX=1.00000;exitY=0.50000;entryX=0.00000;entryY=0.50000;" target="sources">
@@ -298,7 +298,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="scenario-agent" parent="1" vertex="1" value="&lt;b&gt;Scenario Agent&lt;/b&gt;&lt;br&gt;Выбирает версии из Registry&lt;br&gt;Заказывает новый модуль" style="rounded=1;arcSize=12;fillColor=#F5F3FF;strokeColor=#8B5CF6;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=3;strokeColor=#4338CA;">
+        <mxCell id="scenario-agent" parent="1" vertex="1" value="&lt;b&gt;Scenario Agent&lt;/b&gt;&lt;br&gt;Берёт закреплённые версии&lt;br&gt;Недостающие: Builder → Review" style="rounded=1;arcSize=12;fillColor=#F5F3FF;strokeColor=#8B5CF6;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=3;strokeColor=#4338CA;">
           <mxGeometry as="geometry" x="2200" y="1300" width="335" height="125" />
         </mxCell>
         <mxCell id="module-builder-db" parent="1" vertex="1" value="&lt;b&gt;Module Library · PostgreSQL&lt;/b&gt;&lt;br&gt;Владелец: Module Registry" style="shape=cylinder3;boundedLbl=1;size=13;fillColor=#F5F3FF;strokeColor=#8B5CF6;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;">
@@ -331,13 +331,13 @@
         <mxCell id="scenario-build-module" source="scenario-agent" target="module-author-agent" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#475569;jumpStyle=arc;jumpSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="build-module-label" parent="1" vertex="1" value="&lt;b&gt;gRPC · модуль&lt;/b&gt;" style="shape=label;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;">
+        <mxCell id="build-module-label" parent="1" vertex="1" value="&lt;b&gt;gRPC · Build&lt;/b&gt;" style="shape=label;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;spacing=10;fontSize=16;fontColor=#0F172A;strokeWidth=1.5;">
           <mxGeometry as="geometry" x="2480" y="1265" width="240" height="28" />
         </mxCell>
         <mxCell id="build-module-response" edge="1" parent="1" source="module-author-agent" target="scenario-agent" style="edgeStyle=segmentEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#2563EB;dashed=1;exitX=0;exitY=0.76;entryX=1;entryY=0.76;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="build-module-response-label" parent="1" vertex="1" value="Ответ: ID и версия модуля" style="shape=label;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;spacing=8;fontSize=16;fontColor=#1D4ED8;">
+        <mxCell id="build-module-response-label" parent="1" vertex="1" value="Ответ: точный ref модуля" style="shape=label;strokeColor=none;fillColor=none;html=1;whiteSpace=wrap;spacing=8;fontSize=16;fontColor=#1D4ED8;">
           <mxGeometry x="2425" y="1434" width="350" height="32" as="geometry" />
         </mxCell>
         <mxCell id="build-scenario-response" edge="1" parent="1" source="scenario-agent" target="agent" style="edgeStyle=segmentEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#2563EB;dashed=1;jumpStyle=arc;jumpSize=10;exitX=0;exitY=0.76;entryX=0;entryY=0.83333;">
@@ -428,7 +428,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="portfolio-service" parent="1" vertex="1" style="rounded=1;arcSize=12;fillColor=#EEF2FF;strokeWidth=3;html=1;whiteSpace=wrap;spacing=8;fontSize=16;fontColor=#0F172A;strokeWidth=3;strokeColor=#4338CA;" value="&lt;b&gt;Portfolio Service&lt;/b&gt;&lt;br&gt;Читает позиции из T-Invest&lt;br&gt;Выдаёт снимок по gRPC">
+        <mxCell id="portfolio-service" parent="1" vertex="1" style="rounded=1;arcSize=12;fillColor=#EEF2FF;strokeWidth=3;html=1;whiteSpace=wrap;spacing=8;fontSize=16;fontColor=#0F172A;strokeWidth=3;strokeColor=#4338CA;" value="&lt;b&gt;Portfolio Service&lt;/b&gt;&lt;br&gt;Явно обновляет снимок из T-Invest&lt;br&gt;Выдаёт снимок по gRPC">
           <mxGeometry as="geometry" x="1050" y="150" width="300" height="100" />
         </mxCell>
         <mxCell id="portfolio-service-api" source="portfolio-service" target="portfolio-api" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=1.6;strokeColor=#475569;jumpStyle=arc;jumpSize=10;exitX=0.5;exitY=0;entryX=0.5;entryY=1;">

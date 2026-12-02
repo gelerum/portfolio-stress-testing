@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package market_data.v1;
+
+service MarketData {
+  rpc CheckArchive(ArchiveRequest) returns (ArchiveStatus);
+  rpc EquityCloseMove(EquityCloseMoveRequest) returns (EquityCloseMoveResult);
+  rpc PrepareSnapshot(SnapshotRequest) returns (SnapshotResult);
+  rpc CheckCoverage(SnapshotRequest) returns (CoverageResult);
+}
+
+message ArchiveRequest { string as_of = 1; }
+message ArchiveStatus { bool available = 1; }
+
+message EquityCloseMoveRequest {
+  string ticker = 1;
+  string day = 2;
+  string as_of = 3;
+}
+
+message EquityCloseMoveResult {
+  string previous_day = 1;
+  double previous_close = 2;
+  double close = 3;
+}
+
+message Binding {
+  string dataset = 1;
+  string unit = 2;
+  repeated uint32 lags = 3;
+  bool carry_latest_hormuz = 4;
+}
+
+message SnapshotRequest {
+  string history_start = 1;
+  string simulation_start = 2;
+  map<string, Binding> bindings = 3;
+  map<string, Binding> baselines = 4;
+  string observation_as_of = 5; // Last eligible date-only publication; no later than start - 1.
+}
+
+message CoverageResult {
+  bytes snapshot_sha256 = 1;
+  map<string, Baseline> baselines = 2;
+}
+
+message Baseline {
+  string day = 1;
+  double value = 2;
+  string dataset = 3;
+  string source = 4;
+}
+
+message SnapshotResult {
+  bytes snapshot_json = 1;
+  map<string, Baseline> baselines = 2;
+}

@@ -1,0 +1,17 @@
+.decision-report .panel { margin-bottom: 14px; padding: 16px; border-radius: 16px; }
+.decision-report h2 { margin: 0 0 8px; font-size: 19px; line-height: 1.2; }
+.decision-report p { margin: 6px 0; }
+.decision-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0 10px; }
+.decision-pair dt, .decision-low dt { color: var(--muted); font-size: 13px; }
+.decision-pair dd, .decision-low dd { margin: 4px 0 0; font-size: 19px; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.decision-chart svg { display: block; width: 100%; margin-top: 6px; }
+.decision-chart svg text { fill: var(--muted); font-size: 11px; }
+.decision-low { border-top: 1px solid var(--line); margin: 10px 0; padding-top: 10px; }
+.decision-details { margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--line); }
+.decision-details summary { color: var(--blue); cursor: pointer; min-height: 36px; padding: 8px 0; }
+.decision-details summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.decision-report table { table-layout: fixed; }
+.decision-report th, .decision-report td { overflow-wrap: anywhere; }
+.decision-fee { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0; font-size: 13px; }
+.decision-fee select { min-height: 40px; border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; font: inherit; color: inherit; background: var(--control); }
+.decision-fee select:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }

@@ -1,0 +1,8 @@
+**
+!proto/scenario_agent/**
+!proto/discovery_rpc/**
+!proto/portfolio/**
+!services/portfolio/portfolio_client.py
+!services/api-gateway/pyproject.toml
+!services/api-gateway/uv.lock
+!services/api-gateway/gateway.py

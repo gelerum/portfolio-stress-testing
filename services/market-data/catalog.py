@@ -1,12 +1,27 @@
 from datetime import date, timedelta
 
 from alfred_data import ALFRED_URL, load_alfred
+from cbr_rates import CURVE_TENORS, KEY_RATE_URL, OFZ_CURVE_URL, RUONIA_URL
 from steo_releases import ARCHIVE_URL, get_steo_release
-
 
 T_INVEST_CANDLES = "https://developer.tbank.ru/invest/api/market-data-service-get-candles"
 
+# Operator-imported, dated educational inputs. Never downloaded by the provider refresh job.
+ISSUER_CREDIT_ARCHIVE = {
+    "pilot.moex.smlt_close": {
+        "provider": "pinned_pilot", "unit": "RUB", "frequency": "daily", "params": {},
+        "description": "Архивная отметка акции SMLT для учебного стресса",
+        "source_url": "https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/TQBR/securities/SMLT.json",
+    },
+    "pilot.moex.p13_calibrated_ytm": {
+        "provider": "pinned_pilot", "unit": "pct", "frequency": "daily", "params": {},
+        "description": "Модельная полная доходность БО-П13, откалиброванная к грязной отметке",
+        "source_url": "https://iss.moex.com/iss/history/engines/stock/markets/bonds/boards/TQCB/securities/RU000A107RZ0.json",
+    },
+}
+
 CATALOG = {
+    **ISSUER_CREDIT_ARCHIVE,
     "cbr.usd_rub": {
         "provider": "cbr",
         "source_url": "https://www.cbr.ru/scripts/XML_dynamic.asp",
@@ -52,6 +67,26 @@ CATALOG = {
         "params": {"series": "patc_world"},
     },
 }
+
+CBR_RATE_SERIES = {"cbr.key_rate": (KEY_RATE_URL, "key_rate"), "cbr.ruonia": (RUONIA_URL, "ruonia")}
+CBR_RATE_SERIES.update({f"cbr.ofz_zcyc.{tenor}": (OFZ_CURVE_URL, tenor) for tenor in CURVE_TENORS})
+for series_id, (url, column) in CBR_RATE_SERIES.items():
+    description = {"key_rate": "Действующая ключевая ставка Банка России",
+                   "ruonia": "Индикатор однодневной ставки RUONIA"}.get(column)
+    CATALOG[series_id] = {
+        "provider": "cbr_rates",
+        "source_url": url,
+        "description": description or f"Бескупонная доходность ОФЗ, срок {column}",
+        "unit": "pct",
+        "frequency": "official_observation",
+        "params": {
+            "column": column,
+            "unit_description": "percent per annum",
+            "availability": ("source_publication_date" if column == "ruonia"
+                             else "observation_date_assumed_publication_date"),
+            "vintages": "not_provided",
+        },
+    }
 
 # Старые запросы с явным выпуском продолжают ссылаться именно на него.
 for name in ("world_supply", "world_consumption"):

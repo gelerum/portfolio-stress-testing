@@ -1,0 +1,4 @@
+services:
+  dev:
+    volumes:
+      - /home/q/2_Code/dotfiles:/opt/dotfiles:z

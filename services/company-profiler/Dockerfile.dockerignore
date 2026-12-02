@@ -1,0 +1,9 @@
+**
+!proto/company_profiler/**
+!services/company-profiler/pyproject.toml
+!services/company-profiler/uv.lock
+!services/company-profiler/company_profile.py
+!services/company-profiler/profile_store.py
+!services/company-profiler/profile_rpc.py
+!services/company-profiler/profile_fetch.py
+!services/company-profiler/import_profiles.py

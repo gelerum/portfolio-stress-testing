@@ -1,22 +1,20 @@
 """Загрузка наблюдений для рядов из каталога Market Data."""
 
 import io
-import os
 import re
 from datetime import date, datetime, timedelta
 from math import isfinite
-from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import urlopen
 from xml.etree import ElementTree
 
 import requests
-
 from alfred_data import load_alfred
-from catalog import get_series, observation_available_at
+from catalog import CBR_RATE_SERIES, get_series, observation_available_at
+from cbr_rates import RUONIA_URL, load_ruonia, load_table
+from market_settings import market_settings
 from steo_releases import NoSteoRelease
-
 
 T_INVEST_API = "https://invest-public-api.tbank.ru/rest/tinkoff.public.invest.api.contract.v1."
 T_INVEST_DAILY_MAX_DAYS = 6 * 365
@@ -50,6 +48,8 @@ def load_observations(series_id, series, start, end):
             params = series["params"]
             vintage = date.fromisoformat(params["vintage_date"])
             observations = load_alfred(params["fred_id"], start, end, vintage)
+        elif provider == "cbr_rates":
+            return load_cbr_rate_observations(start, end, (series_id,))[series_id]
         else:
             points = _load_points(series_id, series, start, end)
             observations = [(day, value, observation_available_at(series, day)) for day, value in points]
@@ -68,6 +68,26 @@ def load_observations(series_id, series, start, end):
         seen.add(day)
         rows.append((day, value, known_on))
     return sorted(rows)
+
+
+def load_cbr_rate_observations(start, end, series_ids=CBR_RATE_SERIES):
+    groups = {}
+    for series_id in series_ids:
+        url, column = CBR_RATE_SERIES[series_id]
+        groups.setdefault(url, {})[column] = series_id
+    observations = {}
+    for url, columns in groups.items():
+        if url == RUONIA_URL:
+            observations[columns["ruonia"]] = load_ruonia(start, end)
+            continue
+        # The provider sends the complete curve even for a single tenor request.
+        table_columns = tuple(column for source, column in CBR_RATE_SERIES.values() if source == url)
+        table = load_table(url, table_columns, start, end)
+        for column, series_id in columns.items():
+            spec = get_series(series_id)
+            observations[series_id] = [(day, value, observation_available_at(spec, day))
+                                       for day, value in table[column]]
+    return observations
 
 
 def _load_points(series_id, series, start, end):
@@ -194,15 +214,14 @@ def _load_steo(series):
 
 def _load_tinvest(params, start, end):
     """Загружает цены закрытия из дневных свечей Т-Инвестиций за указанный период."""
-    from dotenv import dotenv_values
-
-    settings = {**dotenv_values(Path(__file__).with_name(".env")), **os.environ}
+    settings = market_settings()
     token = settings.get("T_INVEST_TOKEN")
     if not token:
-        raise ValueError("Укажите T_INVEST_TOKEN в services/market-data/.env или в окружении.")
+        raise ValueError("Укажите T_INVEST_TOKEN в корневом .env или в окружении.")
 
     verify = (
-        settings.get("REQUESTS_CA_BUNDLE")
+        settings.get("T_INVEST_CA_BUNDLE")
+        or settings.get("REQUESTS_CA_BUNDLE")
         or settings.get("CURL_CA_BUNDLE")
         or settings.get("SSL_CERT_FILE")
         or True

@@ -17,7 +17,7 @@
 
 ## Запуск и вызов
 
-Создайте `.env` в каталоге сервиса по `.env.example`. `REGISTRY_REVIEWER_TOKEN` должен совпадать с токеном роли reviewer в Registry. `REVIEW_WORKFLOW_TOKEN` — отдельный секрет вызывающего сервиса. В `REVIEW_MODEL` укажите модель, доступную настроенному шлюзу. Из корня репозитория выполните:
+Задайте `REGISTRY_REVIEWER_TOKEN` один раз в корневом `.env`: Compose передаст его и Registry, и Review Agent. `REVIEW_WORKFLOW_TOKEN` — отдельный секрет вызывающего сервиса. В `REVIEW_MODEL` укажите модель, доступную настроенному шлюзу. Из корня репозитория выполните:
 
 ```sh
 docker compose --profile review up -d --build review-agent
@@ -33,11 +33,13 @@ docker compose --profile review up -d --build review-agent
 
 В свидетельствах сохраняются SHA-256 политики, набора, проверенного модуля, фактического снимка и спецификации каждого прогона. Политика закрепляет, в частности, `hormuz_oil_supply@2` для `oil_supply` и `hormuz_oil_price@3` для `oil_price`. Для новой роли сопровождающий добавляет контракт, независимые эталоны и список обязательных версий отдельным изменением в Git. Генератор каталога модулей политику не меняет; существующие допуски не отзываются.
 
+Чтобы добавить проверку, скопируйте предыдущий набор в `v<N+1>/suite.json` (или начните с `v1` для нового набора). Оставьте стабильный `id`, обновите `version` и задайте `target` — идентификатор проверяемой роли. В `cases` явно укажите входы и независимо рассчитанный `expected`: ряд значений с датами либо ожидаемую ошибку. Закрепите SHA-256 файлового снимка и точные `id` / `version` / `sha256` модулей-зависимостей. Если снимок строится кодом (`regional_asof_v1`, `hormuz_market_v*`), используйте версионированный генератор: для изменения его поведения добавляйте новый вариант, а не переписывайте старый. Проверьте набор на корректной и заведомо неверной формуле, затем укажите новую обязательную версию в `review-policy.json`. В коммит должны попасть и `suite.json`, и все файлы, на которые он ссылается.
+
 Для локальной проверки или CI не передавайте путь к набору: CLI возьмёт те же обязательные версии, что и сервис. Явный путь доступен только для диагностики и не создаёт записи в Registry.
 
 ```sh
-uv run --locked python scenario_runner.py ../module-registry/modules/hormuz/oil_supply.v1.yaml
-uv run --locked python scenario_runner.py ../module-registry/modules/hormuz/oil_price.v5.yaml
+uv run --locked python scenario_runner.py ../module-registry/modules/base/oil_supply.v1.yaml
+uv run --locked python scenario_runner.py ../module-registry/modules/base/oil_price.v5.yaml
 ```
 
 ## Библиотека Ормуза
@@ -49,8 +51,8 @@ uv run --locked python scenario_runner.py ../module-registry/modules/hormuz/oil_
 В сценариях используются `oil_supply@1`, `oil_price@4`, `oil_demand@2`, `asset_response@1`, `portfolio@1`. Для `oil_price` есть компонентные проверки отдельно от рыночного сценария. При базовой цене `1e-300`, отношении предложения `1e-310` и эластичности 1 ответ близок к `1e10`. У v1 промежуточная степень вызывает `numeric_domain`. Во втором примере цена округляется до исходной и ожидаемая дневная доходность точно равна нулю. У v2 появляется отрицательная доходность из-за округления. Примеры запуска из каталога сервиса:
 
 ```sh
-uv run --locked python scenario_runner.py ../module-registry/modules/hormuz/oil_price.v1.yaml scenarios/hormuz-oil-price/v1/suite.json
-uv run --locked python scenario_runner.py ../module-registry/modules/hormuz/oil_price.v4.yaml scenarios/hormuz-oil-price/v1/suite.json
+uv run --locked python scenario_runner.py ../module-registry/modules/base/oil_price.v1.yaml scenarios/hormuz-oil-price/v1/suite.json
+uv run --locked python scenario_runner.py ../module-registry/modules/base/oil_price.v4.yaml scenarios/hormuz-oil-price/v1/suite.json
 ```
 
 Обе команды возвращают 1. V4 проходит проверку конечного результата при большом промежуточном множителе и обе проверки малой доходности. На точной границе переполнения она возвращает конечное приближение для математической цены 2^1024. Поля `cases` и `passed` показывают отдельные решения.
@@ -61,7 +63,7 @@ uv run --locked python scenario_runner.py ../module-registry/modules/hormuz/oil_
 
 Пример передаёт постановку задачи только в `Build`, а ссылку на результат — в `Review`. Затем проверяет доступ к точной версии через `Resolve` с исходным UUID и сверяет хеш YAML. Повторный запуск в другую секунду создаёт новую версию роли `transit`. [Пример клиента](../../examples/module_workflow.py)
 
-Заполните игнорируемый Git файл `examples/.env` по `examples/.env.example`. Первые два значения берутся у Builder и Review Agent, третье — токен координатора Registry. Для настроенного стенда из корня репозитория:
+Пример получает `BUILDER_WORKFLOW_TOKEN`, `REVIEW_WORKFLOW_TOKEN` и `REGISTRY_COORDINATOR_TOKEN` из корневого `.env` через Compose. Для настроенного стенда из корня репозитория:
 
 ```sh
 docker compose --profile builder --profile review up -d --build module-builder review-agent

@@ -5,6 +5,10 @@
 !tsconfig.json
 !vite.config.js
 !nginx.conf
+!nginx.demo.conf
 !src/
 !src/**
+!public/
+!public/instruments/
+!public/instruments/*.png
 **/.env*

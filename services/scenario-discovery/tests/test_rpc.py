@@ -9,7 +9,7 @@ from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from threading import Thread
 from urllib.request import urlopen
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import grpc
 
@@ -56,7 +56,10 @@ class RpcTests(unittest.TestCase):
                 return []
             return [{"title": QUESTION + "экспорт нефти сократится?", "description": "Меньший объём экспортных поставок.",
                      "factor_ids": task["articles"][0]["factor_ids"], "source_ids": ["p1"],
-                     "assumptions": ["Спрос не изменится."]}]
+                     "assumptions": ["Спрос не изменится."],
+                     "event_context": "Источник описывает возможное снижение экспорта.",
+                     "outcomes": [{"title": "Поставки сократятся", "portfolio_channel": "Изменится предложение нефти."},
+                                  {"title": "Поставки сохранятся", "portfolio_channel": "Фактор предложения не меняется."}]}]
 
         with (patch.dict(os.environ, {"NEWS_PARSER_RPC_TARGET": f"127.0.0.1:{news_port}",
                                       "NEWS_PARSER_RPC_TOKEN": NEWS_TOKEN}),
@@ -75,6 +78,21 @@ class RpcTests(unittest.TestCase):
             self.assertEqual(invalid.exception.code(), grpc.StatusCode.INVALID_ARGUMENT)
             portfolio = SERVICES / "scenario-discovery/examples/portfolio.json"
             client = gateway.DiscoveryClient(channel, DISCOVERY_TOKEN, portfolio)
+            agent = Mock()
+            agent.supported.return_value = {"stored": {
+                "id": "stored", "kind": "portfolio", "title": "Сохранённая гипотеза", "reason": "Pinned",
+                "endDate": "2026-12-10", "available": True, "sourceIds": ["old"], "vetted": True}}
+            integrated = gateway.DiscoveryClient(channel, DISCOVERY_TOKEN, portfolio, agent)
+            ranked = integrated.catalog()["candidates"]
+            self.assertEqual(len(ranked), 2)
+            self.assertTrue(all(item["available"] and item["planningRequired"] for item in ranked))
+            self.assertTrue(all(item["id"].startswith("rec-") for item in ranked))
+            agent.supported.assert_not_called()
+            with patch.object(integrated.stub, "Recommend", side_effect=grpc.RpcError):
+                outage = integrated.catalog()
+            self.assertEqual(outage["portfolioSnapshotId"], "example-oil-portfolio")
+            self.assertTrue(outage["recommendationsUnavailable"])
+            self.assertEqual(outage["candidates"], [])
             with ThreadingHTTPServer(("127.0.0.1", 0), gateway.handler_for(None, None, client)) as http:
                 worker = Thread(target=http.serve_forever)
                 worker.start()
@@ -86,6 +104,13 @@ class RpcTests(unittest.TestCase):
                     worker.join()
         self.assertEqual(catalog["mode"], "recommendations")
         self.assertEqual(catalog["portfolioSnapshotId"], "example-oil-portfolio")
-        self.assertEqual([(item["kind"], item["title"], item["available"]) for item in catalog["candidates"]],
+        self.assertEqual(catalog["candidates"][0]["sourceIds"], ["p1"])
+        self.assertTrue(catalog["candidates"][0]["assumptions"])
+        self.assertFalse(catalog["candidates"][0]["available"])
+        self.assertEqual(len(catalog["candidates"][0]["outcomes"]), 2)
+        self.assertTrue(catalog["candidates"][0]["eventContext"])
+        self.assertEqual(len(catalog["candidates"]), 2)
+        self.assertTrue(all(not item["available"] for item in catalog["candidates"]))
+        self.assertEqual([(item["kind"], item["title"], item["available"]) for item in catalog["candidates"][:2]],
                          [("portfolio", "Экспорт нефти сократится", False),
                           ("global", "Подписание договора к 2030 году", False)])

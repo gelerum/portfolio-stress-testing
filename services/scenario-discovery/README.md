@@ -1,10 +1,12 @@
 # Scenario Discovery
 
+Для учебного портфеля с SBER и настроенным `MARKET_DATA_RPC_TARGET` подборка может включать условный повтор наблюдавшегося движения. Сервис сначала ищет и ранжирует реальные публикации, затем сверяет названные в тексте изменение и цену закрытия с двумя архивными закрытиями MOEX, доступными на дату портфеля. При несовпадении карточка не создаётся. Она не доказывает причину движения и не заменяет другие гипотезы (например, об изменении ставок по кредитам).
+
 Консоль выводит две группы: до двух сценариев по портфелю из общего индекса PostgreSQL и до двух глобальных гипотез из открытых рынков Polymarket. В общий индекс входят новости и вопросы Polymarket, помеченные как гипотезы. Глобальная пара формируется один раз на запуск независимо от выбранных портфелей; без доступа к News Parser RPC она недоступна. Демо показывает учебные примеры без сети.
 
 ## Модель для консоли
 
-Scenario Discovery отправляет запросы только на OpenAI-совместимый LLM Gateway (`DISCOVERY_LLM_BASE_URL`, по умолчанию `http://127.0.0.1:8088/v1` на хосте). Доступ к провайдеру и выбор бэкенда задаются в `services/llm-gateway/.env`; модель — через `DISCOVERY_LLM_MODEL`. Учебный режим `--mode demo` работает без сети и шлюза.
+Scenario Discovery отправляет запросы только на OpenAI-совместимый LLM Gateway (`DISCOVERY_LLM_BASE_URL`, по умолчанию `http://127.0.0.1:8088/v1` на хосте). Доступ к провайдеру и выбор бэкенда задаются в корневом `.env`; модель — через `DISCOVERY_LLM_MODEL`. Учебный режим `--mode demo` работает без сети и шлюза.
 
 ## Попробовать без инфраструктуры
 
@@ -25,15 +27,15 @@ uv run python run_scenarios.py --mode demo
 
 ## Запуск с новостями и моделью
 
-1. В корне репозитория скопируйте `services/news-parser/.env.example` в `services/news-parser/.env`, задайте `NEWS_DB_PASSWORD` (не менее 16 букв/цифр) и `NEWS_PARSER_RPC_TOKEN` (не менее 32 букв/цифр). Подготовьте окружение шлюза. При первом запуске скопируйте `services/llm-gateway/codex.env.example` в `services/llm-gateway/.env`. Для существующего файла проверьте `LLM_BACKEND=codex`, `LLM_CODEX_MODEL` и `LLM_CODEX_REASONING_EFFORT=medium`.
+1. В корне репозитория создайте `.env` по `.env.example`, если файла ещё нет. Задайте `NEWS_DB_PASSWORD` (16+ URL-безопасных ASCII-символов), `NEWS_PARSER_RPC_TOKEN` (32+ ASCII букв/цифр) и параметры LLM Gateway. Для Codex задайте `LLM_BACKEND=codex`, `LLM_CODEX_MODEL` и пройдите вход по инструкции LLM Gateway.
 2. В примере указан `gpt-6.2-sol`. Точный идентификатор зависит от аккаунта команды. Если он отличается, установите его и в `LLM_CODEX_MODEL` шлюза, и в `DISCOVERY_LLM_MODEL` конфигурации запуска PyCharm. Для режима API параметры провайдера задаются по командному [README шлюза](../llm-gateway/README.md).
 3. Для Codex один раз выполните вход в отдельный том шлюза. Из корня репозитория выполните команды ниже и подтвердите код в браузере своего аккаунта.
 
 ```powershell
 docker compose --profile llm build llm-gateway
 docker compose --profile llm run --rm --entrypoint codex llm-gateway login --device-auth
-docker compose --env-file services/news-parser/.env --profile llm --profile discovery up -d --build llm-gateway news-parser news-rpc news-ranker polymarket-parser
-docker compose --env-file services/news-parser/.env logs -f news-parser
+docker compose --profile llm --profile discovery up -d --build llm-gateway news-parser news-rpc news-ranker polymarket-parser
+docker compose logs -f news-parser
 ```
 
 4. При первом запуске сервисы Qwen скачивают веса. Дождитесь записи эмбеддингов в журнале парсера. Затем запустите `run_scenarios.py` в PyCharm без аргументов или выполните из папки модуля `uv run python run_scenarios.py`. Если у команды уже работают эти сервисы, укажите их адреса в PyCharm.
@@ -42,10 +44,10 @@ docker compose --env-file services/news-parser/.env logs -f news-parser
 | --- | --- |
 | `DISCOVERY_LLM_BASE_URL` | `http://127.0.0.1:8088/v1` |
 | `NEWS_PARSER_RPC_TARGET` | `127.0.0.1:50055` |
-| `NEWS_PARSER_RPC_TOKEN` | Значение из `services/news-parser/.env` |
+| `NEWS_PARSER_RPC_TOKEN` | Значение из корневого `.env` |
 | `DISCOVERY_RANKER_URL` | `http://127.0.0.1:8095` |
 
-Команда `--full-stack` читает настройки из `services/news-parser/.env`. Из общей Docker-сети адрес LLM Gateway — `http://llm-gateway:8080/v1`.
+Команда `--full-stack` читает настройки из корневого `.env`. Из общей Docker-сети адрес LLM Gateway — `http://llm-gateway:8080/v1`.
 
 ## Сервис рекомендаций
 

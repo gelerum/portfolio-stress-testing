@@ -7,9 +7,6 @@
 !services/
 !services/module-registry/
 !services/module-registry/modules/
-!services/module-registry/modules/hormuz/
-!services/module-registry/modules/hormuz/*.yaml
-!services/module-registry/modules/hormuz/README.md
 !services/module-registry/modules/base/
 !services/module-registry/modules/base/*.yaml
 !services/module-registry/modules/base/README.md

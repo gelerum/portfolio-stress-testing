@@ -1,0 +1,41 @@
+schema_version: '1'
+id: fixed_bond_two_flows
+version: 1
+definition:
+  outputs:
+    bond_discount_base:
+      op: add
+      args:
+        - {op: literal, value: 1}
+        - op: add
+          args:
+            - op: divide
+              args:
+                - {op: current, name: bond_ytm_pct}
+                - {op: literal, value: 100, unit: pct}
+            - op: divide
+              args:
+                - {op: current, name: bond_yield_shock_bp}
+                - {op: literal, value: 10000, unit: bp}
+    bond_dirty_price_rub:
+      op: add
+      args:
+        - op: divide
+          args:
+            - {op: current, name: bond_flow_1_rub}
+            - op: power
+              args:
+                - {op: current, name: bond_discount_base}
+                - {op: current, name: bond_flow_1_years}
+        - op: divide
+          args:
+            - {op: current, name: bond_flow_2_rub}
+            - op: power
+              args:
+                - {op: current, name: bond_discount_base}
+                - {op: current, name: bond_flow_2_years}
+    bond_position_value_rub:
+      op: multiply
+      args:
+        - {op: current, name: bond_dirty_price_rub}
+        - {op: current, name: bond_quantity}

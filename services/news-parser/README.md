@@ -13,8 +13,8 @@
 ## Запуск
 
 ```sh
-# Сначала создать services/news-parser/.env по .env.example и задать пароль.
-docker compose --env-file services/news-parser/.env --profile discovery up -d --build news-parser polymarket-parser news-ranker
+# Сначала задайте NEWS_DB_PASSWORD в корневом .env по .env.example.
+docker compose --profile discovery up -d --build news-parser polymarket-parser news-ranker
 ```
 
 Для запуска на хосте: `uv sync --project services/news-parser --locked`. Задайте `DATABASE_URL` к PostgreSQL с применёнными SQL-файлами и `EMBEDDING_BASE_URL` к сервису модели. `polymarket.py --watch` использует `POLYMARKET_DATABASE_URL`, `DISCOVERY_NEWS_DSN` или `DATABASE_URL`. Процесс `news_rpc.py` использует `DATABASE_URL`, `EMBEDDING_BASE_URL` и `NEWS_PARSER_RPC_TOKEN`; он предоставляет поиск по общему индексу и подбор открытых рынков. В Compose это `news-rpc:50055`, на хосте — `127.0.0.1:50055`. Для ручного запуска из корня добавьте `proto/` в `PYTHONPATH`. Для автономного **новостного** сбора без PostgreSQL запустите `python services/news-parser/collect_news.py --local --watch`: этот режим обновляет `data/latest.json` и не сохраняет Polymarket локально.

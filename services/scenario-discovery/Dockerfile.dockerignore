@@ -6,5 +6,9 @@
 !services/scenario-discovery/examples/**
 !proto/news_parser/**
 !proto/discovery_rpc/**
+!proto/market_data/**
 !services/news-parser/collect_news.py
+!proto/company_profiler/**
+!services/company-profiler/company_profile.py
+!services/company-profiler/profile_client.py
 **/__pycache__

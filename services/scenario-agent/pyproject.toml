@@ -1,0 +1,8 @@
+[project]
+name = "t-simulation-scenario-agent"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "grpcio-tools>=1.70,<2",
+    "pyyaml>=6,<7",
+]

@@ -1,15 +1,13 @@
-"""Export the latest basic module contracts for the scenario planner."""
+"""Export one inventory of the latest local module contracts for the planner."""
 import hashlib
 import json
-from pathlib import Path
 
+from review_policy import REVIEW_POLICY, SCENARIOS, SUITES
+from scenario_runner import LIBRARY, load_suite
 from simulation_engine.documents import read_module
 
-from scenario_runner import LIBRARY, load_suite
-
-
-BASE = LIBRARY.parent / "base"
-SCENARIOS = Path(__file__).parent / "scenarios"
+MODULES = LIBRARY.parent
+CATALOG = MODULES / "catalog.json"
 
 
 def field_reads(node):
@@ -25,23 +23,28 @@ def field_reads(node):
 
 def build_catalog():
     latest = {}
-    for path in BASE.glob("*.yaml"):
+    seen = set()
+    for path in sorted(LIBRARY.glob("*.v*.yaml")):
         raw = path.read_bytes()
         module = read_module(raw)
+        key = (module.id, module.version)
+        if key in seen:
+            raise ValueError(f"duplicate local module version: {key}")
+        seen.add(key)
         if module.id not in latest or module.version > latest[module.id][0].version:
-            latest[module.id] = (module, raw)
+            latest[module.id] = (module, raw, path)
+    suite_refs = {path: {"id": key[0], "version": key[1]} for key, path in SUITES.items()}
     entries = []
-    for name, (module, raw) in sorted(latest.items()):
-        directory = SCENARIOS / name.replace("_", "-")
-        candidates = []
-        for path in directory.glob("v*/suite.json"):
-            metadata = json.loads(path.read_bytes())
-            if (metadata.get("target", metadata["id"]) == name and
-                    metadata.get("target_version", metadata["version"]) == module.version):
-                candidates.append((metadata["version"], path))
-        if not candidates:
-            raise ValueError(f"No review suite for {name}@{module.version}")
-        suite, _ = load_suite(max(candidates)[1])
+    for name, (module, raw, path) in sorted(latest.items()):
+        required = REVIEW_POLICY[name]
+        # Fixture metadata describes the contract; required suites are selected separately by policy.
+        matching = []
+        for candidate in (SCENARIOS / name.replace("_", "-")).glob("v*/suite.json"):
+            meta = json.loads(candidate.read_bytes())
+            if (meta.get("target", meta["id"]) == name
+                    and meta.get("target_version", meta["version"]) == module.version):
+                matching.append((meta["version"], candidate))
+        suite, _ = load_suite(max(matching)[1] if matching else required[0])
         definition = module.definition.model_dump(mode="json", exclude_unset=True)
         spec = suite["specification"]
         outputs = definition.get("outputs", {})
@@ -49,6 +52,8 @@ def build_catalog():
         reads = set(field_reads(definition)) - outputs.keys()
         entries.append({
             "id": name, "version": module.version, "sha256": hashlib.sha256(raw).hexdigest(),
+            "file": path.relative_to(MODULES).as_posix(),
+            "required_suites": [suite_refs[item] for item in required],
             "suite_id": suite["id"], "suite_version": suite["version"],
             "requirements": suite["contract"],
             "datasets": {key: {**item, **spec["observed"][key]}
@@ -58,9 +63,9 @@ def build_catalog():
             "contributions": {key: {"kind": expr["kind"], "unit": spec["fields"][key]["unit"]}
                               for key, expr in contributions.items()},
         })
-    return {"schema_version": 1, "modules": entries}
+    return {"schema_version": 2, "modules": entries}
 
 
 if __name__ == "__main__":
-    (BASE / "catalog.json").write_text(json.dumps(build_catalog(), indent=2, ensure_ascii=False) + "\n",
-                                      encoding="utf-8", newline="\n")
+    CATALOG.write_text(json.dumps(build_catalog(), indent=2, ensure_ascii=False) + "\n",
+                       encoding="utf-8", newline="\n")

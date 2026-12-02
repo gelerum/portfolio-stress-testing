@@ -1,0 +1,8 @@
+{"stage": "start", "origin": "64b1e1d9-237a-4d0c-95cf-2325647a52a0", "version": 218336307}
+{"stage": "build", "elapsed": 18.32, "module": "transit", "version": 218336307, "sha256": "b277ed3f3c6ea3899d07ece5d6206a2f2f6690dd4d64260a0e12cd4b97dcfab8"}
+{"stage": "draft", "status": "UNVERIFIED", "yaml": "schema_version: '1'\nid: transit\nversion: 218336307\ndefinition:\n  inputs:\n    flow: {dataset: eia.hormuz_oil_flow, kind: number, unit: million_bbl/day}\n  outputs:\n    transit_flow:\n      op: if\n      args:\n        - {op: current, name: closed}\n        - {op: literal, value: 0, unit: million_bbl/day}\n        - op: if\n          args:\n            - {op: literal, value: true, unit: '1'}\n            - {op: literal, value: 20, unit: million_bbl/day}\n            # This unreachable branch satisfies the input-reference validator.\n            - {op: observed, name: flow, days: 1}\n  contributions: {}\n"}
+{"stage": "before_review", "status": "FAILED_PRECONDITION"}
+{"stage": "foreign_before", "status": "FAILED_PRECONDITION"}
+{"stage": "review", "elapsed": 0.02, "outcome": "FAILED", "id": "0b985621-e35e-4a6b-a66f-5191b1a4b118", "reason": "hormuz_transit@2: use_observed_flow, 2026-02-28: ожидалось 7.5, получено 20.0"}
+{"stage": "origin_after", "status": "FAILED_PRECONDITION"}
+{"stage": "foreign_after", "status": "FAILED_PRECONDITION"}

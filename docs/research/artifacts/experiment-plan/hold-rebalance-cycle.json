@@ -1,0 +1,1398 @@
+[
+  {
+    "step": 1,
+    "snapshot_sha256": "ccd646a5717cee5176633bbb3f052f6873b0e717ddedc5ec9dbb78644cbb6a99",
+    "modules": [
+      {
+        "id": "oil_supply",
+        "version": 1,
+        "sha256": "fc07d8474abb5907b6dc87c490612c7da2591d312bcd324559fa7e317ee0c7ba"
+      },
+      {
+        "id": "oil_price",
+        "version": 5,
+        "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+      },
+      {
+        "id": "asset_response",
+        "version": 2,
+        "sha256": "3739198e442af2a9e79e13210e1e87847b265820d068ff782d8962e15d282324"
+      },
+      {
+        "id": "portfolio",
+        "version": 3,
+        "sha256": "97f841a26ccae9825fbc6ddf125b62a3216c533be1de520a95a56faad5fc6e7c"
+      }
+    ],
+    "result": [
+      {
+        "amp": 0,
+        "bp": 0,
+        "base_end_delta": 0.0,
+        "stress_end_delta": 0.0,
+        "stress_mdd_pct": [
+          0.0,
+          0.0
+        ],
+        "fee": 0.0,
+        "worst": {
+          "date": "2026-02-26",
+          "hold": 1000000.0,
+          "rebalance": 1000000.0,
+          "delta": 0.0,
+          "contributions": {
+            "LKOH": -200000.0,
+            "SBMM": 200000.0,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 20.0
+        }
+      },
+      {
+        "amp": 0,
+        "bp": 10,
+        "base_end_delta": -400.2401440864196,
+        "stress_end_delta": -400.2401440864196,
+        "stress_mdd_pct": [
+          0.0,
+          0.040024014408646114
+        ],
+        "fee": 400.24014408645183,
+        "worst": {
+          "date": "2026-02-26",
+          "hold": 1000000.0,
+          "rebalance": 999599.7598559136,
+          "delta": -400.2401440864196,
+          "contributions": {
+            "LKOH": -200320.19211526914,
+            "SBMM": 199919.9519711827,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 2.9103830456733704e-11
+          },
+          "cash": 2.9103830456733704e-11,
+          "reserve_pct": 19.999999999999996
+        }
+      },
+      {
+        "amp": 0,
+        "bp": 40,
+        "base_end_delta": -1603.8492381715914,
+        "stress_end_delta": -1603.8492381715914,
+        "stress_mdd_pct": [
+          0.0,
+          0.1603849238171584
+        ],
+        "fee": 1603.849238171612,
+        "worst": {
+          "date": "2026-02-26",
+          "hold": 1000000.0,
+          "rebalance": 998396.1507618284,
+          "delta": -1603.8492381715914,
+          "contributions": {
+            "LKOH": -201283.07939053728,
+            "SBMM": 199679.23015236566,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 20.0
+        }
+      },
+      {
+        "amp": 0,
+        "bp": 100,
+        "base_end_delta": -4024.144869215321,
+        "stress_end_delta": -4024.144869215321,
+        "stress_mdd_pct": [
+          0.0,
+          0.4024144869215318
+        ],
+        "fee": 4024.1448692152917,
+        "worst": {
+          "date": "2026-02-26",
+          "hold": 1000000.0,
+          "rebalance": 995975.8551307847,
+          "delta": -4024.144869215321,
+          "contributions": {
+            "LKOH": -203219.31589537224,
+            "SBMM": 199195.17102615695,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 20.000000000000004
+        }
+      },
+      {
+        "amp": 0.25,
+        "bp": 0,
+        "base_end_delta": 0.0,
+        "stress_end_delta": 5000.0,
+        "stress_mdd_pct": [
+          13.33333333333333,
+          10.909090909090914
+        ],
+        "fee": 0.0,
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1125000.0,
+          "rebalance": 1100000.0,
+          "delta": -25000.0,
+          "contributions": {
+            "LKOH": -225000.0,
+            "SBMM": 200000.0,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 18.181818181818183
+        }
+      },
+      {
+        "amp": 0.25,
+        "bp": 10,
+        "base_end_delta": -400.2401440864196,
+        "stress_end_delta": 4607.76465879532,
+        "stress_mdd_pct": [
+          13.33333333333333,
+          10.909090909090914
+        ],
+        "fee": 400.24014408645183,
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1125000.0,
+          "rebalance": 1099559.735841505,
+          "delta": -25440.264158495003,
+          "contributions": {
+            "LKOH": -225360.21612967778,
+            "SBMM": 199919.9519711827,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 2.9103830456733704e-11
+          },
+          "cash": 2.9103830456733704e-11,
+          "reserve_pct": 18.181818181818176
+        }
+      },
+      {
+        "amp": 0.25,
+        "bp": 40,
+        "base_end_delta": -1603.8492381715914,
+        "stress_end_delta": 3428.227746591787,
+        "stress_mdd_pct": [
+          13.33333333333333,
+          10.909090909090914
+        ],
+        "fee": 1603.849238171612,
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1125000.0,
+          "rebalance": 1098235.7658380112,
+          "delta": -26764.234161988832,
+          "contributions": {
+            "LKOH": -226443.46431435444,
+            "SBMM": 199679.23015236566,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 18.181818181818183
+        }
+      },
+      {
+        "amp": 0.25,
+        "bp": 100,
+        "base_end_delta": -4024.144869215321,
+        "stress_end_delta": 1056.3380281690042,
+        "stress_mdd_pct": [
+          13.33333333333333,
+          10.909090909090924
+        ],
+        "fee": 4024.1448692152917,
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1125000.0,
+          "rebalance": 1095573.4406438633,
+          "delta": -29426.559356136713,
+          "contributions": {
+            "LKOH": -228621.73038229375,
+            "SBMM": 199195.17102615695,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 18.18181818181818
+        }
+      },
+      {
+        "amp": 0.5,
+        "bp": 0,
+        "base_end_delta": 0.0,
+        "stress_end_delta": 10000.0,
+        "stress_mdd_pct": [
+          24.0,
+          19.999999999999996
+        ],
+        "fee": 0.0,
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1250000.0,
+          "rebalance": 1200000.0,
+          "delta": -50000.0,
+          "contributions": {
+            "LKOH": -250000.0,
+            "SBMM": 200000.0,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 16.666666666666668
+        }
+      },
+      {
+        "amp": 0.5,
+        "bp": 10,
+        "base_end_delta": -400.2401440864196,
+        "stress_end_delta": 9615.769461676944,
+        "stress_mdd_pct": [
+          24.0,
+          20.000000000000007
+        ],
+        "fee": 400.24014408645183,
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1250000.0,
+          "rebalance": 1199519.7118270963,
+          "delta": -50480.2881729037,
+          "contributions": {
+            "LKOH": -250400.24014408642,
+            "SBMM": 199919.9519711827,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 2.9103830456733704e-11
+          },
+          "cash": 2.9103830456733704e-11,
+          "reserve_pct": 16.666666666666664
+        }
+      },
+      {
+        "amp": 0.5,
+        "bp": 40,
+        "base_end_delta": -1603.8492381715914,
+        "stress_end_delta": 8460.304731355282,
+        "stress_mdd_pct": [
+          24.0,
+          19.999999999999996
+        ],
+        "fee": 1603.849238171612,
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1250000.0,
+          "rebalance": 1198075.380914194,
+          "delta": -51924.619085805956,
+          "contributions": {
+            "LKOH": -251603.8492381716,
+            "SBMM": 199679.23015236566,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 16.666666666666668
+        }
+      },
+      {
+        "amp": 0.5,
+        "bp": 100,
+        "base_end_delta": -4024.144869215321,
+        "stress_end_delta": 6136.820925553329,
+        "stress_mdd_pct": [
+          24.0,
+          19.999999999999996
+        ],
+        "fee": 4024.1448692152917,
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1250000.0,
+          "rebalance": 1195171.0261569417,
+          "delta": -54828.97384305834,
+          "contributions": {
+            "LKOH": -254024.1448692153,
+            "SBMM": 199195.17102615695,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 16.666666666666668
+        }
+      },
+      {
+        "amp": 1,
+        "bp": 0,
+        "base_end_delta": 0.0,
+        "stress_end_delta": 20000.0,
+        "stress_mdd_pct": [
+          40.000000000000014,
+          34.2857142857143
+        ],
+        "fee": 0.0,
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1500000.0,
+          "rebalance": 1400000.0,
+          "delta": -100000.0,
+          "contributions": {
+            "LKOH": -300000.0,
+            "SBMM": 200000.0,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 14.285714285714286
+        }
+      },
+      {
+        "amp": 1,
+        "bp": 10,
+        "base_end_delta": -400.2401440864196,
+        "stress_end_delta": 19631.77906744054,
+        "stress_mdd_pct": [
+          40.000000000000014,
+          34.2857142857143
+        ],
+        "fee": 400.24014408645183,
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1500000.0,
+          "rebalance": 1399439.663798279,
+          "delta": -100560.3362017211,
+          "contributions": {
+            "LKOH": -300480.2881729037,
+            "SBMM": 199919.9519711827,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 2.9103830456733704e-11
+          },
+          "cash": 2.9103830456733704e-11,
+          "reserve_pct": 14.285714285714285
+        }
+      },
+      {
+        "amp": 1,
+        "bp": 40,
+        "base_end_delta": -1603.8492381715914,
+        "stress_end_delta": 18524.458700882155,
+        "stress_mdd_pct": [
+          40.000000000000014,
+          34.2857142857143
+        ],
+        "fee": 1603.849238171612,
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1500000.0,
+          "rebalance": 1397754.6110665598,
+          "delta": -102245.3889334402,
+          "contributions": {
+            "LKOH": -301924.6190858059,
+            "SBMM": 199679.23015236566,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 14.285714285714285
+        }
+      },
+      {
+        "amp": 1,
+        "bp": 100,
+        "base_end_delta": -4024.144869215321,
+        "stress_end_delta": 16297.78672032198,
+        "stress_mdd_pct": [
+          40.000000000000014,
+          34.2857142857143
+        ],
+        "fee": 4024.1448692152917,
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1500000.0,
+          "rebalance": 1394366.1971830986,
+          "delta": -105633.80281690136,
+          "contributions": {
+            "LKOH": -304828.97384305834,
+            "SBMM": 199195.17102615695,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 14.285714285714286
+        }
+      },
+      {
+        "amp": 1.5,
+        "bp": 0,
+        "base_end_delta": 0.0,
+        "stress_end_delta": 30000.000000000116,
+        "stress_mdd_pct": [
+          51.428571428571445,
+          45.000000000000014
+        ],
+        "fee": 0.0,
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1750000.0,
+          "rebalance": 1600000.0,
+          "delta": -150000.0,
+          "contributions": {
+            "LKOH": -350000.0,
+            "SBMM": 200000.0,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 12.5
+        }
+      },
+      {
+        "amp": 1.5,
+        "bp": 10,
+        "base_end_delta": -400.2401440864196,
+        "stress_end_delta": 29647.78867320402,
+        "stress_mdd_pct": [
+          51.428571428571445,
+          45.000000000000014
+        ],
+        "fee": 400.24014408645183,
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1750000.0,
+          "rebalance": 1599359.6157694617,
+          "delta": -150640.38423053827,
+          "contributions": {
+            "LKOH": -350560.336201721,
+            "SBMM": 199919.9519711827,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 2.9103830456733704e-11
+          },
+          "cash": 2.9103830456733704e-11,
+          "reserve_pct": 12.499999999999998
+        }
+      },
+      {
+        "amp": 1.5,
+        "bp": 40,
+        "base_end_delta": -1603.8492381715914,
+        "stress_end_delta": 28588.612670409027,
+        "stress_mdd_pct": [
+          51.428571428571445,
+          45.000000000000014
+        ],
+        "fee": 1603.849238171612,
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1750000.0,
+          "rebalance": 1597433.8412189253,
+          "delta": -152566.1587810747,
+          "contributions": {
+            "LKOH": -352245.38893344026,
+            "SBMM": 199679.23015236566,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 12.5
+        }
+      },
+      {
+        "amp": 1.5,
+        "bp": 100,
+        "base_end_delta": -4024.144869215321,
+        "stress_end_delta": 26458.75251509063,
+        "stress_mdd_pct": [
+          51.428571428571445,
+          45.000000000000014
+        ],
+        "fee": 4024.1448692152917,
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1750000.0,
+          "rebalance": 1593561.3682092556,
+          "delta": -156438.63179074437,
+          "contributions": {
+            "LKOH": -355633.8028169014,
+            "SBMM": 199195.17102615695,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 12.5
+        }
+      }
+    ]
+  },
+  {
+    "step": 2,
+    "snapshot_sha256": "ccd646a5717cee5176633bbb3f052f6873b0e717ddedc5ec9dbb78644cbb6a99",
+    "modules": [
+      {
+        "id": "oil_supply",
+        "version": 1,
+        "sha256": "fc07d8474abb5907b6dc87c490612c7da2591d312bcd324559fa7e317ee0c7ba"
+      },
+      {
+        "id": "oil_price",
+        "version": 5,
+        "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+      },
+      {
+        "id": "asset_response",
+        "version": 2,
+        "sha256": "3739198e442af2a9e79e13210e1e87847b265820d068ff782d8962e15d282324"
+      },
+      {
+        "id": "portfolio",
+        "version": 3,
+        "sha256": "97f841a26ccae9825fbc6ddf125b62a3216c533be1de520a95a56faad5fc6e7c"
+      }
+    ],
+    "result": [
+      {
+        "date": "2026-02-26",
+        "base_delta": -400.2401440864196,
+        "stress_delta": -400.2401440864196,
+        "interaction": 0.0
+      },
+      {
+        "date": "2026-02-27",
+        "base_delta": -400.2401440864196,
+        "stress_delta": -100560.3362017211,
+        "interaction": -100160.09605763468
+      },
+      {
+        "date": "2026-02-28",
+        "base_delta": -400.2401440864196,
+        "stress_delta": -100560.3362017211,
+        "interaction": -100160.09605763468
+      },
+      {
+        "date": "2026-03-01",
+        "base_delta": -400.2401440864196,
+        "stress_delta": -100560.3362017211,
+        "interaction": -100160.09605763468
+      },
+      {
+        "date": "2026-03-02",
+        "base_delta": -400.2401440864196,
+        "stress_delta": 19631.77906744054,
+        "interaction": 20032.01921152696
+      }
+    ]
+  },
+  {
+    "step": 3,
+    "snapshot_sha256": "ccd646a5717cee5176633bbb3f052f6873b0e717ddedc5ec9dbb78644cbb6a99",
+    "modules": [
+      {
+        "id": "oil_supply",
+        "version": 1,
+        "sha256": "fc07d8474abb5907b6dc87c490612c7da2591d312bcd324559fa7e317ee0c7ba"
+      },
+      {
+        "id": "oil_price",
+        "version": 5,
+        "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+      },
+      {
+        "id": "asset_response",
+        "version": 2,
+        "sha256": "3739198e442af2a9e79e13210e1e87847b265820d068ff782d8962e15d282324"
+      },
+      {
+        "id": "portfolio",
+        "version": 3,
+        "sha256": "97f841a26ccae9825fbc6ddf125b62a3216c533be1de520a95a56faad5fc6e7c"
+      }
+    ],
+    "result": [
+      {
+        "at": null,
+        "end": {
+          "date": "2026-03-02",
+          "hold": 899999.9999999998,
+          "rebalance": 919631.7790674403,
+          "delta": 19631.77906744054,
+          "contributions": {
+            "LKOH": -180288.17290374218,
+            "SBMM": 199919.9519711827,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 2.9103830456733704e-11
+          },
+          "cash": 2.9103830456733704e-11,
+          "reserve_pct": 21.73913043478261
+        },
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1500000.0,
+          "rebalance": 1399439.663798279,
+          "delta": -100560.3362017211,
+          "contributions": {
+            "LKOH": -300480.2881729037,
+            "SBMM": 199919.9519711827,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 2.9103830456733704e-11
+          },
+          "cash": 2.9103830456733704e-11,
+          "reserve_pct": 14.285714285714285
+        },
+        "mdd_pct": [
+          40.000000000000014,
+          34.2857142857143
+        ],
+        "turnover": 400240.14408645185,
+        "fee": 400.24014408645183,
+        "partial": false
+      },
+      {
+        "at": 0,
+        "end": {
+          "date": "2026-03-02",
+          "hold": 899999.9999999998,
+          "rebalance": 919631.7790674403,
+          "delta": 19631.77906744054,
+          "contributions": {
+            "LKOH": -180288.17290374218,
+            "SBMM": 199919.9519711827,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 2.9103830456733704e-11
+          },
+          "cash": 2.9103830456733704e-11,
+          "reserve_pct": 21.73913043478261
+        },
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1500000.0,
+          "rebalance": 1399439.663798279,
+          "delta": -100560.3362017211,
+          "contributions": {
+            "LKOH": -300480.2881729037,
+            "SBMM": 199919.9519711827,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 2.9103830456733704e-11
+          },
+          "cash": 2.9103830456733704e-11,
+          "reserve_pct": 14.285714285714285
+        },
+        "mdd_pct": [
+          40.000000000000014,
+          34.2857142857143
+        ],
+        "turnover": 400240.14408645185,
+        "fee": 400.24014408645183,
+        "partial": false
+      },
+      {
+        "at": 1,
+        "end": {
+          "date": "2026-03-02",
+          "hold": 899999.9999999998,
+          "rebalance": 1019691.7150290173,
+          "delta": 119691.71502901753,
+          "contributions": {
+            "LKOH": -180288.17290374218,
+            "SBMM": 199919.9519711827,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 100059.93596157696
+          },
+          "cash": 100059.93596157696,
+          "reserve_pct": 19.605920988138415
+        },
+        "worst": {
+          "date": "2026-02-27",
+          "hold": 1500000.0,
+          "rebalance": 1499499.5997598558,
+          "delta": -500.4002401442267,
+          "contributions": {
+            "LKOH": -300480.2881729037,
+            "SBMM": 199919.9519711827,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 100059.93596157696
+          },
+          "cash": 100059.93596157696,
+          "reserve_pct": 13.332444503699753
+        },
+        "mdd_pct": [
+          40.000000000000014,
+          31.997866808879404
+        ],
+        "turnover": 500400.2401440864,
+        "fee": 500.4002401440864,
+        "partial": false
+      },
+      {
+        "at": 4,
+        "end": {
+          "date": "2026-03-02",
+          "hold": 899999.9999999998,
+          "rebalance": 899639.783870322,
+          "delta": -360.21612967771944,
+          "contributions": {
+            "LKOH": -180288.17290374218,
+            "SBMM": 179927.9567740644,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 20.0
+        },
+        "worst": {
+          "date": "2026-03-02",
+          "hold": 899999.9999999998,
+          "rebalance": 899639.783870322,
+          "delta": -360.21612967771944,
+          "contributions": {
+            "LKOH": -180288.17290374218,
+            "SBMM": 179927.9567740644,
+            "TATN": 0.0,
+            "SIBN": 0.0,
+            "cash": 0.0
+          },
+          "cash": 0.0,
+          "reserve_pct": 20.0
+        },
+        "mdd_pct": [
+          40.000000000000014,
+          40.02401440864519
+        ],
+        "turnover": 360216.1296778066,
+        "fee": 360.2161296778066,
+        "partial": true
+      }
+    ]
+  },
+  {
+    "step": 4,
+    "snapshot_sha256": "ccd646a5717cee5176633bbb3f052f6873b0e717ddedc5ec9dbb78644cbb6a99",
+    "modules": [
+      {
+        "id": "oil_supply",
+        "version": 1,
+        "sha256": "fc07d8474abb5907b6dc87c490612c7da2591d312bcd324559fa7e317ee0c7ba"
+      },
+      {
+        "id": "oil_price",
+        "version": 5,
+        "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+      },
+      {
+        "id": "asset_response",
+        "version": 2,
+        "sha256": "3739198e442af2a9e79e13210e1e87847b265820d068ff782d8962e15d282324"
+      },
+      {
+        "id": "portfolio",
+        "version": 3,
+        "sha256": "97f841a26ccae9825fbc6ddf125b62a3216c533be1de520a95a56faad5fc6e7c"
+      }
+    ],
+    "result": [
+      {
+        "beta": -0.25,
+        "end_delta": 24629.777866720106,
+        "worst_delta": -125550.33019811893,
+        "mdd_pct": [
+          40.000000000000014,
+          32.72727272727274
+        ]
+      },
+      {
+        "beta": 0,
+        "end_delta": 19631.77906744054,
+        "worst_delta": -100560.3362017211,
+        "mdd_pct": [
+          40.000000000000014,
+          34.2857142857143
+        ]
+      },
+      {
+        "beta": 0.5,
+        "end_delta": 9635.78146888141,
+        "worst_delta": -50580.34820892522,
+        "mdd_pct": [
+          40.000000000000014,
+          37.24137931034485
+        ]
+      },
+      {
+        "beta": 1,
+        "end_delta": -360.21612967771944,
+        "worst_delta": -600.3602161295712,
+        "mdd_pct": [
+          40.000000000000014,
+          40.000000000000014
+        ]
+      },
+      {
+        "beta": 1.25,
+        "end_delta": -5358.214928957401,
+        "worst_delta": -5358.214928957401,
+        "mdd_pct": [
+          40.000000000000014,
+          41.311475409836085
+        ]
+      }
+    ]
+  },
+  {
+    "step": 5,
+    "snapshot_sha256": "ccd646a5717cee5176633bbb3f052f6873b0e717ddedc5ec9dbb78644cbb6a99",
+    "modules": [
+      {
+        "id": "oil_supply",
+        "version": 1,
+        "sha256": "fc07d8474abb5907b6dc87c490612c7da2591d312bcd324559fa7e317ee0c7ba"
+      },
+      {
+        "id": "oil_price",
+        "version": 5,
+        "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+      },
+      {
+        "id": "asset_response",
+        "version": 2,
+        "sha256": "3739198e442af2a9e79e13210e1e87847b265820d068ff782d8962e15d282324"
+      },
+      {
+        "id": "portfolio",
+        "version": 3,
+        "sha256": "97f841a26ccae9825fbc6ddf125b62a3216c533be1de520a95a56faad5fc6e7c"
+      }
+    ],
+    "result": [
+      {
+        "weight": 0,
+        "base_cost": -0.0,
+        "stress_benefit": 0.0,
+        "worst_delta": 0.0,
+        "mdd_relief_pp": 0.0
+      },
+      {
+        "weight": 0.05,
+        "base_cost": 100.09008107299451,
+        "stress_benefit": 4909.4184766289545,
+        "worst_delta": -25147.632869582623,
+        "mdd_relief_pp": 1.355932203389834
+      },
+      {
+        "weight": 0.1,
+        "base_cost": 200.1601281025214,
+        "stress_benefit": 9817.854283426772,
+        "worst_delta": -50290.23218574864,
+        "mdd_relief_pp": 2.7586206896551815
+      },
+      {
+        "weight": 0.2,
+        "base_cost": 400.2401440864196,
+        "stress_benefit": 19631.77906744054,
+        "worst_delta": -100560.3362017211,
+        "mdd_relief_pp": 5.714285714285715
+      },
+      {
+        "weight": 0.3,
+        "base_cost": 600.2400960384402,
+        "stress_benefit": 29441.77671068441,
+        "worst_delta": -150810.32412965177,
+        "mdd_relief_pp": 8.888888888888893
+      },
+      {
+        "weight": 0.4,
+        "base_cost": 800.1600320064463,
+        "stress_benefit": 39247.84956991405,
+        "worst_delta": -201040.20804160833,
+        "mdd_relief_pp": 12.30769230769231
+      }
+    ]
+  },
+  {
+    "step": 6,
+    "snapshot_sha256": "ccd646a5717cee5176633bbb3f052f6873b0e717ddedc5ec9dbb78644cbb6a99",
+    "modules": [
+      {
+        "id": "oil_supply",
+        "version": 1,
+        "sha256": "fc07d8474abb5907b6dc87c490612c7da2591d312bcd324559fa7e317ee0c7ba"
+      },
+      {
+        "id": "oil_price",
+        "version": 5,
+        "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+      },
+      {
+        "id": "asset_response",
+        "version": 2,
+        "sha256": "3739198e442af2a9e79e13210e1e87847b265820d068ff782d8962e15d282324"
+      },
+      {
+        "id": "portfolio",
+        "version": 3,
+        "sha256": "97f841a26ccae9825fbc6ddf125b62a3216c533be1de520a95a56faad5fc6e7c"
+      }
+    ],
+    "result": [
+      {
+        "capital": 1000,
+        "lot": 1,
+        "turnover": 0.0,
+        "cash": 0.0,
+        "end_delta": 0.0,
+        "continuous_end_delta": 4.909418476628957
+      },
+      {
+        "capital": 1000,
+        "lot": 10,
+        "turnover": 0.0,
+        "cash": 0.0,
+        "end_delta": 0.0,
+        "continuous_end_delta": 4.909418476628957
+      },
+      {
+        "capital": 5000,
+        "lot": 1,
+        "turnover": 440.0,
+        "cash": 39.56,
+        "end_delta": 23.5600000000004,
+        "continuous_end_delta": 24.547092383145355
+      },
+      {
+        "capital": 5000,
+        "lot": 10,
+        "turnover": 0.0,
+        "cash": 0.0,
+        "end_delta": 0.0,
+        "continuous_end_delta": 24.547092383145355
+      },
+      {
+        "capital": 25000,
+        "lot": 1,
+        "turnover": 2300.0,
+        "cash": 97.70000000000005,
+        "end_delta": 117.70000000000073,
+        "continuous_end_delta": 122.73546191572314
+      },
+      {
+        "capital": 25000,
+        "lot": 10,
+        "turnover": 800.0,
+        "cash": 799.2,
+        "end_delta": 79.20000000000073,
+        "continuous_end_delta": 122.73546191572314
+      },
+      {
+        "capital": 1000000,
+        "lot": 1,
+        "turnover": 99980.0,
+        "cash": 80.02000000000407,
+        "end_delta": 4908.020000000019,
+        "continuous_end_delta": 4909.4184766289545
+      },
+      {
+        "capital": 1000000,
+        "lot": 10,
+        "turnover": 98600.0,
+        "cash": 501.40000000000873,
+        "end_delta": 4861.400000000023,
+        "continuous_end_delta": 4909.4184766289545
+      }
+    ]
+  },
+  {
+    "step": 7,
+    "snapshot_sha256": "ccd646a5717cee5176633bbb3f052f6873b0e717ddedc5ec9dbb78644cbb6a99",
+    "modules": [
+      {
+        "id": "oil_supply",
+        "version": 1,
+        "sha256": "fc07d8474abb5907b6dc87c490612c7da2591d312bcd324559fa7e317ee0c7ba"
+      },
+      {
+        "id": "oil_price",
+        "version": 5,
+        "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+      },
+      {
+        "id": "asset_response",
+        "version": 2,
+        "sha256": "3739198e442af2a9e79e13210e1e87847b265820d068ff782d8962e15d282324"
+      },
+      {
+        "id": "portfolio",
+        "version": 3,
+        "sha256": "97f841a26ccae9825fbc6ddf125b62a3216c533be1de520a95a56faad5fc6e7c"
+      }
+    ],
+    "result": [
+      {
+        "capital": 5000,
+        "paired": false,
+        "turnover": 0.0,
+        "cash": 0.0,
+        "reserve_pct": 0.0,
+        "end_delta": 0.0
+      },
+      {
+        "capital": 5000,
+        "paired": true,
+        "turnover": 0,
+        "cash": 0,
+        "reserve_pct": 0.0,
+        "end_delta": 0.0
+      },
+      {
+        "capital": 20000,
+        "paired": false,
+        "turnover": 800.0,
+        "cash": 799.2,
+        "reserve_pct": 0.0,
+        "end_delta": 79.20000000000073
+      },
+      {
+        "capital": 20000,
+        "paired": true,
+        "turnover": 0,
+        "cash": 0,
+        "reserve_pct": 0.0,
+        "end_delta": 0.0
+      },
+      {
+        "capital": 25000,
+        "paired": false,
+        "turnover": 800.0,
+        "cash": 799.2,
+        "reserve_pct": 0.0,
+        "end_delta": 79.20000000000073
+      },
+      {
+        "capital": 25000,
+        "paired": true,
+        "turnover": 0,
+        "cash": 0,
+        "reserve_pct": 0.0,
+        "end_delta": 0.0
+      },
+      {
+        "capital": 50000,
+        "paired": false,
+        "turnover": 4400.0,
+        "cash": 395.60000000000014,
+        "reserve_pct": 4.000352030978727,
+        "end_delta": 235.59999999999854
+      },
+      {
+        "capital": 50000,
+        "paired": true,
+        "turnover": 4400.0,
+        "cash": 395.60000000000014,
+        "reserve_pct": 4.000352030978727,
+        "end_delta": 235.59999999999854
+      },
+      {
+        "capital": 1000000,
+        "paired": false,
+        "turnover": 98600.0,
+        "cash": 501.40000000000873,
+        "reserve_pct": 4.900483187642301,
+        "end_delta": 4861.400000000023
+      },
+      {
+        "capital": 1000000,
+        "paired": true,
+        "turnover": 98600.0,
+        "cash": 501.40000000000873,
+        "reserve_pct": 4.900483187642301,
+        "end_delta": 4861.400000000023
+      }
+    ]
+  },
+  {
+    "step": 8,
+    "snapshot_sha256": "ccd646a5717cee5176633bbb3f052f6873b0e717ddedc5ec9dbb78644cbb6a99",
+    "modules": [
+      {
+        "id": "oil_supply",
+        "version": 1,
+        "sha256": "fc07d8474abb5907b6dc87c490612c7da2591d312bcd324559fa7e317ee0c7ba"
+      },
+      {
+        "id": "oil_price",
+        "version": 5,
+        "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+      },
+      {
+        "id": "asset_response",
+        "version": 2,
+        "sha256": "3739198e442af2a9e79e13210e1e87847b265820d068ff782d8962e15d282324"
+      },
+      {
+        "id": "portfolio",
+        "version": 3,
+        "sha256": "97f841a26ccae9825fbc6ddf125b62a3216c533be1de520a95a56faad5fc6e7c"
+      }
+    ],
+    "result": [
+      {
+        "path": "engine",
+        "end_delta": 19631.77906744054,
+        "worst_delta": -100560.3362017211,
+        "mdd_pct": [
+          40.000000000000014,
+          34.2857142857143
+        ],
+        "passes_50k_path_limit": false
+      },
+      {
+        "path": "linear",
+        "end_delta": 19631.77906744054,
+        "worst_delta": -400.2401440864196,
+        "mdd_pct": [
+          10.00000000000002,
+          8.036822093255969
+        ],
+        "passes_50k_path_limit": true
+      },
+      {
+        "path": "base",
+        "end_delta": -400.2401440864196,
+        "worst_delta": -400.2401440864196,
+        "mdd_pct": [
+          0.0,
+          0.040024014408646114
+        ],
+        "passes_50k_path_limit": true
+      }
+    ]
+  },
+  {
+    "step": 9,
+    "archive_sha256": "25852d605f97f7827975fe53177fa22fdd8257a20982351fb1e1e7fd14febac7",
+    "result": {
+      "period": [
+        "2026-07-01",
+        "2026-11-30"
+      ],
+      "marks": 143,
+      "source_urls": [
+        "https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+        "https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+        "https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+        "https://developer.tbank.ru/invest/api/market-data-service-get-candles"
+      ],
+      "end": {
+        "date": "2026-11-30",
+        "hold": 1192963.004678323,
+        "rebalance": 1146419.3127702537,
+        "delta": -46543.69190806919,
+        "contributions": {
+          "LKOH": -258372.79802193525,
+          "SBMM": 211829.10611386603,
+          "TATN": 0.0,
+          "SIBN": 0.0,
+          "cash": 2.9103830456733704e-11
+        },
+        "cash": 2.9103830456733704e-11,
+        "reserve_pct": 18.477454431746587
+      },
+      "worst": {
+        "date": "2026-10-27",
+        "hold": 1330640.4073410397,
+        "rebalance": 1259276.016674844,
+        "delta": -71364.39066619566,
+        "contributions": {
+          "LKOH": -280488.07646256994,
+          "SBMM": 209123.68579637446,
+          "TATN": 0.0,
+          "SIBN": 0.0,
+          "cash": 2.9103830456733704e-11
+        },
+        "cash": 2.9103830456733704e-11,
+        "reserve_pct": 16.60665994009572
+      },
+      "mdd_pct": [
+        15.152835851298697,
+        14.523134486705091
+      ],
+      "turnover": 400240.14408645185,
+      "fee": 400.24014408645183,
+      "partial": false
+    }
+  },
+  {
+    "step": 10,
+    "rates_sha256": "326080649693f5358f615240447c9048c5e4f97d77e5e8004926d88254922219",
+    "result": {
+      "as_of": "2024-02-08",
+      "snapshot_sha256": "d97a456867dc071bef630b2ed9efa9d4a72094214f20fd7420252c29c721f1ba",
+      "module": {
+        "id": "ofz_zero_coupon",
+        "version": 1,
+        "sha256": "ff79621c156617e0b8a9ae0127f6f8d43cb12e13701d43780528b82efe394c56"
+      },
+      "observations": {
+        "policy_rate": {
+          "available_at": "2024-02-08T00:00:00+00:00",
+          "day": "2024-02-07",
+          "revision": "c023a54554b1422eef43844d52f32f2aa50ed5ca6a48e9187e754645778152fd",
+          "value": 16.0,
+          "source": "https://www.cbr.ru/hd_base/KeyRate/",
+          "dataset": "cbr.key_rate"
+        },
+        "ruonia": {
+          "available_at": "2024-02-08T00:00:00+00:00",
+          "day": "2024-02-06",
+          "revision": "23d9c83b783965d88f54bc74b525dce72796edcfc829bec9e0d4531083e9aa8b",
+          "value": 16.0,
+          "source": "https://www.cbr.ru/hd_base/ruonia/dynamics/",
+          "dataset": "cbr.ruonia"
+        },
+        "2y": {
+          "available_at": "2024-02-08T00:00:00+00:00",
+          "day": "2024-02-07",
+          "revision": "17c1f4363a24ef07a4f2ae17593091deff584a10684b30c9887794a19d33f121",
+          "value": 12.98,
+          "source": "https://www.cbr.ru/hd_base/zcyc_params/",
+          "dataset": "cbr.ofz_zcyc.2y"
+        },
+        "5y": {
+          "available_at": "2024-02-08T00:00:00+00:00",
+          "day": "2024-02-07",
+          "revision": "5e42496b5eabd5608444c225eb0925a11b1af7c9ef85fa1d0ca8448e67f124fd",
+          "value": 11.88,
+          "source": "https://www.cbr.ru/hd_base/zcyc_params/",
+          "dataset": "cbr.ofz_zcyc.5y"
+        },
+        "10y": {
+          "available_at": "2024-02-08T00:00:00+00:00",
+          "day": "2024-02-07",
+          "revision": "a08e8f8d132ddb4164fbcfe667e2c1ded53cc1a6abecc15a78a8e468eeb249ed",
+          "value": 11.82,
+          "source": "https://www.cbr.ru/hd_base/zcyc_params/",
+          "dataset": "cbr.ofz_zcyc.10y"
+        }
+      },
+      "cases": [
+        {
+          "scenario": "-100",
+          "bp": 0,
+          "fee": 0.0,
+          "turnover": 400000.0,
+          "base_delta": -0.0,
+          "stress_delta": -15210.01864445713,
+          "interaction_delta": -15210.01864445713
+        },
+        {
+          "scenario": "0",
+          "bp": 0,
+          "fee": 0.0,
+          "turnover": 400000.0,
+          "base_delta": -0.0,
+          "stress_delta": 0.0,
+          "interaction_delta": 0.0
+        },
+        {
+          "scenario": "100",
+          "bp": 0,
+          "fee": 0.0,
+          "turnover": 400000.0,
+          "base_delta": -0.0,
+          "stress_delta": 13542.73401107447,
+          "interaction_delta": 13542.73401107447
+        },
+        {
+          "scenario": "front-end-up",
+          "bp": 0,
+          "fee": 0.0,
+          "turnover": 400000.0,
+          "base_delta": -0.0,
+          "stress_delta": -5206.753864342609,
+          "interaction_delta": -5206.753864342609
+        },
+        {
+          "scenario": "long-end-up",
+          "bp": 0,
+          "fee": 0.0,
+          "turnover": 400000.0,
+          "base_delta": -0.0,
+          "stress_delta": 17036.726871173363,
+          "interaction_delta": 17036.726871173363
+        },
+        {
+          "scenario": "-100",
+          "bp": 10,
+          "fee": 400.24014408645183,
+          "turnover": 400240.14408645185,
+          "base_delta": -400.24014408645183,
+          "stress_delta": -15641.789768990478,
+          "interaction_delta": -15241.549624904026
+        },
+        {
+          "scenario": "0",
+          "bp": 10,
+          "fee": 400.24014408645183,
+          "turnover": 400240.14408645185,
+          "base_delta": -400.24014408645183,
+          "stress_delta": -400.2401440864196,
+          "interaction_delta": 3.2230218494078144e-11
+        },
+        {
+          "scenario": "100",
+          "bp": 10,
+          "fee": 400.24014408645183,
+          "turnover": 400240.14408645185,
+          "base_delta": -400.24014408645183,
+          "stress_delta": 13171.167431264534,
+          "interaction_delta": 13571.407575350986
+        },
+        {
+          "scenario": "front-end-up",
+          "bp": 10,
+          "fee": 400.24014408645183,
+          "turnover": 400240.14408645185,
+          "base_delta": -400.24014408645183,
+          "stress_delta": -5604.910056512163,
+          "interaction_delta": -5204.669912425711
+        },
+        {
+          "scenario": "long-end-up",
+          "bp": 10,
+          "fee": 400.24014408645183,
+          "turnover": 400240.14408645185,
+          "base_delta": -400.24014408645183,
+          "stress_delta": 16663.761855157674,
+          "interaction_delta": 17064.001999244127
+        }
+      ]
+    }
+  }
+]

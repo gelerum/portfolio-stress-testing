@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libstdc++6 \
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev
-COPY gateway.py codex_backend.py .
+COPY --chown=65534:65534 gateway.py codex_backend.py .
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/codex-home CODEX_HOME=/codex-home
 USER 65534:65534
 EXPOSE 8080

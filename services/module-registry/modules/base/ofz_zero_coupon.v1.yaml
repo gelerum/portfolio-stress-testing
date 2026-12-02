@@ -1,0 +1,34 @@
+schema_version: '1'
+id: ofz_zero_coupon
+version: 1
+definition:
+  outputs:
+    ofz_position_value_rub:
+      op: multiply
+      args:
+        - {op: current, name: ofz_start_value_rub}
+        - op: power
+          args:
+            - op: divide
+              args:
+                - op: add
+                  args:
+                    - {op: literal, value: 1}
+                    - op: divide
+                      args:
+                        - {op: current, name: ofz_yield_pct}
+                        - {op: literal, value: 100, unit: pct}
+                - op: add
+                  args:
+                    - {op: literal, value: 1}
+                    - op: add
+                      args:
+                        - op: divide
+                          args:
+                            - {op: current, name: ofz_yield_pct}
+                            - {op: literal, value: 100, unit: pct}
+                        - op: divide
+                          args:
+                            - {op: current, name: ofz_shock_bp}
+                            - {op: literal, value: 10000, unit: bp}
+            - {op: current, name: ofz_maturity_years}

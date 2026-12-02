@@ -1,0 +1,64 @@
+{
+  "archive_sha256": "25852d605f97f7827975fe53177fa22fdd8257a20982351fb1e1e7fd14febac7",
+  "range": [
+    "2023-07-01",
+    "2026-06-30"
+  ],
+  "iss_query_prefixes": {
+    "LKOH/TQBR": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/LKOH/candles.json?from=2023-07-01&till=2026-06-30&interval=24&iss.meta=off&start=",
+    "SBMM/TQTF": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQTF/securities/SBMM/candles.json?from=2023-07-01&till=2026-06-30&interval=24&iss.meta=off&start=",
+    "SBMM/TQBR": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/SBMM/candles.json?from=2023-07-01&till=2026-06-30&interval=24&iss.meta=off&start="
+  },
+  "page_sizes": {
+    "LKOH/TQBR": [
+      500,
+      368,
+      0
+    ],
+    "SBMM/TQTF": [
+      500,
+      291,
+      0
+    ],
+    "SBMM/TQBR": [
+      9,
+      0
+    ]
+  },
+  "board_date_bounds": {
+    "LKOH/TQBR": [
+      "2023-07-03",
+      "2026-06-30"
+    ],
+    "SBMM/TQTF": [
+      "2023-07-03",
+      "2026-06-19"
+    ],
+    "SBMM/TQBR": [
+      "2026-06-22",
+      "2026-06-30"
+    ]
+  },
+  "results": {
+    "LKOH": {
+      "archive_count": 868,
+      "iss_count": 868,
+      "only_archive": [],
+      "only_iss": [],
+      "price_differences_over_0_005_rub": [
+        {
+          "date": "2025-04-10",
+          "archive": 6375.5,
+          "iss_candle": 6393
+        }
+      ]
+    },
+    "SBMM": {
+      "archive_count": 800,
+      "iss_count": 800,
+      "only_archive": [],
+      "only_iss": [],
+      "price_differences_over_0_005_rub": []
+    }
+  }
+}

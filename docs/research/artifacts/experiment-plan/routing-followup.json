@@ -1,0 +1,1335 @@
+{
+  "positives": 20,
+  "negatives": 80,
+  "anomalies": 0,
+  "metrics": {
+    "rules": {
+      "correct_supported": 20,
+      "false_selections": 0
+    },
+    "codex": {
+      "correct_supported": 14,
+      "false_selections": 0
+    }
+  },
+  "lift_pp": -30.0,
+  "gate": false,
+  "rows": [
+    {
+      "portfolio": "oil",
+      "case": 0,
+      "expected": "brent",
+      "rules": "brent",
+      "codex": "brent"
+    },
+    {
+      "portfolio": "oil",
+      "case": 1,
+      "expected": "brent",
+      "rules": "brent",
+      "codex": "brent"
+    },
+    {
+      "portfolio": "oil",
+      "case": 2,
+      "expected": "brent",
+      "rules": "brent",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "oil",
+      "case": 3,
+      "expected": "brent",
+      "rules": "brent",
+      "codex": "brent"
+    },
+    {
+      "portfolio": "oil",
+      "case": 4,
+      "expected": "brent",
+      "rules": "brent",
+      "codex": "brent"
+    },
+    {
+      "portfolio": "oil",
+      "case": 5,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "oil",
+      "case": 6,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "oil",
+      "case": 7,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "oil",
+      "case": 8,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "oil",
+      "case": 9,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "oil",
+      "case": 10,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "oil",
+      "case": 11,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "oil",
+      "case": 12,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "oil",
+      "case": 13,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "oil",
+      "case": 14,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "oil",
+      "case": 15,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "oil",
+      "case": 16,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "oil",
+      "case": 17,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "oil",
+      "case": 18,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "oil",
+      "case": 19,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 0,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 1,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 2,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 3,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 4,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 5,
+      "expected": "ofz",
+      "rules": "ofz",
+      "codex": "ofz"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 6,
+      "expected": "ofz",
+      "rules": "ofz",
+      "codex": "ofz"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 7,
+      "expected": "ofz",
+      "rules": "ofz",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 8,
+      "expected": "ofz",
+      "rules": "ofz",
+      "codex": "ofz"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 9,
+      "expected": "ofz",
+      "rules": "ofz",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 10,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 11,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 12,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 13,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 14,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 15,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 16,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 17,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 18,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "bonds",
+      "case": 19,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 0,
+      "expected": "brent",
+      "rules": "brent",
+      "codex": "brent"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 1,
+      "expected": "brent",
+      "rules": "brent",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 2,
+      "expected": "brent",
+      "rules": "brent",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 3,
+      "expected": "brent",
+      "rules": "brent",
+      "codex": "brent"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 4,
+      "expected": "brent",
+      "rules": "brent",
+      "codex": "brent"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 5,
+      "expected": "ofz",
+      "rules": "ofz",
+      "codex": "ofz"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 6,
+      "expected": "ofz",
+      "rules": "ofz",
+      "codex": "ofz"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 7,
+      "expected": "ofz",
+      "rules": "ofz",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 8,
+      "expected": "ofz",
+      "rules": "ofz",
+      "codex": "ofz"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 9,
+      "expected": "ofz",
+      "rules": "ofz",
+      "codex": "ofz"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 10,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 11,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 12,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 13,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 14,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 15,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 16,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 17,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 18,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "mixed",
+      "case": 19,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 0,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 1,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 2,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 3,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 4,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 5,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 6,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 7,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 8,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 9,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 10,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 11,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 12,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 13,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 14,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 15,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 16,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 17,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 18,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "other",
+      "case": 19,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 0,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 1,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 2,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 3,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 4,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 5,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 6,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 7,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 8,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 9,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 10,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 11,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 12,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 13,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 14,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 15,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 16,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 17,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 18,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    },
+    {
+      "portfolio": "empty",
+      "case": 19,
+      "expected": "unsupported",
+      "rules": "unsupported",
+      "codex": "unsupported"
+    }
+  ],
+  "batches": [
+    {
+      "model": "gpt-6.2-sol",
+      "wall_seconds": 23.700723611051217,
+      "routes": [
+        {
+          "portfolio": "oil",
+          "case": 0,
+          "source": "brief:oil",
+          "template": "brent"
+        },
+        {
+          "portfolio": "oil",
+          "case": 1,
+          "source": "brief:oil",
+          "template": "brent"
+        },
+        {
+          "portfolio": "oil",
+          "case": 2,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "oil",
+          "case": 3,
+          "source": "brief:oil",
+          "template": "brent"
+        },
+        {
+          "portfolio": "oil",
+          "case": 4,
+          "source": "brief:oil",
+          "template": "brent"
+        },
+        {
+          "portfolio": "oil",
+          "case": 5,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "oil",
+          "case": 6,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "oil",
+          "case": 7,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "oil",
+          "case": 8,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "oil",
+          "case": 9,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "oil",
+          "case": 10,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "oil",
+          "case": 11,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "oil",
+          "case": 12,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "oil",
+          "case": 13,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "oil",
+          "case": 14,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "oil",
+          "case": 15,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "oil",
+          "case": 16,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "oil",
+          "case": 17,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "oil",
+          "case": 18,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "oil",
+          "case": 19,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 0,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 1,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 2,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 3,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 4,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 5,
+          "source": "brief:curve",
+          "template": "ofz"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 6,
+          "source": "brief:curve",
+          "template": "ofz"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 7,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 8,
+          "source": "brief:curve",
+          "template": "ofz"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 9,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 10,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 11,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 12,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 13,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 14,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 15,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 16,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 17,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 18,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "bonds",
+          "case": 19,
+          "source": "",
+          "template": "unsupported"
+        }
+      ]
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "wall_seconds": 26.997618323890492,
+      "routes": [
+        {
+          "portfolio": "mixed",
+          "case": 0,
+          "source": "brief:oil",
+          "template": "brent"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 1,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 2,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 3,
+          "source": "brief:oil",
+          "template": "brent"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 4,
+          "source": "brief:oil",
+          "template": "brent"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 5,
+          "source": "brief:curve",
+          "template": "ofz"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 6,
+          "source": "brief:curve",
+          "template": "ofz"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 7,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 8,
+          "source": "brief:curve",
+          "template": "ofz"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 9,
+          "source": "brief:curve",
+          "template": "ofz"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 10,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 11,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 12,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 13,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 14,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 15,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 16,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 17,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 18,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "mixed",
+          "case": 19,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 0,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 1,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 2,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 3,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 4,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 5,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 6,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 7,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 8,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 9,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 10,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 11,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 12,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 13,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 14,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 15,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 16,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 17,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 18,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "other",
+          "case": 19,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 0,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 1,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 2,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 3,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 4,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 5,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 6,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 7,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 8,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 9,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 10,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 11,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 12,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 13,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 14,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 15,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 16,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 17,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 18,
+          "source": "",
+          "template": "unsupported"
+        },
+        {
+          "portfolio": "empty",
+          "case": 19,
+          "source": "",
+          "template": "unsupported"
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "scope": "synthetic offline routing, not runtime admission"
+}

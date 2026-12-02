@@ -88,6 +88,13 @@ class RegistryService(rpc.ModuleRegistryServicer):
             lambda: _response(self.store.approve(_ref(request.ref), _uuid(request.review_id), "developer")),
         )
 
+    def FindApproved(self, request, context):
+        def search():
+            return pb.FindApprovedResult(refs=[pb.ModuleRef(id=ref.id, version=ref.version, sha256=ref.sha256)
+                                               for ref in self.store.find_approved(request.module_id)])
+
+        return self._call(context, "coordinator", search)
+
     def Resolve(self, request, context):
         return self._call(
             context,

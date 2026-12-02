@@ -2,9 +2,67 @@ syntax = "proto3";
 
 package result_delivery.v1;
 
+import "market_data/v1/market.proto";
 import "module_registry/v1/registry.proto";
 import "scenario_agent/v1/scenario.proto";
 import "simulation_service/v1/simulation.proto";
+
+// Internal workflow API. Both branches share exact module refs and snapshot bytes.
+service ComparisonService {
+  rpc RunComparison(ComparisonRequest) returns (scenario_agent.v1.ScenarioReport);
+}
+
+// Implemented by Scenario Agent; may build and review missing modules for this run.
+service ScenarioPlanner {
+  rpc BuildScenario(BuildScenarioRequest) returns (PlannedScenario);
+}
+message BuildScenarioRequest {
+  scenario_agent.v1.RunScenarioRequest selection = 1;
+  string run_id = 2;
+}
+message PlannedScenario {
+  ComparisonRequest comparison = 1;
+  // Only versions created and independently verified during this BuildScenario call.
+  repeated ModuleQualification generated = 2;
+}
+message ModuleQualification {
+  module_registry.v1.ModuleRef ref = 1;
+  string review_id = 2;
+}
+
+message ComparisonRequest {
+  ReportContext context = 1;
+  simulation_service.v1.RunRequest base = 2;
+  bytes stress_scenario_yaml = 3;
+  repeated string tickers = 4;
+  MarketInputs market_inputs = 5; // Mutually exclusive with base.snapshot_json.
+  RebalanceSpec rebalance = 6; // Optional, pinned by the vetted operator manifest.
+  uint32 unmodeled_positions = 7; // Educational bonds excluded from both valuations.
+}
+
+message RebalanceSpec {
+  string sell_ticker = 1;
+  string buy_ticker = 2;
+  uint32 target_weight_bp = 3;
+  uint32 fee_bp = 4; // Per side.
+  uint32 sell_lot = 5;
+  uint32 buy_lot = 6;
+}
+
+message MarketInputs {
+  string history_start = 1;
+  map<string, market_data.v1.Binding> bindings = 2;
+  map<string, MarketBaseline> baselines = 3;
+  string observation_as_of = 4;
+  bytes expected_snapshot_sha256 = 5; // Pins observations and baseline values checked during planning.
+}
+
+message MarketBaseline {
+  market_data.v1.Binding binding = 1;
+  uint32 max_age_days = 2;
+  repeated string drivers = 3;
+  repeated string initial = 4;
+}
 
 message ReportContext {
   string run_id = 1; // Workflow UUID; each branch also retains its own RunResult.
@@ -13,6 +71,12 @@ message ReportContext {
   string portfolio_snapshot_id = 4;
   string source = 5;
   repeated string assumptions = 6;
+  repeated ModuleQualification generated_modules = 7;
+  repeated string source_ids = 8; // Evidence pinned by the vetted scenario plan.
+  bytes portfolio_sha256 = 9;
+  string selection_reason = 10;
+  repeated string shock_overrides = 11;
+  bytes selected_recommendation_json = 12; // Exact Discovery payload, internal audit only.
 }
 
 message Branch {

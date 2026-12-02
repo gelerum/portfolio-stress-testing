@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import unittest
@@ -8,9 +9,14 @@ from unittest.mock import Mock, patch
 
 from alfred_data import load_alfred_history
 from api import check_coverage, get_market_data
-from catalog import CATALOG
-from history import HISTORY_START, refresh_history
-
+from catalog import CATALOG, CBR_RATE_SERIES, ISSUER_CREDIT_ARCHIVE
+from engine_snapshot import (
+    Binding,
+    SnapshotUnavailable,
+    build_engine_snapshot,
+    prepare_engine_inputs,
+)
+from history import HISTORY_START, HistoryUnavailable, open_history, refresh_history
 
 BRENT = "fred.brent_spot"
 STEO = "eia.steo.world_supply"
@@ -37,15 +43,37 @@ class MarketDataHistoryTests(unittest.TestCase):
         self.list_releases = self.enterContext(patch("history.list_steo_releases", return_value=releases))
         self.alfred = self.enterContext(patch("history.load_alfred_history", return_value=rows))
         self.observations = self.enterContext(patch("history.load_observations", side_effect=self.load))
+        self.rates = self.enterContext(patch("history.load_cbr_rate_observations", return_value={
+            series_id: [(date(2022, 1, 10), 8.5, date(2022, 1, 11 if series_id == "cbr.ruonia" else 10))]
+            for series_id in CBR_RATE_SERIES
+        }))
 
     @staticmethod
     def load(series_id, spec, start, end):
         available = max(DAY, spec.get("published_at", DAY))
         return [(DAY, 20.0 if spec["params"].get("edition") == "feb22" else 10.0, available)]
 
+    def test_provider_refresh_does_not_replace_operator_issuer_credit_archive(self):
+        self.path.parent.mkdir()
+        raw = json.dumps({"series": {next(iter(ISSUER_CREDIT_ARCHIVE)): []}})
+        self.path.write_text(raw)
+        with self.assertRaisesRegex(ValueError, "Импортированный кредитный архив"):
+            refresh_history(self.path, through=THROUGH)
+        self.assertEqual(self.path.read_text(), raw)
+        self.list_releases.assert_not_called()
+
+    def test_pinned_history_rejects_modified_file(self):
+        refresh_history(self.path, through=THROUGH)
+        raw = self.path.read_bytes()
+        with patch.dict(os.environ, {"MARKET_DATA_HISTORY_SHA256": hashlib.sha256(raw).hexdigest()}):
+            self.assertTrue(open_history(THROUGH)["series"])
+            self.path.write_bytes(raw.replace(b"12.0", b"13.0", 1))
+            with self.assertRaises(HistoryUnavailable):
+                open_history(THROUGH)
+
     def test_explicit_refresh_and_offline_point_in_time_reads(self):
         refresh_history(self.path, through=THROUGH)
-        self.assertEqual(set(json.loads(self.path.read_text())["series"]), set(CATALOG))
+        self.assertEqual(set(json.loads(self.path.read_text())["series"]), CATALOG.keys() - ISSUER_CREDIT_ARCHIVE.keys())
         self.alfred.assert_called_once_with("DCOILBRENTEU", HISTORY_START, THROUGH, api_key="fake")
         self.assertTrue(all(call.args[2:] == (HISTORY_START, THROUGH) for call in self.observations.call_args_list))
         for provider in (self.list_releases, self.alfred, self.observations):
@@ -66,6 +94,46 @@ class MarketDataHistoryTests(unittest.TestCase):
                          ["no_data_as_of", "not_yet_published", "unknown_series"])
         for provider in (self.list_releases, self.alfred, self.observations):
             provider.assert_not_called()
+
+    def test_rates_only_refresh_offline_cutoff_and_atomic_failure(self):
+        refresh_history(self.path, through=THROUGH, rates_only=True)
+        before = self.path.read_bytes()
+        self.assertEqual(set(json.loads(before)["series"]), set(CBR_RATE_SERIES))
+        self.list_releases.assert_not_called()
+        self.alfred.assert_not_called()
+        self.observations.assert_not_called()
+        self.rates.side_effect = RuntimeError("network unavailable")
+        query = ["cbr.key_rate", "cbr.ofz_zcyc.10y"]
+        self.assertEqual(get_market_data(query, "2022-01-01", "2022-01-09")["error"]["code"], "no_data_as_of")
+        series = get_market_data(query, "2022-01-01", "2022-01-10")["series"]
+        self.assertEqual(series[query[1]]["observations"], [
+            {"date": "2022-01-10", "value": 8.5, "available_at": "2022-01-10"}
+        ])
+        self.assertEqual(series[query[0]]["unit"], "pct")
+        bindings = {"key_rate": Binding(query[0], "pct"), "ofz_10y": Binding(query[1], "pct")}
+        with self.assertRaises(SnapshotUnavailable):
+            build_engine_snapshot(bindings, history_start=DAY, simulation_start=date(2022, 1, 10))
+        snapshot = json.loads(build_engine_snapshot(bindings, history_start=DAY, simulation_start=date(2022, 1, 11)))
+        self.assertEqual(snapshot["series"]["ofz_10y"]["rows"][0]["available_at"], "2022-01-11T00:00:00+00:00")
+        with self.assertRaises(RuntimeError):
+            refresh_history(self.path, through=THROUGH, rates_only=True)
+        self.assertEqual(self.path.read_bytes(), before)
+
+    def test_ruonia_enters_engine_only_on_day_after_publication(self):
+        refresh_history(self.path, through=THROUGH, rates_only=True)
+        bindings = {"ruonia": Binding("cbr.ruonia", "pct")}
+        with self.assertRaisesRegex(ValueError, "no_data_as_of"):
+            prepare_engine_inputs({}, bindings, history_start=HISTORY_START, simulation_start=date(2022, 1, 11))
+        _, latest = prepare_engine_inputs({}, bindings, history_start=HISTORY_START, simulation_start=date(2022, 1, 12))
+        self.assertEqual(latest["ruonia"]["day"], "2022-01-10")
+        self.assertEqual(latest["ruonia"]["available_at"], "2022-01-12T00:00:00+00:00")
+
+    def test_rates_only_refuses_to_replace_full_archive(self):
+        refresh_history(self.path, through=THROUGH)
+        before = self.path.read_bytes()
+        with self.assertRaisesRegex(ValueError, "отдельный путь"):
+            refresh_history(self.path, through=THROUGH, rates_only=True)
+        self.assertEqual(self.path.read_bytes(), before)
 
     def test_missing_stale_and_pre_2022(self):
         self.assertEqual(get_market_data([BRENT], "2021-12-31", "2022-01-05")["error"]["code"], "invalid_request")

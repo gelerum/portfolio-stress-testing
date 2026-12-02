@@ -15,4 +15,16 @@ message BuildRequest {
   string requirements = 4;  // Rule, available fields, datasets, types and units.
   repeated string outputs = 5;  // Exact names expected by the scenario.
   repeated string contributions = 6;  // Reducers to which the module contributes.
+  ScenarioScope scope = 7;  // Present for validated Scenario Agent plans.
+}
+
+message ScenarioScope {
+  repeated string fields = 1; // Named current/lag fields available to the module.
+  map<string, ObservedInput> observed = 2; // Alias -> exact plan binding.
+}
+
+message ObservedInput {
+  string dataset = 1;
+  string kind = 2;
+  string unit = 3;
 }

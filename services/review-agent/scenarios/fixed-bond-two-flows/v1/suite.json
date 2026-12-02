@@ -1,0 +1,70 @@
+{
+  "id": "fixed_bond_two_flows",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Instantaneous dirty RUB mark of a fixed coupon bond with at most two remaining contractual payments. The planner supplies cashflows including principal, positive ACT/365F times, nonnegative fixed quantity, annual-effective base yield in pct and an additive yield shock in bp. Compute each PV separately and sum, then multiply by quantity. A missing second payment is represented by amount zero and a positive time; caller validates the actual schedule, including settlement, before calling. No default, recovery, options, changing coupons, trading, coupon carry or rolling time. This is a flat yield scenario, not a pure credit spread decomposition.",
+  "test_observations": {},
+  "test_drivers": {
+    "bond_flow_1_rub": {"field": {"unit": "RUB", "minimum": 0, "maximum": 1000000000}, "base": 100},
+    "bond_flow_2_rub": {"field": {"unit": "RUB", "minimum": 0, "maximum": 1000000000}, "base": 1210},
+    "bond_flow_1_years": {"field": {"unit": "1", "minimum": 0.0027397260273972603, "maximum": 30}, "base": 1},
+    "bond_flow_2_years": {"field": {"unit": "1", "minimum": 0.0027397260273972603, "maximum": 30}, "base": 2},
+    "bond_quantity": {"field": {"unit": "1", "minimum": 0, "maximum": 1000000000}, "base": 2},
+    "bond_ytm_pct": {"field": {"unit": "pct", "minimum": -30, "maximum": 2000}, "base": 0},
+    "bond_yield_shock_bp": {"field": {"unit": "bp", "minimum": -1000, "maximum": 1000}, "base": 0, "stress": 1000}
+  },
+  "test_outputs": {
+    "bond_discount_base": {"unit": "1", "minimum": 0.6},
+    "bond_dirty_price_rub": {"unit": "RUB", "minimum": 0},
+    "bond_position_value_rub": {"unit": "RUB", "minimum": 0}
+  },
+  "cases": [
+    {
+      "name": "two_payments_discounted_at_their_respective_dates",
+      "field": "bond_position_value_rub",
+      "expected": {"series": {"2025-03-01": 2620, "2025-03-02": 2181.8181818181815}}
+    },
+    {
+      "name": "negative_shock_raises_price_at_fixed_cashflows",
+      "field": "bond_dirty_price_rub",
+      "driver_values": {"bond_yield_shock_bp": -1000},
+      "expected": {"series": {"2025-03-01": 1604.938271604938, "2025-03-02": 1090.9090909090908}}
+    },
+    {
+      "name": "one_payment_and_fractional_maturity",
+      "field": "bond_position_value_rub",
+      "driver_values": {"bond_quantity": 3, "bond_flow_1_rub": 1210, "bond_flow_1_years": 0.5,
+                        "bond_flow_2_rub": 0, "bond_ytm_pct": 21},
+      "expected": {"series": {"2025-03-01": 3300, "2025-03-02": 3171.5457256795676}}
+    },
+    {
+      "name": "samolet_p13_historical_mark_and_1000bp_shock",
+      "field": "bond_position_value_rub",
+      "driver_values": {"bond_quantity": 50, "bond_flow_1_rub": 17.26, "bond_flow_2_rub": 1017.26,
+                        "bond_flow_1_years": 0.07671232876712329, "bond_flow_2_years": 0.1589041095890411,
+                        "bond_ytm_pct": 488.8941126557507},
+      "expected": {"series": {"2025-03-01": 39127.5, "2025-03-02": 39023.98715699581}}
+    },
+    {
+      "name": "zero_holding_has_no_position_value",
+      "field": "bond_position_value_rub",
+      "driver_values": {"bond_quantity": 0},
+      "expected": {"series": {"2025-03-01": 0, "2025-03-02": 0}}
+    },
+    {
+      "name": "reject_matured_payment",
+      "driver_values": {"bond_flow_1_years": 0},
+      "expected": {"error": "out_of_range"}
+    },
+    {
+      "name": "reject_negative_payment",
+      "driver_values": {"bond_flow_2_rub": -1},
+      "expected": {"error": "out_of_range"}
+    },
+    {
+      "name": "reject_out_of_scope_shock",
+      "driver_values": {"bond_yield_shock_bp": 1001},
+      "expected": {"error": "out_of_range"}
+    }
+  ]
+}

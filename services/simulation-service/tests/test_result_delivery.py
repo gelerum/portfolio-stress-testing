@@ -1,6 +1,8 @@
+import hashlib
+
 import pytest
 
-from t_simulation_service.result_delivery import assemble_report, pb
+from t_simulation_service.result_delivery import assemble_report, compare_branches, pb
 
 
 @pytest.fixture
@@ -37,6 +39,36 @@ def test_joins_dates_preserves_provenance_and_optional_percentage(inputs):
     assert report.worst == report.series[1]
     assert report.coverage == risk.coverage and list(report.positions) == list(risk.positions)
     assert list(report.limitations) == ["Fixed quantities", "Partial coverage"]
+
+
+def test_report_preserves_exact_recommendation_and_rejects_mismatched_pin(inputs):
+    context = inputs[0]
+    payload = b'{"event_context":"test","outcomes":[]}'
+    context.selected_recommendation_json = payload
+    context.portfolio_sha256 = bytes(range(32))
+    context.scenario_id = "rec-" + hashlib.sha256(context.portfolio_sha256 + payload).hexdigest()
+    saved = pb.RunReport.FromString(assemble_report(*inputs).SerializeToString())
+    assert saved.context.selected_recommendation_json == payload
+    assert "selected_recommendation_json" not in saved.report.DESCRIPTOR.fields_by_name
+    for invalid in (b"", payload + b" "):
+        context.selected_recommendation_json = invalid
+        with pytest.raises(ValueError, match="selected recommendation"):
+            assemble_report(*inputs)
+
+
+def test_compare_branches_calculates_effects_and_evaluates_contributions(inputs):
+    context, base, stress, _ = inputs
+    for branch in (base, stress):
+        branch.result.days[0].values["position_value_T"].number = branch.result.days[0].values["portfolio_rub"].number
+    report = compare_branches(context, base, stress, ("T",)).report
+    assert report.worst.date == "2026-03-02" and report.worst.delta_pct == -10
+    assert report.positions[0].delta_rub == -10 and report.coverage.total_positions == 1
+    partial = compare_branches(context, base, stress, ("T",), unmodeled_positions=1).report
+    assert partial.coverage.modeled_positions == 1 and partial.coverage.total_positions == 2
+    assert partial.worst == report.worst and partial.positions == report.positions
+    stress.modules[0].version += 1
+    with pytest.raises(ValueError, match="same module versions"):
+        compare_branches(context, base, stress, ("T",))
 
 
 def test_no_underperformance_has_no_worst(inputs):

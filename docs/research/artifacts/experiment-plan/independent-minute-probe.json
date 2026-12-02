@@ -1,0 +1,90 @@
+[
+  {
+    "ticker": "SBER",
+    "date": "2026-07-01",
+    "query_prefix": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/SBER/candles.json?from=2026-07-01&till=2026-07-01&interval=1&iss.meta=off&start=",
+    "pages": [
+      500,
+      500,
+      9,
+      0
+    ],
+    "last_minute": "2026-07-01 23:49:00",
+    "last_minute_close": 307.04,
+    "daily_close": 307.04,
+    "trade_rows": 0
+  },
+  {
+    "ticker": "SBER",
+    "date": "2026-07-04",
+    "query_prefix": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/SBER/candles.json?from=2026-07-04&till=2026-07-04&interval=1&iss.meta=off&start=",
+    "pages": [
+      500,
+      41,
+      0
+    ],
+    "last_minute": "2026-07-04 18:59:00",
+    "last_minute_close": 300.76,
+    "daily_close": 300.76,
+    "trade_rows": 0
+  },
+  {
+    "ticker": "SBER",
+    "date": "2026-11-30",
+    "query_prefix": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/SBER/candles.json?from=2026-11-30&till=2026-11-30&interval=1&iss.meta=off&start=",
+    "pages": [
+      500,
+      500,
+      9,
+      0
+    ],
+    "last_minute": "2026-11-30 23:49:00",
+    "last_minute_close": 287.71,
+    "daily_close": 287.71,
+    "trade_rows": 0
+  },
+  {
+    "ticker": "GAZP",
+    "date": "2026-07-01",
+    "query_prefix": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/GAZP/candles.json?from=2026-07-01&till=2026-07-01&interval=1&iss.meta=off&start=",
+    "pages": [
+      500,
+      500,
+      9,
+      0
+    ],
+    "last_minute": "2026-07-01 23:49:00",
+    "last_minute_close": 101.03,
+    "daily_close": 101.03,
+    "trade_rows": 0
+  },
+  {
+    "ticker": "GAZP",
+    "date": "2026-07-04",
+    "query_prefix": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/GAZP/candles.json?from=2026-07-04&till=2026-07-04&interval=1&iss.meta=off&start=",
+    "pages": [
+      500,
+      36,
+      0
+    ],
+    "last_minute": "2026-07-04 18:59:00",
+    "last_minute_close": 96.91,
+    "daily_close": 96.91,
+    "trade_rows": 0
+  },
+  {
+    "ticker": "GAZP",
+    "date": "2026-11-30",
+    "query_prefix": "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities/GAZP/candles.json?from=2026-11-30&till=2026-11-30&interval=1&iss.meta=off&start=",
+    "pages": [
+      500,
+      500,
+      9,
+      0
+    ],
+    "last_minute": "2026-11-30 23:49:00",
+    "last_minute_close": 101.8,
+    "daily_close": 101.8,
+    "trade_rows": 0
+  }
+]

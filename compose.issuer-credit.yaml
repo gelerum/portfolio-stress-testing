@@ -1,0 +1,88 @@
+# Use with compose.yaml in the existing project. No changes to the main demo's services.
+services:
+  issuer-credit-market:
+    extends: {file: compose.yaml, service: market-data-rpc}
+    environment:
+      MARKET_DATA_HISTORY_SHA256: ${ISSUER_CREDIT_ARCHIVE_SHA256:?pin the reviewed archive digest}
+      MARKET_DATA_SNAPSHOT_TOKEN: ${ISSUER_CREDIT_MARKET_TOKEN:?set pilot Market Data token}
+      MARKET_DATA_PROBE_TOKEN: ${ISSUER_CREDIT_PROBE_TOKEN:?set pilot archive probe token}
+    networks: [issuer-credit-rpc]
+    volumes: !override
+      - "${ISSUER_CREDIT_INPUT_DIR:?generate pinned issuer-credit inputs}:/market-data:ro"
+
+  issuer-credit-planner:
+    extends: {file: compose.yaml, service: scenario-agent}
+    environment:
+      SCENARIO_AGENT_GATEWAY_TOKEN: ${ISSUER_CREDIT_AGENT_TOKEN:?set pilot Scenario Agent token}
+      SCENARIO_PLAN_TOKEN: ${ISSUER_CREDIT_PLAN_TOKEN:?set pilot planning token}
+      MARKET_DATA_PROBE_TOKEN: ${ISSUER_CREDIT_PROBE_TOKEN:?set pilot archive probe token}
+      PORTFOLIO_RPC_TARGET: ""
+      PORTFOLIO_PATH: /issuer-credit/portfolio.json
+      SCENARIO_MANIFEST_PATH: /issuer-credit/manifest.json
+      MARKET_DATA_TARGET: issuer-credit-market:50057
+      BUILDER_WORKFLOW_TOKEN: ""
+      REVIEW_WORKFLOW_TOKEN: ""
+    volumes: !override
+      - "${ISSUER_CREDIT_INPUT_DIR:?generate pinned issuer-credit inputs}:/issuer-credit:ro"
+    networks: [issuer-credit-rpc]
+    depends_on: !override [issuer-credit-market]
+
+  issuer-credit-simulation:
+    extends: {file: compose.yaml, service: simulation-service}
+    environment:
+      SIMULATION_AGENT_TOKEN: ${ISSUER_CREDIT_COMPARE_TOKEN:?set pilot comparison token}
+      SIMULATION_GATEWAY_TOKEN: ${ISSUER_CREDIT_RUNNER_TOKEN:?set pilot runner token}
+      SCENARIO_PLAN_TOKEN: ${ISSUER_CREDIT_PLAN_TOKEN:?set pilot planning token}
+      MARKET_DATA_SNAPSHOT_TOKEN: ${ISSUER_CREDIT_MARKET_TOKEN:?set pilot Market Data token}
+      SCENARIO_AGENT_TARGET: issuer-credit-planner:50053
+      MARKET_DATA_TARGET: issuer-credit-market:50057
+      PGHOST: issuer-credit-db
+      PGDATABASE: issuer_credit
+    networks: !override [default, issuer-credit-rpc, issuer-credit-results]
+    depends_on: !override
+      issuer-credit-planner: {condition: service_started}
+      issuer-credit-db: {condition: service_healthy}
+
+  issuer-credit-db:
+    extends: {file: compose.yaml, service: run-results-db}
+    environment:
+      POSTGRES_DB: issuer_credit
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, simulation, -d, issuer_credit]
+    networks: !override [issuer-credit-results]
+    volumes: !override [issuer-credit-results-data:/var/lib/postgresql/data]
+
+  issuer-credit-gateway:
+    extends: {file: compose.yaml, service: recommendations-gateway}
+    environment:
+      GATEWAY_MODE: agent
+      SCENARIO_AGENT_GATEWAY_TOKEN: ${ISSUER_CREDIT_AGENT_TOKEN:?set pilot Scenario Agent token}
+      SIMULATION_GATEWAY_TOKEN: ${ISSUER_CREDIT_RUNNER_TOKEN:?set pilot runner token}
+      DISCOVERY_RPC_TOKEN: ""
+      PORTFOLIO_RPC_TOKEN: ""
+      SCENARIO_AGENT_TARGET: issuer-credit-planner:50053
+      SIMULATION_GATEWAY_TARGET: issuer-credit-simulation:50052
+      SCENARIO_CATALOG_PATH: /issuer-credit/catalog.json
+      DISCOVERY_PORTFOLIO_PATH: /issuer-credit/portfolio.json
+    ports: !reset []
+    volumes:
+      - "${ISSUER_CREDIT_INPUT_DIR:?generate pinned issuer-credit inputs}:/issuer-credit:ro"
+    networks: [issuer-credit-web, issuer-credit-rpc]
+    depends_on: !override [issuer-credit-simulation]
+
+  issuer-credit-frontend:
+    extends: {file: compose.yaml, service: frontend-recommendations}
+    ports: !override ["${ISSUER_CREDIT_BIND:-127.0.0.1}:${ISSUER_CREDIT_PORT:-8083}:8080"]
+    volumes: !override
+      - ./services/frontend/nginx.issuer-credit.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [issuer-credit-web]
+    depends_on: !override [issuer-credit-gateway]
+
+networks:
+  issuer-credit-web:
+  issuer-credit-rpc:
+    internal: true
+  issuer-credit-results:
+    internal: true
+volumes:
+  issuer-credit-results-data:

@@ -3,6 +3,7 @@
 !proto/engine_rpc/**
 !proto/simulation_service/**
 !proto/result_delivery/**
+!proto/market_data/**
 !proto/scenario_agent/**
 !services/simulation-engine/pyproject.toml
 !services/simulation-engine/src/**

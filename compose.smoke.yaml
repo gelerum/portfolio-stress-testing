@@ -1,0 +1,30 @@
+# Fixture-only check. Never include application .env or production volumes.
+services:
+  results-db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: smoke
+      POSTGRES_PASSWORD: smoke-local-only
+      POSTGRES_DB: smoke
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, smoke, -d, smoke]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+  test:
+    build:
+      context: .
+      dockerfile: scripts/release-smoke.Dockerfile
+      network: ${SMOKE_BUILD_NETWORK:-default}
+    environment:
+      TEST_RUN_JOBS_DSN: postgresql://smoke:smoke-local-only@results-db:5432/smoke
+      DECISION_TEST_PG_PASSWORD: smoke-local-only
+      PGHOST: results-db
+      PGDATABASE: smoke
+      PGUSER: smoke
+
+networks:
+  default:
+    internal: true

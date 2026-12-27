@@ -1,0 +1,36 @@
+{
+  "id": "producer_expansion_oil_price",
+  "version": 1,
+  "target": "oil_price",
+  "contract": "With no maritime outage, persistent production expansion lifts supply by 25%; at unit elasticity Brent reprices from 80 to 64 and stays there.",
+  "fixture": "producer_expansion_v1",
+  "dependencies": [],
+  "cases": [
+    {
+      "name": "brent_usd",
+      "field": "brent_usd",
+      "expected": {
+        "series": {
+          "2026-02-26": 80,
+          "2026-02-27": 64,
+          "2026-02-28": 64,
+          "2026-03-01": 64,
+          "2026-03-02": 64
+        }
+      }
+    },
+    {
+      "name": "brent_daily_return",
+      "field": "brent_daily_return",
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": -0.2,
+          "2026-02-28": 0,
+          "2026-03-01": 0,
+          "2026-03-02": 0
+        }
+      }
+    }
+  ]
+}

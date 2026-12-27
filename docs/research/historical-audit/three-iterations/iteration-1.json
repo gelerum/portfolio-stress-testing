@@ -1,0 +1,315 @@
+[
+  {
+    "blocker": null,
+    "id": "fed-hike-nasdaq100",
+    "instrument": "NASDAQ-100",
+    "observations": [
+      {
+        "dataset": "alfred.NASDAQ100",
+        "last_observation": "2022-03-15",
+        "origin": "live",
+        "rows": 1059,
+        "sha256": "d5c9d863e2d1c4e11f76f1b0aff314b13a1931b3934257198ff937171833494d",
+        "source_unit": "index_points",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=NASDAQ100&cosd=2018-01-01&coed=2022-03-15&vintage_date=2022-03-15",
+        "vintage": "2022-03-15"
+      },
+      {
+        "dataset": "alfred.DGS2",
+        "last_observation": "2022-03-14",
+        "origin": "live",
+        "rows": 1050,
+        "sha256": "774a5ebc862cbe99730c25a022c55b528bdc6734d55e7e2feffbbf816b936e43",
+        "source_unit": "percent",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS2&cosd=2018-01-01&coed=2022-03-15&vintage_date=2022-03-15",
+        "vintage": "2022-03-15"
+      }
+    ],
+    "requirements": [
+      {
+        "dataset": "alfred.NASDAQ100",
+        "key": "index_history",
+        "kind": "observation",
+        "unit": "index_points",
+        "vintage": "2022-03-15"
+      },
+      {
+        "dataset": "alfred.DGS2",
+        "key": "yield_history",
+        "kind": "observation",
+        "unit": "percent",
+        "vintage": "2022-03-15"
+      },
+      {
+        "kind": "model",
+        "role": "index_yield_response"
+      },
+      {
+        "basis": "illustrative",
+        "kind": "shock_parameter",
+        "main_bp": 25,
+        "parameter": "yield_shock_ratio",
+        "sensitivity_bp": [
+          -25,
+          0,
+          25
+        ]
+      }
+    ],
+    "score": {
+      "above_threshold": true,
+      "abs_error_pp": 14.603759302319308,
+      "actual_return_pct": -11.86739145941319,
+      "beats_flat": false,
+      "calculated_return_pct": 2.736367842906118,
+      "error_pp": 14.603759302319308,
+      "flat_abs_error_pp": 11.86739145941319
+    },
+    "state": "sealed"
+  },
+  {
+    "blocker": "No verified data adapter or executable historical route for this case.",
+    "id": "svb-kre",
+    "instrument": "KRE",
+    "observations": [],
+    "requirements": [
+      {
+        "kind": "observation",
+        "query": "Котировки ETF KRE"
+      },
+      {
+        "kind": "observation",
+        "query": "Показатели депозитов или стоимости фондирования региональных банков"
+      },
+      {
+        "kind": "model",
+        "query": "Отклик банковского ETF на стресс фондирования."
+      }
+    ],
+    "score": null,
+    "state": "blocked_unsupported_adapter"
+  },
+  {
+    "blocker": "No verified data adapter or executable historical route for this case.",
+    "id": "black-sea-wheat",
+    "instrument": "CBOT ZW Sep 2023",
+    "observations": [],
+    "requirements": [
+      {
+        "kind": "observation",
+        "query": "Дневные расчётные цены сентябрьского контракта ZW 2023"
+      },
+      {
+        "kind": "observation",
+        "query": "Объём экспорта через черноморский коридор"
+      },
+      {
+        "kind": "observation",
+        "query": "Пропускная способность альтернативных маршрутов"
+      },
+      {
+        "kind": "model",
+        "query": "Доступный экспорт и его передача в ZW. Текущая цепочка связывает урожай с месячной ценой HRW в USD/т."
+      }
+    ],
+    "score": null,
+    "state": "blocked_unsupported_adapter"
+  },
+  {
+    "blocker": "No verified data adapter or executable historical route for this case.",
+    "id": "red-sea-maersk",
+    "instrument": "MAERSK-B.CO",
+    "observations": [],
+    "requirements": [
+      {
+        "kind": "observation",
+        "query": "Котировки и корпоративные действия Maersk B"
+      },
+      {
+        "kind": "observation",
+        "query": "Фрахтовые ставки, объёмы перевозок, длительность маршрута и цена топлива"
+      },
+      {
+        "kind": "model",
+        "query": "Экономика контейнерного маршрута и отклик оценки перевозчика."
+      }
+    ],
+    "score": null,
+    "state": "blocked_unsupported_adapter"
+  },
+  {
+    "blocker": "No PIT estimate of net ETF inflows or admitted price response.",
+    "id": "spot-etf-bitcoin",
+    "instrument": "BTC/USD",
+    "observations": [
+      {
+        "dataset": "alfred.CBBTCUSD",
+        "last_observation": "2024-01-09",
+        "origin": "live",
+        "rows": 2199,
+        "sha256": "2cc58fb40647cdca7276302a2b7e414426054a2ee596ac5e169ec17734647bee",
+        "source_unit": "USD/BTC",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CBBTCUSD&cosd=2018-01-01&coed=2024-01-09&vintage_date=2024-01-09",
+        "vintage": "2024-01-09"
+      }
+    ],
+    "requirements": [
+      {
+        "kind": "observation",
+        "query": "Суточная цена BTC/USD с фиксированным временем закрытия"
+      },
+      {
+        "kind": "observation",
+        "query": "Сценарные ожидания притока на дату оценки"
+      },
+      {
+        "kind": "model",
+        "query": "Отклик BTC на приток капитала через ETF."
+      },
+      {
+        "dataset": "alfred.CBBTCUSD",
+        "key": "btc_history",
+        "kind": "observation",
+        "unit": "USD/BTC",
+        "vintage": "2024-01-09"
+      }
+    ],
+    "score": null,
+    "state": "blocked_missing_model"
+  },
+  {
+    "blocker": "Exact cutoff FX mark and JGB vintages unavailable; no admitted spread-to-FX model.",
+    "id": "boj-hike-usdjpy",
+    "instrument": "USD/JPY",
+    "observations": [
+      {
+        "dataset": "alfred.DEXJPUS",
+        "last_observation": "2024-07-26",
+        "origin": "live",
+        "rows": 1640,
+        "sha256": "357c1f9caa128701044cf5a2544064fc76e74f6e9e4ce386ae7bc82719b3f259",
+        "source_unit": "JPY/USD",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXJPUS&cosd=2018-01-01&coed=2024-07-30&vintage_date=2024-07-30",
+        "vintage": "2024-07-30"
+      },
+      {
+        "dataset": "alfred.DGS2",
+        "last_observation": "2024-07-29",
+        "origin": "live",
+        "rows": 1644,
+        "sha256": "b7d2e438f77e1a0eb509340e3aa9e662b5fc93b64ee5906b1491d54f05fddfcd",
+        "source_unit": "percent",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS2&cosd=2018-01-01&coed=2024-07-30&vintage_date=2024-07-30",
+        "vintage": "2024-07-30"
+      }
+    ],
+    "requirements": [
+      {
+        "kind": "observation",
+        "query": "Дневной курс в иенах за доллар"
+      },
+      {
+        "kind": "observation",
+        "query": "Ожидаемые ставки США и Японии"
+      },
+      {
+        "kind": "model",
+        "query": "Курсовой отклик на дифференциал ставок."
+      },
+      {
+        "dataset": "alfred.DEXJPUS",
+        "key": "boj_fx_history",
+        "kind": "observation",
+        "unit": "JPY/USD",
+        "vintage": "2024-07-30"
+      },
+      {
+        "dataset": "alfred.DGS2",
+        "key": "boj_us_yield",
+        "kind": "observation",
+        "unit": "percent",
+        "vintage": "2024-07-30"
+      }
+    ],
+    "score": null,
+    "state": "blocked_missing_model"
+  },
+  {
+    "blocker": "No verified data adapter or executable historical route for this case.",
+    "id": "deepseek-nvda",
+    "instrument": "NVDA",
+    "observations": [],
+    "requirements": [
+      {
+        "kind": "observation",
+        "query": "Скорректированные котировки NVDA"
+      },
+      {
+        "kind": "observation",
+        "query": "Рыночный или отраслевой индекс"
+      },
+      {
+        "kind": "observation",
+        "query": "Независимая сценарная величина пересмотра спроса"
+      },
+      {
+        "kind": "model",
+        "query": "Отклик NVDA на технологический шок с учётом рыночного фактора."
+      }
+    ],
+    "score": null,
+    "state": "blocked_unsupported_adapter"
+  },
+  {
+    "blocker": "No verified data adapter or executable historical route for this case.",
+    "id": "china-rare-earth-mp",
+    "instrument": "MP",
+    "observations": [],
+    "requirements": [
+      {
+        "kind": "observation",
+        "query": "Перечень затронутых продуктов и их экспорт"
+      },
+      {
+        "kind": "observation",
+        "query": "Продуктовая структура выручки MP Materials"
+      },
+      {
+        "kind": "observation",
+        "query": "Котировки MP"
+      },
+      {
+        "kind": "model",
+        "query": "Ограничение экспорта конкретных продуктов и передача изменения цен в стоимость акции MP."
+      }
+    ],
+    "score": null,
+    "state": "blocked_unsupported_adapter"
+  },
+  {
+    "blocker": "No verified data adapter or executable historical route for this case.",
+    "id": "indonesia-nickel-quota",
+    "instrument": "LME Nickel Cash",
+    "observations": [],
+    "requirements": [
+      {
+        "kind": "observation",
+        "query": "Квоты, ожидаемая загрузка и содержание никеля в руде"
+      },
+      {
+        "kind": "observation",
+        "query": "Доля Индонезии в выпуске региона"
+      },
+      {
+        "kind": "observation",
+        "query": "Дневной LME Nickel Cash Settlement"
+      },
+      {
+        "kind": "model",
+        "query": "Квота страны → изменение регионального выпуска с задержкой. Для дневной цены требуется модель точного ориентира LME Cash."
+      }
+    ],
+    "score": null,
+    "state": "blocked_unsupported_adapter"
+  }
+]

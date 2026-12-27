@@ -1,0 +1,16 @@
+schema_version: '1'
+id: political_risk_discount
+version: 1
+definition:
+  outputs:
+    one_year_cash_flow_pv_rub:
+      op: divide
+      args:
+        - {op: current, name: one_year_cash_flow_rub}
+        - op: add
+          args:
+            - {op: literal, value: 1, unit: '1'}
+            - op: add
+              args:
+                - {op: current, name: base_discount_rate_ratio}
+                - {op: current, name: political_risk_premium_delta_ratio}

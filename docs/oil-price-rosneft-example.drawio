@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="pi-drawio" agent="pi" version="24.0.0">
+<diagram id="page-1" name="Учебная модель: от спроса и предложения до акции Роснефти">
+<mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1150" pageHeight="630" math="0" shadow="0">
+  <root>
+<mxCell id="0" />
+<mxCell id="1" parent="0" />
+<mxCell id="title" value="От спроса и предложения до цены акции «Роснефти»" style="text;html=0;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1"><mxGeometry x="26" y="14" width="1090" height="46" as="geometry" /></mxCell>
+<mxCell id="demand" value="01 · Модуль спроса" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;" vertex="1" parent="1"><mxGeometry x="26" y="84" width="330" height="46" as="geometry" /></mxCell>
+<mxCell id="demand_data" value="Датасет&#xa;demo.oil_consumption" style="rounded=1;whiteSpace=wrap;html=0;fontSize=13;fillColor=#EDE9FE;strokeColor=#8B5CF6;" vertex="1" parent="1"><mxGeometry x="26" y="141" width="159" height="58" as="geometry" /></mxCell>
+<mxCell id="demand_vars" value="Переменная сценария&#xa;demand_shock" style="rounded=1;whiteSpace=wrap;html=0;fontSize=13;fillColor=#E0E7FF;strokeColor=#6366F1;" vertex="1" parent="1"><mxGeometry x="197" y="141" width="159" height="58" as="geometry" /></mxCell>
+<mxCell id="demand_param" value="Параметр&#xa;demand_sensitivity" style="rounded=1;whiteSpace=wrap;html=0;fontSize=13;fillColor=#FCE7F3;strokeColor=#EC4899;" vertex="1" parent="1"><mxGeometry x="26" y="210" width="159" height="58" as="geometry" /></mxCell>
+<mxCell id="demand_out" value="Выход: oil_demand&#xa;млн баррелей в сутки" style="rounded=1;whiteSpace=wrap;html=0;fontSize=13;fillColor=#CFFAFE;strokeColor=#06B6D4;" vertex="1" parent="1"><mxGeometry x="197" y="210" width="159" height="58" as="geometry" /></mxCell>
+<mxCell id="supply" value="02 · Модуль предложения" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;" vertex="1" parent="1"><mxGeometry x="26" y="353" width="330" height="46" as="geometry" /></mxCell>
+<mxCell id="supply_data" value="Датасет&#xa;demo.oil_production" style="rounded=1;whiteSpace=wrap;html=0;fontSize=13;fillColor=#EDE9FE;strokeColor=#8B5CF6;" vertex="1" parent="1"><mxGeometry x="26" y="410" width="159" height="58" as="geometry" /></mxCell>
+<mxCell id="supply_vars" value="Переменная сценария&#xa;supply_disruption" style="rounded=1;whiteSpace=wrap;html=0;fontSize=13;fillColor=#E0E7FF;strokeColor=#6366F1;" vertex="1" parent="1"><mxGeometry x="197" y="410" width="159" height="58" as="geometry" /></mxCell>
+<mxCell id="supply_param" value="Параметр&#xa;compensation_share" style="rounded=1;whiteSpace=wrap;html=0;fontSize=13;fillColor=#FCE7F3;strokeColor=#EC4899;" vertex="1" parent="1"><mxGeometry x="26" y="479" width="159" height="58" as="geometry" /></mxCell>
+<mxCell id="supply_out" value="Выход: oil_supply&#xa;млн баррелей в сутки" style="rounded=1;whiteSpace=wrap;html=0;fontSize=13;fillColor=#CFFAFE;strokeColor=#06B6D4;" vertex="1" parent="1"><mxGeometry x="197" y="479" width="159" height="58" as="geometry" /></mxCell>
+<mxCell id="oil" value="03 · Модуль цены нефти" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;" vertex="1" parent="1"><mxGeometry x="409" y="243" width="330" height="46" as="geometry" /></mxCell>
+<mxCell id="oil_vars" value="Входные переменные&#xa;oil_demand, oil_supply" style="rounded=1;whiteSpace=wrap;html=0;fontSize=13;fillColor=#E0E7FF;strokeColor=#6366F1;" vertex="1" parent="1"><mxGeometry x="409" y="300" width="159" height="58" as="geometry" /></mxCell>
+<mxCell id="oil_data" value="Датасет&#xa;не требуется" style="rounded=1;whiteSpace=wrap;html=0;fontSize=13;fillColor=#EDE9FE;strokeColor=#8B5CF6;" vertex="1" parent="1"><mxGeometry x="580" y="300" width="159" height="58" as="geometry" /></mxCell>
+<mxCell id="oil_param" value="Параметр: base_price&#xa;80 USD за баррель" style="rounded=1;whiteSpace=wrap;html=0;fontSize=13;fillColor=#FCE7F3;strokeColor=#EC4899;" vertex="1" parent="1"><mxGeometry x="409" y="369" width="159" height="58" as="geometry" /></mxCell>
+<mxCell id="oil_out" value="Выход: oil_price&#xa;USD за баррель" style="rounded=1;whiteSpace=wrap;html=0;fontSize=13;fillColor=#CFFAFE;strokeColor=#06B6D4;" vertex="1" parent="1"><mxGeometry x="580" y="369" width="159" height="58" as="geometry" /></mxCell>
+<mxCell id="oil_formula" value="Формула цены нефти&#xa;base_price × (oil_demand / oil_supply)&#xa;Пример: $80 × (100 / 80) = $100 за баррель" style="rounded=1;whiteSpace=wrap;html=0;fontSize=14;fillColor=#EDE9FE;strokeColor=#8B5CF6;" vertex="1" parent="1"><mxGeometry x="409" y="440" width="330" height="85" as="geometry" /></mxCell>
+<mxCell id="rosneft" value="04 · Модуль акции «Роснефти» (ROSN)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;" vertex="1" parent="1"><mxGeometry x="792" y="243" width="330" height="46" as="geometry" /></mxCell>
+<mxCell id="rosn_vars" value="Входная переменная&#xa;oil_price" style="rounded=1;whiteSpace=wrap;html=0;fontSize=13;fillColor=#E0E7FF;strokeColor=#6366F1;" vertex="1" parent="1"><mxGeometry x="792" y="300" width="159" height="58" as="geometry" /></mxCell>
+<mxCell id="rosn_data" value="Датасет&#xa;demo.rosn_close" style="rounded=1;whiteSpace=wrap;html=0;fontSize=13;fillColor=#EDE9FE;strokeColor=#8B5CF6;" vertex="1" parent="1"><mxGeometry x="963" y="300" width="159" height="58" as="geometry" /></mxCell>
+<mxCell id="rosn_param" value="Параметр: oil_beta&#xa;чувствительность к нефти" style="rounded=1;whiteSpace=wrap;html=0;fontSize=13;fillColor=#FCE7F3;strokeColor=#EC4899;" vertex="1" parent="1"><mxGeometry x="792" y="369" width="159" height="58" as="geometry" /></mxCell>
+<mxCell id="rosn_out" value="Выход: rosn_price&#xa;рублей за акцию" style="rounded=1;whiteSpace=wrap;html=0;fontSize=13;fillColor=#CFFAFE;strokeColor=#06B6D4;" vertex="1" parent="1"><mxGeometry x="963" y="369" width="159" height="58" as="geometry" /></mxCell>
+<mxCell id="note" value="Стрелки: выход одного модуля становится входной переменной другого. Датасеты demo.* условные; это не прогноз." style="text;html=0;align=left;verticalAlign=middle;fontSize=15;fontColor=#475569;" vertex="1" parent="1"><mxGeometry x="26" y="561" width="1096" height="42" as="geometry" /></mxCell>
+<mxCell id="demand_to_price" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.28;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#334155;" edge="1" parent="1" source="demand_out" target="oil_vars"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="supply_to_price" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.72;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#334155;" edge="1" parent="1" source="supply_out" target="oil_vars"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="price_to_rosn" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#334155;" edge="1" parent="1" source="oil_out" target="rosn_vars"><mxGeometry relative="1" as="geometry" /></mxCell>
+  </root>
+</mxGraphModel>
+</diagram>
+</mxfile>

@@ -1,0 +1,21 @@
+{
+  "id": "regional_economic_slowdown__base_military_gdp_share",
+  "version": 1,
+  "target": "base_military_gdp_share",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-economic-slowdown. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-military-gdp-share/v4/suite.json", "sha256": "4ce2ca821adfef04d603deaef47790bf34d651b41421e139ab832831972bcbef"},
+  "drivers": {"military_spending_europe_ex_russia": {"stress": 264.0}, "nominal_gdp_europe_ex_russia": {"stress": 11730.0}, "military_spending_asia": {"stress": 660.0}, "nominal_gdp_asia": {"stress": 16800.0}, "military_spending_americas": {"stress": 825.0}, "nominal_gdp_americas": {"stress": 24900.0}, "military_spending_africa": {"stress": 55.0}, "nominal_gdp_africa": {"stress": 1640.0}, "military_spending_russia": {"stress": 66.0}, "nominal_gdp_russia": {"stress": 972.0}},
+  "cases": [
+    {"name": "military_pct_gdp_europe_ex_russia", "field": "military_pct_gdp_europe_ex_russia", "expected": {"series": {"2025-03-01": 1.7391304347826086, "2025-03-02": 2.2506393861892584}}},
+    {"name": "military_pct_gdp_europe_ex_russia_effect", "field": "military_pct_gdp_europe_ex_russia", "baseline_drivers": ["military_spending_europe_ex_russia", "nominal_gdp_europe_ex_russia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 0.5115089514066496}}},
+    {"name": "military_pct_gdp_asia", "field": "military_pct_gdp_asia", "expected": {"series": {"2025-03-01": 3.0, "2025-03-02": 3.9285714285714284}}},
+    {"name": "military_pct_gdp_asia_effect", "field": "military_pct_gdp_asia", "baseline_drivers": ["military_spending_asia", "nominal_gdp_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 0.9285714285714286}}},
+    {"name": "military_pct_gdp_americas", "field": "military_pct_gdp_americas", "expected": {"series": {"2025-03-01": 2.5, "2025-03-02": 3.3132530120481927}}},
+    {"name": "military_pct_gdp_americas_effect", "field": "military_pct_gdp_americas", "baseline_drivers": ["military_spending_americas", "nominal_gdp_americas"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 0.8132530120481928}}},
+    {"name": "military_pct_gdp_africa", "field": "military_pct_gdp_africa", "expected": {"series": {"2025-03-01": 2.5, "2025-03-02": 3.3536585365853657}}},
+    {"name": "military_pct_gdp_africa_effect", "field": "military_pct_gdp_africa", "baseline_drivers": ["military_spending_africa", "nominal_gdp_africa"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 0.8536585365853658}}},
+    {"name": "military_pct_gdp_russia", "field": "military_pct_gdp_russia", "expected": {"series": {"2025-03-01": 5.0, "2025-03-02": 6.790123456790123}}},
+    {"name": "military_pct_gdp_russia_effect", "field": "military_pct_gdp_russia", "baseline_drivers": ["military_spending_russia", "nominal_gdp_russia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 1.7901234567901234}}}
+  ]
+}

@@ -93,7 +93,15 @@ def context_for(snapshot, profiles=None):
                 factor["profile_context"] = " ".join(dict.fromkeys(context[:3]))
             factors.append(factor)
     factors.sort(key=lambda f: (-f["weight"], f["id"]))
-    return {"factors": factors,
+    news_instruments = []
+    for position, ids in assigned:
+        if not ids or not Decimal(position["weight"]):
+            continue
+        metadata = profiles.get(position["instrument_uid"], {}).get("market_metadata", {})
+        news_instruments.append({"ticker": position["ticker"].upper(), "kind": position["instrument_type"],
+                                 "weight": float(position["weight"]), "factor_ids": sorted(set(ids)),
+                                 "aliases": [metadata[key] for key in ("name", "isin") if key in metadata]})
+    return {"factors": factors, "news_instruments": news_instruments,
             "coverage": float(sum((Decimal(p["weight"]) for p, ids in assigned if ids), Decimal(0))),
             "unmapped": [p["ticker"] for p, ids in assigned if not ids],
             "mapping_notice": "Использованы профили эмитентов и/или статический справочник. Это не измеренные чувствительности инструментов."}

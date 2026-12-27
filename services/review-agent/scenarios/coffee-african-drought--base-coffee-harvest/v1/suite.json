@@ -1,0 +1,17 @@
+{
+  "id": "coffee_african_drought__base_coffee_harvest",
+  "version": 1,
+  "target": "base_coffee_harvest",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for coffee-african-drought. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-coffee-harvest/v2/suite.json", "sha256": "bd815294bf3b0aeb7120e8476d3dcdea38f419793d6b73578fe26b58d190060e"},
+  "observations": {"ref_coffee_harvest_europe_ex_russia": 0.0, "ref_coffee_harvest_asia": 2430000.0, "ref_coffee_harvest_americas": 4920000.0, "ref_coffee_harvest_africa": 664000.0, "ref_coffee_harvest_russia": 0.0, "ref_coffee_harvest_other_regions": 170000.0},
+  "cases": [
+    {"name": "coffee_harvest_europe_ex_russia", "field": "coffee_harvest_europe_ex_russia", "expected": {"series": {"2025-03-01": 0.0, "2025-03-02": 0.0}}},
+    {"name": "coffee_harvest_asia", "field": "coffee_harvest_asia", "expected": {"series": {"2025-03-01": 2430000.0, "2025-03-02": 2430000.0}}},
+    {"name": "coffee_harvest_americas", "field": "coffee_harvest_americas", "expected": {"series": {"2025-03-01": 4920000.0, "2025-03-02": 4920000.0}}},
+    {"name": "coffee_harvest_africa", "field": "coffee_harvest_africa", "expected": {"series": {"2025-03-01": 664000.0, "2025-03-02": 664000.0}}},
+    {"name": "coffee_harvest_russia", "field": "coffee_harvest_russia", "expected": {"series": {"2025-03-01": 0.0, "2025-03-02": 0.0}}},
+    {"name": "coffee_harvest_other_regions", "field": "coffee_harvest_other_regions", "expected": {"series": {"2025-03-01": 170000.0, "2025-03-02": 170000.0}}}
+  ]
+}

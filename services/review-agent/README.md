@@ -1,71 +1,74 @@
 # Review Agent
 
-[Историческая проверка модели](historical/README.md) содержит девять событий, контрольные котировки и команду для сравнения с прогнозом.
+[ReviewAgent.Review](../../proto/review_agent/v1/review.proto) accepts an exact Registry reference (`id`, `version`, `sha256`), not a test suite supplied by the generator. It returns the verdict, reason and Registry review ID. This is a gate for a particular implementation, not evidence that the underlying economic model predicts market outcomes.
 
-[Устройство блока 05 и его входы и выходы](../../docs/stage-3/block-05.md) · [Каталог базовых модулей с источниками и примерами прогонов](../module-registry/modules/base/README.md)
+## Decision procedure
 
-Внутренний gRPC-сервис принимает только точную ссылку Registry (`id`, `version`, `sha256`). Метод `ReviewAgent.Review` возвращает решение, причину и `review_id` из Registry. [Контракт](../../proto/review_agent/v1/review.proto)
+The semantic reviewer reads the original Engine README and, for relevant fixtures, the original regional or Hormuz conventions as model inputs. Treat edits to those files as changes to review behavior. The English [Engine guide](../simulation-engine/GUIDE.md), [regional reference](../module-registry/modules/base/REFERENCE.md) and [Hormuz walkthrough](scenarios/HORMUZ.en.md) are for readers and are not injected into prompts.
 
-## Как принимается решение
+1. Map the module ID to a role in the [event catalog](scenarios/event-catalog.json). [Check selection](scenario_catalog.py) requires at least two distinct executable events. An unknown ID or inadequate coverage fails before fetching the candidate. Otherwise the [server](server.py) reads `GetForReview` and checks identity and digest.
+2. The [runner](scenario_runner.py) executes the retrieved bytes on the selected local snapshots and required [component suites](scenarios/review-policy.json). A failed check records a negative verdict with the discrepancy.
+3. Only after the executable checks pass does [semantic review](semantic_review.py) send the definition and review evidence through the LLM Gateway. This is a separate model judgment, not a proof or a human audit. A provider error can terminate the RPC without a recorded verdict.
+4. `RecordReview` records the decision. A passing review permits the exact candidate in its originating run. Reuse requires explicit approval. A later negative record does not itself revoke an existing admission. Corrected bytes need a new version. See [Registry semantics](../module-registry/modules/README.md).
 
-1. Идентификатор модуля служит ключом роли в [политике ревью](scenarios/review-policy.json). Если роль не описана, RPC возвращает `FAILED_PRECONDITION`. Для известной роли агент читает черновик через `GetForReview`, сверяет SHA-256, ID и версию.
-2. Scenario Test Runner исполняет полученные байты на локальных снимках всех обязательных наборов роли. При расхождении агент записывает `FAILED` с конкретным ожидаемым и фактическим результатом.
-3. Только если все тесты прошли, агент передаёт формулу, контракты наборов и результаты в LLM Gateway. Ни постановка пользователя, ни его портфель и сценарий сюда не попадают.
-4. Агент сохраняет решение через `RecordReview`. Сбой LLM возвращает ошибку RPC до записи решения. Успешное ревью даёт `AUTO_VERIFIED` и допуск только для исходного прогона; для других прогонов разработчик отдельно одобряет точную версию.
+## Four levels of coverage
 
-В Registry положительная проверка действует для конкретной неизменяемой версии. Последующая отрицательная запись сама по себе не отзывает существующий допуск. Для исправленной формулы создают новую версию модуля.
+The catalog maps **event → influence channel → role → implementation**. For example, a Hormuz closure affects the oil market, which needs a Brent repricing role implemented by a particular `oil_price` version. A new version of the same ID inherits the role mapping; a new ID needs an explicit mapping. The Builder does not select tests.
 
-## Запуск и вызов
+The catalog includes synthetic disruptions, changes in productive capacity, weather events, rate moves, coupon payments, defaults and equity shocks. Each suite checks a contract, not every channel in one end-to-end run. A role that only reads a baseline may be tested on different snapshots without responding to a shock. [Historical checkpoints](historical/README.md) are descriptive cases and do not count toward the executable minimum.
 
-Задайте `REGISTRY_REVIEWER_TOKEN` один раз в корневом `.env`: Compose передаст его и Registry, и Review Agent. `REVIEW_WORKFLOW_TOKEN` — отдельный секрет вызывающего сервиса. В `REVIEW_MODEL` укажите модель, доступную настроенному шлюзу. Из корня репозитория выполните:
+## Scoring
 
-```sh
-docker compose --profile review up -d --build review-agent
-```
+The [scoring policy](scenarios/scoring-policy.json) and [implementation](scenario_scoring.py) compare each numerical series independently. For actual values $a_t$ and reference values $r_t$, the acceptance metric is
 
-Адрес в сети Compose — `review-agent:50051`. Workflow передаёт metadata `authorization: Bearer <REVIEW_WORKFLOW_TOKEN>` и использует дедлайн, достаточный для запроса к модели. Для примера Builder роль `transit` использует [hormuz_transit@2](scenarios/hormuz-transit/v2/suite.json): два исходных потока, закрытие и открытие пролива, отсутствие обязательного ряда.
+$$
+100\,\frac{\max_t |a_t-r_t|}{\max_t |r_t|} \leq 1.
+$$
 
-Из каталога сервиса запустите `uv run --locked pytest -q`. Для интеграционной проверки с настоящим Registry используйте Python-окружение `module-registry` с dev-зависимостями и отдельную временную БД PostgreSQL: `REVIEW_TEST_REGISTRY_DSN='…' ../module-registry/.venv/bin/python -m pytest -q tests/test_registry_integration.py`. Тест пишет в эту БД; HTTP-модель подменяется заглушкой.
+This is a **1% tolerance against the peak absolute reference**, not a 1% relative error at every point. It can hide a large relative error near zero. All-zero references require exact zeros. `exact_zero_dates` protects individual points; the policy also protects reference zeros for `transit_flow` and `hormuz_scenario_flow`. Boolean values, error codes and `exact: true` invariants must match exactly. Passing cases cannot average away failures.
 
-## Test Scenario Repository
+`mape_pct` is the mean absolute percentage error and is unavailable if any reference is zero. `nrmse_pct` is 100 times RMSE divided by reference RMS and is unavailable for an all-zero reference. Both are diagnostics, not acceptance thresholds.
 
-Тесты модулей лежат в Git в `scenarios/<suite>/v<N>/`. Версия набора не привязана к версии модуля; меняя тестовые входы, контракт или ожидания, выпускайте новую версию набора. Пример — [`hormuz_oil_supply@2`](scenarios/hormuz-oil-supply/v2/suite.json): сценарий и расчётные ожидания заданы явно, синтетический `snapshot.json` закреплён по SHA-256. Набор не требует Market Data или доступа к провайдерам. Реальные ряды для рабочих прогонов хранятся в Market Data, а не в этих фикстурах.
+### Test the response separately from the level
 
-В свидетельствах сохраняются SHA-256 политики, набора, проверенного модуля, фактического снимка и спецификации каждого прогона. Политика закрепляет, в частности, `hormuz_oil_supply@2` для `oil_supply` и `hormuz_oil_price@3` для `oil_price`. Для новой роли сопровождающий добавляет контракт, независимые эталоны и список обязательных версий отдельным изменением в Git. Генератор каталога модулей политику не меняет; существующие допуски не отзываются.
+A case with `baseline_drivers` removes stress periods from named drivers while retaining defaults. The runner compares stress minus baseline on the same calendar, inputs, initial state and dependencies. Provide an independently derived difference in `expected.series`. The 1% scale is then the **reference effect**, not the much larger asset price. Evidence includes both specification hashes and the common snapshot hash.
 
-Чтобы добавить проверку, скопируйте предыдущий набор в `v<N+1>/suite.json` (или начните с `v1` для нового набора). Оставьте стабильный `id`, обновите `version` и задайте `target` — идентификатор проверяемой роли. В `cases` явно укажите входы и независимо рассчитанный `expected`: ряд значений с датами либо ожидаемую ошибку. Закрепите SHA-256 файлового снимка и точные `id` / `version` / `sha256` модулей-зависимостей. Если снимок строится кодом (`regional_asof_v1`, `hormuz_market_v*`), используйте версионированный генератор: для изменения его поведения добавляйте новый вариант, а не переписывайте старый. Проверьте набор на корректной и заведомо неверной формуле, затем укажите новую обязательную версию в `review-policy.json`. В коммит должны попасть и `suite.json`, и все файлы, на которые он ссылается.
+`equity_event_v1` expands reference price/effect pairs across contract tickers. `regional_event_v1` draws fields and base inputs from a digest-pinned component fixture and applies event-specific inputs and expected values. Expectations should not be derived by running the candidate itself.
 
-Для локальной проверки или CI не передавайте путь к набору: CLI возьмёт те же обязательные версии, что и сервис. Явный путь доступен только для диагностики и не создаёт записи в Registry.
+## Add or inspect a fixture
 
-```sh
+Suites live in `scenarios/<suite>/v<N>/`. Suite versions are independent of module versions. See [oil supply v2](scenarios/hormuz-oil-supply/v2/suite.json) and [transit v2](scenarios/hormuz-transit/v2/suite.json).
+
+1. Create a new suite version when changing inputs, expectations or contracts. Keep `id` stable, advance `version`, specify `target` and provide dated values or an expected error for each case.
+2. Pin snapshot bytes and dependency references. Version generated fixtures such as `regional_asof_v1` or `hormuz_market_v*` rather than silently changing old generators. Include every referenced file.
+3. Test a known good and a known incorrect formula. Bind the suite in the relevant event channel or component policy. One suite cannot count as two events. Exporting the module catalog does not update review policy.
+
+Evidence records event and channel IDs and hashes of the catalog, policies, suites, module, snapshots and specifications. Pinned dependencies used in a fixture need their own admission in a live calculation.
+
+From `services/review-agent`, omit an explicit suite path to exercise the required policy. These commands do not call the semantic reviewer or record approval:
+
+```bash
 uv run --locked python scenario_runner.py ../module-registry/modules/base/oil_supply.v1.yaml
 uv run --locked python scenario_runner.py ../module-registry/modules/base/oil_price.v5.yaml
+uv run --locked python scenario_runner.py ../module-registry/modules/base/portfolio.v5.yaml
+uv run --locked pytest -q
 ```
 
-## Библиотека Ормуза
+An explicit path is diagnostic only. For example, append `scenarios/hormuz-oil-price/v1/suite.json` when investigating earlier `oil_price` versions. Inspect `passed` and individual cases, not just a plausible price.
 
-Для пяти исходных модулей есть наборы версии 1 с идентификаторами `hormuz_oil_supply`, `hormuz_oil_price`, `hormuz_oil_demand`, `hormuz_asset_response` и `hormuz_portfolio`. Набор загружает необходимые для теста версии из поставляемой библиотеки, сверяет SHA-256 и подставляет проверяемый черновик. Решение Registry относится только к этому черновику. Каждая зависимость для рабочего прогона проходит собственный допуск.
+## Numerical regression examples
 
-Фиксированный синтетический снимок использует мировой объём предложения 100 млн баррелей в день, транзит 20 и базовую Brent 80 USD/bbl. Закрытие с пятницы по воскресенье позволяет проверить сохранение шока через выходные. Стоимость позиций обновляется на сессиях пятницы и понедельника. Для обучения подготовлены 30 пар доходностей на акцию, одна доля каждого из 13 активов и известные коэффициенты чувствительности. [Генератор снимка](hormuz_fixture.py)
+The [Hormuz fixture](hormuz_fixture.py) uses synthetic world supply of 100 million barrels/day, transit of 20 and Brent at 80 USD/barrel. A Friday-to-Sunday closure tests persistence across the weekend; position marks update on Friday and Monday. Synthetic training pairs and known sensitivities isolate formula behavior from provider availability.
 
-В сценариях используются `oil_supply@1`, `oil_price@4`, `oil_demand@2`, `asset_response@1`, `portfolio@1`. Для `oil_price` есть компонентные проверки отдельно от рыночного сценария. При базовой цене `1e-300`, отношении предложения `1e-310` и эластичности 1 ответ близок к `1e10`. У v1 промежуточная степень вызывает `numeric_domain`. Во втором примере цена округляется до исходной и ожидаемая дневная доходность точно равна нулю. У v2 появляется отрицательная доходность из-за округления. Примеры запуска из каталога сервиса:
+Earlier price implementations illustrate intermediate overflow, rounding close to a unit ratio and behavior at the representability boundary. A tiny base price of `1e-300` with supply ratio `1e-310` and elasticity one should give about `1e10`, even though the reciprocal alone overflows. Other cases exercise near-equal logarithms in demand calculations and cancellation in signed portfolio contributions. A passing current implementation does not retroactively change earlier verdicts.
 
-```sh
-uv run --locked python scenario_runner.py ../module-registry/modules/base/oil_price.v1.yaml scenarios/hormuz-oil-price/v1/suite.json
-uv run --locked python scenario_runner.py ../module-registry/modules/base/oil_price.v4.yaml scenarios/hormuz-oil-price/v1/suite.json
+## Service integration
+
+Configure `REGISTRY_REVIEWER_TOKEN` for Registry and Review, a distinct `REVIEW_WORKFLOW_TOKEN`, and `REVIEW_MODEL` in the [root environment](../../.env.example). The internal endpoint is `review-agent:50051`. Allow a deadline for the model call. From the root on a provisioned system:
+
+```bash
+docker compose -f compose.yaml --profile builder --profile review up -d --build module-builder review-agent
+docker compose -f compose.yaml --profile workflow-example run --rm --build module-workflow-example
 ```
 
-Обе команды возвращают 1. V4 проходит проверку конечного результата при большом промежуточном множителе и обе проверки малой доходности. На точной границе переполнения она возвращает конечное приближение для математической цены 2^1024. Поля `cases` и `passed` показывают отдельные решения.
-
-У наборов спроса и портфеля также есть воспроизводимые пограничные отказы. У `oil_demand@2` две разные близкие цены могут иметь одинаковый округлённый логарифм; очень высокая эластичность усиливает эту ошибку. У `portfolio@1` сумма крупных разнонаправленных позиций может промежуточно переполниться при конечной итоговой стоимости. Отчёт runner сохраняет ожидаемое и фактическое значение каждого случая. Историю решений и текущее разрешение на запуск следует различать: Registry сохраняет ранее выданный допуск при последующей неудачной проверке той же версии.
-
-## Интеграция с блоком 01
-
-Пример передаёт постановку задачи только в `Build`, а ссылку на результат — в `Review`. Затем проверяет доступ к точной версии через `Resolve` с исходным UUID и сверяет хеш YAML. Повторный запуск в другую секунду создаёт новую версию роли `transit`. [Пример клиента](../../examples/module_workflow.py)
-
-Пример получает `BUILDER_WORKFLOW_TOKEN`, `REVIEW_WORKFLOW_TOKEN` и `REGISTRY_COORDINATOR_TOKEN` из корневого `.env` через Compose. Для настроенного стенда из корня репозитория:
-
-```sh
-docker compose --profile builder --profile review up -d --build module-builder review-agent
-docker compose --profile workflow-example run --rm --build module-workflow-example
-```
+The [workflow client](../../examples/module_workflow.py) sends the task to Builder, the reference to Review and the origin UUID to Resolve, then verifies the YAML digest. It writes Registry state and can incur model costs. For [Registry integration tests](tests/test_registry_integration.py), use the Registry development environment and set `REVIEW_TEST_REGISTRY_DSN` only to a disposable PostgreSQL database. The test substitutes the model but writes to the database.

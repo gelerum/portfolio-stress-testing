@@ -1,0 +1,1264 @@
+{
+  "schemaVersion": 2,
+  "environment": "local_isolated_postgresql_http",
+  "corpusSha256": "fccb9132650faee73ef0e50d22a20ac66e00667ed1b617bc828ae23536344462",
+  "acceptance": {
+    "text_sufficient": {
+      "count": 2,
+      "scenarioIds": [
+        11,
+        15
+      ]
+    },
+    "conditional": {
+      "count": 13,
+      "scenarioIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14
+      ]
+    },
+    "verified_portfolio": {
+      "count": 0,
+      "scenarioIds": []
+    },
+    "unqualified": {
+      "count": 0,
+      "scenarioIds": []
+    }
+  },
+  "runs": [
+    {
+      "number": 1,
+      "state": "partial",
+      "storedProtoSha256": "3b5b9442f33899b76f0a76dc45e9871b8375be8cf9d58d0684a5b5366508c371",
+      "runId": "48d69291-71a5-48b3-af5c-580ed696b107",
+      "report": {
+        "cohortSensitivity": {
+          "channel": "UKRAINE_MOLDOVA_FREIGHT",
+          "parameterBasis": "agent_illustrative",
+          "gridVersion": "trade_cohort_v1",
+          "denominator": "Эталонный объём грузов рассматриваемой группы за условное окно",
+          "firstAxis": "Доля объёма с новым доступом",
+          "secondAxis": "Доля нового доступа, реализованная в перевозках",
+          "points": [
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 500
+            },
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 1250
+            },
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 2000
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 1000
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 2500
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 4000
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 1500
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 3750
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 6000
+            }
+          ]
+        },
+        "scenarioId": "custom-48d69291-71a5-48b3-af5c-580ed696b107",
+        "coverage": {
+          "modeledPositions": 0,
+          "totalPositions": 0,
+          "comparisonDates": 0
+        },
+        "passport": {
+          "selectionReason": "Приднестровье возвращается под управление Молдовы на правах автономии. Украина открывает грузовые переходы, но переход региона на молдавские налоговые правила растягивается на два года.",
+          "scenarioAssumptions": [
+            "База: Эталонный объём грузов рассматриваемой группы за условное окно.",
+            "Первая ось: Доля объёма с новым доступом; 25%, 50%, 75%.",
+            "Вторая ось: Доля нового доступа, реализованная в перевозках; 20, 50, 80 (проценты или п. п. согласно названию оси).",
+            "Автономия сохранена; двухлетний переход на налоговые правила не моделируется. Окно для грузов не датируется.",
+            "Результат — доля эталонной базы при заданных допущениях, не наблюдение и не прогноз."
+          ],
+          "sourceIds": [],
+          "marketCutoff": "",
+          "marketObservations": [],
+          "snapshotSha256": "",
+          "modules": [],
+          "comparisonKey": "",
+          "stressSha256": "",
+          "shockOverrides": []
+        },
+        "limitations": [
+          "База: Эталонный объём грузов рассматриваемой группы за условное окно.",
+          "Первая ось: Доля объёма с новым доступом; 25%, 50%, 75%.",
+          "Вторая ось: Доля нового доступа, реализованная в перевозках; 20, 50, 80 (проценты или п. п. согласно названию оси).",
+          "Автономия сохранена; двухлетний переход на налоговые правила не моделируется. Окно для грузов не датируется.",
+          "Результат — доля эталонной базы при заданных допущениях, не наблюдение и не прогноз."
+        ],
+        "series": [],
+        "positions": [],
+        "scope": "cohort_sensitivity",
+        "inputBasis": "agent_illustrative",
+        "evidenceSha256": "be2dca59abb87fb2a9ca92ce7fb9711d369b5b2c511c35020abde9d6bca59e8f"
+      }
+    },
+    {
+      "number": 2,
+      "state": "partial",
+      "storedProtoSha256": "bfd01e39d2f4c418e12f2cc6797c414963edb2d3dda0a6496f69feed37b757b9",
+      "runId": "bbf2408d-5c6a-4dea-a342-01a4bb11a3af",
+      "report": {
+        "cohortSensitivity": {
+          "channel": "TURKEY_ARMENIA_FREIGHT",
+          "parameterBasis": "agent_illustrative",
+          "gridVersion": "trade_cohort_v1",
+          "denominator": "Эталонный объём грузов, потенциально следующих через эту границу",
+          "firstAxis": "Доля грузов, допущенная к наземному проходу",
+          "secondAxis": "Доля допущенных грузов, реально выбравшая проход",
+          "points": [
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 500
+            },
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 1250
+            },
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 2000
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 1000
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 2500
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 4000
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 1500
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 3750
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 6000
+            }
+          ]
+        },
+        "scenarioId": "custom-bbf2408d-5c6a-4dea-a342-01a4bb11a3af",
+        "coverage": {
+          "modeledPositions": 0,
+          "totalPositions": 0,
+          "comparisonDates": 0
+        },
+        "passport": {
+          "selectionReason": "Армения выходит из ОДКБ, но остаётся в ЕАЭС. Одновременно Турция открывает сухопутную границу для грузов, но не для пассажиров.",
+          "scenarioAssumptions": [
+            "База: Эталонный объём грузов, потенциально следующих через эту границу.",
+            "Первая ось: Доля грузов, допущенная к наземному проходу; 25%, 50%, 75%.",
+            "Вторая ось: Доля допущенных грузов, реально выбравшая проход; 20, 50, 80 (проценты или п. п. согласно названию оси).",
+            "Пассажиры исключены; сохранение участия в ЕАЭС не заменено выходом из ЕАЭС. Таможенные ставки не оценивались.",
+            "Результат — доля эталонной базы при заданных допущениях, не наблюдение и не прогноз."
+          ],
+          "sourceIds": [],
+          "marketCutoff": "",
+          "marketObservations": [],
+          "snapshotSha256": "",
+          "modules": [],
+          "comparisonKey": "",
+          "stressSha256": "",
+          "shockOverrides": []
+        },
+        "limitations": [
+          "База: Эталонный объём грузов, потенциально следующих через эту границу.",
+          "Первая ось: Доля грузов, допущенная к наземному проходу; 25%, 50%, 75%.",
+          "Вторая ось: Доля допущенных грузов, реально выбравшая проход; 20, 50, 80 (проценты или п. п. согласно названию оси).",
+          "Пассажиры исключены; сохранение участия в ЕАЭС не заменено выходом из ЕАЭС. Таможенные ставки не оценивались.",
+          "Результат — доля эталонной базы при заданных допущениях, не наблюдение и не прогноз."
+        ],
+        "series": [],
+        "positions": [],
+        "scope": "cohort_sensitivity",
+        "inputBasis": "agent_illustrative",
+        "evidenceSha256": "f7c1a6527c6e9685e530f151fa1ebeac677ee00111ab55980bb38ca8237ac770"
+      }
+    },
+    {
+      "number": 3,
+      "state": "partial",
+      "storedProtoSha256": "19cb3e05d6eb3d75e6a59306a3e2e7bc2e6e8f6eddc6dd635d620a4b39459899",
+      "runId": "eb99ed86-8df6-42f9-a544-d4cca2d5d81a",
+      "report": {
+        "cohortSensitivity": {
+          "channel": "SERBIA_INFRASTRUCTURE_FINANCING",
+          "parameterBasis": "agent_illustrative",
+          "gridVersion": "trade_cohort_v1",
+          "denominator": "Эталонная стоимость пула инфраструктурных проектов",
+          "firstAxis": "Доля стоимости проектов, получивших право на финансирование ЕС",
+          "secondAxis": "Доля допустимой стоимости, которую финансирует ЕС",
+          "points": [
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 500
+            },
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 1250
+            },
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 2000
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 1000
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 2500
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 4000
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 1500
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 3750
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 6000
+            }
+          ]
+        },
+        "scenarioId": "custom-eb99ed86-8df6-42f9-a544-d4cca2d5d81a",
+        "coverage": {
+          "modeledPositions": 0,
+          "totalPositions": 0,
+          "comparisonDates": 0
+        },
+        "passport": {
+          "selectionReason": "Сербия признаёт Косово, но не вступает в НАТО. ЕС снимает ограничения на финансирование инфраструктуры, однако переговоры о членстве Сербии не ускоряются.",
+          "scenarioAssumptions": [
+            "База: Эталонная стоимость пула инфраструктурных проектов.",
+            "Первая ось: Доля стоимости проектов, получивших право на финансирование ЕС; 25%, 50%, 75%.",
+            "Вторая ось: Доля допустимой стоимости, которую финансирует ЕС; 20, 50, 80 (проценты или п. п. согласно названию оси).",
+            "Признание не означает вступление в НАТО или ускорение переговоров о членстве в ЕС. Фактических выплат не предполагаем.",
+            "Результат — доля эталонной базы при заданных допущениях, не наблюдение и не прогноз."
+          ],
+          "sourceIds": [],
+          "marketCutoff": "",
+          "marketObservations": [],
+          "snapshotSha256": "",
+          "modules": [],
+          "comparisonKey": "",
+          "stressSha256": "",
+          "shockOverrides": []
+        },
+        "limitations": [
+          "База: Эталонная стоимость пула инфраструктурных проектов.",
+          "Первая ось: Доля стоимости проектов, получивших право на финансирование ЕС; 25%, 50%, 75%.",
+          "Вторая ось: Доля допустимой стоимости, которую финансирует ЕС; 20, 50, 80 (проценты или п. п. согласно названию оси).",
+          "Признание не означает вступление в НАТО или ускорение переговоров о членстве в ЕС. Фактических выплат не предполагаем.",
+          "Результат — доля эталонной базы при заданных допущениях, не наблюдение и не прогноз."
+        ],
+        "series": [],
+        "positions": [],
+        "scope": "cohort_sensitivity",
+        "inputBasis": "agent_illustrative",
+        "evidenceSha256": "48f34b3c4bcfa61d7a3efd6738a0727f3ac79dd367128d59e8f00b327434ed98"
+      }
+    },
+    {
+      "number": 4,
+      "state": "partial",
+      "storedProtoSha256": "46dc344d6f4ec5ab490bbe73edb5e221240fa43da9512e342dbaa407ce0166b6",
+      "runId": "21476d40-7324-4958-bbd8-092b7bd3bc73",
+      "report": {
+        "cohortSensitivity": {
+          "channel": "EU_CIVILIAN_TRADE_ELIGIBILITY",
+          "parameterBasis": "agent_illustrative",
+          "gridVersion": "trade_cohort_v1",
+          "denominator": "Эталонный объём рассматриваемой гражданской торговли за два года перемирия",
+          "firstAxis": "Доля ранее ограниченного оборота, которую разрешили",
+          "secondAxis": "Доля разрешённого оборота при прочих действующих ограничениях",
+          "points": [
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 500
+            },
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 1250
+            },
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 2000
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 1000
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 2500
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 4000
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 1500
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 3750
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 6000
+            }
+          ]
+        },
+        "scenarioId": "custom-21476d40-7324-4958-bbd8-092b7bd3bc73",
+        "coverage": {
+          "modeledPositions": 0,
+          "totalPositions": 0,
+          "comparisonDates": 0
+        },
+        "passport": {
+          "selectionReason": "Россия и Украина заключают перемирие на два года, не решая вопрос о статусе территорий. ЕС разрешает часть гражданской торговли, но финансовые санкции и заморозка активов сохраняются.",
+          "scenarioAssumptions": [
+            "База: Эталонный объём рассматриваемой гражданской торговли за два года перемирия.",
+            "Первая ось: Доля ранее ограниченного оборота, которую разрешили; 25%, 50%, 75%.",
+            "Вторая ось: Доля разрешённого оборота при прочих действующих ограничениях; 20, 50, 80 (проценты или п. п. согласно названию оси).",
+            "Территориальный статус не решён. Финансовые санкции и заморозка сохраняются; возможность платежей не предполагается.",
+            "Результат — доля эталонной базы при заданных допущениях, не наблюдение и не прогноз."
+          ],
+          "sourceIds": [],
+          "marketCutoff": "",
+          "marketObservations": [],
+          "snapshotSha256": "",
+          "modules": [],
+          "comparisonKey": "",
+          "stressSha256": "",
+          "shockOverrides": []
+        },
+        "limitations": [
+          "База: Эталонный объём рассматриваемой гражданской торговли за два года перемирия.",
+          "Первая ось: Доля ранее ограниченного оборота, которую разрешили; 25%, 50%, 75%.",
+          "Вторая ось: Доля разрешённого оборота при прочих действующих ограничениях; 20, 50, 80 (проценты или п. п. согласно названию оси).",
+          "Территориальный статус не решён. Финансовые санкции и заморозка сохраняются; возможность платежей не предполагается.",
+          "Результат — доля эталонной базы при заданных допущениях, не наблюдение и не прогноз."
+        ],
+        "series": [],
+        "positions": [],
+        "scope": "cohort_sensitivity",
+        "inputBasis": "agent_illustrative",
+        "evidenceSha256": "560fe9cf3e899fa7cbc44ebcf629decfc9e2dcf2beadfe7cd99397fb75397412"
+      }
+    },
+    {
+      "number": 5,
+      "state": "partial",
+      "storedProtoSha256": "14c6d2b7f70b97d586076ad57826b02210d7553c97ba919a4dc127c8104c01b9",
+      "runId": "e1d1ddce-9ef5-4b84-a575-42b22203b2e7",
+      "report": {
+        "fixedBaseCost": {
+          "channel": "gulf_marine_insurance",
+          "parameterBasis": "agent_illustrative",
+          "exposureUnits": 1000000,
+          "points": [
+            {
+              "rateDecreaseBps": 5,
+              "savingsUnits": 500.0
+            },
+            {
+              "rateDecreaseBps": 10,
+              "savingsUnits": 1000.0
+            },
+            {
+              "rateDecreaseBps": 25,
+              "savingsUnits": 2500.0
+            }
+          ]
+        },
+        "scenarioId": "custom-e1d1ddce-9ef5-4b84-a575-42b22203b2e7",
+        "coverage": {
+          "modeledPositions": 0,
+          "totalPositions": 0,
+          "comparisonDates": 0
+        },
+        "passport": {
+          "selectionReason": "Иран и Израиль прекращают огонь. Страховые ставки для судов в Персидском заливе снижаются, но ограничения на экспорт иранской нефти остаются.",
+          "scenarioAssumptions": [
+            "Из текста: страховые ставки для судов в Персидском заливе снижаются; ограничения на экспорт иранской нефти остаются.",
+            "Иллюстративные входы: 1 млн единиц страховой стоимости, снижение ставки на 5, 10 или 25 б. п.",
+            "Экономия = страховая стоимость × снижение ставки. Стоимость и состав покрытия фиксированы.",
+            "Результат на одно начисление премии при неизменной базе. Каждая точка применима, только если исходная ставка не ниже выбранного снижения.",
+            "Это не прогноз ставок, объёмов экспорта или стоимости портфеля."
+          ],
+          "sourceIds": [],
+          "marketCutoff": "",
+          "marketObservations": [],
+          "snapshotSha256": "",
+          "modules": [],
+          "comparisonKey": "",
+          "stressSha256": "",
+          "shockOverrides": []
+        },
+        "limitations": [
+          "Из текста: страховые ставки для судов в Персидском заливе снижаются; ограничения на экспорт иранской нефти остаются.",
+          "Иллюстративные входы: 1 млн единиц страховой стоимости, снижение ставки на 5, 10 или 25 б. п.",
+          "Экономия = страховая стоимость × снижение ставки. Стоимость и состав покрытия фиксированы.",
+          "Результат на одно начисление премии при неизменной базе. Каждая точка применима, только если исходная ставка не ниже выбранного снижения.",
+          "Это не прогноз ставок, объёмов экспорта или стоимости портфеля."
+        ],
+        "series": [],
+        "positions": [],
+        "scope": "fixed_base_cost",
+        "inputBasis": "agent_illustrative",
+        "evidenceSha256": "56e6739483bf8b1bbde3cf9e76999e2c4b84e6ae9239da9e95d15ee1591e32a6"
+      }
+    },
+    {
+      "number": 6,
+      "state": "partial",
+      "storedProtoSha256": "d22b360156cb226c9d07440551d604d197b88eb7be40b797ad45c2c3eaf23e3b",
+      "runId": "61c3d44c-285a-4f2b-b667-aeaa9f6309b8",
+      "report": {
+        "tankerSensitivity": {
+          "parameterBasis": "agent_illustrative",
+          "months": 1,
+          "affectedPct": [
+            25,
+            50,
+            75
+          ],
+          "cancelledWithinAffectedPct": [
+            10,
+            25,
+            50
+          ],
+          "points": [
+            {
+              "affectedPct": 25,
+              "cancelledWithinAffectedPct": 10,
+              "lostBpsOfBaseline": 250
+            },
+            {
+              "affectedPct": 25,
+              "cancelledWithinAffectedPct": 25,
+              "lostBpsOfBaseline": 625
+            },
+            {
+              "affectedPct": 25,
+              "cancelledWithinAffectedPct": 50,
+              "lostBpsOfBaseline": 1250
+            },
+            {
+              "affectedPct": 50,
+              "cancelledWithinAffectedPct": 10,
+              "lostBpsOfBaseline": 500
+            },
+            {
+              "affectedPct": 50,
+              "cancelledWithinAffectedPct": 25,
+              "lostBpsOfBaseline": 1250
+            },
+            {
+              "affectedPct": 50,
+              "cancelledWithinAffectedPct": 50,
+              "lostBpsOfBaseline": 2500
+            },
+            {
+              "affectedPct": 75,
+              "cancelledWithinAffectedPct": 10,
+              "lostBpsOfBaseline": 750
+            },
+            {
+              "affectedPct": 75,
+              "cancelledWithinAffectedPct": 25,
+              "lostBpsOfBaseline": 1875
+            },
+            {
+              "affectedPct": 75,
+              "cancelledWithinAffectedPct": 50,
+              "lostBpsOfBaseline": 3750
+            }
+          ]
+        },
+        "scenarioId": "custom-61c3d44c-285a-4f2b-b667-aeaa9f6309b8",
+        "coverage": {
+          "modeledPositions": 0,
+          "totalPositions": 0,
+          "comparisonDates": 0
+        },
+        "passport": {
+          "selectionReason": "Ормузский пролив открыт, но крупные страховщики на месяц перестают покрывать проход танкеров. Другие суда продолжают ходить по прежнему расписанию.",
+          "scenarioAssumptions": [
+            "Из текста: пролив открыт; окно — один месяц; прочие суда не затронуты.",
+            "Допущение агента: 25%, 50%, 75% базового танкерного объёма затронуты.",
+            "Допущение агента: после замещения отменено 10%, 25%, 50% затронутого объёма.",
+            "Потеря как доля от базы = затронутая доля × доля отмен внутри неё.",
+            "Это сетка чувствительности, не прогноз или оценка вероятности. Базовый поток в баррелях и стоимость портфеля не оценивались."
+          ],
+          "sourceIds": [],
+          "marketCutoff": "",
+          "marketObservations": [],
+          "snapshotSha256": "",
+          "modules": [],
+          "comparisonKey": "",
+          "stressSha256": "",
+          "shockOverrides": []
+        },
+        "limitations": [
+          "Из текста: пролив открыт; окно — один месяц; прочие суда не затронуты.",
+          "Допущение агента: 25%, 50%, 75% базового танкерного объёма затронуты.",
+          "Допущение агента: после замещения отменено 10%, 25%, 50% затронутого объёма.",
+          "Потеря как доля от базы = затронутая доля × доля отмен внутри неё.",
+          "Это сетка чувствительности, не прогноз или оценка вероятности. Базовый поток в баррелях и стоимость портфеля не оценивались."
+        ],
+        "series": [],
+        "positions": [],
+        "scope": "tanker_sensitivity",
+        "inputBasis": "agent_illustrative",
+        "evidenceSha256": "5143ffe217083fd9d0bc3f896ecdcbe74111c493f679124741f4fa777914e08a"
+      }
+    },
+    {
+      "number": 7,
+      "state": "partial",
+      "storedProtoSha256": "87ecdcb871f48c9d92e42aa02db2aa7e7c59a4ac6d2df70909f73847757426bb",
+      "runId": "39a57dda-39bf-4897-bf13-0e7e0d779c95",
+      "report": {
+        "cohortSensitivity": {
+          "channel": "CHINA_TAIWAN_DIRECT_FREIGHT",
+          "parameterBasis": "agent_illustrative",
+          "gridVersion": "trade_cohort_v1",
+          "denominator": "Эталонный объём грузов между Китаем и Тайванем, а не объём мировой торговли",
+          "firstAxis": "Доля грузов, пригодных для прямого сообщения",
+          "secondAxis": "Доля пригодных грузов, переключившаяся на прямой маршрут",
+          "points": [
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 500
+            },
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 1250
+            },
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 2000
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 1000
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 2500
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 4000
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 1500
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 3750
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 6000
+            }
+          ]
+        },
+        "scenarioId": "custom-39a57dda-39bf-4897-bf13-0e7e0d779c95",
+        "coverage": {
+          "modeledPositions": 0,
+          "totalPositions": 0,
+          "comparisonDates": 0
+        },
+        "passport": {
+          "selectionReason": "Китай и Тайвань восстанавливают прямое грузовое сообщение. США при этом ужесточают экспортный контроль на оборудование для производства передовых чипов.",
+          "scenarioAssumptions": [
+            "База: Эталонный объём грузов между Китаем и Тайванем, а не объём мировой торговли.",
+            "Первая ось: Доля грузов, пригодных для прямого сообщения; 25%, 50%, 75%.",
+            "Вторая ось: Доля пригодных грузов, переключившаяся на прямой маршрут; 20, 50, 80 (проценты или п. п. согласно названию оси).",
+            "Переключение не означает прироста всего оборота. Экспортный контроль США по оборудованию — отдельный непокрытый эффект.",
+            "Результат — доля эталонной базы при заданных допущениях, не наблюдение и не прогноз."
+          ],
+          "sourceIds": [],
+          "marketCutoff": "",
+          "marketObservations": [],
+          "snapshotSha256": "",
+          "modules": [],
+          "comparisonKey": "",
+          "stressSha256": "",
+          "shockOverrides": []
+        },
+        "limitations": [
+          "База: Эталонный объём грузов между Китаем и Тайванем, а не объём мировой торговли.",
+          "Первая ось: Доля грузов, пригодных для прямого сообщения; 25%, 50%, 75%.",
+          "Вторая ось: Доля пригодных грузов, переключившаяся на прямой маршрут; 20, 50, 80 (проценты или п. п. согласно названию оси).",
+          "Переключение не означает прироста всего оборота. Экспортный контроль США по оборудованию — отдельный непокрытый эффект.",
+          "Результат — доля эталонной базы при заданных допущениях, не наблюдение и не прогноз."
+        ],
+        "series": [],
+        "positions": [],
+        "scope": "cohort_sensitivity",
+        "inputBasis": "agent_illustrative",
+        "evidenceSha256": "d40028bd073b8588e9fa5d09dd84b4a6bdac6b5adca2d83c26c4bc7c128ac99b"
+      }
+    },
+    {
+      "number": 8,
+      "state": "partial",
+      "storedProtoSha256": "2825753fd666a3888ee96b4dc85051b4b10cb66d0b049ce5a52b9e8eaf33bc33",
+      "runId": "a5402920-5e23-411a-9ab9-5529cff2c420",
+      "report": {
+        "cohortSensitivity": {
+          "channel": "ELECTRONICS_TARIFF_SAVINGS",
+          "parameterBasis": "agent_illustrative",
+          "gridVersion": "trade_cohort_v1",
+          "denominator": "Эталонная таможенная стоимость электроники по одному направлению торговли",
+          "firstAxis": "Доля таможенной стоимости под отменёнными пошлинами",
+          "secondAxis": "Снижение адвалорной ставки в процентных пунктах",
+          "points": [
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 1,
+              "effectBpsOfBase": 25
+            },
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 3,
+              "effectBpsOfBase": 75
+            },
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 5,
+              "effectBpsOfBase": 125
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 1,
+              "effectBpsOfBase": 50
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 3,
+              "effectBpsOfBase": 150
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 5,
+              "effectBpsOfBase": 250
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 1,
+              "effectBpsOfBase": 75
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 3,
+              "effectBpsOfBase": 225
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 5,
+              "effectBpsOfBase": 375
+            }
+          ]
+        },
+        "scenarioId": "custom-a5402920-5e23-411a-9ab9-5529cff2c420",
+        "coverage": {
+          "modeledPositions": 0,
+          "totalPositions": 0,
+          "comparisonDates": 0
+        },
+        "passport": {
+          "selectionReason": "США и Китай отменяют часть взаимных пошлин на электронику, но Китай на полгода ограничивает экспорт ряда редкоземельных материалов.",
+          "scenarioAssumptions": [
+            "База: Эталонная таможенная стоимость электроники по одному направлению торговли.",
+            "Первая ось: Доля таможенной стоимости под отменёнными пошлинами; 25%, 50%, 75%.",
+            "Вторая ось: Снижение адвалорной ставки в процентных пунктах; 1, 3, 5 (проценты или п. п. согласно названию оси).",
+            "Направления не суммируются. Полугодовое ограничение редкоземельного экспорта — отдельный непокрытый эффект; прохода в цены нет.",
+            "Результат — доля эталонной базы при заданных допущениях, не наблюдение и не прогноз."
+          ],
+          "sourceIds": [],
+          "marketCutoff": "",
+          "marketObservations": [],
+          "snapshotSha256": "",
+          "modules": [],
+          "comparisonKey": "",
+          "stressSha256": "",
+          "shockOverrides": []
+        },
+        "limitations": [
+          "База: Эталонная таможенная стоимость электроники по одному направлению торговли.",
+          "Первая ось: Доля таможенной стоимости под отменёнными пошлинами; 25%, 50%, 75%.",
+          "Вторая ось: Снижение адвалорной ставки в процентных пунктах; 1, 3, 5 (проценты или п. п. согласно названию оси).",
+          "Направления не суммируются. Полугодовое ограничение редкоземельного экспорта — отдельный непокрытый эффект; прохода в цены нет.",
+          "Результат — доля эталонной базы при заданных допущениях, не наблюдение и не прогноз."
+        ],
+        "series": [],
+        "positions": [],
+        "scope": "cohort_sensitivity",
+        "inputBasis": "agent_illustrative",
+        "evidenceSha256": "76184420475052000697460d6462ae8b8816c5d2a56ba76799b195596f585059"
+      }
+    },
+    {
+      "number": 9,
+      "state": "partial",
+      "storedProtoSha256": "50a4799398dc144279cf0a867f85cf0980ec8d0a18a2018820fd89d1a8dfa653",
+      "runId": "9296044c-e7f3-4a8b-ab41-9e81fd774055",
+      "report": {
+        "scopedQuantity": {
+          "channel": "OPEC_PLUS_QUOTA_REDUCTION",
+          "parameterBasis": "agent_illustrative",
+          "points": [
+            {
+              "restrictedPct": 1,
+              "notRestrictedByThisMeasurePct": 99
+            },
+            {
+              "restrictedPct": 3,
+              "notRestrictedByThisMeasurePct": 97
+            },
+            {
+              "restrictedPct": 5,
+              "notRestrictedByThisMeasurePct": 95
+            }
+          ],
+          "relativeStart": "one_month_after_relief"
+        },
+        "scenarioId": "custom-9296044c-e7f3-4a8b-ab41-9e81fd774055",
+        "coverage": {
+          "modeledPositions": 0,
+          "totalPositions": 0,
+          "comparisonDates": 0
+        },
+        "passport": {
+          "selectionReason": "США смягчают нефтяные санкции против Венесуэлы, но через месяц ОПЕК+ снижает квоты на добычу. Размер сокращения заранее не объявлен.",
+          "scenarioAssumptions": [
+            "Из текста: сначала США смягчают нефтяные санкции против Венесуэлы; затем через месяц ОПЕК+ снижает квоты.",
+            "Указанное позднее решение не уменьшает квоты в первом месяце. Объём венесуэльского экспорта не выведен из смягчения санкций.",
+            "Иллюстративно: сокращение на 1%, 3% или 5% прежней суммарной квоты затронутой группы ОПЕК+.",
+            "Квота не равна фактической добыче; объёмы двух этапов не складываются, стоимость портфеля не оценивалась."
+          ],
+          "sourceIds": [],
+          "marketCutoff": "",
+          "marketObservations": [],
+          "snapshotSha256": "",
+          "modules": [],
+          "comparisonKey": "",
+          "stressSha256": "",
+          "shockOverrides": []
+        },
+        "limitations": [
+          "Из текста: сначала США смягчают нефтяные санкции против Венесуэлы; затем через месяц ОПЕК+ снижает квоты.",
+          "Указанное позднее решение не уменьшает квоты в первом месяце. Объём венесуэльского экспорта не выведен из смягчения санкций.",
+          "Иллюстративно: сокращение на 1%, 3% или 5% прежней суммарной квоты затронутой группы ОПЕК+.",
+          "Квота не равна фактической добыче; объёмы двух этапов не складываются, стоимость портфеля не оценивалась."
+        ],
+        "series": [],
+        "positions": [],
+        "scope": "scoped_quantity",
+        "inputBasis": "agent_illustrative",
+        "evidenceSha256": "efa8979a82b4ccad642ac1e28db7f3cb6c81106a83e6955b2a8f572367de6f32"
+      }
+    },
+    {
+      "number": 10,
+      "state": "partial",
+      "storedProtoSha256": "9d8748701fe66480c803919d1b8f49881e2293559afc63039f650d17335d66de",
+      "runId": "919a114c-d6e1-410e-8bbf-38a2192feb0f",
+      "report": {
+        "scopedQuantity": {
+          "channel": "BOSPORUS_OIL_TANKER_FLOW",
+          "months": 3,
+          "parameterBasis": "agent_illustrative",
+          "points": [
+            {
+              "restrictedPct": 5,
+              "notRestrictedByThisMeasurePct": 95
+            },
+            {
+              "restrictedPct": 15,
+              "notRestrictedByThisMeasurePct": 85
+            },
+            {
+              "restrictedPct": 30,
+              "notRestrictedByThisMeasurePct": 70
+            }
+          ]
+        },
+        "scenarioId": "custom-919a114c-d6e1-410e-8bbf-38a2192feb0f",
+        "coverage": {
+          "modeledPositions": 0,
+          "totalPositions": 0,
+          "comparisonDates": 0
+        },
+        "passport": {
+          "selectionReason": "Турция на три месяца ограничивает проход нефтяных танкеров через Босфор из-за новых требований к безопасности. Контейнерные перевозки продолжаются без ограничений.",
+          "scenarioAssumptions": [
+            "Из текста: три месяца ограничений для нефтяных танкеров; контейнерные перевозки без новых ограничений.",
+            "Деноминатор: ожидаемый без меры объём груза нефтяных танкеров через Босфор за те же три месяца.",
+            "Иллюстративные потери: 5%, 15%, 30% этого объёма. Результат — не потеря пропускной способности.",
+            "Абсолютный поток, глобальное предложение нефти и стоимость портфеля не оценивались."
+          ],
+          "sourceIds": [],
+          "marketCutoff": "",
+          "marketObservations": [],
+          "snapshotSha256": "",
+          "modules": [],
+          "comparisonKey": "",
+          "stressSha256": "",
+          "shockOverrides": []
+        },
+        "limitations": [
+          "Из текста: три месяца ограничений для нефтяных танкеров; контейнерные перевозки без новых ограничений.",
+          "Деноминатор: ожидаемый без меры объём груза нефтяных танкеров через Босфор за те же три месяца.",
+          "Иллюстративные потери: 5%, 15%, 30% этого объёма. Результат — не потеря пропускной способности.",
+          "Абсолютный поток, глобальное предложение нефти и стоимость портфеля не оценивались."
+        ],
+        "series": [],
+        "positions": [],
+        "scope": "scoped_quantity",
+        "inputBasis": "agent_illustrative",
+        "evidenceSha256": "e535cbb329369ea44a6d3edf6c3cdadf487b38ce8f5eb0a1a65243f4e6307674"
+      }
+    },
+    {
+      "number": 11,
+      "state": "partial",
+      "storedProtoSha256": "b98539c18153b5d81d37648cbdab431dc4f50139bfb3f7f73c05524fe0d6404a",
+      "runId": "efbde49a-70ee-42f1-849b-9e8a8b1665ae",
+      "report": {
+        "gasCapacity": {
+          "reference": {
+            "dataset": "eia.maghreb_europe.reference_capacity",
+            "asOf": "2026-11-27",
+            "editions": [
+              {
+                "editionDate": "2025-06-05",
+                "bcfPerYear": 359,
+                "sourceUrl": "https://www.eia.gov/international/content/analysis/countries_long/Algeria/algeria.pdf",
+                "sourceTable": 4,
+                "sha256": "082f958c0da1aeb4396e7730357751e625d725e63a75173cc39588ed0109462a",
+                "availableFrom": "2025-07-08",
+                "availabilityEvidenceUrl": "https://web.archive.org/web/20250707112646id_/https://www.eia.gov/international/content/analysis/countries_long/Algeria/algeria.PDF"
+              },
+              {
+                "editionDate": "2023-03-02",
+                "bcfPerYear": 424,
+                "sourceUrl": "https://www.eia.gov/international/content/analysis/countries_long/algeria/archive/pdf/algeria_2023.pdf",
+                "sourceTable": 6,
+                "sha256": "e44b313e6202c9d82088124e9b5f8ee6627b24a6cc203ddde6ace48b929b63d1",
+                "availableFrom": "2024-05-30",
+                "availabilityEvidenceUrl": "https://web.archive.org/web/20240529190429id_/https://www.eia.gov/international/content/analysis/countries_long/Algeria/algeria.pdf"
+              }
+            ]
+          },
+          "months": 6,
+          "utilization": 0.5,
+          "volumeBcm": [
+            2.54,
+            3.0
+          ]
+        },
+        "scenarioId": "custom-efbde49a-70ee-42f1-849b-9e8a8b1665ae",
+        "coverage": {
+          "modeledPositions": 0,
+          "totalPositions": 0,
+          "comparisonDates": 0
+        },
+        "passport": {
+          "selectionReason": "Алжир и Марокко восстанавливают дипломатические отношения. Газопровод через Марокко снова запускают, но первые полгода он работает на половине мощности.",
+          "sourceIds": [
+            "https://www.eia.gov/international/content/analysis/countries_long/Algeria/algeria.pdf",
+            "https://www.eia.gov/international/content/analysis/countries_long/algeria/archive/pdf/algeria_2023.pdf"
+          ],
+          "scenarioAssumptions": [
+            "Первые шесть месяцев — 6/12 года, загрузка — 50% опубликованной мощности.",
+            "Значения EIA расходятся. Это два технических ориентира, не прогноз фактических поставок.",
+            "Направление — из Алжира через Марокко. Реверс и стоимость портфеля не оценивались."
+          ],
+          "marketCutoff": "2026-11-27",
+          "marketObservations": [],
+          "snapshotSha256": "",
+          "modules": [],
+          "comparisonKey": "",
+          "stressSha256": "",
+          "shockOverrides": []
+        },
+        "limitations": [
+          "Первые шесть месяцев — 6/12 года, загрузка — 50% опубликованной мощности.",
+          "Значения EIA расходятся. Это два технических ориентира, не прогноз фактических поставок.",
+          "Направление — из Алжира через Марокко. Реверс и стоимость портфеля не оценивались."
+        ],
+        "series": [],
+        "positions": [],
+        "scope": "gas_capacity",
+        "inputBasis": "text_sufficient",
+        "evidenceSha256": "e19f6d68082e4743bf489afb76b497ff2904d656be9f45889c878499bb2b83f9"
+      }
+    },
+    {
+      "number": 12,
+      "state": "partial",
+      "storedProtoSha256": "5a1864aa5caefdce09ddc73a0cb61c92db315f486c8fc9ce94de769838167ad0",
+      "runId": "7a33cd6c-eaec-48f7-b154-52e33faf469e",
+      "report": {
+        "scopedQuantity": {
+          "channel": "EU_RUSSIAN_LNG_CONTRACT_ELIGIBILITY",
+          "parameterBasis": "agent_illustrative",
+          "points": [
+            {
+              "restrictedPct": 25,
+              "notRestrictedByThisMeasurePct": 75
+            },
+            {
+              "restrictedPct": 50,
+              "notRestrictedByThisMeasurePct": 50
+            },
+            {
+              "restrictedPct": 75,
+              "notRestrictedByThisMeasurePct": 25
+            }
+          ],
+          "relativeEnd": "end_of_next_winter"
+        },
+        "scenarioId": "custom-7a33cd6c-eaec-48f7-b154-52e33faf469e",
+        "coverage": {
+          "modeledPositions": 0,
+          "totalPositions": 0,
+          "comparisonDates": 0
+        },
+        "passport": {
+          "selectionReason": "ЕС вводит запрет на новые контракты на российский СПГ, но разрешает исполнять действующие до конца следующей зимы.",
+          "scenarioAssumptions": [
+            "Из текста: новые контракты запрещены, действующие допускаются к исполнению до конца следующей зимы.",
+            "База сравнения — число иначе допустимых новых и действующих контрактов в рассматриваемой группе, не тоннаж.",
+            "Иллюстративно: новые контракты составляют 25%, 50% или 75% группы; остальные уже действуют.",
+            "Показан эффект этого правила на допустимость, не оценка поставок или цены СПГ. Календарную дату конца зимы и режим после неё не предполагаем."
+          ],
+          "sourceIds": [],
+          "marketCutoff": "",
+          "marketObservations": [],
+          "snapshotSha256": "",
+          "modules": [],
+          "comparisonKey": "",
+          "stressSha256": "",
+          "shockOverrides": []
+        },
+        "limitations": [
+          "Из текста: новые контракты запрещены, действующие допускаются к исполнению до конца следующей зимы.",
+          "База сравнения — число иначе допустимых новых и действующих контрактов в рассматриваемой группе, не тоннаж.",
+          "Иллюстративно: новые контракты составляют 25%, 50% или 75% группы; остальные уже действуют.",
+          "Показан эффект этого правила на допустимость, не оценка поставок или цены СПГ. Календарную дату конца зимы и режим после неё не предполагаем."
+        ],
+        "series": [],
+        "positions": [],
+        "scope": "scoped_quantity",
+        "inputBasis": "agent_illustrative",
+        "evidenceSha256": "428d0dfda244eafdeb3f50a8135f0c0246d1b6c28e880f3c4ac1392a2257ce18"
+      }
+    },
+    {
+      "number": 13,
+      "state": "partial",
+      "storedProtoSha256": "828993a994c01be7bcb335564091d630262e867d4e05dfd55e76c0f0c39c4a72",
+      "runId": "023a1839-f0a0-4085-b4f2-fe11a355cd93",
+      "report": {
+        "cohortSensitivity": {
+          "channel": "PHILIPPINES_RICE_DEMAND_COVERAGE",
+          "parameterBasis": "agent_illustrative",
+          "gridVersion": "trade_cohort_v1",
+          "denominator": "Весь не объявленный объём экстренного спроса Филиппин за тот же месяц",
+          "firstAxis": "Доля спроса, потенциально покрываемая доступным индийским рисом",
+          "secondAxis": "Доля потенциального объёма, реализованная в поставках",
+          "points": [
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 500
+            },
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 1250
+            },
+            {
+              "cohortSharePct": 25,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 2000
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 1000
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 2500
+            },
+            {
+              "cohortSharePct": 50,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 4000
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 20,
+              "effectBpsOfBase": 1500
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 50,
+              "effectBpsOfBase": 3750
+            },
+            {
+              "cohortSharePct": 75,
+              "withinCohortPct": 80,
+              "effectBpsOfBase": 6000
+            }
+          ]
+        },
+        "scenarioId": "custom-023a1839-f0a0-4085-b4f2-fe11a355cd93",
+        "coverage": {
+          "modeledPositions": 0,
+          "totalPositions": 0,
+          "comparisonDates": 0
+        },
+        "passport": {
+          "selectionReason": "Индия отменяет запрет на экспорт риса в тот же месяц, когда Филиппины из-за неурожая начинают экстренные закупки. Объём закупок не объявлен.",
+          "scenarioAssumptions": [
+            "База: Весь не объявленный объём экстренного спроса Филиппин за тот же месяц.",
+            "Первая ось: Доля спроса, потенциально покрываемая доступным индийским рисом; 25%, 50%, 75%.",
+            "Вторая ось: Доля потенциального объёма, реализованная в поставках; 20, 50, 80 (проценты или п. п. согласно названию оси).",
+            "Начало закупок и снятие запрета происходят в один месяц. Тоннаж, фактические закупки, дефицит и цена не оценивались.",
+            "Результат — доля эталонной базы при заданных допущениях, не наблюдение и не прогноз."
+          ],
+          "sourceIds": [],
+          "marketCutoff": "",
+          "marketObservations": [],
+          "snapshotSha256": "",
+          "modules": [],
+          "comparisonKey": "",
+          "stressSha256": "",
+          "shockOverrides": []
+        },
+        "limitations": [
+          "База: Весь не объявленный объём экстренного спроса Филиппин за тот же месяц.",
+          "Первая ось: Доля спроса, потенциально покрываемая доступным индийским рисом; 25%, 50%, 75%.",
+          "Вторая ось: Доля потенциального объёма, реализованная в поставках; 20, 50, 80 (проценты или п. п. согласно названию оси).",
+          "Начало закупок и снятие запрета происходят в один месяц. Тоннаж, фактические закупки, дефицит и цена не оценивались.",
+          "Результат — доля эталонной базы при заданных допущениях, не наблюдение и не прогноз."
+        ],
+        "series": [],
+        "positions": [],
+        "scope": "cohort_sensitivity",
+        "inputBasis": "agent_illustrative",
+        "evidenceSha256": "4c148da965b89c53bc7310ca68652620a0f3251cad5a402801fe5e1b1c710e0e"
+      }
+    },
+    {
+      "number": 14,
+      "state": "partial",
+      "storedProtoSha256": "d6d3ed0b611472f187f75ef50b117f78040292be6eb33bb1d5391b4af6471f4e",
+      "runId": "a5759288-a119-4707-a86d-aa0e83d737dd",
+      "report": {
+        "scopedQuantity": {
+          "channel": "PANAMA_CONTRACT_RETURN_ELIGIBILITY",
+          "months": 3,
+          "parameterBasis": "agent_illustrative",
+          "points": [
+            {
+              "restrictedPct": 25,
+              "notRestrictedByThisMeasurePct": 75
+            },
+            {
+              "restrictedPct": 50,
+              "notRestrictedByThisMeasurePct": 50
+            },
+            {
+              "restrictedPct": 75,
+              "notRestrictedByThisMeasurePct": 25
+            }
+          ]
+        },
+        "scenarioId": "custom-a5759288-a119-4707-a86d-aa0e83d737dd",
+        "coverage": {
+          "modeledPositions": 0,
+          "totalPositions": 0,
+          "comparisonDates": 0
+        },
+        "passport": {
+          "selectionReason": "Панама снимает ограничения на проход через Панамский канал, но перевозчики не могут сразу вернуть прежние маршруты: контракты на обходные рейсы заключены ещё на квартал.",
+          "scenarioAssumptions": [
+            "Из текста: ограничения канала сняты, но контракты на обходные рейсы действуют ещё квартал.",
+            "Деноминатор: перенаправленные рейсы, которые иначе могли бы вернуться за этот квартал; каждый рейс один раз.",
+            "Иллюстративные доли рейсов, заблокированных именно контрактом: 25%, 50%, 75%.",
+            "Отсутствие договорного барьера не означает фактический возврат. График после истечения контрактов не оценивался."
+          ],
+          "sourceIds": [],
+          "marketCutoff": "",
+          "marketObservations": [],
+          "snapshotSha256": "",
+          "modules": [],
+          "comparisonKey": "",
+          "stressSha256": "",
+          "shockOverrides": []
+        },
+        "limitations": [
+          "Из текста: ограничения канала сняты, но контракты на обходные рейсы действуют ещё квартал.",
+          "Деноминатор: перенаправленные рейсы, которые иначе могли бы вернуться за этот квартал; каждый рейс один раз.",
+          "Иллюстративные доли рейсов, заблокированных именно контрактом: 25%, 50%, 75%.",
+          "Отсутствие договорного барьера не означает фактический возврат. График после истечения контрактов не оценивался."
+        ],
+        "series": [],
+        "positions": [],
+        "scope": "scoped_quantity",
+        "inputBasis": "agent_illustrative",
+        "evidenceSha256": "0f44bd7ddc9e079fd6fe25f5dbdd43f2ce4570880978e5853d4115d28ca530b0"
+      }
+    },
+    {
+      "number": 15,
+      "state": "partial",
+      "storedProtoSha256": "db286c2ac480dc3591fbd7985ef2a7e7cddcdb2767f525b0655e0a2be077a166",
+      "runId": "79ea4a97-6191-4549-b8d1-e9f73fcda80b",
+      "report": {
+        "statedTransfers": {
+          "windowDays": 7,
+          "completedTransfers": 0
+        },
+        "scenarioId": "custom-79ea4a97-6191-4549-b8d1-e9f73fcda80b",
+        "coverage": {
+          "modeledPositions": 0,
+          "totalPositions": 0,
+          "comparisonDates": 0
+        },
+        "passport": {
+          "selectionReason": "Евросоюз объявляет о разморозке части российских частных активов, а через неделю суд приостанавливает решение. За эту неделю ни одного перевода не успевают провести.",
+          "scenarioAssumptions": [
+            "За неделю до приостановки решения в гипотезе не проведено ни одного перевода.",
+            "Это условие, а не наблюдение. Реакция рынка и стоимость портфеля не оценивались."
+          ],
+          "sourceIds": [],
+          "marketCutoff": "",
+          "marketObservations": [],
+          "snapshotSha256": "",
+          "modules": [],
+          "comparisonKey": "",
+          "stressSha256": "",
+          "shockOverrides": []
+        },
+        "limitations": [
+          "За неделю до приостановки решения в гипотезе не проведено ни одного перевода.",
+          "Это условие, а не наблюдение. Реакция рынка и стоимость портфеля не оценивались."
+        ],
+        "series": [],
+        "positions": [],
+        "scope": "stated_transfers",
+        "inputBasis": "text_sufficient",
+        "evidenceSha256": "1a2cffa7a63403ccce31cb409963db4465249c14dcea917e58cddb238985f4d9"
+      }
+    }
+  ]
+}

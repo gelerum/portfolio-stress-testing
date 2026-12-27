@@ -1,0 +1,25 @@
+{
+  "id": "demo-diversified-covered-equities",
+  "version": 1,
+  "educational": true,
+  "portfolio_id": "demo-diversified-a7c0c2058a36372fed2d9366",
+  "portfolio_sha256": "3043411880e1d560b112f9ee9846ba3832c5eeb221be8df36292071c8446cf43",
+  "mark_date": "2026-11-27",
+  "excluded_count": 3,
+  "fee_bp": 10,
+  "cash_weight_bp": 1000,
+  "weights": [
+    {"ticker": "GAZP", "weight_bp": 750, "lot": 1},
+    {"ticker": "LKOH", "weight_bp": 750, "lot": 1},
+    {"ticker": "MTSS", "weight_bp": 750, "lot": 1},
+    {"ticker": "NLMK", "weight_bp": 750, "lot": 1},
+    {"ticker": "NVTK", "weight_bp": 750, "lot": 1},
+    {"ticker": "SBER", "weight_bp": 750, "lot": 1},
+    {"ticker": "SIBN", "weight_bp": 750, "lot": 1},
+    {"ticker": "SNGS", "weight_bp": 750, "lot": 1},
+    {"ticker": "T", "weight_bp": 750, "lot": 1},
+    {"ticker": "TATN", "weight_bp": 750, "lot": 1},
+    {"ticker": "TRNFP", "weight_bp": 750, "lot": 1},
+    {"ticker": "YDEX", "weight_bp": 750, "lot": 1}
+  ]
+}

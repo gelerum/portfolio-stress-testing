@@ -1,0 +1,16 @@
+{
+  "id": "regional_infrastructure_outage__base_mined_gold",
+  "version": 1,
+  "target": "base_mined_gold",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-infrastructure-outage. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-mined-gold/v2/suite.json", "sha256": "955afd68ed99aa29f8d98c94cf06db55d24a7cb745c78e644b6dd083d2b24fbe"},
+  "observations": {"ref_mined_gold_europe_ex_russia": 80.0, "ref_mined_gold_asia": 931.5, "ref_mined_gold_americas": 656.0, "ref_mined_gold_africa": 332.0, "ref_mined_gold_russia": 210.0},
+  "cases": [
+    {"name": "mined_gold_europe_ex_russia", "field": "mined_gold_europe_ex_russia", "expected": {"series": {"2025-03-01": 80.0, "2025-03-02": 80.0}}},
+    {"name": "mined_gold_asia", "field": "mined_gold_asia", "expected": {"series": {"2025-03-01": 931.5, "2025-03-02": 931.5}}},
+    {"name": "mined_gold_americas", "field": "mined_gold_americas", "expected": {"series": {"2025-03-01": 656.0, "2025-03-02": 656.0}}},
+    {"name": "mined_gold_africa", "field": "mined_gold_africa", "expected": {"series": {"2025-03-01": 332.0, "2025-03-02": 332.0}}},
+    {"name": "mined_gold_russia", "field": "mined_gold_russia", "expected": {"series": {"2025-03-01": 210.0, "2025-03-02": 210.0}}}
+  ]
+}

@@ -1,15 +1,4 @@
 /* Shared light mobile visual system; desktop keeps the phone preview. */
-.reference-stage {
-  color-scheme: light;
-  color: #2b2c2d;
-  --screen: #f9fafa;
-  --card: #fff;
-  --control: #f4f6f6;
-  --muted: #788493;
-  --blue: #2874e8;
-  --line: #e9ebed;
-  --red: #c62828;
-}
 .reference-stage .phone-main { padding: 0 15px 20px; }
 .reference-stage .phone-display { background: linear-gradient(#fff 100px, #f8f9f9 300px); }
 .reference-stage .android-status { color: #4a4b4d; background: #fff; font-weight: 400; padding-inline: 24px; }
@@ -28,18 +17,14 @@
 .reference-stage h1 { margin: 24px 0; font-size: 26px; letter-spacing: -.025em; }
 .reference-stage h2 { font-size: 20px; line-height: 1.2; margin-bottom: 10px; }
 .reference-stage .dim { color: var(--muted); }
-.reference-stage .positive { color: #008f33; }
-.reference-stage .negative { color: var(--red); }
 .reference-stage .app-toolbar { height: 55px; }
 .reference-stage .icon-button { color: #202a35; }
 .reference-stage .account-chip, .reference-stage .segments button {
   background: #f4f6f6; color: #1e2022; font-size: 13px;
 }
 .reference-stage .account-chip { padding: 9px 14px; }
-.reference-stage .segments button[aria-pressed='true'] { background: #050505; color: #fff; }
 .reference-stage .app-secondary { min-height: 42px; font-size: 14px; border-radius: 13px; }
-.reference-stage .app-secondary:hover { background: #e9edf0; }
-.reference-stage .app-secondary:disabled { color: #7e94ac; }
+.reference-stage .app-secondary:disabled { color: var(--muted); }
 .reference-stage .app-row + .app-row { border-color: transparent; }
 .reference-stage .app-row { color: inherit; }
 .reference-stage .position-row { min-height: 72px; gap: 14px; }
@@ -65,7 +50,7 @@
 .reference-stage .home-balance { padding-block: 18px 15px; }
 .reference-stage .reference-home .account-card { padding-bottom: 15px; }
 .reference-stage .home-balance .app-actions { margin-top: 21px; }
-.reference-stage .home-balance .app-action span { color: #45494a; background: #f4f6f6; height: 44px; border-radius: 16px; }
+.reference-stage .home-balance .app-action span { color: #45494a; height: 44px; border-radius: 16px; }
 .reference-stage .app-action svg { width: 22px; height: 22px; }
 .reference-stage .app-action:disabled { color: #616568; }
 .reference-stage .reference-home .account-title { padding: 0 0 12px; }
@@ -74,20 +59,13 @@
 .reference-stage .account-card .app-row { padding-inline: 0; }
 .reference-stage .app-tabbar { background: #fff; border-color: #e9edf0; color: #5b6270; }
 .reference-stage .app-tabbar .current { color: #17191c; }
-.reference-stage .account-hero { position: relative; margin-inline: -15px; padding: 0 30px 14px; background: #202832; color: #fff; }
-.reference-stage .account-hero.broker { background: radial-gradient(ellipse at 92% 20%, #344760, #192129 76%); margin-bottom: 98px; }
-.reference-stage:has(.reference-account) .android-status { display: none; }
-.reference-stage .account-hero.broker::after {
-  content: ''; position: absolute; inset: 100% 0 auto; height: 78px;
-  background: linear-gradient(#192129 0%, #19212944 48%, transparent 100%); pointer-events: none;
-}
+.reference-stage .account-hero { position: relative; margin-inline: -15px; padding: 0 30px 14px; background: #eef4fa; }
+.reference-stage .account-hero.broker { margin-bottom: 98px; }
 .reference-stage .account-hero .app-toolbar { margin-inline: -14px; }
-.reference-stage .account-hero .icon-button { color: #fff; }
 .reference-stage .account-hero h1 { font-size: 20px; margin: 20px 0 5px; }
 .reference-stage .account-hero .app-sum { font-size: 28px; }
-.reference-stage .account-hero .dim { color: #c4cbd4; }
 .reference-stage .account-hero .account-rule { margin: 63px -10px 15px; border: 0; height: 2px;
-  background: linear-gradient(90deg, #66728180 50%, #d7dadf 50%); }
+  background: linear-gradient(90deg, #9fb6cf 50%, #dbe5ef 50%); }
 .reference-stage .account-hero.broker .app-actions {
   position: absolute; top: 100%; margin-top: -6px; left: 15px; right: 15px; padding: 15px 10px;
   border-radius: 22px; background: #fff; color: #24292c; box-shadow: 0 9px 24px #17233020; z-index: 1;
@@ -99,8 +77,7 @@
 .reference-stage .reference-account { background: #fff; }
 .reference-stage .reference-account .flat-block h2 { font-size: 16px; font-weight: 600; }
 .reference-stage .reference-account .app-row { padding-inline: 0; }
-.reference-stage .asset-head { color: #fff; background: #2a496e; }
-.reference-stage .asset-head .icon-button { color: #fff; }
+.reference-stage .asset-head { background: #eef4fa; }
 .reference-stage .reference-analytics > .app-toolbar {
   position: sticky; top: 0; z-index: 1; background: #fff; margin-inline: -15px; padding-inline: 15px;
 }
@@ -136,57 +113,31 @@
 .reference-stage .portfolio-chart .segments button[aria-pressed='true'],
 .reference-stage section:has(> .portfolio-ring) .segments button[aria-pressed='true'] { font-weight: 600; }
 .reference-stage .structure-lines + .app-secondary { margin-top: 24px; }
-.reference-stage .stress-entry .app-row { background: #f4f6f6; border-radius: 20px; padding: 10px; }
+.reference-stage .stress-entry .app-row { border-radius: 20px; padding: 10px; }
 .reference-stage .risk-icon { background: #0a85f8; color: #fff; }
-.reference-stage .stress-main { --muted: #657280; --blue: #1c61ca; scroll-padding-top: 60px; }
+.reference-stage .stress-main { scroll-padding-top: 60px; }
 .reference-stage .stress-main .chart text { font-size: 13px; }
 .reference-stage .stress-toolbar {
   position: sticky; top: 0; z-index: 1; background: #fff; margin-inline: -15px; padding-inline: 15px;
 }
 .reference-stage .stress-toolbar > span { color: #2b2c2d; font-weight: 500; }
 .reference-stage .stress-main h1 { margin: 22px 0 12px; }
-.reference-stage .stress-main .context { border-radius: 16px; }
-.catalog-loading { margin: 14px 0 6px; }
-.catalog-progress {
-  position: relative; overflow: hidden; height: 5px; background: #e6edf7;
-  border-radius: 999px; margin: 10px 0 8px;
-}
-.catalog-progress span {
-  display: block; width: 36%; height: 100%; background: var(--blue); border-radius: inherit;
-  animation: catalog-loading 1.5s cubic-bezier(.45, 0, .55, 1) -.65s infinite;
-}
-@keyframes catalog-loading {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(278%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .catalog-progress span { animation: none; margin-inline: auto; }
-}
-.scenario .view-only { font-weight: 650; }
-.reference-stage .stress-main .scenario { background: var(--control); border: 1px solid transparent; }
-.reference-stage .stress-main .scenario:has(input:checked) {
-  background: #edf4ff; border-color: var(--blue); box-shadow: none;
-}
-.reference-stage .stress-main article.scenario { cursor: auto; }
 .reference-stage .stress-main .secondary { background: var(--control); border-radius: 13px; }
-.reference-stage .stress-main .secondary:not(:disabled):hover { background: #e9edf0; }
 .reference-stage .stress-main .secondary:disabled { color: var(--muted); }
-.reference-stage .stress-main textarea { background: #fff; border-color: #9aa5b0; }
-.reference-stage .stress-main .notice { background: #fff6d8; color: #654813; }
-.reference-stage .stress-main .notice.error { background: #fcebea; color: #972b27; }
 .reference-stage .stress-main .primary { border-radius: 13px; }
-.reference-stage .stress-main .primary:disabled { background: #edf0f2; color: var(--muted); }
 .parameter-picker { margin: 12px 0; }
 .parameter-values { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 10px 0; }
 .parameter-values li { background: var(--control); border-radius: 16px; padding: 5px 10px; font-size: 13px; }
 .parameter-report-link { display: block; min-height: 34px; padding: 3px 0; }
-.scenario-jump { margin-inline: 11px; }
 .parameter-picker p { overflow-wrap: anywhere; }
 .scenario-result-panel { margin-top: 16px; }
 .scenario-result-summary { margin: 4px 0 12px; font-size: .9rem; font-weight: 600; }
 .scenario-results { list-style: none; padding: 0; }
 .scenario-results > li { border-top: 1px solid #e8ebef; padding: 12px 0; overflow-wrap: anywhere; }
 .scenario-result-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 0 0 4px; }
+.plan-explanation { margin: 10px 0 4px; }
+.plan-explanation dt { font-weight: 650; }
+.plan-explanation dd { margin: 2px 0 10px; }
 .scenario-results > li > .secondary { display: block; width: 100%; margin-top: 8px; }
 .parameter-results table { width: 100%; font-variant-numeric: tabular-nums; }
 .parameter-results td, .parameter-results th { white-space: normal; }

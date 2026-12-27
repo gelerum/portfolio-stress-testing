@@ -1,0 +1,16 @@
+{
+  "id": "regional_capacity_restart__base_electricity_generation",
+  "version": 1,
+  "target": "base_electricity_generation",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-electricity-generation/v2/suite.json", "sha256": "045a5de1a0f6bc52414f415b19d0f583caf74e98d27cd717f0ccaf52a3444ae6"},
+  "observations": {"ref_electricity_generation_europe_ex_russia": 3120.0, "ref_electricity_generation_asia": 15125.0, "ref_electricity_generation_americas": 6344.0, "ref_electricity_generation_africa": 1107.0, "ref_electricity_generation_russia": 868.0},
+  "cases": [
+    {"name": "electricity_generation_europe_ex_russia", "field": "electricity_generation_europe_ex_russia", "expected": {"series": {"2025-03-01": 3120.0, "2025-03-02": 3120.0}}},
+    {"name": "electricity_generation_asia", "field": "electricity_generation_asia", "expected": {"series": {"2025-03-01": 15125.0, "2025-03-02": 15125.0}}},
+    {"name": "electricity_generation_americas", "field": "electricity_generation_americas", "expected": {"series": {"2025-03-01": 6344.0, "2025-03-02": 6344.0}}},
+    {"name": "electricity_generation_africa", "field": "electricity_generation_africa", "expected": {"series": {"2025-03-01": 1107.0, "2025-03-02": 1107.0}}},
+    {"name": "electricity_generation_russia", "field": "electricity_generation_russia", "expected": {"series": {"2025-03-01": 868.0, "2025-03-02": 868.0}}}
+  ]
+}

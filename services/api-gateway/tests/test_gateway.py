@@ -3,7 +3,9 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
+from socket import create_connection
 from threading import Barrier, Event, Thread
+from time import monotonic, sleep
 from unittest.mock import Mock
 
 import grpc
@@ -13,9 +15,10 @@ from gateway import (
     AgentRejected,
     DiscoveryClient,
     ScenarioClient,
+    _add_run_guidance,
     _demo_holdings,
     _history_keys,
-    _refresh_query,
+    _refresh_filters,
     handler_for,
 )
 
@@ -26,14 +29,41 @@ PORTFOLIO_SHA = hashlib.sha256(PORTFOLIO_BYTES).digest()
 SELECTION = {"portfolioSnapshotId": "portfolio-v1", "scenarioId": "closure"}
 
 
-class FakeAgent(rpc.ScenarioAgentServicer):
+class FakeAgent(rpc.ScenarioAgentServicer, rpc.ScenarioRunnerServicer):
     status = None
     decision = None
+    saved_report = None
 
     def __init__(self):
         self.calls = []
+        self.jobs = {}
+        self.accepted = Event()
+        self.release = Event()
+        self.submit_calls = 0
+
+    def SubmitRun(self, request, context):
+        self.submit_calls += 1
+        key = request.idempotency_key
+        previous = self.jobs.setdefault(key, request.selection)
+        if previous != request.selection:
+            context.abort(grpc.StatusCode.ALREADY_EXISTS, '')
+        self.accepted.set()
+        assert self.release.wait(4)
+        return pb.RunStatus(run_id=key, state='queued', lane='ready')
+
+    def GetRun(self, request, context):
+        selection = self.jobs.get(request.run_id)
+        if selection is None or selection.portfolio_sha256 != request.portfolio_sha256:
+            context.abort(grpc.StatusCode.NOT_FOUND, '')
+        return pb.RunStatus(run_id=request.run_id, state='complete', lane='ready', attempt=1)
+
+    def GetSavedReport(self, request, context):
+        if self.saved_report is None or request.run_id != self.saved_report.run_id:
+            context.abort(grpc.StatusCode.NOT_FOUND, '')
+        return self.saved_report
 
     def RunScenario(self, request, context):
+        self.last_end_date = request.end_date
         self.calls.append(
             (request.scenario_id, request.portfolio_snapshot_id, request.portfolio_sha256,
              dict(context.invocation_metadata()))
@@ -44,15 +74,15 @@ class FakeAgent(rpc.ScenarioAgentServicer):
             scenario_id=request.scenario_id,
             run_id="048ba994-b45e-4454-a379-d33e2991d6e5",
             title="Тестовый сценарий",
-            series=[pb.ComparisonPoint(date="2026-02-24", base_rub=100, stress_rub=100)],
-            contribution_date="2026-02-24",
+            series=[pb.ComparisonPoint(date=request.end_date or '2026-02-27', base_rub=100, stress_rub=100)],
+            contribution_date=request.end_date or '2026-02-27',
             coverage=pb.Coverage(comparison_dates=1),
             decision=self.decision,
         )
 
 
 @pytest.fixture
-def stack(tmp_path):
+def stack(tmp_path, request):
     catalog = tmp_path / "scenarios.json"
     catalog.write_text(
         json.dumps(
@@ -66,7 +96,8 @@ def stack(tmp_path):
                         "id": "closure",
                         "title": "Closure",
                         "reason": "Stress",
-                        "endDate": "2026-02-24",
+                        "endDate": "2026-02-27",
+                        "selectableEndDates": ["2026-02-26", "2026-02-27"],
                         "available": True,
                         "private_module_refs": ["not for browser"],
                     }
@@ -80,11 +111,13 @@ def stack(tmp_path):
     with ThreadPoolExecutor(max_workers=1) as pool:
         grpc_server = grpc.server(pool)
         rpc.add_ScenarioAgentServicer_to_server(agent, grpc_server)
+        rpc.add_ScenarioRunnerServicer_to_server(agent, grpc_server)
         port = grpc_server.add_insecure_port("127.0.0.1:0")
         grpc_server.start()
         try:
             with grpc.insecure_channel(f"127.0.0.1:{port}") as channel:
-                handler = handler_for(ScenarioClient(channel, TOKEN), catalog, portfolio_path=portfolio)
+                runner = {"runner_channel": channel, "runner_token": 'R' * 32} if getattr(request, 'param', False) else {}
+                handler = handler_for(ScenarioClient(channel, TOKEN, **runner), catalog, portfolio_path=portfolio)
                 with ThreadingHTTPServer(("127.0.0.1", 0), handler) as gateway:
                     thread = Thread(target=gateway.serve_forever, kwargs={"poll_interval": 0.01})
                     thread.start()
@@ -97,13 +130,13 @@ def stack(tmp_path):
             grpc_server.stop(grace=None).wait()
 
 
-def request(port, path, body=None):
+def request(port, path, body=None, headers=None):
     connection = HTTPConnection("127.0.0.1", port, timeout=5)
     try:
         if body is None:
-            connection.request("GET", path)
+            connection.request("GET", path, headers=headers or {})
         else:
-            connection.request("POST", path, json.dumps(body), {"Content-Type": "application/json"})
+            connection.request("POST", path, json.dumps(body), {"Content-Type": "application/json", **(headers or {})})
         response = connection.getresponse()
         return response.status, json.load(response)
     finally:
@@ -115,6 +148,7 @@ def test_gateway_catalog_and_report(stack):
     status, catalog = request(port, "/api/v1/scenarios")
     assert status == 200
     assert "private_module_refs" not in catalog["candidates"][0]
+    assert catalog['candidates'][0]['selectableEndDates'] == ['2026-02-26', '2026-02-27']
     status, report = request(port, "/api/v1/runs", SELECTION)
     assert status == 200
     assert report["runId"] == "048ba994-b45e-4454-a379-d33e2991d6e5"
@@ -125,6 +159,90 @@ def test_gateway_catalog_and_report(stack):
     assert digest == PORTFOLIO_SHA
     assert (scenario, portfolio) == ("closure", "portfolio-v1")
     assert metadata["authorization"] == f"Bearer {TOKEN}"
+
+
+def test_run_forwards_selected_end_date(stack):
+    port, agent = stack
+    status, report = request(port, '/api/v1/runs', SELECTION | {'endDate': '2026-02-26'})
+    assert status == 200 and report['endDate'] == agent.last_end_date == '2026-02-26'
+
+
+@pytest.mark.parametrize('stack', [True], indirect=True)
+def test_end_date_is_bound_to_the_run_key(stack):
+    port, runner = stack
+    runner.release.set()
+    headers = {'Idempotency-Key': '048ba994-b45e-4454-a379-d33e2991d6e5'}
+    selection = SELECTION | {'endDate': '2026-02-26'}
+    status, body = request(port, '/api/v1/runs', selection, headers)
+    assert status == 202 and runner.jobs[body['runId']].end_date == '2026-02-26'
+    assert request(port, '/api/v1/runs', selection, headers)[0] == 202
+    assert request(port, '/api/v1/runs', selection | {'endDate': '2026-02-27'}, headers)[0] == 409
+
+
+@pytest.mark.parametrize('stack', [True], indirect=True)
+def test_saved_tanker_total_must_reconcile(stack):
+    port, runner = stack
+    runner.release.set()
+    status, accepted = request(port, '/api/v1/runs', SELECTION, {'Idempotency-Key': '048ba994-b45e-4454-a379-d33e2991d6e5'})
+    assert status == 202
+    run_id = accepted['runId']
+    runner.saved_report = pb.ScenarioReport(run_id=run_id, scenario_id=f'custom-{run_id}',
+        coverage=pb.Coverage(comparison_dates=31), passport=pb.ReportPassport(),
+        tanker_flow=pb.TankerFlowResult(scope=pb.TankerFlowScope(start_date='2027-01-01', baseline_mbd=12,
+            affected_share=.5, cancelled_share_of_affected=.25), lost_million_bbl=46.5,
+            days=[pb.TankerFlowPoint(date=f'2027-01-{d:02d}', baseline_mbd=12, retained_mbd=10.5) for d in range(1, 32)]))
+    path, headers = '/api/v1/reports/' + run_id, {'X-Report-Receipt': accepted['reportReceipt']}
+    status, report = request(port, path, headers=headers)
+    assert status == 200 and report['tankerFlow']['lostMillionBbl'] == 46.5
+    runner.saved_report.tanker_flow.lost_million_bbl = 0
+    assert request(port, path, headers=headers) == (503, {'code': 'report_unavailable'})
+    runner.saved_report.tanker_flow.lost_million_bbl = 46.5
+    runner.saved_report.tanker_flow.days[0].retained_mbd = float('nan')
+    assert request(port, path, headers=headers) == (503, {'code': 'report_unavailable'})
+
+
+@pytest.mark.parametrize('stack', [True], indirect=True)
+def test_async_run_is_recoverable_after_http_disconnect(stack):
+    port, runner = stack
+    key = '048ba994-b45e-4454-a379-d33e2991d6e5'
+    headers = {'Idempotency-Key': key}
+    body = json.dumps(SELECTION).encode()
+    try:
+        with create_connection(('127.0.0.1', port), timeout=5) as conn:
+            conn.sendall((f'POST /api/v1/runs HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\n'
+                          f'Content-Length: {len(body)}\r\nIdempotency-Key: {key}\r\n\r\n').encode() + body)
+            assert runner.accepted.wait(3)
+    finally:
+        runner.release.set()
+    status, accepted = request(port, '/api/v1/runs', SELECTION, headers)
+    assert status == 202 and accepted['state'] == 'queued'
+    assert runner.submit_calls == 2 and list(runner.jobs) == [accepted['runId']]
+    path = '/api/v1/runs/' + accepted['runId']
+    assert request(port, path)[0] == 404
+    assert request(port, path, headers={'X-Report-Receipt': '0' * 64})[0] == 404
+    status, terminal = request(port, path, headers={'X-Report-Receipt': accepted['reportReceipt']})
+    assert status == 200 and terminal['state'] == 'complete' and not runner.calls
+    assert request(port, '/api/v1/runs', {**SELECTION, 'scenarioId': 'not-vetted'}, headers)[0] == 422
+
+
+@pytest.mark.parametrize(("state", "kind"), [("queued", "searching_data"), ("failed", "data_search_exhausted"),
+                                              (None, "retry_data_later")])
+def test_data_recovery_guidance_depends_on_actual_state(state, kind):
+    body = {"code": "market_data_recovery_pending"}
+    if state is not None:
+        body["state"] = state
+    result = _add_run_guidance(body)
+    assert result["guidance"] == {"kind": kind}
+    assert result["code"] == "market_data_recovery_pending"
+
+
+def test_planning_guidance_only_accepts_allowlisted_tags():
+    tagged = {"code": "planning_gap", "detail": "[missing_parameter] Не указан объём."}
+    assert _add_run_guidance(tagged) == {"code": "planning_gap", "detail": "Не указан объём.",
+                                        "guidance": {"kind": "missing_parameter"}}
+    assert "guidance" not in _add_run_guidance({"code": "planning_gap", "detail": "Не указан объём."})
+    assert "guidance" not in _add_run_guidance({"code": "planning_gap", "detail": "[other] Сообщение."})
+    assert "guidance" not in _add_run_guidance({"code": "module_preparation_required"})
 
 
 def test_decision_is_optional_and_serializes_zero_fields(stack):
@@ -142,7 +260,9 @@ def test_decision_is_optional_and_serializes_zero_fields(stack):
 
 
 @pytest.mark.parametrize(
-    ("change", "status"), [({"modules": ["oil"]}, 400), ({"scenarioId": "unknown"}, 422)]
+    ("change", "status"), [({"modules": ["oil"]}, 400), ({"scenarioId": "unknown"}, 422),
+                            ({'endDate': '2026-02-30'}, 400), ({'endDate': '2026-2-24'}, 400),
+                            ({'scenarioId': 'rec-abc', 'endDate': '2026-02-24'}, 422)]
 )
 def test_invalid_selection_does_not_reach_agent(stack, change, status):
     port, agent = stack
@@ -230,6 +350,181 @@ def test_discovery_uses_ranked_hypotheses_without_demo_fallback(tmp_path):
     assert card["available"] and card["planningRequired"] and catalog["customScenarioSupported"]
 
 
+def test_prepared_catalog_is_independent_of_discovery_and_scoped(tmp_path):
+    snapshot = tmp_path / 'portfolio.json'
+    raw = b'{"portfolio_snapshot_id":"portfolio-v1","as_of":"2026-11-28T00:00:00Z","positions":[]}'
+    snapshot.write_bytes(raw)
+    digest = hashlib.sha256(raw).digest()
+    with grpc.insecure_channel('127.0.0.1:0') as channel:
+        scenario = Mock(receipt_key=b'key')
+        scenario.supported.return_value = {
+            'closure': {'id': 'closure', 'available': True, 'title': 'Closure', 'reason': 'Fixture',
+                        'endDate': '2026-11-29', 'limitedPortfolioCoverage': True},
+            'blocked': {'id': 'blocked', 'available': False},
+            'rec-pinned': {'id': 'rec-pinned', 'available': True},
+            **{f'oil-{i}': {'id': f'oil-{i}', 'available': True, 'title': label, 'reason': 'Fixture',
+                           'endDate': '2026-11-30', 'variantGroup': 'oil', 'variantLabel': label,
+                           'groupTitle': 'Oil supply', 'groupDescription': 'Effect through Brent',
+                           'assumptions': [label, 'Fixed horizon'], 'limitedPortfolioCoverage': i == 0}
+               for i, label in enumerate(('−5%', '−10%', '+5%', '+10%'))},
+        }
+        client = DiscoveryClient(channel, TOKEN, snapshot, scenario)
+        client.stub = Mock()
+        with ThreadingHTTPServer(('127.0.0.1', 0), handler_for(scenario, None, client,
+                                                             portfolio_path=snapshot)) as server:
+            worker = Thread(target=server.serve_forever, kwargs={'poll_interval': 0.01})
+            worker.start()
+            try:
+                status, catalog = request(server.server_port, '/api/v1/scenarios')
+                assert status == 200 and catalog['mode'] == 'recommendations'
+                assert request(server.server_port, '/api/v1/scenarios') == (200, catalog)
+                assert request(server.server_port, '/api/v1/scenarios/prepared?exclude=x')[0] == 400
+            finally:
+                server.shutdown()
+                worker.join()
+        scenario.supported.assert_called_once_with('portfolio-v1', digest, prepared_only=True)
+        client.stub.Recommend.assert_not_called()
+        assert not catalog.get('recommendationsUnavailable')
+        card, group = catalog['candidates']
+        assert card['id'] == 'closure' and card['limitedPortfolioCoverage']
+        assert (group['id'], group['title'], group['assumptions']) == ('group-oil', 'Oil supply', ['Fixed horizon'])
+        assert group['limitedPortfolioCoverage'] and 'preparedTicket' not in group
+        assert [row['variantLabel'] for row in group['variants']] == ['−5%', '−10%', '+5%', '+10%']
+        restarted = DiscoveryClient(channel, TOKEN, snapshot, scenario)
+        for variant in group['variants']:
+            restarted.check_prepared_ticket('portfolio-v1', digest, variant['id'], variant['preparedTicket'])
+            with pytest.raises(AgentRejected):
+                restarted.check_prepared_ticket('portfolio-v1', digest, group['id'], variant['preparedTicket'])
+        ticket = card['preparedTicket']
+        restarted.check_prepared_ticket('portfolio-v1', digest, 'closure', ticket)
+        for other_digest, ident in ((digest, 'rec-pinned'), (digest, 'blocked'), (b'z' * 32, 'closure')):
+            with pytest.raises(AgentRejected):
+                restarted.check_prepared_ticket('portfolio-v1', other_digest, ident, ticket)
+
+
+def test_pinned_cards_are_prepended_but_not_stored_as_refresh_results(tmp_path):
+    snapshot = tmp_path / 'portfolio.json'
+    portfolio_id = 'demo-diversified-a7c0c2058a36372fed2d9366'
+    snapshot.write_text(json.dumps({'portfolio_snapshot_id': portfolio_id, 'as_of': '2026-11-28',
+                                    'positions': [], 'synthetic_holdings': True}))
+    oil = 'demo-diversified-brent-cut-10-week'
+    supported = {oil: {'id': oil, 'title': 'Oil fixture', 'reason': 'Fixture',
+                       'endDate': '2026-11-30', 'available': True}}
+    with grpc.insecure_channel('127.0.0.1:0') as channel:
+        scenario = Mock(receipt_key=b'key')
+        scenario.supported.return_value = supported
+        discovery = DiscoveryClient(channel, TOKEN, snapshot, scenario, issued_db=tmp_path / 'issued.sqlite3')
+        response = discovery.pb.RecommendResponse(portfolio_snapshot_id=portfolio_id)
+        response.recommendations.add(id='new', title='New event', description='Fixture', source_ids=['new'],
+                                     kind=discovery.pb.Recommendation.PORTFOLIO)
+        discovery.stub = Mock()
+        discovery.stub.Recommend.return_value = response
+        pinned = discovery.current_catalog()['candidates']
+        assert len(pinned) == 4 and all(card['pinned'] for card in pinned)
+        assert [card['available'] for card in pinned] == [False, True, False, False]
+        digest = hashlib.sha256(snapshot.read_bytes()).digest()
+        discovery.check_prepared_ticket(portfolio_id, digest, oil, pinned[1]['preparedTicket'])
+        assert all('preparedTicket' not in card for card in pinned if not card['available'])
+        assert discovery.refresh_catalog()
+        current = discovery.current_catalog()['candidates']
+        assert current[:4] == pinned and current[4]['title'] == 'New event'
+        assert all(not card.get('pinned') for card in discovery._current(*discovery._snapshot())['catalog']['candidates'])
+        assert 'pinned' not in discovery.catalog(prepared_only=True)['candidates'][0]
+
+
+@pytest.mark.parametrize('outcome', ['new', 'exhausted', 'outage', 'portfolio_changed'])
+def test_refresh_replaces_only_a_nonempty_current_catalog(tmp_path, outcome):
+    snapshot = tmp_path / 'portfolio.json'
+    snapshot.write_text('{"portfolio_snapshot_id":"portfolio-v1","as_of":"2026-11-28","positions":[]}')
+    path = '/api/v1/scenarios/refreshes'
+    excluded = _history_keys({'id': 'old', 'title': 'Old event'})[0]
+    filters = {'portfolioSnapshotId': 'portfolio-v1', 'exclude': [excluded]}
+    entered, release = Event(), Event()
+    with grpc.insecure_channel('127.0.0.1:0') as channel:
+        store = tmp_path / 'issued.sqlite3'
+        scenario = Mock(receipt_key=b'key')
+        scenario.supported.return_value = {}
+        discovery = DiscoveryClient(channel, TOKEN, snapshot, scenario, issued_db=store)
+        discovery.stub = Mock()
+        response = discovery.pb.RecommendResponse(portfolio_snapshot_id='portfolio-v1')
+        events = [('old', 'Old event')] if outcome == 'exhausted' else [('old', 'Old event'), ('new', 'New event')]
+        for ident, title in events:
+            response.recommendations.add(id=ident, title=title, description='Fixture', source_ids=[ident],
+                                         kind=discovery.pb.Recommendation.PORTFOLIO)
+
+        def recommend(*args, **kwargs):
+            entered.set()
+            if not release.wait(5):
+                raise AssertionError('Submission waited for Discovery')
+            if outcome == 'outage':
+                raise grpc.RpcError()
+            return response
+
+        discovery.stub.Recommend.side_effect = recommend
+        with ThreadingHTTPServer(('127.0.0.1', 0), handler_for(None, None, discovery)) as server:
+            worker = Thread(target=server.serve_forever, kwargs={'poll_interval': 0.01})
+            worker.start()
+            try:
+                port = server.server_port
+                assert request(port, path, {'portfolioSnapshotId': 'portfolio-v1', 'exclude': ['bad']})[0] == 400
+                status, initial = request(port, '/api/v1/scenarios')
+                assert status == 200
+                assert [row['title'] for row in initial['candidates']] == ['Акции портфеля дешевеют на 10%']
+                assert request(port, '/api/v1/scenarios?forPortfolio=portfolio-v1')[0] == 400
+                discovery.stub.Recommend.assert_not_called()
+                status, receipt = request(port, path, filters)
+                assert status == 202 and entered.wait(1)
+                job = f'{path}/{receipt["id"]}'
+                assert request(port, job) == (200, {'state': 'running'})
+                assert request(port, path, filters) == (202, receipt)
+                assert request(port, path, {})[0] == 429
+                assert request(port, path + '/' + '0' * 32)[0] == 404
+                assert request(port, '/api/v1/scenarios') == (200, initial)
+                original = snapshot.read_bytes()
+                if outcome == 'portfolio_changed':
+                    # Even reuse of the snapshot ID must not publish cards against new bytes.
+                    snapshot.write_bytes(original + b'\n')
+                release.set()
+                end = monotonic() + 2
+                while monotonic() < end:
+                    status, result = request(port, job)
+                    assert status == 200
+                    if result['state'] != 'running':
+                        break
+                    sleep(0.01)
+                expected = {'new': {'state': 'completed'}, 'exhausted': {'state': 'unchanged'},
+                            'outage': {'state': 'failed', 'code': 'scenario_catalog_unavailable'},
+                            'portfolio_changed': {'state': 'failed', 'code': 'unknown_portfolio'}}
+                assert result == expected[outcome]
+                assert request(port, job) == (200, result)
+                if outcome == 'portfolio_changed':
+                    snapshot.write_bytes(original)
+                status, current = request(port, '/api/v1/scenarios')
+                assert status == 200
+                if outcome == 'new':
+                    assert [row['title'] for row in current['candidates']] == ['New event']
+                else:
+                    assert current == initial
+                discovery.stub.Recommend.assert_called_once()
+                restarted = DiscoveryClient(channel, TOKEN, snapshot, scenario, issued_db=store)
+                restarted.stub = Mock()
+                assert restarted.current_catalog()['candidates'] == current['candidates']
+                restarted.stub.Recommend.assert_not_called()
+                card, = current['candidates']
+                digest = hashlib.sha256(original).digest()
+                assert card['available'] and card['planningRequired']
+                payload = restarted.selected_recommendation('portfolio-v1', digest, card['id'])
+                assert json.loads(payload)['title'] == card['title']
+                if outcome == 'new':
+                    restarted.stub.Recommend.return_value = response
+                    assert not restarted.refresh_catalog()
+                    assert restarted.current_catalog()['candidates'] == current['candidates']
+            finally:
+                release.set()
+                server.shutdown()
+                worker.join()
+
+
 def test_recommendation_is_scoped_to_issuer_portfolio_and_lifetime(tmp_path, monkeypatch):
     now = 100.0
     monkeypatch.setattr("gateway.monotonic", lambda: now)
@@ -257,6 +552,21 @@ def test_recommendation_is_scoped_to_issuer_portfolio_and_lifetime(tmp_path, mon
         with pytest.raises(AgentRejected):
             client.selected_recommendation(*ownership, ident)
         assert client.selected_recommendation(*ownership, "new-1023") == payload
+
+
+def test_persisted_recommendation_survives_restart_and_keeps_portfolio_scope(tmp_path):
+    snapshot = tmp_path / 'portfolio.json'
+    store = tmp_path / 'issued.sqlite3'
+    ownership = ('portfolio-v1', b'p' * 32)
+    payload = b'{"description":"Exact selected scenario"}'
+    ident = 'rec-' + hashlib.sha256(ownership[1] + payload).hexdigest()
+    with grpc.insecure_channel('127.0.0.1:0') as channel:
+        DiscoveryClient(channel, TOKEN, snapshot, issued_db=store)._issue(ownership, payload, ident)
+        restarted = DiscoveryClient(channel, TOKEN, snapshot, issued_db=store)
+        assert restarted.selected_recommendation(*ownership, ident) == payload
+        for other in (('other', ownership[1]), (ownership[0], b'q' * 32)):
+            with pytest.raises(AgentRejected):
+                restarted.selected_recommendation(*other, ident)
 
 
 def test_concurrent_catalog_requests_share_discovery_but_not_exclusions(tmp_path, monkeypatch):
@@ -325,10 +635,10 @@ def test_refresh_validates_keys_and_normalizes_titles():
     first = _history_keys({"id": "first", "title": "Цены на нефть — вверх!"})
     second = _history_keys({"id": "other", "title": "цены на нефть вверх"})
     assert first[0] != second[0] and first[1] == second[1]
-    assert _refresh_query(f"forPortfolio=p1&exclude={first[0]}&exclude={first[1]}") == ("p1", set(first))
-    for query in ("exclude=x", "forPortfolio=p1&exclude=x", "forPortfolio=p1&forPortfolio=p2&exclude=x"):
+    assert _refresh_filters('p1', first) == ('p1', set(first))
+    for portfolio_id, keys in (('', first), ('p1', ['x']), ('p1', first * 100)):
         with pytest.raises(ValueError):
-            _refresh_query(query)
+            _refresh_filters(portfolio_id, keys)
 
 
 def test_discovery_post_defers_to_scenario_agent_without_regenerating_catalog(tmp_path):

@@ -1,0 +1,13 @@
+{
+  "id": "regional_infrastructure_outage__base_gold",
+  "version": 1,
+  "target": "base_gold",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-infrastructure-outage. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-gold/v1/suite.json", "sha256": "382368a338153a4bc694b85a9afed637e00e631f360ead9c3a2d0b111f7cce30"},
+  "drivers": {"gold_usd_per_toz_change": {"stress": 0.17}},
+  "cases": [
+    {"name": "gold_usd_per_toz", "field": "gold_usd_per_toz", "expected": {"series": {"2025-03-01": 2000.0, "2025-03-02": 2340.0}}},
+    {"name": "gold_usd_per_toz_effect", "field": "gold_usd_per_toz", "baseline_drivers": ["gold_usd_per_toz_change"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 340.0}}}
+  ]
+}

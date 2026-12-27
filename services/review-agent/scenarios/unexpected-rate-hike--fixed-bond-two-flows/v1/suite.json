@@ -1,0 +1,15 @@
+{
+  "id": "unexpected_rate_hike__fixed_bond_two_flows",
+  "version": 1,
+  "target": "fixed_bond_two_flows",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for unexpected-rate-hike. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../fixed-bond-two-flows/v1/suite.json", "sha256": "534f9f6f417492f4c3703d07a965fd335d7517287ac254430929efdc7908b18e"},
+  "drivers": {"bond_flow_1_rub": {"base": 80}, "bond_flow_2_rub": {"base": 1080}, "bond_quantity": {"base": 3}, "bond_ytm_pct": {"base": 7}, "bond_yield_shock_bp": {"stress": 450}},
+  "cases": [
+    {"name": "bond_dirty_price_rub", "field": "bond_dirty_price_rub", "expected": {"series": {"2025-03-01": 1018.0801816752555, "2025-03-02": 940.4572784491946}}},
+    {"name": "bond_dirty_price_rub_effect", "field": "bond_dirty_price_rub", "baseline_drivers": ["bond_yield_shock_bp"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -77.62290322606084}}},
+    {"name": "bond_position_value_rub", "field": "bond_position_value_rub", "expected": {"series": {"2025-03-01": 3054.2405450257666, "2025-03-02": 2821.371835347584}}},
+    {"name": "bond_position_value_rub_effect", "field": "bond_position_value_rub", "baseline_drivers": ["bond_yield_shock_bp"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -232.86870967818254}}}
+  ]
+}

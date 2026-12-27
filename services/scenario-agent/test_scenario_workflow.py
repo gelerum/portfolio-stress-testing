@@ -85,6 +85,51 @@ class ScenarioAgentTests(unittest.TestCase):
         self.assertEqual(list(spec.tickers), ["T"])
         self.assertEqual(call.kwargs["metadata"], (("authorization", "Bearer " + "y" * 32),))
 
+    def test_selectable_end_date_shortens_both_branches_and_driver_periods(self):
+        start, selected, end = '2026-02-26', '2026-02-27', '2026-03-02'
+        self.entry['base']['timeline'].update(end=end, sessions=[start, selected, end])
+        self.entry['base']['drivers']['shock']['periods'] = [{'start': end, 'end': end, 'value': False}]
+        self.entry['stress_drivers']['shock']['periods'] = [{'start': start, 'end': end, 'value': True}]
+        self.save()
+        found = self.stub.ListSupported(pb.SupportedRequest(portfolio_snapshot_id='p1', portfolio_sha256=self.digest),
+                                        **self.meta)
+        self.assertEqual(list(found.scenarios[0].selectable_end_dates), [start, selected, end])
+        request = self.request()
+        plan_access = {'metadata': (('authorization', 'Bearer ' + 'P' * 32),), 'timeout': 5}
+        job = report_pb.BuildScenarioRequest(run_id=str(uuid4()), selection=request, ready_only=True)
+        job.selection.end_date = selected
+        comparison = self.planner.BuildScenario(job, **plan_access).comparison
+        base, stress = [json.loads(payload) for payload in (comparison.base.scenario_yaml, comparison.stress_scenario_yaml)]
+        self.assertEqual(base['timeline'], {'start': start, 'end': selected, 'sessions': [start, selected]})
+        self.assertEqual(stress['timeline'], base['timeline'])
+        self.assertEqual(base['drivers']['shock']['periods'], [])
+        self.assertEqual(stress['drivers']['shock']['periods'], [{'start': start, 'end': selected, 'value': True}])
+        self.assertEqual(comparison.market_inputs.history_start, '2022-01-01')
+        self.assertIn(f'Дата окончания выбрана пользователем: {selected}.', comparison.context.assumptions)
+        job.selection.end_date = ''
+        comparison = self.planner.BuildScenario(job, **plan_access).comparison
+        self.assertEqual(json.loads(comparison.base.scenario_yaml)['timeline']['end'], end)
+        for invalid in ['2026-02-25', '2026-02-28', '2026-03-03']:
+            with self.subTest(end_date=invalid), self.assertRaises(grpc.RpcError) as error:
+                request.end_date = invalid
+                self.stub.RunScenario(request, **self.meta)
+            self.assertEqual(error.exception.code(), grpc.StatusCode.INVALID_ARGUMENT)
+            self.assertEqual(error.exception.details(), 'scenario_horizon_unavailable')
+        self.comparison.RunComparison.assert_not_called()
+
+    def test_single_session_keeps_its_fixed_horizon(self):
+        self.entry['base']['timeline']['end'] = '2026-02-26'
+        self.save()
+        found = self.stub.ListSupported(pb.SupportedRequest(portfolio_snapshot_id='p1', portfolio_sha256=self.digest),
+                                        **self.meta)
+        self.assertFalse(found.scenarios[0].selectable_end_dates)
+        request = self.request()
+        request.end_date = '2026-02-26'
+        with self.assertRaises(grpc.RpcError) as error:
+            self.stub.RunScenario(request, **self.meta)
+        self.assertEqual(error.exception.details(), 'scenario_horizon_unavailable')
+        self.comparison.RunComparison.assert_not_called()
+
     def test_selected_recommendation_requires_exact_plan_and_preserves_provenance(self):
         payload = json.dumps({"id": "news-1", "title": "Selected title", "description": "Exact hypothesis",
                               "source_ids": ["news:1"], "assumptions": ["If A"], "kind": "portfolio",
@@ -243,6 +288,11 @@ class ScenarioAgentTests(unittest.TestCase):
         self.assertEqual(plan.unmodeled_positions, 1)
         self.assertEqual(plan.context.portfolio_sha256, self.digest)
         self.assertIn("RU000A107RZ0", plan.context.assumptions[-1])
+        supported = self.stub.ListSupported(pb.SupportedRequest(portfolio_snapshot_id="p1", portfolio_sha256=self.digest,
+                                                               prepared_only=True), **self.meta)
+        card, = supported.scenarios
+        self.assertTrue(card.prepared)
+        self.assertTrue(card.limited_portfolio_coverage)
 
     def test_planner_builds_and_reviews_only_in_the_current_run(self):
         run_id = str(uuid4())
@@ -267,6 +317,10 @@ class ScenarioAgentTests(unittest.TestCase):
         supported = self.stub.ListSupported(pb.SupportedRequest(portfolio_snapshot_id="p1", portfolio_sha256=self.digest),
                                             **self.meta)
         self.assertTrue(supported.scenarios[0].available)
+        self.assertFalse(supported.scenarios[0].prepared)
+        prepared_cards = self.stub.ListSupported(pb.SupportedRequest(portfolio_snapshot_id="p1",
+            portfolio_sha256=self.digest, prepared_only=True), **self.meta)
+        self.assertFalse(prepared_cards.scenarios)
         self.builder.Build.assert_not_called()
         self.builder.Build.side_effect = lambda request, **_: registry_pb.ModuleRef(
             id=request.module_id, version=request.version, sha256=b"x" * 32)
@@ -289,6 +343,50 @@ class ScenarioAgentTests(unittest.TestCase):
             self.planner.BuildScenario(job, metadata=plan_access, timeout=3)
         self.assertEqual(error.exception.code(), grpc.StatusCode.FAILED_PRECONDITION)
         self.comparison.RunComparison.assert_not_called()
+
+    def test_planner_rebuilds_after_recorded_review_failure_only_once(self):
+        self.entry["missing_modules"] = {"transit": {"requirements": "pinned contract", "outputs": ["flow"]}}
+        self.entry["base"]["fields"]["flow"] = {"kind": "number", "unit": "1"}
+        self.save()
+        build_pb = grpc.protos("module_builder/v1/builder.proto")
+        review_pb = grpc.protos("review_agent/v1/review.proto")
+        self.builder.Build.side_effect = lambda request, **_: registry_pb.ModuleRef(
+            id=request.module_id, version=request.version, sha256=hashlib.sha256(str(request.version).encode()).digest())
+        failed = review_pb.ReviewResult(outcome=registry_pb.FAILED, review_id="rejected", reason="audit-only details",
+                                        repair_hint="Проверь знак по контракту.")
+        passed = review_pb.ReviewResult(outcome=registry_pb.PASSED, review_id="accepted")
+        plan_access = (("authorization", "Bearer " + "P" * 32),)
+        for fixed in (True, False):
+            with self.subTest(fixed=fixed):
+                self.builder.Build.reset_mock()
+                self.review.Review.reset_mock(side_effect=True)
+                self.review.Review.side_effect = [failed, passed if fixed else failed]
+                job = report_pb.BuildScenarioRequest(run_id=str(uuid4()), selection=self.request())
+                if fixed:
+                    plan = self.planner.BuildScenario(job, metadata=plan_access, timeout=3)
+                else:
+                    with self.assertRaises(grpc.RpcError) as error:
+                        self.planner.BuildScenario(job, metadata=plan_access, timeout=3)
+                    self.assertEqual(error.exception.code(), grpc.StatusCode.FAILED_PRECONDITION)
+                    self.assertEqual(error.exception.details(), "module_review_failed")
+                first, second = [call.args[0] for call in self.builder.Build.call_args_list]
+                rejected, reviewed = [call.args[0].ref for call in self.review.Review.call_args_list]
+                self.assertEqual(first.origin_run_id, job.run_id)
+                self.assertFalse(first.HasField("review_feedback"))
+                self.assertNotEqual(first.version, second.version)
+                self.assertEqual((rejected.version, reviewed.version), (first.version, second.version))
+                self.assertEqual(second.review_feedback, build_pb.ReviewFeedback(
+                    rejected_ref=rejected, review_id=failed.review_id, hint=failed.repair_hint))
+                same_contract = build_pb.BuildRequest()
+                same_contract.CopyFrom(second)
+                same_contract.ClearField("review_feedback")
+                same_contract.version = first.version
+                self.assertEqual(first, same_contract)
+                if fixed:
+                    self.assertEqual(list(plan.generated), [report_pb.ModuleQualification(ref=reviewed, review_id="accepted")])
+                    self.assertIn(reviewed, plan.comparison.base.modules)
+                    self.assertNotIn(rejected, plan.comparison.base.modules)
+                self.comparison.RunComparison.assert_not_called()
 
     def test_planner_qualifies_each_required_module_for_one_run(self):
         self.entry["missing_modules"] = {
@@ -434,6 +532,28 @@ class ScenarioAgentTests(unittest.TestCase):
                                         **self.meta)
         self.assertEqual(self.market.CheckArchive.call_args.args[0].as_of, "2026-02-25")
         self.assertEqual([(i.scenario_id, i.available) for i in found.scenarios], [("vetted", False)])
+
+    def test_saved_cutoff_pins_the_market_snapshot_with_observations_and_baselines(self):
+        base = self.entry["base"]
+        base["observed"] = {"brent": {"kind": "number", "unit": "USD/bbl"}}
+        base["fields"]["base_brent"] = {"kind": "number", "unit": "USD/bbl"}
+        base["drivers"]["base_brent"] = {"default": 1}
+        self.entry["bindings"] = {"brent": {"dataset": "fred.brent_spot", "unit": "USD/bbl", "lags": [2]}}
+        self.entry["market_baselines"] = {"brent": {"dataset": "fred.brent_spot", "unit": "USD/bbl",
+                                                     "drivers": ["base_brent"], "max_age_days": 5}}
+        self.entry["observation_as_of"] = "2026-02-24"
+        self.save()
+        digest = b"s" * 32
+        self.market.CheckCoverage.return_value = market_pb.CoverageResult(
+            snapshot_sha256=digest, baselines={"brent": {"day": "2026-02-24", "value": 70}})
+        self.stub.RunScenario(self.request(), **self.meta)
+        query = self.market.CheckCoverage.call_args.args[0]
+        spec = self.comparison.RunComparison.call_args.args[0].market_inputs
+        self.assertEqual((query.simulation_start, query.observation_as_of), ("2026-02-26", "2026-02-24"))
+        self.assertEqual(query.bindings["brent"], spec.bindings["brent"])
+        self.assertEqual(list(query.bindings["brent"].lags), [2])
+        self.assertEqual(query.baselines["brent"], spec.baselines["brent"].binding)
+        self.assertEqual((spec.observation_as_of, spec.expected_snapshot_sha256), (query.observation_as_of, digest))
 
     def test_market_baseline_binding_is_forwarded_without_archive_reads(self):
         base = self.entry["base"]

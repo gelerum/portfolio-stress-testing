@@ -1,0 +1,23 @@
+{
+  "id": "oil_export_embargo_revenue",
+  "version": 1,
+  "target": "oil_sales_revenue",
+  "fixture": "driver_only_v1",
+  "contract": "Gross oil sales revenue in USD for the selected period equals baseline sold barrels times retained share times scenario realized USD per barrel. Loss fraction in [0,1] and price are explicit; no deductions, FX, redirection model, or equity revaluation.",
+  "specification": {
+    "schema_version": "1",
+    "timeline": {"start": "2026-01-05", "end": "2026-01-05"},
+    "fields": {
+      "baseline_oil_sales_bbl": {"kind": "number", "unit": "bbl", "minimum": 0},
+      "oil_sales_loss_fraction": {"kind": "number", "unit": "1", "minimum": 0, "maximum": 1},
+      "oil_realized_price_usd_per_bbl": {"kind": "number", "unit": "USD/bbl", "minimum": 0},
+      "oil_sales_revenue_usd": {"kind": "number", "unit": "USD", "minimum": 0}
+    },
+    "drivers": {"baseline_oil_sales_bbl": {"default": 1000}, "oil_sales_loss_fraction": {"default": 0, "periods": [{"start": "2026-01-05", "end": "2026-01-05", "value": 0.25}]}, "oil_realized_price_usd_per_bbl": {"default": 60}}
+  },
+  "cases": [
+    {"name": "partial_export_volume_loss", "field": "oil_sales_revenue_usd", "expected": {"series": {"2026-01-05": 45000}}},
+    {"name": "volume_only_effect", "field": "oil_sales_revenue_usd", "baseline_drivers": ["oil_sales_loss_fraction"], "expected": {"series": {"2026-01-05": -15000}}},
+    {"name": "explicit_realized_price_discount", "field": "oil_sales_revenue_usd", "driver_values": {"oil_realized_price_usd_per_bbl": 40}, "expected": {"series": {"2026-01-05": 30000}}}
+  ]
+}

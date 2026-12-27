@@ -3,7 +3,7 @@ import json
 import pytest
 from export_catalog import CATALOG, build_catalog
 from hormuz_fixture import market_fixture
-from review_policy import REVIEW_POLICY, SUITES
+from review_policy import MODULE_ROLES, REVIEW_POLICY, SUITES, review_plan
 from scenario_runner import LIBRARY, load_suite, pinned_modules, run_suite
 from simulation_engine import SimulationError, simulate
 from simulation_engine.documents import read_module
@@ -34,7 +34,7 @@ def test_ofz_review_rejects_wrong_pricing_formulas():
         (b"value: 10000, unit: bp", b"value: 100, unit: bp", 1, "one_year_redeems_1100_rub_after_up_shock"),
         (b"op: power", b"op: multiply", 1, "two_year_redeems_1210_rub_after_down_shock"),
         (b"op: current, name: ofz_yield_pct", b"op: literal, value: 0, unit: pct", 2,
-         "one_year_redeems_1100_rub_after_up_shock"),
+         "long_maturity_distinguishes_starting_yield"),
     ):
         assert raw.count(old) == count
         report = run_suite(raw.replace(old, new), suite)
@@ -84,16 +84,24 @@ def test_all_library_modules_have_role_review_policy():
     assert files
     for path in files:
         module = read_module(path.read_bytes())
-        assert REVIEW_POLICY.get(module.id), module.id
+        _, _, checks = review_plan(module.id)
+        assert len({check.event_id for check in checks}) >= 2, module.id
 
 
 def test_planner_catalog_matches_the_latest_module_bytes_and_contracts():
     catalog = json.loads(CATALOG.read_bytes())
     assert catalog == build_catalog()
     modules = {entry["id"]: entry for entry in catalog["modules"]}
-    assert {"base_coffee_price", "oil_price", "oil_supply", "oil_demand", "asset_response", "portfolio"} <= modules.keys()
+    assert modules.keys() == MODULE_ROLES.keys()
     assert all((CATALOG.parent / entry["file"]).parent == LIBRARY for entry in modules.values())
-    assert modules["oil_price"]["required_suites"] == [{"id": "hormuz_oil_price", "version": 3}]
+    assert modules["oil_price"]["required_suites"] == [{"id": "hormuz_oil_price", "version": 4}]
+    for name in ("equity_price_level", "lending_rate_sensitivity"):
+        entry = modules[name]
+        assert entry["parameterized_component_review"]
+        _, _, checks = review_plan(name)
+        assert [SUITES[ref["id"], ref["version"]] for ref in entry["required_suites"]] == [
+            check.suite for check in checks
+        ]
 
 
 def test_coffee_counts_each_territory_once():

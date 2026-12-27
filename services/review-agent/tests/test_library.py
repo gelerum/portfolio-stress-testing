@@ -2,14 +2,13 @@ import hashlib
 import json
 
 import pytest
+from hormuz_fixture import market_fixture
+from review_policy import SUITES
+from scenario_runner import LIBRARY, load_suite, pinned_modules, run_suite
+from scenario_scoring import score_case
+from server import failure_reason
 from simulation_engine import SimulationError, simulate
 from simulation_engine.documents import read_module
-
-from hormuz_fixture import market_fixture
-
-from scenario_runner import LIBRARY, load_suite, pinned_modules, run_suite
-from review_policy import SUITES
-from server import failure_reason
 
 
 @pytest.mark.parametrize(("name","version"), [("oil_supply",1), ("oil_price",4), ("oil_demand",2),
@@ -74,8 +73,9 @@ def test_fixture_digest_is_verified(tmp_path, monkeypatch):
 
 
 def test_report_points_to_real_difference():
-    result = {"name": "daily_return", "passed": False, "expected": {"series": {"day1": 0.25, "day2": -0.2}},
-              "actual": {"series": {"day1": 0.2500000000000001, "day2": 0.2}}}
+    expected = {"series": {"day1": 0.25, "day2": -0.2}}
+    actual = {"series": {"day1": 0.2500000000000001, "day2": 0.2}}
+    result = {"name": "daily_return", "expected": expected, "actual": actual, **score_case(actual, expected)}
     assert "day2" in failure_reason([result])
 
 
@@ -88,6 +88,26 @@ def test_current_hormuz_suite(name, version, suite_version):
     raw = (LIBRARY / f"{name}.v{version}.yaml").read_bytes()
     report = run_suite(raw, SUITES["hormuz_" + name, suite_version])
     assert report["passed"], [case for case in report["cases"] if not case["passed"]]
+
+
+def test_portfolio_review_preserves_signed_residual_in_daily_and_cumulative_pnl():
+    suite = SUITES["hormuz_portfolio", 5]
+    for version, total in ((3, 0), (4, 1)):
+        report = run_suite((LIBRARY / f"portfolio.v{version}.yaml").read_bytes(), suite)
+        checks = [row for row in report["cases"] if row["name"].startswith("preserves_signed_residual_")]
+        assert len(checks) == 2
+        assert all(row["actual"]["series"] == {"2026-02-26": total} for row in checks)
+        assert report["passed"] is (version == 4)
+
+
+def test_portfolio_valuations_preserve_residual_after_opposing_corrections():
+    suite = SUITES["hormuz_portfolio", 6]
+    for version, total in ((4, 0), (5, 1e-10)):
+        report = run_suite((LIBRARY / f"portfolio.v{version}.yaml").read_bytes(), suite)
+        checks = [row for row in report["cases"] if row["name"].startswith("opposing_corrections_")]
+        assert len(checks) == 2
+        assert all(row["actual"]["series"] == {"2026-02-26": total} for row in checks)
+        assert report["passed"] is (version == 5)
 
 
 def test_asset_response_rejects_nonrepresentable_return_before_dividing_market_values():

@@ -1,0 +1,63 @@
+name: Release smoke
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  geopolitical-scenarios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the 15-scenario probe without live API calls
+        run: python -m unittest -q scripts.test_probe_geopolitical_scenarios scripts.test_check_release_evidence
+
+  market-data-pit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Test Market Data vintages without external data requests
+        env:
+          PYTHONPATH: ${{ github.workspace }}/services/market-data:${{ github.workspace }}/proto
+        run: uv run --directory services/market-data --locked --extra rpc --with pytest python -m pytest -q
+      - name: Test offline conditional factors for all 15 hypotheses
+        env:
+          PYTHONPATH: ${{ github.workspace }}/services/market-data:${{ github.workspace }}/services/scenario-agent:${{ github.workspace }}/scripts
+        run: |
+          uv run --project services/market-data --locked --with pytest python -m pytest -q \
+            scripts/test_geopolitical_factor_pilot.py services/scenario-agent/test_conditional_factors.py
+
+  tanker-factor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Test pinned tanker-flow module and conditional outputs offline
+        env:
+          PYTHONPATH: ${{ github.workspace }}/proto:${{ github.workspace }}/services/review-agent:${{ github.workspace }}/services/scenario-agent:${{ github.workspace }}/scripts
+        run: |
+          uv run --project services/review-agent --locked --with pytest python -m pytest -q \
+            scripts/test_hormuz_conditional_flow.py services/review-agent/tests/test_event_catalog.py \
+            services/review-agent/tests/test_base_library.py \
+            -k 'conditional or zero_loss or calendar_month or inconsistent_scope or invalid_or_inferred or modified_module or insured_tanker_transit or tanker_review or planner_catalog or tanker_parameters or closed_strait'
+
+  fixture-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run isolated release checks
+        run: bash scripts/release-smoke.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: services/frontend/package-lock.json
+      - name: Build frontend
+        working-directory: services/frontend
+        run: npm ci && npm run build

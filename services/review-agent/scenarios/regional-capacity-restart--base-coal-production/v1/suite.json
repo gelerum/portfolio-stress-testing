@@ -1,0 +1,16 @@
+{
+  "id": "regional_capacity_restart__base_coal_production",
+  "version": 1,
+  "target": "base_coal_production",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-coal-production/v1/suite.json", "sha256": "907e0137aec243f9a1a896c89b92cf3004046fe1465258dcae0735a387d38947"},
+  "observations": {"ref_coal_production_europe_ex_russia": 1680.0, "ref_coal_production_asia": 3630.0, "ref_coal_production_americas": 2562.0, "ref_coal_production_africa": 2214.0, "ref_coal_production_russia": 1488.0},
+  "cases": [
+    {"name": "coal_production_europe_ex_russia", "field": "coal_production_europe_ex_russia", "expected": {"series": {"2025-03-01": 1680.0, "2025-03-02": 1680.0}}},
+    {"name": "coal_production_asia", "field": "coal_production_asia", "expected": {"series": {"2025-03-01": 3630.0, "2025-03-02": 3630.0}}},
+    {"name": "coal_production_americas", "field": "coal_production_americas", "expected": {"series": {"2025-03-01": 2562.0, "2025-03-02": 2562.0}}},
+    {"name": "coal_production_africa", "field": "coal_production_africa", "expected": {"series": {"2025-03-01": 2214.0, "2025-03-02": 2214.0}}},
+    {"name": "coal_production_russia", "field": "coal_production_russia", "expected": {"series": {"2025-03-01": 1488.0, "2025-03-02": 1488.0}}}
+  ]
+}

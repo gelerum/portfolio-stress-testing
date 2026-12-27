@@ -1,0 +1,16 @@
+{
+  "id": "regional_economic_recovery__base_crude_death_rate",
+  "version": 1,
+  "target": "base_crude_death_rate",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-economic-recovery. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-crude-death-rate/v4/suite.json", "sha256": "771392b6e4167da6ebd9698735f99a1a09328383ce350f164c5989924d5a7e25"},
+  "observations": {"ref_deaths_europe_ex_russia": 1200.0, "ref_midyear_population_europe_ex_russia": 108900.0, "ref_deaths_asia": 976.0, "ref_midyear_population_asia": 123000.0, "ref_deaths_americas": 806.0, "ref_midyear_population_americas": 125000.0, "ref_deaths_africa": 884.52, "ref_midyear_population_africa": 99060.0, "ref_deaths_russia": 256.0, "ref_midyear_population_russia": 12900.0},
+  "cases": [
+    {"name": "deaths_per_1000_europe_ex_russia", "field": "deaths_per_1000_europe_ex_russia", "expected": {"series": {"2025-03-01": 11.019283746556473, "2025-03-02": 11.019283746556473}}},
+    {"name": "deaths_per_1000_asia", "field": "deaths_per_1000_asia", "expected": {"series": {"2025-03-01": 7.934959349593496, "2025-03-02": 7.934959349593496}}},
+    {"name": "deaths_per_1000_americas", "field": "deaths_per_1000_americas", "expected": {"series": {"2025-03-01": 6.448, "2025-03-02": 6.448}}},
+    {"name": "deaths_per_1000_africa", "field": "deaths_per_1000_africa", "expected": {"series": {"2025-03-01": 8.929133858267717, "2025-03-02": 8.929133858267717}}},
+    {"name": "deaths_per_1000_russia", "field": "deaths_per_1000_russia", "expected": {"series": {"2025-03-01": 19.844961240310077, "2025-03-02": 19.844961240310077}}}
+  ]
+}

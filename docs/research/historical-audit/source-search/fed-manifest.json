@@ -1,0 +1,66 @@
+{
+  "admission": {
+    "id": "index_yield_response",
+    "independent_review_passed": true,
+    "origin_run_id": "98a1d2fd-7110-4d6a-956d-d79e3d06269b",
+    "other_run": "FAILED_PRECONDITION",
+    "review_receipt_present": true,
+    "sha256": "57cb30de0cf32427bf3c55e5712ca394720c35f22efcfb6620c56c0e218a1bbc",
+    "status": "AUTO_VERIFIED",
+    "version": 1
+  },
+  "calibration": {
+    "anchor": 13458.56,
+    "beta": 10.945471371624443,
+    "intercept_not_used": 0.0007630462630059029,
+    "last_index": "2022-03-15",
+    "last_yield": "2022-03-14",
+    "observations": 1039,
+    "pair_range": [
+      "2018-01-03",
+      "2022-03-14"
+    ],
+    "r_squared_in_sample": 0.0639736353564977
+  },
+  "experiment": {
+    "as_of": "2022-03-15",
+    "case": "fed-hike-nasdaq100",
+    "conditional_shock_bp": 25,
+    "cutoff": "2022-03-16T00:00:00-04:00",
+    "evaluation_dates": [
+      "2022-03-15",
+      "2022-06-16",
+      "2022-09-16"
+    ],
+    "evaluation_end": "2022-09-16",
+    "event_date": "2022-03-16",
+    "minimum_pairs": 250,
+    "model": "OLS of daily arithmetic index return versus two-year yield change in decimal yield units, with an intercept in training. In the stress use only beta × shock (no drift): one persistent level repricing, no propagation or future rate path.",
+    "portfolio": {
+      "instrument": "NASDAQ-100",
+      "quantity": 1,
+      "unit": "index_points"
+    },
+    "training_start": "2018-01-01"
+  },
+  "leakage_tests": {
+    "appended_future_rows_invariant": true,
+    "engine_rejected": [
+      "future_date",
+      "late_revision"
+    ]
+  },
+  "output_sha256": {
+    "base": "f1ffebc011505cb992d8b79ae0b6ca368f01a7f0777db441d3489138c0335fe3",
+    "stress": "186ee49664f93803f05bf4407fab52f3b57af8d6692b69c2492cb59b6ad6c599"
+  },
+  "snapshot_sha256": "1683cb6af11e5dd4aba4ea2a8be4e5cd94d393d44b0dfc1e72e67cabfd26f944",
+  "source_sha256": {
+    "DGS2": "774a5ebc862cbe99730c25a022c55b528bdc6734d55e7e2feffbbf816b936e43",
+    "NASDAQ100": "d5c9d863e2d1c4e11f76f1b0aff314b13a1931b3934257198ff937171833494d"
+  },
+  "spec_sha256": {
+    "base": "4327ef60bf30d9c1fd61c953484d1e6920732437aa2c4a8dad41b97c33359e4d",
+    "stress": "3a167f79f61ac5bf6d152229f77fd702570762bf7626d995196a9ce331be6e27"
+  }
+}

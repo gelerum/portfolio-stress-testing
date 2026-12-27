@@ -1,0 +1,38 @@
+- generic [ref=f7e5]:
+  - generic [ref=f7e7]: 09:28
+  - main [ref=f7e13]:
+    - generic [aria-hidden] [ref=f7e15]: 🎁
+    - generic [ref=f7e23]: Бумага, инвестор, пост
+    - generic [ref=f7e30]:
+      - generic [aria-hidden] [ref=f7e31]: $
+      - strong [ref=f7e32]: —
+      - status [ref=f7e33]: Загружаем учебный портфель…
+      - generic [ref=f7e34]:
+        - button "Пополнить" [disabled] [ref=f7e35]
+        - button "Операции" [disabled] [ref=f7e40]
+        - button "Аналитика" [ref=f7e45] [cursor=pointer]
+        - button "Избранное" [disabled] [ref=f7e50]
+    - generic [ref=f7e54]:
+      - button "0 ₽ ИИС ›" [ref=f7e55] [cursor=pointer]:
+        - strong [ref=f7e56]: 0 ₽
+        - generic [ref=f7e57]: ИИС ›
+      - generic [ref=f7e58]:
+        - generic [ref=f7e60]: Рубль
+        - generic [ref=f7e61]: 0 ₽
+    - button "— Брокерский счёт ›" [ref=f7e63] [cursor=pointer]:
+      - strong [ref=f7e64]: —
+      - generic [ref=f7e65]: Брокерский счёт ›
+    - generic [ref=f7e66]:
+      - heading "Хочу" [level=2] [ref=f7e67]
+      - button "◕ Понять риск портфеля Открыть аналитику" [ref=f7e68] [cursor=pointer]:
+        - generic [ref=f7e69]: ◕
+        - generic [ref=f7e70]:
+          - text: Понять риск портфеля
+          - generic [ref=f7e71]: Открыть аналитику
+        - generic [aria-hidden] [ref=f7e72]: ›
+  - navigation "Разделы приложения" [ref=f7e73]:
+    - generic [ref=f7e74]: Портфель
+    - generic [ref=f7e77]: Что купить
+    - generic [ref=f7e80]: Пульс
+    - generic [ref=f7e83]: Чат
+    - generic [ref=f7e86]: Профиль

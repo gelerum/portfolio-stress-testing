@@ -4626,6 +4626,200 @@
       "contributions": {}
     },
     {
+      "id": "equity_price_level",
+      "version": 1,
+      "sha256": "c0ce20e809e9796628cf3372cc3045f5fe25fef0ed877fc694af6c9d327793c1",
+      "file": "base/equity_price_level.v1.yaml",
+      "required_suites": [
+        {
+          "id": "earnings_miss_equity",
+          "version": 1
+        },
+        {
+          "id": "takeover_bid_equity",
+          "version": 1
+        }
+      ],
+      "parameterized_component_review": true,
+      "suite_id": "earnings_miss_equity",
+      "suite_version": 1,
+      "requirements": "After the event, apply the independently specified price ratio to each starting price. No feedback, prediction of the ratio, or compounding.",
+      "datasets": {},
+      "reads": {
+        "equity_price_ratio_NLMK": {
+          "kind": "number",
+          "maximum": 1.5,
+          "minimum": 0.5,
+          "unit": "1"
+        },
+        "equity_price_ratio_SBER": {
+          "kind": "number",
+          "maximum": 1.5,
+          "minimum": 0.5,
+          "unit": "1"
+        },
+        "equity_price_ratio_T": {
+          "kind": "number",
+          "maximum": 1.5,
+          "minimum": 0.5,
+          "unit": "1"
+        },
+        "equity_price_ratio_YDEX": {
+          "kind": "number",
+          "maximum": 1.5,
+          "minimum": 0.5,
+          "unit": "1"
+        },
+        "starting_asset_price_NLMK": {
+          "kind": "number",
+          "maximum": 1000000000.0,
+          "minimum": 0.01,
+          "unit": "RUB/share"
+        },
+        "starting_asset_price_SBER": {
+          "kind": "number",
+          "maximum": 1000000000.0,
+          "minimum": 0.01,
+          "unit": "RUB/share"
+        },
+        "starting_asset_price_T": {
+          "kind": "number",
+          "maximum": 1000000000.0,
+          "minimum": 0.01,
+          "unit": "RUB/share"
+        },
+        "starting_asset_price_YDEX": {
+          "kind": "number",
+          "maximum": 1000000000.0,
+          "minimum": 0.01,
+          "unit": "RUB/share"
+        }
+      },
+      "outputs": {
+        "asset_price_NLMK": {
+          "kind": "number",
+          "maximum": 1500000000.0,
+          "minimum": 0.005,
+          "unit": "RUB/share"
+        },
+        "asset_price_SBER": {
+          "kind": "number",
+          "maximum": 1500000000.0,
+          "minimum": 0.005,
+          "unit": "RUB/share"
+        },
+        "asset_price_T": {
+          "kind": "number",
+          "maximum": 1500000000.0,
+          "minimum": 0.005,
+          "unit": "RUB/share"
+        },
+        "asset_price_YDEX": {
+          "kind": "number",
+          "maximum": 1500000000.0,
+          "minimum": 0.005,
+          "unit": "RUB/share"
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "equity_shock_followers",
+      "version": 1,
+      "sha256": "f5f5e5ddd671428edfd7d01de5fc20c7c8cf1773ebd84cb14a3646003d949a5e",
+      "file": "base/equity_shock_followers.v1.yaml",
+      "required_suites": [
+        {
+          "id": "equity_shock_followers",
+          "version": 1
+        }
+      ],
+      "suite_id": "equity_shock_followers",
+      "suite_version": 1,
+      "requirements": "Validate two independent direct equity price level shocks, one for YDEX and one for NLMK. Each output equals its own starting mark times its own ratio at each session. No cross-ticker effects or history. Caller enforces bounds.",
+      "datasets": {},
+      "reads": {
+        "equity_price_ratio_NLMK": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0.5,
+          "maximum": 1.5
+        },
+        "equity_price_ratio_YDEX": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0.5,
+          "maximum": 1.5
+        },
+        "starting_asset_price_NLMK": {
+          "kind": "number",
+          "unit": "RUB/share",
+          "minimum": 0.01,
+          "maximum": 1000000000
+        },
+        "starting_asset_price_YDEX": {
+          "kind": "number",
+          "unit": "RUB/share",
+          "minimum": 0.01,
+          "maximum": 1000000000
+        }
+      },
+      "outputs": {
+        "asset_price_NLMK": {
+          "kind": "number",
+          "unit": "RUB/share",
+          "minimum": 0.005,
+          "maximum": 1500000000
+        },
+        "asset_price_YDEX": {
+          "kind": "number",
+          "unit": "RUB/share",
+          "minimum": 0.005,
+          "maximum": 1500000000
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "equity_shock_leader",
+      "version": 1,
+      "sha256": "cce0ae6d21571978d768304f351451a7b9dd043a8012cb9545a8c9d89fabb090",
+      "file": "base/equity_shock_leader.v1.yaml",
+      "required_suites": [
+        {
+          "id": "equity_shock_leader",
+          "version": 1
+        }
+      ],
+      "suite_id": "equity_shock_leader",
+      "suite_version": 1,
+      "requirements": "Validate a direct SBER price level shock at each session. Output equals its input starting mark times the scenario ratio, independent of all history. Caller enforces bounds.",
+      "datasets": {},
+      "reads": {
+        "equity_price_ratio_SBER": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0.5,
+          "maximum": 1.5
+        },
+        "starting_asset_price_SBER": {
+          "kind": "number",
+          "unit": "RUB/share",
+          "minimum": 0.01,
+          "maximum": 1000000000
+        }
+      },
+      "outputs": {
+        "asset_price_SBER": {
+          "kind": "number",
+          "unit": "RUB/share",
+          "minimum": 0.005,
+          "maximum": 1500000000
+        }
+      },
+      "contributions": {}
+    },
+    {
       "id": "fixed_bond_two_flows",
       "version": 1,
       "sha256": "ec8fa732f76d75adf8bb7cc12b6c47bc017e856afff6e38e769397fd231aa55a",
@@ -4704,6 +4898,97 @@
       "contributions": {}
     },
     {
+      "id": "insured_tanker_transit",
+      "version": 1,
+      "sha256": "828d8830dc30bbfcb828ce31cb55ddefb758295ff4b869cb56741bb448b230ff",
+      "file": "base/insured_tanker_transit.v1.yaml",
+      "required_suites": [
+        {
+          "id": "open_strait_insurance_withdrawal",
+          "version": 2
+        },
+        {
+          "id": "open_canal_insurance_renewal",
+          "version": 2
+        }
+      ],
+      "suite_id": "open_strait_insurance_withdrawal",
+      "suite_version": 2,
+      "requirements": "The route stays open. Given baseline tanker oil flow Q, share f of that volume in the affected insurance cohort, and conditional share c of that cohort actually cancelled after replacement options, retained flow is Q * (1 - f * c). Both shares are volume-weighted fractions in [0,1] and explicitly assumed, not estimated by the module. It must not change non-tanker transport, infer supply or prices, or set a closure flag.",
+      "datasets": {},
+      "reads": {
+        "affected_insurance_volume_share": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "baseline_tanker_oil_flow": {
+          "kind": "number",
+          "unit": "million_bbl/day",
+          "minimum": 0
+        },
+        "unreplaced_cancelled_volume_share": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "outputs": {
+        "retained_tanker_oil_flow": {
+          "kind": "number",
+          "unit": "million_bbl/day",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "lending_rate_sensitivity",
+      "version": 1,
+      "sha256": "651c692e744a53e9bd2e628c1cf91731ad482673e4400148bb9e1e5e6aab749a",
+      "file": "base/lending_rate_sensitivity.v1.yaml",
+      "required_suites": [
+        {
+          "id": "lending_promo_cut",
+          "version": 1
+        },
+        {
+          "id": "lending_risk_repricing",
+          "version": 1
+        }
+      ],
+      "parameterized_component_review": true,
+      "suite_id": "lending_promo_cut",
+      "suite_version": 1,
+      "requirements": "Apply the given annualized rate change to the fixed reference lending balance. Exclude funding costs, changes in loan volume, and stock price.",
+      "datasets": {},
+      "reads": {
+        "lending_rate_change_ratio": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -0.1,
+          "maximum": 0.1
+        },
+        "reference_balance_rub": {
+          "kind": "number",
+          "unit": "RUB",
+          "minimum": 0,
+          "maximum": 1000000000.0
+        }
+      },
+      "outputs": {
+        "annual_gross_interest_change_rub": {
+          "kind": "number",
+          "unit": "RUB",
+          "minimum": -100000000.0,
+          "maximum": 100000000.0
+        }
+      },
+      "contributions": {}
+    },
+    {
       "id": "ofz_zero_coupon",
       "version": 1,
       "sha256": "ff79621c156617e0b8a9ae0127f6f8d43cb12e13701d43780528b82efe394c56",
@@ -4711,7 +4996,7 @@
       "required_suites": [
         {
           "id": "ofz_zero_coupon",
-          "version": 1
+          "version": 2
         }
       ],
       "suite_id": "ofz_zero_coupon",
@@ -4806,11 +5091,11 @@
       "required_suites": [
         {
           "id": "hormuz_oil_price",
-          "version": 3
+          "version": 4
         }
       ],
       "suite_id": "hormuz_oil_price",
-      "suite_version": 3,
+      "suite_version": 4,
       "requirements": "Economic Brent scenario: require base Brent [1e-6,1e6] USD/bbl, supply ratio [0.01,100], elasticity [0.1,10], and previous price [1e-27,1e27] USD/bbl. Reject out-of-range data. Price = base * ratio^(-1/elasticity); return = (price-previous)/previous. Quantities use binary64. Preserve small daily changes.",
       "datasets": {},
       "reads": {
@@ -4840,6 +5125,52 @@
         "brent_daily_return": {
           "kind": "number",
           "unit": "1"
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "oil_sales_revenue",
+      "version": 1,
+      "sha256": "006e8a64aabe762fe7a94bff92a264d3e839daa758db4c2748b9e6bd6cedb94a",
+      "file": "base/oil_sales_revenue.v1.yaml",
+      "required_suites": [
+        {
+          "id": "oil_export_embargo_revenue",
+          "version": 1
+        },
+        {
+          "id": "oil_sales_exhaustion_revenue",
+          "version": 1
+        }
+      ],
+      "suite_id": "oil_export_embargo_revenue",
+      "suite_version": 1,
+      "requirements": "Gross oil sales revenue in USD for the selected period equals baseline sold barrels times retained share times scenario realized USD per barrel. Loss fraction in [0,1] and price are explicit; no deductions, FX, redirection model, or equity revaluation.",
+      "datasets": {},
+      "reads": {
+        "baseline_oil_sales_bbl": {
+          "kind": "number",
+          "unit": "bbl",
+          "minimum": 0
+        },
+        "oil_realized_price_usd_per_bbl": {
+          "kind": "number",
+          "unit": "USD/bbl",
+          "minimum": 0
+        },
+        "oil_sales_loss_fraction": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "outputs": {
+        "oil_sales_revenue_usd": {
+          "kind": "number",
+          "unit": "USD",
+          "minimum": 0
         }
       },
       "contributions": {}
@@ -4983,19 +5314,66 @@
       "contributions": {}
     },
     {
+      "id": "political_risk_discount",
+      "version": 1,
+      "sha256": "d21fe772c6691b068a708bc098a0d336e3fa9b842ace3f14cbb5543b52c369e9",
+      "file": "base/political_risk_discount.v1.yaml",
+      "required_suites": [
+        {
+          "id": "political_succession_discount",
+          "version": 1
+        },
+        {
+          "id": "political_risk_relief_discount",
+          "version": 1
+        }
+      ],
+      "suite_id": "political_succession_discount",
+      "suite_version": 1,
+      "requirements": "Discount one explicitly assumed RUB cash flow due in exactly one year by 1 + base annual discount rate + signed risk premium delta (rates are fractions). No terminal value, stock price, or estimated event premium.",
+      "datasets": {},
+      "reads": {
+        "base_discount_rate_ratio": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "one_year_cash_flow_rub": {
+          "kind": "number",
+          "unit": "RUB",
+          "minimum": 0
+        },
+        "political_risk_premium_delta_ratio": {
+          "kind": "number",
+          "unit": "1",
+          "minimum": -0.5,
+          "maximum": 1
+        }
+      },
+      "outputs": {
+        "one_year_cash_flow_pv_rub": {
+          "kind": "number",
+          "unit": "RUB",
+          "minimum": 0
+        }
+      },
+      "contributions": {}
+    },
+    {
       "id": "portfolio",
-      "version": 3,
-      "sha256": "97f841a26ccae9825fbc6ddf125b62a3216c533be1de520a95a56faad5fc6e7c",
-      "file": "base/portfolio.v3.yaml",
+      "version": 5,
+      "sha256": "9d5d053c63e690a12f18c746c19e81c99884abb8d1f79bbfa93b43ad4b50e6ad",
+      "file": "base/portfolio.v5.yaml",
       "required_suites": [
         {
           "id": "hormuz_portfolio",
-          "version": 3
+          "version": 6
         }
       ],
       "suite_id": "hormuz_portfolio",
-      "suite_version": 3,
-      "requirements": "Value the 13 fixed quantity positions in RUB at current modeled prices. Compute each position's daily P&L vs previous day and cumulative P&L vs its initial price. Sum positions and initial valuations and output portfolio value, daily and cumulative P&L. Economic profile: each signed holding lies in [-1e12,1e12] shares, and every initial, previous and current price in [1e-9,1e12] RUB/share. Reject values outside those bounds. Value current and initial holdings with compensated binary64 sums of rounded position values (rounding measured relative to gross positions). For fixed quantities compute total daily and cumulative P&L by summing the corresponding position P&Ls. A price held constant contributes zero daily P&L, independent of how the caller summed the initial portfolio.",
+      "suite_version": 6,
+      "requirements": "Value the 13 fixed quantity positions in RUB at current modeled prices. Compute each position's daily P&L vs previous day and cumulative P&L vs its initial price. Sum positions and initial valuations and output portfolio value, daily and cumulative P&L. Economic profile: each signed holding lies in [-1e12,1e12] shares, and every initial, previous and current price in [1e-9,1e12] RUB/share. Reject values outside those bounds. Value current and initial holdings with compensated binary64 sums of rounded position values (rounding measured relative to gross positions). For fixed quantities compute total daily and cumulative P&L with a stable same-unit sum of the corresponding position P&Ls; preserve a small representable residual after large long and short contributions cancel. A price held constant contributes zero daily P&L, independent of how the caller summed the initial portfolio.",
       "datasets": {},
       "reads": {
         "asset_price_GAZP": {
@@ -5446,6 +5824,40 @@
         "initial_valuation_running_12": {
           "kind": "number",
           "unit": "RUB"
+        }
+      },
+      "contributions": {}
+    },
+    {
+      "id": "transit",
+      "version": 1,
+      "sha256": "63e73c54312e150abb9e55d482fd2cf1b743d12963cf0a851ad896e69f9dd958",
+      "file": "base/transit.v1.yaml",
+      "required_suites": [
+        {
+          "id": "hormuz_transit",
+          "version": 2
+        }
+      ],
+      "suite_id": "hormuz_transit",
+      "suite_version": 2,
+      "requirements": "Output transit_flow (number, million_bbl/day). With bool driver closed=true return zero, otherwise return the observed flow from eia.hormuz_oil_flow exactly one day before simulation start. No other outputs or contributions.",
+      "datasets": {
+        "flow": {
+          "dataset": "eia.hormuz_oil_flow",
+          "kind": "number",
+          "unit": "million_bbl/day"
+        }
+      },
+      "reads": {
+        "closed": {
+          "kind": "bool"
+        }
+      },
+      "outputs": {
+        "transit_flow": {
+          "kind": "number",
+          "unit": "million_bbl/day"
         }
       },
       "contributions": {}

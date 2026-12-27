@@ -2,6 +2,8 @@ from datetime import date, timedelta
 
 from alfred_data import ALFRED_URL, load_alfred
 from cbr_rates import CURVE_TENORS, KEY_RATE_URL, OFZ_CURVE_URL, RUONIA_URL
+from gpr_data import GPR_CATALOG
+from public_context import PUBLIC_CONTEXT
 from steo_releases import ARCHIVE_URL, get_steo_release
 
 T_INVEST_CANDLES = "https://developer.tbank.ru/invest/api/market-data-service-get-candles"
@@ -22,6 +24,8 @@ ISSUER_CREDIT_ARCHIVE = {
 
 CATALOG = {
     **ISSUER_CREDIT_ARCHIVE,
+    **PUBLIC_CONTEXT,
+    **GPR_CATALOG,
     "cbr.usd_rub": {
         "provider": "cbr",
         "source_url": "https://www.cbr.ru/scripts/XML_dynamic.asp",
@@ -134,6 +138,8 @@ def get_series(series_id: str, *, as_of: date | None = None) -> dict:
 
 def available_at(series_id: str, day: date, *, as_of: date | None = None) -> date:
     """Возвращает дату доступности. Для плавающего выпуска STEO передайте дату оценки."""
+    if series_id in PUBLIC_CONTEXT or series_id in GPR_CATALOG:
+        raise ValueError("Дату доступности этого ряда читайте из локального архива Market Data.")
     series = get_series(series_id, as_of=as_of)
     if series["provider"] == "fred":
         points = load_alfred(series["params"]["fred_id"], day, day, as_of or date.today())

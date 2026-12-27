@@ -16,7 +16,15 @@ from engine_snapshot import (
     build_engine_snapshot,
     prepare_engine_inputs,
 )
-from history import HISTORY_START, HistoryUnavailable, open_history, refresh_history
+from gpr_data import GPR_CATALOG
+from history import (
+    HISTORY_START,
+    HistoryUnavailable,
+    enrich_public_context,
+    open_history,
+    refresh_history,
+)
+from public_context import PUBLIC_CONTEXT
 
 BRENT = "fred.brent_spot"
 STEO = "eia.steo.world_supply"
@@ -40,6 +48,7 @@ class MarketDataHistoryTests(unittest.TestCase):
             (DAY, 15.0, date(2022, 1, 5), date(2022, 1, 5)),
             (DAY, None, date(2022, 1, 6), THROUGH),
         ]
+        self.enterContext(patch("history.market_settings", return_value={"FRED_API_KEY": "fake"}))
         self.list_releases = self.enterContext(patch("history.list_steo_releases", return_value=releases))
         self.alfred = self.enterContext(patch("history.load_alfred_history", return_value=rows))
         self.observations = self.enterContext(patch("history.load_observations", side_effect=self.load))
@@ -52,6 +61,36 @@ class MarketDataHistoryTests(unittest.TestCase):
     def load(series_id, spec, start, end):
         available = max(DAY, spec.get("published_at", DAY))
         return [(DAY, 20.0 if spec["params"].get("edition") == "feb22" else 10.0, available)]
+
+    def test_refresh_preserves_configured_reader_group(self):
+        refresh_history(self.path, through=THROUGH)
+        self.assertEqual(self.path.stat().st_mode & 0o777, 0o600)
+        self.path.chmod(0o640)
+        previous = self.path.stat()
+        refresh_history(self.path, through=THROUGH)
+        current = self.path.stat()
+        self.assertNotEqual(current.st_ino, previous.st_ino)
+        self.assertEqual((current.st_gid, current.st_mode & 0o777), (previous.st_gid, 0o640))
+
+    def test_empty_tinvest_refresh_preserves_previously_covered_series(self):
+        refresh_history(self.path, through=THROUGH)
+        before = self.path.read_bytes()
+        ticker = "moex.close.SBER"
+        self.assertIn(ticker, json.loads(before)["series"])
+        self.observations.side_effect = lambda sid, *args: [] if sid == ticker else self.load(sid, *args)
+        with self.assertRaisesRegex(ValueError, r"moex\.close\.SBER"):
+            refresh_history(self.path, through=THROUGH)
+        self.assertEqual(self.path.read_bytes(), before)
+
+    def test_empty_tinvest_refresh_allows_old_observations_only_after_cutoff(self):
+        refresh_history(self.path, through=THROUGH)
+        ticker = "moex.close.SBER"
+        archive = json.loads(self.path.read_bytes())
+        archive["series"][ticker][0]["observations"] = [[THROUGH.isoformat(), 10, THROUGH.isoformat(), None]]
+        self.path.write_text(json.dumps(archive), encoding="utf-8")
+        self.observations.side_effect = lambda sid, *args: [] if sid == ticker else self.load(sid, *args)
+        refresh_history(self.path, through=date(2025, 6, 29))
+        self.assertFalse(json.loads(self.path.read_bytes())["series"][ticker][0]["observations"])
 
     def test_provider_refresh_does_not_replace_operator_issuer_credit_archive(self):
         self.path.parent.mkdir()
@@ -71,9 +110,24 @@ class MarketDataHistoryTests(unittest.TestCase):
             with self.assertRaises(HistoryUnavailable):
                 open_history(THROUGH)
 
+    def test_refresh_with_earlier_cutoff_keeps_each_eligible_gpr_vintage(self):
+        refresh_history(self.path, through=date(2025, 10, 1))
+        archive = json.loads(self.path.read_text())
+        archive["series"]["gpr.global.daily"] = [
+            {"published_at": day, "params": {"publication_evidence": {"kind": "github_public_master_push"}},
+             "observations": []}
+            for day in ("2025-07-01", "2025-05-01", "2025-03-01")
+        ]
+        self.path.write_text(json.dumps(archive))
+        refresh_history(self.path, through=date(2025, 6, 15))
+        updated = json.loads(self.path.read_text())
+        self.assertEqual([v["published_at"] for v in updated["series"]["gpr.global.daily"]],
+                         ["2025-05-01", "2025-03-01"])
+
     def test_explicit_refresh_and_offline_point_in_time_reads(self):
         refresh_history(self.path, through=THROUGH)
-        self.assertEqual(set(json.loads(self.path.read_text())["series"]), CATALOG.keys() - ISSUER_CREDIT_ARCHIVE.keys())
+        expected = CATALOG.keys() - ISSUER_CREDIT_ARCHIVE.keys() - PUBLIC_CONTEXT.keys() - GPR_CATALOG.keys()
+        self.assertEqual(set(json.loads(self.path.read_text())["series"]), expected)
         self.alfred.assert_called_once_with("DCOILBRENTEU", HISTORY_START, THROUGH, api_key="fake")
         self.assertTrue(all(call.args[2:] == (HISTORY_START, THROUGH) for call in self.observations.call_args_list))
         for provider in (self.list_releases, self.alfred, self.observations):
@@ -94,6 +148,54 @@ class MarketDataHistoryTests(unittest.TestCase):
                          ["no_data_as_of", "not_yet_published", "unknown_series"])
         for provider in (self.list_releases, self.alfred, self.observations):
             provider.assert_not_called()
+
+    def test_public_context_enriches_without_changing_original_series_or_cutoff(self):
+        refresh_history(self.path, through=THROUGH)
+        before = json.loads(self.path.read_bytes())
+        rows = [[DAY.isoformat(), 3.0, THROUGH.isoformat(), None]]
+        release = {key: ({**spec, "published_at": THROUGH}, rows) for key, spec in PUBLIC_CONTEXT.items()}
+        public_key = "eurostat.eu27.crude_imports.russia"
+        with patch("history.load_public_context", return_value=release) as load:
+            enrich_public_context(self.path)
+            load.assert_called_once_with(HISTORY_START, THROUGH)
+        after = json.loads(self.path.read_bytes())
+        self.assertEqual(after["through"], before["through"])
+        self.assertEqual({key: after["series"][key] for key in before["series"]}, before["series"])
+        old = check_coverage([public_key], "2022-01-01", "2025-06-29")["series"][public_key]
+        self.assertEqual(old, {"status": "not_yet_published", "published_at": THROUGH.isoformat()})
+        current = get_market_data([public_key], "2022-01-01", THROUGH.isoformat())["series"][public_key]
+        self.assertEqual(current["observations"], [{"date": "2022-01-01", "value": 3.0,
+                                                     "available_at": THROUGH.isoformat()}])
+        refresh_history(self.path, through=THROUGH)
+        self.assertEqual(json.loads(self.path.read_bytes()), after)
+
+    def test_missing_only_loads_just_new_rows_and_is_noop_once_complete(self):
+        refresh_history(self.path, through=THROUGH)
+        rows = [[DAY.isoformat(), 3.0, THROUGH.isoformat(), None]]
+        release = {key: ({**spec, "published_at": THROUGH}, rows) for key, spec in PUBLIC_CONTEXT.items()}
+        new_key = "eurostat.eu27.crude_imports.norway"
+        with patch("history.load_public_context", return_value=release):
+            enrich_public_context(self.path)
+        before = json.loads(self.path.read_bytes())
+        saved = before["series"].pop(new_key)
+        self.path.write_text(json.dumps(before))
+        with patch("history.load_public_context", return_value={new_key: release[new_key]}) as load:
+            enrich_public_context(self.path, missing_only=True)
+            load.assert_called_once_with(HISTORY_START, THROUGH, series_ids=(new_key,))
+            after = self.path.read_bytes()
+            enrich_public_context(self.path, missing_only=True)
+            self.assertEqual(self.path.read_bytes(), after)
+            load.assert_called_once()
+        before["series"][new_key] = saved
+        self.assertEqual(json.loads(after), before)
+
+    def test_public_context_load_failure_keeps_archive_bytes(self):
+        refresh_history(self.path, through=THROUGH)
+        before = self.path.read_bytes()
+        with (patch("history.load_public_context", side_effect=ValueError("bad provider response")),
+              self.assertRaisesRegex(ValueError, "bad provider response")):
+            enrich_public_context(self.path)
+        self.assertEqual(self.path.read_bytes(), before)
 
     def test_rates_only_refresh_offline_cutoff_and_atomic_failure(self):
         refresh_history(self.path, through=THROUGH, rates_only=True)

@@ -1,0 +1,18 @@
+{
+  "id": "regional_capacity_restart__base_coal_supply_impact",
+  "version": 1,
+  "target": "base_coal_supply_impact",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-coal-supply-impact/v4/suite.json", "sha256": "16f6278602a576b6b5f58b45eaf3f9686965e50db29045da8aebea4d5232a1ac"},
+  "drivers": {"coal_output_change_asia": {"stress": 0.16}},
+  "cases": [
+    {"name": "coal_world_output", "field": "coal_world_output", "expected": {"series": {"2025-03-01": 1000.0, "2025-03-02": 1000.0}}},
+    {"name": "coal_world_output_delta", "field": "coal_world_output_delta", "expected": {"series": {"2025-03-01": 0, "2025-03-02": 40.0}}},
+    {"name": "coal_world_output_delta_effect", "field": "coal_world_output_delta", "baseline_drivers": ["coal_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 40.0}}},
+    {"name": "australian_coal_usd_per_t", "field": "australian_coal_usd_per_t", "expected": {"series": {"2025-03-01": 110.0, "2025-03-02": 101.2}}},
+    {"name": "australian_coal_usd_per_t_effect", "field": "australian_coal_usd_per_t", "baseline_drivers": ["coal_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -8.8}}},
+    {"name": "australian_coal_usd_per_t_change", "field": "australian_coal_usd_per_t_change", "expected": {"series": {"2025-03-01": 0, "2025-03-02": -0.08}}},
+    {"name": "australian_coal_usd_per_t_change_effect", "field": "australian_coal_usd_per_t_change", "baseline_drivers": ["coal_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -0.08}}}
+  ]
+}

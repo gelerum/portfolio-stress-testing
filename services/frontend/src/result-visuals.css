@@ -1,0 +1,71 @@
+.reference-stage .stress-main .result-hero,
+.reference-stage .stress-main .result-chart,
+.reference-stage .stress-main .result-details {
+  --plot-base: #2b67ca;
+  --plot-stress: #7844b9;
+  --plot-loss: #bd3653;
+  --plot-gain: #197459;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+.reference-stage .stress-main .result-hero { background: #f0f3f6; }
+.reference-stage .stress-main .result-hero[data-tone='negative'] { background: #fff0f2; }
+.reference-stage .stress-main .result-hero[data-tone='positive'] { background: #e8f7ef; }
+.result-header { margin-bottom: 12px; font-size: 15px; overflow-wrap: anywhere; }
+.result-header .muted { display: block; margin-top: 4px; font-size: 13px; }
+.result-hero h2, .result-chart h2 { margin: 0 0 8px; }
+.result-hero-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 10px; }
+.result-hero-head h2 { font-size: 16px; }
+.result-hero-head > span { font-size: 12px; color: #53606d; }
+.result-amount {
+  display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline;
+  color: #28323e; font-size: clamp(24px, 7.5vw, 33px); font-weight: 750; line-height: 1.15;
+  letter-spacing: -.025em; font-variant-numeric: tabular-nums;
+}
+.result-hero[data-tone='negative'] .result-amount { color: #aa2341; }
+.result-hero[data-tone='positive'] .result-amount { color: #116c4e; }
+.result-amount small { font-size: 15px; letter-spacing: 0; }
+.result-hero-scope { margin-top: 8px; font-size: 13px; color: #374553; }
+.result-second-metric { padding-top: 9px; margin-top: 10px; border-top: 1px solid #14243c20; font-size: 13px; }
+.result-second-metric dt { color: #53606d; }
+.result-second-metric dd { margin: 2px 0 0; }
+.result-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 3px; }
+.result-branches > div { background: #f0f5ff; border-radius: 12px; padding: 6px 8px; }
+.result-branches > div[data-tone='stress'] { background: #f5eefc; }
+.result-branches dt { font-size: 12px; color: #40536a; }
+.result-branches dd { margin: 2px 0 0; font-size: 14px; font-weight: 700; }
+.result-branches dt::before { content: ''; display: inline-block; vertical-align: middle; width: 10px; border-top: 2px solid var(--plot-base); margin-right: 5px; }
+.result-branches [data-tone='stress'] dt::before { border-top: 2px dashed var(--plot-stress); }
+.result-line-plot { display: block; width: 100%; }
+.result-line-plot text { font-size: 11px; fill: #53606d; }
+.result-plot-grid { stroke: #e2e7ec; }
+.result-plot-gap { fill: #8d5bc222; }
+.result-plot-base, .result-plot-stress { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.result-plot-base { stroke: var(--plot-base); }
+.result-plot-stress { stroke: var(--plot-stress); stroke-dasharray: 6 4; }
+.result-plot-worst { fill: var(--plot-loss); stroke: white; stroke-width: 1.5; }
+.result-plot-dates { display: flex; justify-content: space-between; gap: 6px; margin: -7px 3% 0 24%; color: #53606d; font-size: 11px; }
+.impact-bars { list-style: none; padding: 0; margin: 11px 0 1px; display: grid; gap: 10px; }
+.impact-bar-label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3px 8px; font-size: 13px; }
+.impact-bar-label > span { text-align: end; margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.impact-bar-label small { color: #53606d; margin-left: 5px; }
+.impact-bar-track { height: 7px; background: #eef0f4; border-radius: 5px; margin-top: 4px; position: relative; }
+.impact-bars[data-mixed='true'] .impact-bar-track::after { content: ''; position: absolute; inset: -2px auto -2px 50%; border-left: 1px solid #566477; }
+.impact-bar-track > span { display: block; position: absolute; inset-block: 0; border-radius: inherit; background: var(--plot-color, #778699); }
+.impact-bars [data-tone='loss'] { --plot-color: var(--plot-loss); }
+.impact-bars [data-tone='gain'] { --plot-color: var(--plot-gain); }
+.impact-bars [data-tone='base'] { --plot-color: var(--plot-base); }
+.impact-bars [data-tone='stress'] { --plot-color: var(--plot-stress); }
+.impact-bars [data-tone='loss'] .impact-bar-label > span { color: #a32943; }
+.impact-bars [data-tone='gain'] .impact-bar-label > span { color: #14674d; }
+.result-details > summary { cursor: pointer; font-weight: 650; }
+.result-details > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.result-details-copy { margin-top: 12px; font-size: 13px; }
+.result-details-copy > p + p { margin-top: 6px; }
+.reference-stage .stress-main .result-details .report-passport { margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); box-shadow: none; border-radius: 0; }
+.result-details-copy ul { padding-inline-start: 18px; }
+.stress-main .result-chart .muted { font-size: 13px; }
+.result-chart .parameter-report-link { min-height: 38px; }
+.result-availability { margin: 0 6px 12px; font-size: 13px; }
+.result-return { margin: 0 0 10px; }

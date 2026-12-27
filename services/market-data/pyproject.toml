@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
     "openpyxl>=3.1.5",
+    "xlrd==2.0.2",
     "python-dotenv>=1.2.4",
     "requests>=2.32,<3",
 ]
@@ -16,4 +17,4 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-py-modules = ["alfred_data", "api", "bond_evidence", "catalog", "cbr_rates", "engine_snapshot", "history", "loaders", "market_rpc", "market_settings", "snapshots", "steo_releases"]
+py-modules = ["alfred_data", "api", "bond_evidence", "catalog", "cbr_rates", "close_recovery", "dataset_requirements", "eia_chokepoint_context", "engine_snapshot", "history", "gpr_data", "gpr_evidence", "gpr_gharchive", "loaders", "market_rpc", "market_settings", "public_context", "snapshots", "steo_releases", "web_discovery"]

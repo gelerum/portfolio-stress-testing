@@ -1,0 +1,37 @@
+name: Geopolitical scenario regression
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scenario-agent-offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Verify the 15 original texts and ticker/contract regressions
+        env:
+          PYTHONPATH: ${{ github.workspace }}/proto:${{ github.workspace }}/services/portfolio:${{ github.workspace }}/services/scenario-agent
+        run: |
+          uv run --project services/scenario-agent --locked --with pytest python -m pytest -q services/scenario-agent
+          uv run --project services/scenario-agent --locked python -m unittest -q scripts.test_probe_geopolitical_scenarios
+
+  conditional-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Route all 15 original inputs, reread saved controls, and check gas-capacity arithmetic
+        env:
+          PYTHONPATH: ${{ github.workspace }}/proto:${{ github.workspace }}/services/portfolio:${{ github.workspace }}/services/scenario-agent:${{ github.workspace }}/services/api-gateway
+        run: |
+          uv run --project services/simulation-service --locked --with pytest python -m pytest -q \
+            'scripts/test_tanker_workflow.py::test_tanker_workflow_admission_and_saved_physical_report[store_fixture]' \
+            scripts/test_maghreb_capacity_pilot.py

@@ -1,99 +1,92 @@
-# Что должен доказать следующий прогон
+# Portfolio decision experiments
 
-Цель — не угадать цену, а выяснить, когда перераспределение 20 п.п. из LKOH в SBMM меняет риск и чего это стоит в базовой ветке. SBMM — фонд денежного рынка, а не наличные и не гарантированный доход. Сравнение условное; это не рекомендация купить или продать.
+How does a pre-stress shift of 20 percentage points from LKOH to SBMM change the result, and what does it cost without a shock? SBMM is a priced money-market fund, not cash or a guaranteed return. These experiments compare **starting compositions**. They do not execute the [cost-aware allocation policy](../../model.md) or the [historical replay](../../research/rebalance-replay.md).
 
-## Референсы
+## Reproduce the synthetic oil example
 
-- [Portfolio Visualizer: Portfolio Backtesting](https://www.portfoliovisualizer.com/backtest-portfolio) сравнивает до трёх составов с бенчмарком, поддерживает правила ребалансировки, декомпозицию и просадку. Заимствуем сопоставимые колонки и атрибуцию, но явно обозначаем, что наш одноразовый переход **до стресса** не является периодической ребалансировкой. Их пример использует total return, простой ряд закрытий ему не эквивалентен.
-- [Portfolio Visualizer: Monte Carlo](https://www.portfoliovisualizer.com/monte-carlo-simulation) явно разделяет исторические, прогнозные, статистические и параметризованные модели. У нас первый шаг — именованные детерминированные варианты шока. Без оценённых распределений не показываем вероятности, квантили или «шанс потерять».
-
-- [MSCI Risk Management Solutions](https://www.msci.com/data-and-analytics/risk-management-solutions) описывает макросценарии, настраиваемые параметры и объяснение факторов риска. Заимствуем связку «макрофактор → позиции → показатель риска» и видимые допущения. Это продуктовый референс по официальной странице, не независимый тест его качества или доказательство равенства моделей.
-
-## Гипотезы и критерии
-
-| Приоритет | Гипотеза и новая задача | Проверка, которая может её опровергнуть |
-|---|---|---|
-| 0 | Один стенд реально проводит пользователя от карточки к сохранённому отчёту | На чистом Compose проверить загрузку по браузеру, поддержанный и неподдержанный запросы, отсутствующие данные и повторное чтение того же `runId` после рестарта. Отдельно маркировать фикстуру и живой источник. |
-| 1 | Снижение концентрации защищает при нефтяном шоке, но защита может стоить доходности или менять знак | Hold / shift на одном капитале, дате оценки, горизонте, календаре и макроснимке; затем сравнить нефтяной, диверсифицированный и резервный составы. Прогнать перебои 7/30 дней, с компенсацией/без, не усреднять варианты. Отдельно вывести `stress_shift − stress_hold` и `base_shift − base_hold`, просадку от пика и вклады с датой. Нулевой шок должен давать ровно нулевую разницу base/stress внутри стратегии. Отрицательный эффект shift не скрывать. |
-| 2 | Scenario Agent добавляет ценность, если выбирает роли и связи сам, а не находит строку манифеста | Дать две разные гипотезы без манифеста сценариев. Логировать каталог кандидатов, выбранные роли/связи, входы и причины отказа. Модель предлагает план, строгий валидатор ограничивает типы/единицы/порядок зависимостей/лимиты; Market Data проверяет наличие, Reviewer независимо выбирает наборы тестов. Неизвестная роль, выдуманный датасет, утечка будущих данных и неподдержанная бумага должны остановить расчёт до запуска Engine. |
-| 3 | Ставка добавляет независимый канал риска, а не повторяет нефтяную чувствительность | История действующей ставки и бескупонная кривая ОФЗ добавлены в [Market Data](../../../services/market-data/README.md#ключевая-ставка-и-офз). Для исторического теста собрать отдельный архив объявлений и подтвердить даты решения, вступления и доступности. Использовать surprise только при наличии ожиданий на момент до объявления; иначе подписать шок `+100 б.п.` как условный. Кандидаты модулей: `policy_rate_shock`, `rate_equity_response`, `money_market_accrual`. Последний калибровать на RUONIA и сверять с ценой/расходами фонда; не считать SBMM безрисковым и не начислять один эффект дважды. Отдельные фикстуры: 0/±100 б.п., дата вступления, выходные, неполное покрытие; затем независимые исторические окна и сравнение с «цена заморожена». |
-| 4 | Параллельные прогоны экономят время без роста хвостовой задержки | На одинаковых данных и digest сравнить 1/2/4 рабочих ветки, без параллельного запуска нескольких CPU-моделей по всем ядрам. Измерить p50/p95, RSS, прогоны/мин и идентичность результатов; отдельно сравнить embeddings на 1/4/всех потоках. |
-
-## Что уже подтверждено
-
-- Изолированный Compose: Nginx отдал страницу и доступную тестовую карточку, затем `POST /api/v1/runs` вернул 200, база 100 ₽, стресс 90 ₽, вклад T −10 ₽. Отчёт с точной версией автоматически построенного `transit` и квитанцией Review получен по gRPC до и после рестарта Simulation Service; SHA-256 совпал. Архив/позиции/ответы модели тестовые, один опорный модуль загружен как тестовая фикстура. Дополнительно Chromium (390×844) прошёл «Аналитика → Стресс-тест → Compose smoke → Рассчитать → отчёт → к выбору»; HTTP 200 и итог −10 ₽, run ID `6b9edb3e-b45c-40c3-952b-aa3357d21b3b`. Из-за недоступного localhost-порта Playwright пересылал запросы `curl` в Nginx внутри контейнера; ответы не подменялись. Это не проверка доступа с машины жюри, не живой Discovery и не историческая проверка модели.
-
-- Дневные свечи T‑Invest: 21 общая дата для LKOH, TATN, SIBN, SBER, YDEX, MTSS, NLMK и SBMM в интервале 16.02–10.03.2026. С TLS-проверкой; счета и составы не использовались. Это не сертификат торгового календаря и не доказательство макропокрытия или истории с 2022 года.
-- `services/portfolio/demo_portfolios.py` строит четыре синтетических снимка по ₽1 млн из переданных котировок, проверяет дату доступности и пишет файлы `0600`. Количества дробные для точных целевых весов; комиссии, налоги, лоты, проскальзывание и дивиденды не моделируются. Это подготовленные **входы**, не вычисленный эффект сделки и не UI-переключатель.
-- Для реального исторического расчёта ещё нужны проверенные на дату старта макроданные, явные торговые сессии, оценённые чувствительности и опорный расчёт. Не переносить текущий винтаж или ряд из legacy в PIT-архив без сверки происхождения/дат доступности.
-
-## Сервисная репетиция
-
-Из корня репозитория, на предварительно поднятом **изолированном** Compose-проекте `ts-compose-check` с Registry, Engine, Simulation Service и их БД. Нужен локальный архив ЦБ (`history --rates-only`, см. ниже). Скрипт не настраивает этот стенд с нуля и не работает с основным проектом или пользовательскими позициями.
+From the repository root on Linux with uv and Python 3.12:
 
 ```bash
+out=$(mktemp -d)
 export PYTHONPATH="$PWD/proto:$PWD/services/review-agent:$PWD/services/portfolio:$PWD/services/market-data"
-uv run --offline --directory services/market-data --locked --with "$PWD/services/simulation-engine" \
-  python ../../examples/service_decisions.py \
-  --rates data/cbr-rates-history.json --output /tmp/stage3-live.json
-# Только изолированный стенд:
-docker restart ts-compose-check-simulation-service-1
-uv run --offline --directory services/market-data --locked --with "$PWD/services/simulation-engine" \
-  python ../../examples/service_decisions.py --verify-existing --output /tmp/stage3-live.json
+uv run --directory services/market-data --locked --with "$PWD/services/simulation-engine" \
+  python ../../examples/hormuz_decision.py --output "$out/hormuz.json"
+uv run --directory services/market-data --locked --with "$PWD/services/simulation-engine" \
+  --with pytest python -m pytest -q ../../examples/test_decision_examples.py
 ```
 
-Скрипт один раз на семейство сценариев получает байты снимка через локальный Market Data gRPC, проверяет даты базовых значений и передаёт одинаковые байты подготовленному `RunComparison`. Registry применяет допуск точных версий; **записи о допуске явно помечены как тестовые**, не как независимая семантическая проверка. ОФЗ в стенде — двухпозиционный демонстрационный модуль на основе проверенной формулы одиночной позиции; не каталог реальных выпусков. Затем Engine выполняет ветки по RPC, Simulation Service сохраняет полный `RunReport` и возвращает компактный результат. Межпортфельная сводка `comparisons` собирается в CLI из сохранённых пар с `run_ids`; `reports` содержит полные отчёты и их SHA‑256.
+[The example](../../../examples/hormuz_decision.py) builds a synthetic archive, prepares one snapshot and runs `oil_supply@1`, `oil_price@5`, `asset_response@2` and `portfolio@3`. It records the module hashes. Marks, holdings, calendar and training observations are synthetic. No broker data, Registry RPC, approval or saved `RunReport` is involved.
 
-| Сценарий | Hold (стресс на финише) | Shift (стресс на финише) | Shift − hold |
-|---|---:|---:|---:|
-| Ормуз, три дня | 900 000 ₽ | 920 000 ₽ | +20 000 ₽ |
-| ОФЗ, короткий конец вверх | 1 000 000 ₽ | 994 793,25 ₽ | −5 206,75 ₽ |
-| ОФЗ, длинный конец вверх | 914 816,37 ₽ | 931 853,09 ₽ | +17 036,73 ₽ |
+Inspect `variants.three-day-starts-on-session.runs` in the output. Rounded to whole RUB:
 
-Во всех сравнениях базовый результат — 1 млн ₽; нулевые варианты обоих семейств дали точное совпадение базы и стресса. Вклады сверены с разницей на дате атрибуции; неправильный хеш модуля и повреждённый снимок отклонены без сохранения отчёта. Два запуска с новыми UUID дали одинаковые численные сводки и хеши снимков, а после перезапуска считаны все 10 отчётов с прежними хешами. Это тест существующего внутреннего сервиса, не новый API сравнения портфелей и не проверка Gateway, сценарного планировщика или Discovery.
+| Starting composition | Final baseline | Final stress | Maximum stress drawdown |
+| --- | ---: | ---: | ---: |
+| Oil | 1,000,000 | 900,000 | 40.00% |
+| Diversified | 1,000,000 | 935,000 | 32.61% |
+| Reserve | 1,000,000 | 975,000 | 16.13% |
+| Oil with 20 pp shifted to SBMM | 1,000,000 | 920,000 | 34.29% |
 
-## Воспроизводимая репетиция решения
+The shift finishes 20,000 RUB ahead of holding under stress, but trails by 100,000 RUB at intermediate marks. A closure entirely between the synthetic valuation sessions has no asset-price effect here. This is a limitation of the modeled transmission channel. A zero shock must leave both paths identical. Daily position contributions are checked against the aggregate difference.
 
-Из корня репозитория:
+[Portfolio construction](../../../services/portfolio/demo_portfolios.py) permits fractional quantities for exact weights. No commissions, taxes, lot constraints, slippage or dividends apply to this composition comparison.
 
-```sh
-export PYTHONPATH="$PWD/proto:$PWD/services/review-agent:$PWD/services/portfolio"
-uv run --directory services/market-data --locked --with "$PWD/services/simulation-engine" \
-  python ../../examples/hormuz_decision.py --output /tmp/hormuz-decision.json
-uv run --directory services/market-data --locked --with "$PWD/services/simulation-engine" \
-  --with pytest pytest -q ../../examples/test_decision_examples.py .
-```
+## Independent OFZ curve sensitivity
 
-Синтетический архив текущего формата → Market Data → четыре закреплённых YAML по SHA‑256 → Engine. Эталонные позиции, цены, календарь и обучающие ряды искусственные; котировки T‑Invest здесь **не используются**. Один снимок на все ветки и варианты. Этот офлайн-пример не вызывает Registry RPC, не утверждает модули, не сохраняет `RunReport` и не подменяет контейнерное демо.
+The first command below fetches Bank of Russia data. Skip it if a suitable rates archive is already present. See [source availability](../../../services/market-data/README.md#source-specific-availability).
 
-| Состав | База на конец | Стресс на конец | Просадка от пика (стресс) |
-|---|---:|---:|---:|
-| Нефтяной | 1 000 000 ₽ | 900 000 ₽ | 40,00% |
-| Диверсифицированный | 1 000 000 ₽ | 935 000 ₽ | 32,61% |
-| Резервный | 1 000 000 ₽ | 975 000 ₽ | 16,13% |
-| Нефтяной, 20 п.п. LKOH → SBMM до старта | 1 000 000 ₽ | 920 000 ₽ | 34,29% |
-
-Перенос даёт +20 000 ₽ на конец при трёхдневном шоке, но на пике стрессовой ветки даёт **−100 000 ₽** относительно исходного состава. Закрытие только между двумя синтетическими сессиями не меняет цены активов в этой модели; это ограничение сессионного канала, не утверждение о реальном рынке. Нулевой шок оставляет ветки одинаковыми. JSON содержит обе траектории и дневные вклады, сверенные с разностью стоимости портфеля.
-
-### Независимая чувствительность к кривой ОФЗ
-
-```sh
+```bash
 uv run --directory services/market-data --locked python -m history --rates-only
 MARKET_DATA_HISTORY_PATH=data/cbr-rates-history.json \
   uv run --directory services/market-data --locked --with "$PWD/services/simulation-engine" \
   python ../../examples/ofz_curve_decision.py --start 2024-02-08
 ```
 
-На 00:00 UTC 08.02.2024 доступны данные ЦБ от 07.02: ключевая 16,00%; 2 года 12,98%; 5 лет 11,88%; 10 лет 11,82%. Последняя доступная RUONIA — 16,00% от 06.02, опубликована 07.02. Ключевая и RUONIA — контекст, не вход формулы. Сравниваем ₽1 млн в гипотетическом десятилетнем нулевом купоне с переводом 20% в двухлетний. Все варианты используют один снимок и один модуль `ofz_zero_coupon@1` с закреплённым SHA‑256.
+[The curve example](../../../examples/ofz_curve_decision.py) compares 1 million RUB in a hypothetical ten-year zero-coupon bond with 20% shifted into a two-year bond. At midnight UTC on February 8, 2024, the selected February 7 curve was 12.98%, 11.88% and 11.82% at two, five and ten years. The 16% key rate and the February 6 RUONIA of 16%, published February 7, are context only. Each variant uses the same snapshot and pinned `ofz_zero_coupon@1`.
 
-| Сдвиг узлов 2 / 5 / 10 лет, б.п. | Короткий состав минус исходный |
-|---|---:|
-| +100 / +100 / +100 | +13 543 ₽ |
-| −100 / −100 / −100 | −15 210 ₽ |
-| 0 / 0 / 0 | 0 ₽ |
-| +150 / +75 / 0 | −5 207 ₽ |
-| 0 / +50 / +100 | +17 037 ₽ |
+| Shift at 2 / 5 / 10 years (bp) | Shorter allocation minus original (RUB) |
+| --- | ---: |
+| +100 / +100 / +100 | +13,543 |
+| −100 / −100 / −100 | −15,210 |
+| 0 / 0 / 0 | 0 |
+| +150 / +75 / 0 | −5,207 |
+| 0 / +50 / +100 | +17,037 |
 
-Гипотеза «укорочение всегда защищает» не прошла: при росте только короткого конца короткая бумага теряет, а исходная позиция не меняется. Узел 5 лет показан для формы кривой, позиций в нём нет. Это мгновенная переоценка условных инструментов в Engine, не цены конкретных выпусков, не причинный эффект решения ЦБ и не доступный из Gateway сценарий. Купоны, перенос во времени и торговые издержки отсутствуют; каталог модуля не означает допуск Registry. Offline Review проверил 10 случаев, в том числе дробный срок, переход доходности через ноль и переполнение. Набор отклоняет три заведомо неверные формулы: неправильный перевод б.п., умножение вместо степени и игнорирование исходной доходности. Контракт v1 ограничен сроком 0,01–30 лет, исходной доходностью от −50% до +100% и шоком ±500 б.п.; погашенный инструмент не поддержан.
+Reducing duration does **not** always help. When only the short end rises, the new short position loses value while the original long position is unchanged. The five-year point illustrates curve shape but has no holding. This is immediate repricing, not an actual issue price, policy announcement effect or trade. There are no coupons, carry or fees. The v1 contract covers 0.01–30 years, starting yields from −50% to +100% and shocks up to ±500 bp. A matured instrument is outside its domain.
 
-Первая проверка параллелизма: 16 повторов этого офлайн-расчёта на прогретом архиве, `ThreadPoolExecutor`, `OPENBLAS_NUM_THREADS=1`. Все JSON совпали по SHA‑256. Для 1/2/4 потоков: 811/785/763 прогонов в минуту; p50 — 74/153/294 мс, p95 — 76/168/447 мс. Это короткий локальный замер без RSS и без HTTP, а не нагрузочный тест. Для этой задачи оставляем последовательный режим; отдельно нужно проверить процессы и серверную конкуренцию.
+The original offline check recorded ten cases including fractional maturity, crossing zero yield and overflow. Negative controls used incorrect basis-point conversion, multiplication in place of exponentiation and omission of the initial yield. This does not imply live Registry approval.
+
+## Earlier service rehearsal
+
+These are historical test notes, not a current deployment claim. The [service client](../../../examples/service_decisions.py) requires a separately provisioned isolated Compose project, Registry, Engine, Simulation Service, their databases and a local rates archive. It does not initialize them. The rehearsal used test admissions rather than independent live semantic review and a two-position demonstration OFZ module, not a real issue catalog.
+
+The client supplied identical snapshot bytes to each comparison within a scenario family. Simulation Service persisted `RunReport` messages. The CLI linked saved pairs by run IDs to construct `comparisons`; this was not a public portfolio-comparison API.
+
+| Rehearsal | Hold under stress (RUB) | Shift under stress (RUB) | Difference (RUB) |
+| --- | ---: | ---: | ---: |
+| Hormuz, three days | 900,000 | 920,000 | +20,000 |
+| OFZ, short end up | 1,000,000 | 994,793.25 | −5,206.75 |
+| OFZ, long end up | 914,816.37 | 931,853.09 | +17,036.73 |
+
+The original run recorded a 1 million RUB baseline, equal paths under zero shock, reconciled contributions, rejection of a wrong module hash or damaged snapshot without report creation, and matching report hashes after an application restart for ten reports. It did not exercise the Gateway, planner or Discovery.
+
+For an already prepared **disposable** rehearsal project only, set the import path as above and run:
+
+```bash
+uv run --directory services/market-data --locked --with "$PWD/services/simulation-engine" \
+  python ../../examples/service_decisions.py --rates data/cbr-rates-history.json --output "$out/service.json"
+# Restart only the isolated Simulation Service before verifying persisted results.
+uv run --directory services/market-data --locked --with "$PWD/services/simulation-engine" \
+  python ../../examples/service_decisions.py --verify-existing --output "$out/service.json"
+```
+
+An earlier isolated HTTP/browser fixture returned 100 RUB baseline, 90 RUB stress and a −10 RUB contribution for T. It used synthetic data, substituted model responses, a seeded dependency and a browser-to-container forwarding step. This did not establish direct external reachability. A separate T-Invest check found 21 common daily marks for LKOH, TATN, SIBN, SBER, YDEX, MTSS, NLMK and SBMM between February 16 and March 10, 2026. That is neither an exchange calendar nor evidence of full macro history.
+
+## Evaluation criteria and references
+
+- **Delivery:** distinguish live inputs from fixtures. Exercise supported, unsupported and missing-data requests and retrieve the original report after restart.
+- **Decision quality:** hold starting wealth, calendar, horizon and inputs constant. Compare baseline and stress separately. Longer 7- and 30-day scenarios with and without compensation would test sensitivity, not assign probabilities.
+- **Planning:** compare different hypotheses without preselected manifest rows. Record candidate roles and rejection reasons. Reject unknown inputs, future observations and unsupported instruments before execution.
+- **Rates:** distinguish announcement, effective date and availability. A rate surprise requires contemporaneous expectations. A hypothetical 100 bp shock does not. Do not count a fund's rate exposure twice.
+- **Concurrency:** compare tail latency, memory, throughput and identical outputs before increasing workers. An earlier 16-repeat warm-archive trial with `ThreadPoolExecutor` and `OPENBLAS_NUM_THREADS=1` recorded 811/785/763 runs per minute and p95 of 76/168/447 ms at 1/2/4 threads respectively (p50: 74/153/294 ms). JSON hashes matched. Hardware and RSS were not recorded. This short offline observation is not an HTTP load test or a general scaling result.
+
+Product references: [Portfolio Visualizer backtesting](https://www.portfoliovisualizer.com/backtest-portfolio) for comparable columns and drawdown, [Monte Carlo](https://www.portfoliovisualizer.com/monte-carlo-simulation) for separating probabilistic and historical assumptions, and [MSCI risk management](https://www.msci.com/data-and-analytics/risk-management-solutions) for connecting factors to holdings. These are design references, not performance baselines or claims of model equivalence.

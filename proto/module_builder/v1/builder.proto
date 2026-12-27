@@ -16,6 +16,13 @@ message BuildRequest {
   repeated string outputs = 5;  // Exact names expected by the scenario.
   repeated string contributions = 6;  // Reducers to which the module contributes.
   ScenarioScope scope = 7;  // Present for validated Scenario Agent plans.
+  ReviewFeedback review_feedback = 8; // Only when replacing a failed version in the same run.
+}
+
+message ReviewFeedback {
+  module_registry.v1.ModuleRef rejected_ref = 1;
+  string review_id = 2;
+  string hint = 3;
 }
 
 message ScenarioScope {

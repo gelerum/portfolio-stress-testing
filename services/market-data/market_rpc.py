@@ -2,16 +2,27 @@
 
 import hashlib
 import hmac
+import json
 import logging
 import os
 import re
+import sqlite3
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 from math import isfinite
+from pathlib import Path
 
 import grpc
+from close_recovery import Store, configured_path, source_url
 from engine_snapshot import Binding, SnapshotUnavailable, prepare_engine_inputs
-from history import HISTORY_START, HistoryUnavailable, NoDataAsOf, open_history, read_series
+from history import (
+    HISTORY_START,
+    HistoryUnavailable,
+    NoDataAsOf,
+    open_history,
+    read_series,
+)
+from web_discovery import DATASET, ReferenceRecovery
 
 pb, rpc = grpc.protos_and_services("market_data/v1/market.proto")
 LOG = logging.getLogger(__name__)
@@ -26,6 +37,9 @@ class MarketData(rpc.MarketDataServicer):
             raise ValueError("configure distinct Market Data capabilities")
         self.snapshot_auth = "Bearer " + snapshot_token
         self.probe_auth = "Bearer " + probe_token
+        self.references = ReferenceRecovery(
+            Path(os.getenv("MARKET_REFERENCE_ARCHIVE", "data/verified-references.sqlite3")),
+            os.getenv("SEARXNG_URL"), os.getenv("SEARXNG_API_KEY"), os.getenv("SEARXNG_AUTH", "x-api-key"))
 
     @staticmethod
     def _authorize(context, expected):
@@ -41,9 +55,31 @@ class MarketData(rpc.MarketDataServicer):
             context.abort(grpc.StatusCode.INVALID_ARGUMENT, "invalid archive date")
         try:
             open_history(as_of)
-        except (HistoryUnavailable, OSError):
+        except (HistoryUnavailable, OSError, sqlite3.Error):
             return pb.ArchiveStatus(available=False)
         return pb.ArchiveStatus(available=True)
+
+    def ReferenceCapacity(self, request, context):
+        self._authorize(context, self.probe_auth)
+        try:
+            cutoff = date.fromisoformat(request.as_of)
+            if request.dataset != DATASET or not HISTORY_START <= cutoff <= datetime.now(UTC).date():
+                raise ValueError
+        except ValueError:
+            context.abort(grpc.StatusCode.INVALID_ARGUMENT, "unknown reference or invalid cutoff")
+        try:
+            state, reference = self.references.lookup(cutoff)
+        except (ValueError, OSError, sqlite3.Error):
+            context.abort(grpc.StatusCode.UNAVAILABLE, "reference archive unavailable")
+        if state == "pending":
+            context.abort(grpc.StatusCode.UNAVAILABLE, "market_data_recovery_pending")
+        if state != "available":
+            context.abort(grpc.StatusCode.FAILED_PRECONDITION, "reference_" + state)
+        return pb.ReferenceCapacityResult(dataset=DATASET, as_of=request.as_of, editions=[
+            pb.CapacityEdition(edition_date=row["edition"], bcf_per_year=row["value"], source_url=row["source_url"],
+                               source_table=row["table"], sha256=row["raw_sha256"], available_from=row["available_from"],
+                               availability_evidence_url=row["availability_evidence_url"] or "")
+            for row in reference["observations"]])
 
     def EquityCloseMove(self, request, context):
         self._authorize(context, self.probe_auth)
@@ -56,18 +92,41 @@ class MarketData(rpc.MarketDataServicer):
         try:
             series = read_series(open_history(cutoff), f"moex.close.{request.ticker}",
                                  max(HISTORY_START, day - timedelta(days=14)), cutoff, day)
-        except (HistoryUnavailable, NoDataAsOf, OSError):
+        except NoDataAsOf:
+            self._recover_closes(request.ticker, day, cutoff, context)
+        except (HistoryUnavailable, OSError):
             context.abort(grpc.StatusCode.FAILED_PRECONDITION, "equity closes unavailable at cutoff")
+        except sqlite3.Error:
+            context.abort(grpc.StatusCode.UNAVAILABLE, "market recovery store unavailable")
         rows = sorted(series["observations"], key=lambda row: row["date"])
         # The MOEX archive labels its currency RUB; an equity close is per share.
         if (series["unit"] not in ("RUB", "RUB/share") or series["params"].get("kind") != "share"
-                or series["params"].get("ticker") != request.ticker or len(rows) < 2
-                or rows[-1]["date"] != request.day or
-                rows[-2]["date"] >= request.day or any(not isfinite(row["value"]) or row["value"] <= 0
-                                                       for row in rows[-2:])):
+                or series["params"].get("ticker") != request.ticker):
+            context.abort(grpc.StatusCode.FAILED_PRECONDITION, "unexpected equity series metadata")
+        if len(rows) < 2 or rows[-1]["date"] != request.day:
+            self._recover_closes(request.ticker, day, cutoff, context)
+        if rows[-2]["date"] >= request.day or any(not isfinite(row["value"]) or row["value"] <= 0 for row in rows[-2:]):
             context.abort(grpc.StatusCode.FAILED_PRECONDITION, "two distinct positive closes required")
         return pb.EquityCloseMoveResult(previous_day=rows[-2]["date"],
                                         previous_close=rows[-2]["value"], close=rows[-1]["value"])
+
+    @staticmethod
+    def _recover_closes(ticker, day, cutoff, context):
+        path = configured_path()
+        if path is not None:
+            try:
+                source_url(ticker)
+                state = Store(path).enqueue(ticker, day, cutoff)
+            except ValueError:
+                state = 'unsupported'
+            except sqlite3.Error:
+                context.abort(grpc.StatusCode.UNAVAILABLE, "market recovery store unavailable")
+            # Publication may have committed between the archive read and enqueue.
+            if state in ('search', 'verify', 'published'):
+                context.abort(grpc.StatusCode.UNAVAILABLE, "market_data_recovery_pending")
+            if state == 'failed':
+                context.abort(grpc.StatusCode.UNAVAILABLE, "market_data_recovery_failed")
+        context.abort(grpc.StatusCode.FAILED_PRECONDITION, "two verified equity closes unavailable at cutoff")
 
     def PrepareSnapshot(self, request, context):
         self._authorize(context, self.snapshot_auth)
@@ -75,9 +134,23 @@ class MarketData(rpc.MarketDataServicer):
 
     def CheckCoverage(self, request, context):
         self._authorize(context, self.probe_auth)
+        if any(len(binding.lags) > 16 for binding in request.bindings.values()):
+            context.abort(grpc.StatusCode.RESOURCE_EXHAUSTED, "too many coverage lags")
         result = self._snapshot(request, context)
-        return pb.CoverageResult(snapshot_sha256=hashlib.sha256(result.snapshot_json).digest(),
-                                 baselines=result.baselines)
+        response = pb.CoverageResult(snapshot_sha256=hashlib.sha256(result.snapshot_json).digest(),
+                                     baselines=result.baselines)
+        if any(binding.lags for binding in request.bindings.values()):
+            series = json.loads(result.snapshot_json)["series"]
+            start = date.fromisoformat(request.simulation_start)
+            for alias, binding in request.bindings.items():
+                days = {(start - timedelta(days=lag)).isoformat() for lag in binding.lags}
+                if days:
+                    item = series[alias]
+                    for row in item["rows"]:
+                        if row["day"] in days:
+                            response.exact_lagged_observations[alias].rows.add(day=row["day"], value=row["value"],
+                                source=item["source"], dataset=item["dataset"])
+        return response
 
     def _snapshot(self, request, context):
         if request.ByteSize() > 256 * 1024 or len(request.bindings) > 128 or len(request.baselines) > 128:
@@ -94,7 +167,10 @@ class MarketData(rpc.MarketDataServicer):
                 simulation_start=date.fromisoformat(request.simulation_start),
                 observation_as_of=date.fromisoformat(request.observation_as_of) if request.observation_as_of else None,
             )
-        except (SnapshotUnavailable, HistoryUnavailable, OSError) as exc:
+        except (OSError, sqlite3.Error):
+            LOG.warning("Market Data archive I/O failed")
+            context.abort(grpc.StatusCode.UNAVAILABLE, "market archive temporarily unreadable")
+        except (SnapshotUnavailable, HistoryUnavailable) as exc:
             LOG.warning("Market Data snapshot unavailable: %s", exc)
             context.abort(grpc.StatusCode.FAILED_PRECONDITION, "market history does not cover the requested inputs")
         except (ValueError, KeyError, OverflowError):

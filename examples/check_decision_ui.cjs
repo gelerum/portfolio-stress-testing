@@ -26,11 +26,14 @@ async function main() {
       const heading = page.getByRole('heading', { name: 'Холд или ребаланс' });
       await heading.waitFor();
       assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Холд или ребаланс');
-      const summary = page.getByRole('region', { name: 'Что меняет ребаланс' });
+      const summary = page.getByRole('region', { name: 'Эффект разового ребаланса' });
       assert.match(await summary.textContent(), /19\s631,78/);
       assert.match(await summary.textContent(), /100\s560,22/);
-      assert.match(await summary.textContent(), /цель 20% · в модели 19,998%/);
+      assert.match(await summary.textContent(), /вес 19,998% при цели 20%/);
       assert.match(await summary.textContent(), /Целевой вес не достигнут/);
+      const drawdown = page.getByRole('region', { name: 'Максимальная просадка' });
+      assert.equal(await drawdown.getByRole('listitem').count(), 4);
+      assert.equal(await page.getByText('Ребаланс в этом сценарии не сравнивался.').count(), 0);
       if (width === 390 && process.env.DECISION_UI_SCREENSHOT) {
         await page.screenshot({ path: process.env.DECISION_UI_SCREENSHOT });
       }
@@ -52,6 +55,8 @@ async function main() {
       await page.keyboard.press('Enter');
       assert.equal(await readings.isVisible(), false);
       const fees = page.getByRole('combobox', { name: 'Комиссия на сторону' });
+      assert.equal(await fees.isVisible(), false);
+      await page.getByText('Сделка и чувствительность', { exact: true }).click();
       assert.equal(await fees.inputValue(), '10');
       await fees.selectOption('100');
       const sensitivity = page.getByRole('region', { name: 'Чувствительность' });

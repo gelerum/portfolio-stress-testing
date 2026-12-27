@@ -1,0 +1,317 @@
+{
+  "id": "hormuz_portfolio",
+  "version": 6,
+  "target": "portfolio",
+  "fixture": "hormuz_market_v3",
+  "contract": "Value the 13 fixed quantity positions in RUB at current modeled prices. Compute each position's daily P&L vs previous day and cumulative P&L vs its initial price. Sum positions and initial valuations and output portfolio value, daily and cumulative P&L. Economic profile: each signed holding lies in [-1e12,1e12] shares, and every initial, previous and current price in [1e-9,1e12] RUB/share. Reject values outside those bounds. Value current and initial holdings with compensated binary64 sums of rounded position values (rounding measured relative to gross positions). For fixed quantities compute total daily and cumulative P&L with a stable same-unit sum of the corresponding position P&Ls; preserve a small representable residual after large long and short contributions cancel. A price held constant contributes zero daily P&L, independent of how the caller summed the initial portfolio.",
+  "dependencies": [
+    {
+      "id": "oil_supply",
+      "version": 1,
+      "sha256": "fc07d8474abb5907b6dc87c490612c7da2591d312bcd324559fa7e317ee0c7ba"
+    },
+    {
+      "id": "oil_price",
+      "version": 5,
+      "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+    },
+    {
+      "id": "asset_response",
+      "version": 2,
+      "sha256": "3739198e442af2a9e79e13210e1e87847b265820d068ff782d8962e15d282324"
+    }
+  ],
+  "cases": [
+    {
+      "name": "position_value_SBER",
+      "field": "position_value_SBER",
+      "expected": {
+        "series": {
+          "2026-02-26": 80,
+          "2026-02-27": 100,
+          "2026-02-28": 100,
+          "2026-03-01": 100,
+          "2026-03-02": 80
+        }
+      }
+    },
+    {
+      "name": "position_pnl_T",
+      "field": "position_pnl_T",
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": 40,
+          "2026-02-28": 40,
+          "2026-03-01": 40,
+          "2026-03-02": -8
+        }
+      }
+    },
+    {
+      "name": "portfolio_rub",
+      "field": "portfolio_rub",
+      "expected": {
+        "series": {
+          "2026-02-26": 1060,
+          "2026-02-27": 1520,
+          "2026-02-28": 1520,
+          "2026-03-01": 1520,
+          "2026-03-02": 972
+        }
+      }
+    },
+    {
+      "name": "starting_portfolio_rub",
+      "field": "starting_portfolio_rub",
+      "expected": {
+        "series": {
+          "2026-02-26": 1060,
+          "2026-02-27": 1060,
+          "2026-02-28": 1060,
+          "2026-03-01": 1060,
+          "2026-03-02": 1060
+        }
+      }
+    },
+    {
+      "name": "portfolio_daily_pnl_rub",
+      "field": "portfolio_daily_pnl_rub",
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": 460,
+          "2026-02-28": 0,
+          "2026-03-01": 0,
+          "2026-03-02": -548
+        }
+      }
+    },
+    {
+      "name": "portfolio_pnl_rub",
+      "field": "portfolio_pnl_rub",
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": 460,
+          "2026-02-28": 460,
+          "2026-03-01": 460,
+          "2026-03-02": -88
+        }
+      }
+    },
+    {
+      "name": "reject_excessive_position_prices",
+      "standalone_specification": "../v3/offsetting-positions.json",
+      "snapshot": "../../hormuz-oil-price/v1/no-observations.json",
+      "expected": {
+        "error": "numeric_domain"
+      }
+    },
+    {
+      "name": "offsetting_signed_holdings_in_range",
+      "standalone_specification": "../v3/offsetting-holdings.json",
+      "snapshot": "../../hormuz-oil-price/v1/no-observations.json",
+      "field": "portfolio_rub",
+      "expected": {
+        "series": {
+          "2026-02-26": 0
+        }
+      }
+    },
+    {
+      "name": "ruble_residual_portfolio_rub",
+      "standalone_specification": "../v3/signed-ruble-residual.json",
+      "snapshot": "../../hormuz-oil-price/v1/no-observations.json",
+      "field": "portfolio_rub",
+      "expected": {
+        "series": {
+          "2026-02-26": 1
+        }
+      },
+      "exact": true
+    },
+    {
+      "name": "ruble_residual_starting_portfolio_rub",
+      "standalone_specification": "../v3/signed-ruble-residual.json",
+      "snapshot": "../../hormuz-oil-price/v1/no-observations.json",
+      "field": "starting_portfolio_rub",
+      "expected": {
+        "series": {
+          "2026-02-26": 1
+        }
+      },
+      "exact": true
+    },
+    {
+      "name": "ruble_residual_portfolio_daily_pnl_rub",
+      "standalone_specification": "../v3/signed-ruble-residual.json",
+      "snapshot": "../../hormuz-oil-price/v1/no-observations.json",
+      "field": "portfolio_daily_pnl_rub",
+      "expected": {
+        "series": {
+          "2026-02-26": 0
+        }
+      },
+      "exact": true
+    },
+    {
+      "name": "ruble_residual_portfolio_pnl_rub",
+      "standalone_specification": "../v3/signed-ruble-residual.json",
+      "snapshot": "../../hormuz-oil-price/v1/no-observations.json",
+      "field": "portfolio_pnl_rub",
+      "expected": {
+        "series": {
+          "2026-02-26": 0
+        }
+      },
+      "exact": true
+    },
+    {
+      "name": "portfolio_rub_stress_minus_baseline",
+      "field": "portfolio_rub",
+      "baseline_drivers": [
+        "closure_active"
+      ],
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": 460,
+          "2026-02-28": 460,
+          "2026-03-01": 460,
+          "2026-03-02": -88
+        }
+      }
+    },
+    {
+      "name": "preserves_signed_residual_portfolio_daily_pnl_rub",
+      "field": "portfolio_daily_pnl_rub",
+      "standalone_specification": "../v5/signed-pnl-residual.json",
+      "snapshot": "../../hormuz-oil-price/v1/no-observations.json",
+      "exact": true,
+      "expected": {
+        "series": {
+          "2026-02-26": 1
+        }
+      }
+    },
+    {
+      "name": "preserves_signed_residual_portfolio_pnl_rub",
+      "field": "portfolio_pnl_rub",
+      "standalone_specification": "../v5/signed-pnl-residual.json",
+      "snapshot": "../../hormuz-oil-price/v1/no-observations.json",
+      "exact": true,
+      "expected": {
+        "series": {
+          "2026-02-26": 1
+        }
+      }
+    },
+    {
+      "name": "opposing_corrections_portfolio_rub",
+      "field": "portfolio_rub",
+      "standalone_specification": "opposing-corrections.json",
+      "snapshot": "../../hormuz-oil-price/v1/no-observations.json",
+      "exact": true,
+      "expected": {
+        "series": {
+          "2026-02-26": 1e-10
+        }
+      }
+    },
+    {
+      "name": "opposing_corrections_starting_portfolio_rub",
+      "field": "starting_portfolio_rub",
+      "standalone_specification": "opposing-corrections.json",
+      "snapshot": "../../hormuz-oil-price/v1/no-observations.json",
+      "exact": true,
+      "expected": {
+        "series": {
+          "2026-02-26": 1e-10
+        }
+      }
+    }
+  ],
+  "additional_fields": {
+    "valuation_running_3": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_4": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_5": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_6": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_7": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_8": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_9": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_10": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_11": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_12": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_3": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_4": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_5": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_6": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_7": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_8": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_9": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_10": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_11": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_12": {
+      "kind": "number",
+      "unit": "RUB"
+    }
+  }
+}

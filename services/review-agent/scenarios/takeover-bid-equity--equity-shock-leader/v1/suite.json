@@ -1,0 +1,13 @@
+{
+  "id": "takeover_bid_equity__equity_shock_leader",
+  "version": 1,
+  "target": "equity_shock_leader",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for takeover-bid-equity. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../equity-shock-leader/v1/suite.json", "sha256": "9af29d9bd8a941ab4a7e927ceff77e4c3158c200a1e836ea7de048ab444e0a70"},
+  "drivers": {"starting_asset_price_SBER": {"base": 160.0}, "equity_price_ratio_SBER": {"stress": 1.22}},
+  "cases": [
+    {"name": "asset_price_SBER", "field": "asset_price_SBER", "expected": {"series": {"2025-03-01": 160.0, "2025-03-02": 195.2}}},
+    {"name": "asset_price_SBER_effect", "field": "asset_price_SBER", "baseline_drivers": ["equity_price_ratio_SBER"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 35.2}}}
+  ]
+}

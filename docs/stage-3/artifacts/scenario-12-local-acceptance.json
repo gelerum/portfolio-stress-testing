@@ -1,0 +1,62 @@
+{
+  "scenarioNumber": 12,
+  "environment": "local_isolated_postgresql_http",
+  "readAfterServiceRestart": true,
+  "storedProtoSha256": "f26446988149e3b8c08f26c9cc4499d4e04a77934eb9035ec029b36990ed16d8",
+  "state": "partial",
+  "report": {
+    "scenarioId": "custom-fb956887-6675-4f2f-be3f-34a58c035bb6",
+    "runId": "fb956887-6675-4f2f-be3f-34a58c035bb6",
+    "title": "Новые и действующие контракты ЕС на российский СПГ",
+    "source": "Окно и группа — из текста, доли — иллюстративная сетка Scenario Agent",
+    "limitations": [
+      "Из текста: новые контракты запрещены, действующие допускаются к исполнению до конца следующей зимы.",
+      "База сравнения — число иначе допустимых новых и действующих контрактов в рассматриваемой группе, не тоннаж.",
+      "Иллюстративно: новые контракты составляют 25%, 50% или 75% группы; остальные уже действуют.",
+      "Показан эффект этого правила на допустимость, не оценка поставок или цены СПГ. Календарную дату конца зимы и режим после неё не предполагаем."
+    ],
+    "series": [],
+    "positions": [],
+    "coverage": {
+      "modeledPositions": 0,
+      "totalPositions": 0,
+      "comparisonDates": 0
+    },
+    "passport": {
+      "selectionReason": "ЕС вводит запрет на новые контракты на российский СПГ, но разрешает исполнять действующие до конца следующей зимы.",
+      "scenarioAssumptions": [
+        "Из текста: новые контракты запрещены, действующие допускаются к исполнению до конца следующей зимы.",
+        "База сравнения — число иначе допустимых новых и действующих контрактов в рассматриваемой группе, не тоннаж.",
+        "Иллюстративно: новые контракты составляют 25%, 50% или 75% группы; остальные уже действуют.",
+        "Показан эффект этого правила на допустимость, не оценка поставок или цены СПГ. Календарную дату конца зимы и режим после неё не предполагаем."
+      ],
+      "sourceIds": [],
+      "marketCutoff": "",
+      "marketObservations": [],
+      "snapshotSha256": "",
+      "modules": [],
+      "comparisonKey": "",
+      "stressSha256": "",
+      "shockOverrides": []
+    },
+    "scopedQuantity": {
+      "channel": "EU_RUSSIAN_LNG_CONTRACT_ELIGIBILITY",
+      "parameterBasis": "agent_illustrative",
+      "points": [
+        {
+          "restrictedPct": 25,
+          "notRestrictedByThisMeasurePct": 75
+        },
+        {
+          "restrictedPct": 50,
+          "notRestrictedByThisMeasurePct": 50
+        },
+        {
+          "restrictedPct": 75,
+          "notRestrictedByThisMeasurePct": 25
+        }
+      ],
+      "relativeEnd": "end_of_next_winter"
+    }
+  }
+}

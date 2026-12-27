@@ -1,0 +1,22 @@
+{
+  "id": "regional_capacity_restart__base_rare_earth_supply_impact",
+  "version": 1,
+  "target": "base_rare_earth_supply_impact",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-rare-earth-supply-impact/v4/suite.json", "sha256": "5ec90788953cd8e2f8551afb1392db48b89030afb63688e7a201bcee39db2bde"},
+  "drivers": {"rare_earth_output_change_asia": {"stress": 0.16}},
+  "cases": [
+    {"name": "rare_earth_world_output", "field": "rare_earth_world_output", "expected": {"series": {"2025-03-01": 1000.0, "2025-03-02": 1000.0}}},
+    {"name": "rare_earth_world_output_delta", "field": "rare_earth_world_output_delta", "expected": {"series": {"2025-03-01": 0, "2025-03-02": 40.0}}},
+    {"name": "rare_earth_world_output_delta_effect", "field": "rare_earth_world_output_delta", "baseline_drivers": ["rare_earth_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 40.0}}},
+    {"name": "neodymium_oxide_usd_per_kg", "field": "neodymium_oxide_usd_per_kg", "expected": {"series": {"2025-03-01": 50.0, "2025-03-02": 46.0}}},
+    {"name": "neodymium_oxide_usd_per_kg_effect", "field": "neodymium_oxide_usd_per_kg", "baseline_drivers": ["rare_earth_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -4.0}}},
+    {"name": "neodymium_oxide_usd_per_kg_change", "field": "neodymium_oxide_usd_per_kg_change", "expected": {"series": {"2025-03-01": 0, "2025-03-02": -0.08}}},
+    {"name": "neodymium_oxide_usd_per_kg_change_effect", "field": "neodymium_oxide_usd_per_kg_change", "baseline_drivers": ["rare_earth_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -0.08}}},
+    {"name": "dysprosium_oxide_usd_per_kg", "field": "dysprosium_oxide_usd_per_kg", "expected": {"series": {"2025-03-01": 250.0, "2025-03-02": 220.0}}},
+    {"name": "dysprosium_oxide_usd_per_kg_effect", "field": "dysprosium_oxide_usd_per_kg", "baseline_drivers": ["rare_earth_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -30.0}}},
+    {"name": "dysprosium_oxide_usd_per_kg_change", "field": "dysprosium_oxide_usd_per_kg_change", "expected": {"series": {"2025-03-01": 0, "2025-03-02": -0.12}}},
+    {"name": "dysprosium_oxide_usd_per_kg_change_effect", "field": "dysprosium_oxide_usd_per_kg_change", "baseline_drivers": ["rare_earth_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -0.12}}}
+  ]
+}

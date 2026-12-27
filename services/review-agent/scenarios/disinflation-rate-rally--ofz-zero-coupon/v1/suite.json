@@ -1,0 +1,13 @@
+{
+  "id": "disinflation_rate_rally__ofz_zero_coupon",
+  "version": 1,
+  "target": "ofz_zero_coupon",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for disinflation-rate-rally. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../ofz-zero-coupon/v2/suite.json", "sha256": "054f96d3dfc357c6407b497684205025498572c49bd8c997c5d2c7eea85163f0"},
+  "drivers": {"ofz_start_value_rub": {"base": 920}, "ofz_maturity_years": {"base": 8}, "ofz_yield_pct": {"base": 11}, "ofz_shock_bp": {"stress": -300}},
+  "cases": [
+    {"name": "ofz_position_value_rub", "field": "ofz_position_value_rub", "expected": {"series": {"2025-03-01": 920, "2025-03-02": 1145.4644461269436}}},
+    {"name": "ofz_position_value_rub_effect", "field": "ofz_position_value_rub", "baseline_drivers": ["ofz_shock_bp"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 225.46444612694356}}}
+  ]
+}

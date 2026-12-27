@@ -1,0 +1,18 @@
+{
+  "id": "regional_infrastructure_outage__base_nickel_supply_impact",
+  "version": 1,
+  "target": "base_nickel_supply_impact",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-infrastructure-outage. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-nickel-supply-impact/v4/suite.json", "sha256": "972ebdcfb52a16ec4efc189e3cbb7e80bc106734dfaaaf2a3862d8f131735dad"},
+  "drivers": {"nickel_output_change_americas": {"stress": -0.32}},
+  "cases": [
+    {"name": "nickel_world_output", "field": "nickel_world_output", "expected": {"series": {"2025-03-01": 1000.0, "2025-03-02": 1000.0}}},
+    {"name": "nickel_world_output_delta", "field": "nickel_world_output_delta", "expected": {"series": {"2025-03-01": 0, "2025-03-02": -96.0}}},
+    {"name": "nickel_world_output_delta_effect", "field": "nickel_world_output_delta", "baseline_drivers": ["nickel_output_change_americas"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -96.0}}},
+    {"name": "nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 15000.0, "2025-03-02": 17880.0}}},
+    {"name": "nickel_usd_per_t_effect", "field": "nickel_usd_per_t", "baseline_drivers": ["nickel_output_change_americas"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 2880.0}}},
+    {"name": "nickel_usd_per_t_change", "field": "nickel_usd_per_t_change", "expected": {"series": {"2025-03-01": 0, "2025-03-02": 0.192}}},
+    {"name": "nickel_usd_per_t_change_effect", "field": "nickel_usd_per_t_change", "baseline_drivers": ["nickel_output_change_americas"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 0.192}}}
+  ]
+}

@@ -1,55 +1,36 @@
-# SMLT / БО-П13: подготовка публикации
+# SMLT and BO-P13: issuer credit pilot acceptance
 
-**Статус: фронтенд опубликован на `0.0.0.0:8083` хоста `calculation`.** Контур запущен через `compose.issuer-credit.yaml`; все три карточки доступны для расчёта. Доступ из отдельно взятой внешней сети зависит от DNS/маршрута и правил хоста. Основной контур `:8081` не изменён. После обязательного живого Review три точные версии получили `DEVELOPER_APPROVED` через штатный RPC Registry.
+This historical record covers a separate two-position educational pilot. It is not a statement about current deployment availability, a live account or the default [portfolio workflow](../../README.md). Local Registry approvals, service addresses and report access credentials are not distributed with the project.
 
-| Кандидат | Версия | SHA-256 |
-|---|---:|---|
-| `fixed_bond_two_flows` | 1 | `ec8fa732f76d75adf8bb7cc12b6c47bc017e856afff6e38e769397fd231aa55a` |
-| `bond_default_recovery` | 1 | `849a69cff1694748f590d56f3966f60339023ebaf8d31a6f025d32aa4943a574` |
-| `pilot_issuer_positions` | 1 | `8f8bbb46882cbaf2807c67787f9c68d004697619a4bcb8508461effe55d749c4` |
+## Pinned implementations
 
-Квитанции Review: `fixed_bond_two_flows` — `28ca4f04-b193-4b47-b38d-c58a3ebfd838`; `bond_default_recovery` — `10df4b1d-a6b8-45af-b88a-3c30a1cb2f31`; `pilot_issuer_positions` — `7d086486-3d77-462d-8c93-2c40847fb8a0`. Первый отказ по `fixed_bond_two_flows` (`91cd8fda-e48d-417a-9572-501c1baa889c`) оставлен в Registry: у семантической проверки не было имени поля проверяемого ряда и она приняла цену одной бумаги за стоимость позиции. Добавили поле в доказательство Review, не меняя YAML, тестовых значений и ворот допуска.
+| Module | Version | SHA-256 of YAML |
+| --- | ---: | --- |
+| [fixed_bond_two_flows](../../services/module-registry/modules/base/fixed_bond_two_flows.v1.yaml) | 1 | `ec8fa732f76d75adf8bb7cc12b6c47bc017e856afff6e38e769397fd231aa55a` |
+| [bond_default_recovery](../../services/module-registry/modules/base/bond_default_recovery.v1.yaml) | 1 | `849a69cff1694748f590d56f3966f60339023ebaf8d31a6f025d32aa4943a574` |
+| [pilot_issuer_positions](../../services/module-registry/modules/base/pilot_issuer_positions.v1.yaml) | 1 | `8f8bbb46882cbaf2807c67787f9c68d004697619a4bcb8508461effe55d749c4` |
 
-Отдельный прогон актуального Builder в одноразовом контейнере с реальным LLM Gateway сгенерировал `bond_default_recovery@1410235652`, SHA `61a2ba39887d32cdd2726127f54e92395ddd7cca74722832efbbce96f922ef3c`. Независимый Review прошёл (`e839ad64-8024-4010-b9b9-1ca9d4ffa91c`), Registry отдал точные байты со статусом `AUTO_VERIFIED` только для origin-run `a8dea2bf-6bb9-48db-b086-e6eeba9c6aaf`; чужой run получил `FAILED_PRECONDITION`. Генерация не заменяет закреплённый v1. Долгоживущие образы агентов этим прогоном не заменялись.
+The pilot recorded developer approval of these references following review. An earlier review confused a per-bond price with a position value. The evidence was updated to include the field name rather than changing the candidate, reference numbers or admission criteria. A separate generated recovery draft passed review for its originating run only; it did not replace the pinned version.
 
-## Что проверено
+## Evidence and limits
 
-- Штатный Market Data читает экспорт без in-process подмены каталога; проверяет SHA архива, заданный отдельно от файла. Пин исследованного экспорта: `d6178a09ee84e1132b16705bc43e098a0296d26aa9d5a7c6782fe98e03bb7719`. Не подставлять SHA произвольно от изменённого файла. Обновление от провайдеров не перезаписывает этот импорт.
-- HTTP 200 для страницы, каталога и двух учебных позиций. Недопущенные карточки заблокированы; POST возвращает 503, прямой вызов Runner тоже отклоняет точную недопущенную версию. В PostgreSQL контура после попыток — 0 отчётов. Отдельные pilot RPC capabilities и внутренние сети; Runner пользуется общими Engine/Registry, но не принимает capability основного Runner.
-- Изолированная PostgreSQL 17: три отчёта сохранены и прочитаны после остановки и повторного запуска gRPC Simulation Service с новым экземпляром `ReportStore`; в этом положительном тесте **Registry тестовый**. В боевом контуре проверена только отрицательная ветка допуска.
-- Chromium 320/390/1440 через мост к отдельному Nginx: видны три карточки «Ожидает допуска», запуск заблокирован, горизонтального переполнения нет. Это проверка staging без успешного браузерного запуска; одноточечный отчёт теперь отображает две цены и дату сравнения вместо невидимых однопутевых линий.
+- Market Data read an exported archive with an independently configured SHA-256 of `d6178a09ee84e1132b16705bc43e098a0296d26aa9d5a7c6782fe98e03bb7719`. Do not replace the expected digest merely to accept a changed export.
+- Before admission, the staging checks recorded blocked requests and no stored reports. Browser checks at 320, 390 and 1440 pixels covered the blocked cards, not successful execution. A separate PostgreSQL 17 restart check used a test Registry.
+- The subsequent admitted pilot recorded three matching reports after a Simulation Service restart and three additional HTTP submissions and reads. An invalid receipt did not retrieve a report. These are historical observations, not current CI assertions.
 
-## Приёмка с живым Registry
+All three variants used a shared snapshot, one comparison date, two modeled positions out of two and an end-date baseline of 68,817.50 RUB.
 
-База 68 817,50 ₽, покрытие 2/2 и одна дата сравнения во всех вариантах. Общий SHA снимка проверен. Три исходных отчёта после перезапуска Simulation Service прочитаны из PostgreSQL и совпали с ответами до перезапуска. Дополнительно выполнены три новых запуска через Nginx и Gateway: каждый POST и GET сохранённого отчёта вернул 200, неверная квитанция — 404. Всего шесть отчётов в отдельной БД.
+| Scenario | Stress minus baseline (RUB) |
+| --- | ---: |
+| `issuer-credit-yield` | −103.51 |
+| `issuer-credit-joint` | −3,072.51 |
+| `issuer-credit-default` | −26,550.00 |
 
-| Вариант | Δ, ₽ | Прогон с чтением после перезапуска | Прогон HTTP |
-|---|---:|---|---|
-| `issuer-credit-yield` | −103,51 | `b94127be-4171-4563-a42d-e82d019e0659` | `9a166ead-7cdb-4339-a344-b957f6694a0d` |
-| `issuer-credit-joint` | −3 072,51 | `93421c3e-0d3c-4b84-8243-56a4b3169a38` | `720fc7dc-56dd-47c7-8975-37759a5074ce` |
-| `issuer-credit-default` | −26 550,00 | `8d952e44-03ea-4e08-8f4b-883b9e8c6622` | `9b8a5f7b-1de8-4c9d-9714-dfc3b749669d` |
+The figures are conditional repricings, not default probabilities, expected losses or a measure of forecast accuracy.
 
-Сначала HTTP проверен внутри Compose. После публикации два новых запуска проверены из среды агента **на опубликованном порту хоста** (`host.docker.internal:8083`), без прокси-моста: доходность `1a967cfa-c769-481b-ad5c-01f273d1865d` за 0,15 с и условный дефолт `ea746009-f596-4176-b4da-5416948b79f1` за 0,16 с, оба POST/GET 200. Chromium на ширине 390 px открыл этот же маршрут напрямую, запустил совместный шок и показал одноточечный результат. Доступ из Интернета или с машины представления не проверен. Квитанции не опубликованы.
+## Repeat acceptance in an isolated environment
 
-Только Nginx опубликован на хосте. Ограничения на `/api/v1/runs`: 12 запросов/мин на адрес с кратким всплеском до 4 сверх лимита и общий предел 60/мин с burst 10; превышение проверено, ответ 429 с JSON. Для возврата к локальному режиму пересоздать только `issuer-credit-frontend` с `ISSUER_CREDIT_BIND=127.0.0.1`.
-
-## Повторная приёмка и включение
-
-1. Ответственный разработчик отдельно допускает точные версии из таблицы по указанным квитанциям живого Review. Если байты обновлены, повторить `examples/issuer_credit_qualification.py register` с ролью Builder и `review` с ролью Review против живого Registry/LLM, используя текущие Git-наборы. Не переносить тестовый статус или статус сгенерированной версии.
-2. В операторской конфигурации задать `ISSUER_CREDIT_INPUT_DIR` (закреплённый экспорт `issuer_credit_demo.py --export`), `ISSUER_CREDIT_ARCHIVE_SHA256` и попарно различные `ISSUER_CREDIT_{MARKET,PROBE,AGENT,PLAN,COMPARE,RUNNER}_TOKEN`; не брать токены основного контура. `docker compose -p t-simulation -f compose.yaml -f compose.issuer-credit.yaml --profile simulation --profile recommendations up -d issuer-credit-frontend` по умолчанию слушает loopback. `catalog.json` по умолчанию всегда закрыт.
-3. Из корня, со включённым доступом к целевому Docker, выполнить проверки. Квитанции не публиковать, не добавлять в Git и не выводить в логи:
-
-   ```sh
-   set -eu
-   umask 077
-   evidence=$(mktemp)
-   docker exec -i t-simulation-issuer-credit-gateway-1 .venv/bin/python - run \
-     < examples/issuer_credit_release_check.py > "$evidence"
-   docker restart t-simulation-issuer-credit-simulation-1
-   # После готовности Runner; не продолжать при ненулевом коде выхода.
-   next=$(mktemp "$ISSUER_CREDIT_INPUT_DIR/.catalog.XXXXXX")
-   docker exec -i t-simulation-issuer-credit-gateway-1 .venv/bin/python -c "$(< examples/issuer_credit_release_check.py)" read-back \
-     < "$evidence" > "$next" && chmod 644 "$next" && mv "$next" "$ISSUER_CREDIT_INPUT_DIR/catalog.json"
-   ```
-
-4. На loopback проверить штатные HTTP POST и GET сохранённого отчёта с оригинальной квитанцией, сверить покрытие 2/2 и таблицу вкладов. Затем, и только после приёмки, включить внешний bind через `ISSUER_CREDIT_BIND` или согласованный reverse proxy. Основной портфель не заменять. Проверить извне без моста; при отказе оставить loopback и вернуть закрытый экспорт.
+1. Review the [pilot overlay](../../compose.issuer-credit.yaml) and [input exporter](../../examples/issuer_credit_demo.py). Use a separate input directory and database, keep the frontend on loopback and supply distinct pilot credentials. Do not copy production holdings or tokens.
+2. Verify the archive pin, candidate hashes and corresponding passing reviews. Changed bytes require a new version and [qualification](../../examples/issuer_credit_qualification.py). The Registry is authoritative; this table is not an approval.
+3. Use the [release checker](../../examples/issuer_credit_release_check.py) in `run` mode, retain the evidence privately, restart only the isolated Simulation Service, then use `read-back` with the original evidence. Publish the local catalog atomically only after the comparison succeeds.
+4. Check the original receipt, coverage, date and position contributions through the local HTTP interface. Keep live provider, test Registry, application restart and browser checks separate. No public deployment is needed for this procedure.

@@ -1,0 +1,145 @@
+{
+  "id": "producer_expansion_portfolio",
+  "version": 2,
+  "target": "portfolio",
+  "contract": "One share of each of the 13 synthetic assets values the baseline at 1060 RUB. After the supply expansion, 64 + 11*48 + 100 = 692 RUB (drawdown of 368 RUB).",
+  "fixture": "producer_expansion_v1",
+  "dependencies": [
+    {
+      "id": "oil_price",
+      "version": 5,
+      "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+    },
+    {
+      "id": "asset_response",
+      "version": 2,
+      "sha256": "3739198e442af2a9e79e13210e1e87847b265820d068ff782d8962e15d282324"
+    }
+  ],
+  "additional_fields": {
+    "valuation_running_3": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_4": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_5": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_6": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_7": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_8": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_9": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_10": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_11": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "valuation_running_12": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_3": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_4": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_5": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_6": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_7": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_8": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_9": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_10": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_11": {
+      "kind": "number",
+      "unit": "RUB"
+    },
+    "initial_valuation_running_12": {
+      "kind": "number",
+      "unit": "RUB"
+    }
+  },
+  "cases": [
+    {
+      "name": "portfolio_rub",
+      "field": "portfolio_rub",
+      "expected": {
+        "series": {
+          "2026-02-26": 1060,
+          "2026-02-27": 692,
+          "2026-02-28": 692,
+          "2026-03-01": 692,
+          "2026-03-02": 692
+        }
+      }
+    },
+    {
+      "name": "portfolio_pnl_rub",
+      "field": "portfolio_pnl_rub",
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": -368,
+          "2026-02-28": -368,
+          "2026-03-01": -368,
+          "2026-03-02": -368
+        }
+      }
+    },
+    {
+      "name": "portfolio_rub_stress_minus_baseline",
+      "field": "portfolio_rub",
+      "baseline_drivers": [
+        "supply_ratio"
+      ],
+      "expected": {
+        "series": {
+          "2026-02-26": 0,
+          "2026-02-27": -368,
+          "2026-02-28": -368,
+          "2026-03-01": -368,
+          "2026-03-02": -368
+        }
+      }
+    }
+  ]
+}

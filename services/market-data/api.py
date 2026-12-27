@@ -1,10 +1,29 @@
 """Точка входа в Market Data для агента."""
 
+import os
+import sqlite3
 from datetime import date
+from pathlib import Path
 
 from catalog import CATALOG
 from history import HISTORY_START, HistoryUnavailable, open_history, read_series
 from snapshots import NoDataAsOf
+from web_discovery import DATASET, read_reference
+
+
+def get_reference_data(dataset: str, as_of: str) -> dict:
+    """Read reviewed reference editions, never coerce them into a market time series."""
+    if dataset != DATASET:
+        return {"error": {"code": "unknown_reference"}}
+    try:
+        cutoff = date.fromisoformat(as_of)
+    except (TypeError, ValueError):
+        return {"error": {"code": "invalid_request"}}
+    path = Path(os.getenv("MARKET_REFERENCE_ARCHIVE", "data/verified-references.sqlite3"))
+    try:
+        return read_reference(path, cutoff)
+    except (ValueError, sqlite3.Error):
+        return {"error": {"code": "reference_unavailable"}}
 
 
 def list_series() -> list[dict]:

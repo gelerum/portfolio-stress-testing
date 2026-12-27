@@ -1,0 +1,16 @@
+{
+  "id": "regional_capacity_restart__base_mined_platinum",
+  "version": 1,
+  "target": "base_mined_platinum",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-mined-platinum/v1/suite.json", "sha256": "7aafd91dc454e840bfba2cbfb574f57696bcaa744f2e8158a1d81aef5b239dd6"},
+  "observations": {"ref_mined_platinum_europe_ex_russia": 1.2, "ref_mined_platinum_asia": 2.42, "ref_mined_platinum_americas": 4.88, "ref_mined_platinum_africa": 23.37, "ref_mined_platinum_russia": 3.72},
+  "cases": [
+    {"name": "mined_platinum_europe_ex_russia", "field": "mined_platinum_europe_ex_russia", "expected": {"series": {"2025-03-01": 1.2, "2025-03-02": 1.2}}},
+    {"name": "mined_platinum_asia", "field": "mined_platinum_asia", "expected": {"series": {"2025-03-01": 2.42, "2025-03-02": 2.42}}},
+    {"name": "mined_platinum_americas", "field": "mined_platinum_americas", "expected": {"series": {"2025-03-01": 4.88, "2025-03-02": 4.88}}},
+    {"name": "mined_platinum_africa", "field": "mined_platinum_africa", "expected": {"series": {"2025-03-01": 23.37, "2025-03-02": 23.37}}},
+    {"name": "mined_platinum_russia", "field": "mined_platinum_russia", "expected": {"series": {"2025-03-01": 3.72, "2025-03-02": 3.72}}}
+  ]
+}

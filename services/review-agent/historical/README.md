@@ -1,17 +1,17 @@
-# Исторические сценарии
+# Historical event checkpoints
 
-Девять событий № 2–10 из подборки «Исторические сценарии для валидации прогнозной модели» (4 страницы, 2022–2026). [Постановки](v1/scenarios.json) содержат дату оценки, событие, горизонт, целевой инструмент, единицу, требования к данным и недостающие механизмы. Список `existing_modules` указывает компоненты, которые можно использовать при реализации. В [наблюдениях](v1/observations.json) отдельно хранятся контрольные котировки, источники, указанные составителем, и оговорки. Числа перенесены из подборки; независимая сверка с первичными рядами ещё требуется.
+The [nine cases](v1/scenarios.json) correspond to entries 2–10 in the four-page historical validation brief (2022–2026). Each specifies an evaluation date, event, horizon, instrument, unit, required data and missing mechanisms. `existing_modules` lists potentially useful components, not a complete approved model. The [observations](v1/observations.json) preserve the supplied checkpoints, source references and caveats. They require independent verification against primary series.
 
-Для моделирования зафиксируйте версию модуля, калибровку и входной снимок на дату оценки. Событие задаётся как условие стрессовой ветки. Последующие фактические цены открываются на этапе сравнения. Проверяйте каждую опубликованную контрольную точку: у пшеницы и никеля направление движения меняется внутри горизонта. По этим точкам нельзя восстановить ежедневную траекторию. Разницу стрессовой и базовой веток оценивайте отдельно от полной рыночной доходности.
+Freeze the module version, calibration and snapshot at the evaluation cutoff before inspecting later prices. Treat the event as a stress condition. Compare every published checkpoint: wheat and nickel change direction within their horizons. Sparse checkpoints cannot reconstruct a daily path. Separate the modeled stress-minus-base effect from the instrument's realized total movement.
 
-## Запуск из корня репозитория
+## Compare a supplied path
 
-```sh
-python services/review-agent/historical/compare.py
-python services/review-agent/historical/compare.py --forecast forecast.json
+From the repository root, first list the cases. For the second command, supply a JSON file such as the flat nickel control below.
+
+```bash
+python3 services/review-agent/historical/compare.py
+python3 services/review-agent/historical/compare.py --forecast forecast.json
 ```
-
-Для проверки интерфейса ниже приведён прогноз постоянной цены никеля. Подставьте на его место полный прогноз цены инструмента, полученный в независимом прогоне модели. Можно передать дополнительные даты; для сравнения нужны все контрольные даты выбранного события.
 
 ```json
 {
@@ -23,8 +23,8 @@ python services/review-agent/historical/compare.py --forecast forecast.json
 }
 ```
 
-Утилита сравнивает накопленную доходность от первой котировки каждого ряда и показывает ошибку прогноза в процентных пунктах. У постоянной цены в этом примере прогнозная доходность равна 0%, а наблюдаемая к 11 мая составляет около +11,63%. Поля с исходными ценами позволяют отдельно проверить стартовые уровни.
+This is a constant-price control, not a model output. Replace it with an independently generated price level for every required date; extra dates are allowed. The utility computes cumulative returns relative to each series' own starting mark and errors in percentage points. The flat return is 0% versus about +11.63% in the supplied May 11 observation. Inspect the price fields to detect different starting levels.
 
-Шесть записей с признаком `dated` пригодны для **предварительного** сравнения на указанных в PDF датах. Для KRE, Maersk B и MP Materials признак `approximate` блокирует численное сравнение. Для них требуется установить точные начальную и конечную торговые сессии, согласовать дивиденды и корпоративные действия, а затем выпустить новую версию наблюдений. Для фьючерса на пшеницу зафиксирован сентябрьский ZW 2023 года, для BTC нужно согласовать время закрытия суток.
+Six `dated` cases permit preliminary comparisons. `approximate` blocks numerical comparison for KRE, Maersk B and MP Materials until exact sessions, distributions and corporate actions are reconciled in a new observation version. The wheat contract is September 2023 ZW. BTC needs an agreed daily close convention.
 
-Эти сценарии используются для исторической оценки. Обязательные проверки формул Review Agent по-прежнему используют синтетические входы и заранее вычисленные ожидания из `scenarios/review-policy.json`. Для подключения исторического случая к симуляции сначала подготовьте перечисленные в нём ряды и расчётные модули.
+These entries are `historical` in the [event catalog](../scenarios/event-catalog.json). They do not count toward automatic review's executable-event minimum. The [review suites](../README.md) use synthetic inputs and predetermined expected values; adding historical evaluation requires the actual dated inputs and matching models.

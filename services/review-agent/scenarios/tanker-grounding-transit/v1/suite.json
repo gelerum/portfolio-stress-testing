@@ -1,0 +1,59 @@
+{
+  "id": "tanker_grounding_transit",
+  "version": 1,
+  "target": "transit",
+  "contract": "A hypothetical tanker grounding blocks transit for two days; once cleared the observed flow of 20 million bbl/day resumes.",
+  "specification": {
+    "schema_version": "1",
+    "timeline": {
+      "start": "2026-02-26",
+      "end": "2026-03-02"
+    },
+    "fields": {
+      "closed": {
+        "kind": "bool"
+      },
+      "transit_flow": {
+        "kind": "number",
+        "unit": "million_bbl/day"
+      }
+    },
+    "observed": {
+      "flow": {
+        "kind": "number",
+        "unit": "million_bbl/day"
+      }
+    },
+    "drivers": {
+      "closed": {
+        "default": false,
+        "periods": [
+          {
+            "start": "2026-02-28",
+            "end": "2026-03-01",
+            "value": true
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "transit_flow",
+      "field": "transit_flow",
+      "expected": {
+        "series": {
+          "2026-02-26": 20,
+          "2026-02-27": 20,
+          "2026-02-28": 0,
+          "2026-03-01": 0,
+          "2026-03-02": 20
+        }
+      }
+    }
+  ],
+  "snapshot": {
+    "file": "snapshot.json",
+    "sha256": "791ba960d871c5b2c0a90b503aff3963b79bcb82b996d2cf3d9cca78125f94bd"
+  }
+}

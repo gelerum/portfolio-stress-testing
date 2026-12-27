@@ -1,0 +1,13 @@
+{
+  "id": "coffee_american_frost__base_coffee_price",
+  "version": 1,
+  "target": "base_coffee_price",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for coffee-american-frost. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-coffee-price/v1/suite.json", "sha256": "ec3dbd4cbc0eeea988621ac66cd91f5650692c41d89b985a7aeee041c28bc662"},
+  "drivers": {"coffee_price_change": {"stress": 0.12}},
+  "cases": [
+    {"name": "coffee_composite_cents_per_lb", "field": "coffee_composite_cents_per_lb", "expected": {"series": {"2025-03-01": 200.0, "2025-03-02": 224.0}}},
+    {"name": "coffee_composite_cents_per_lb_effect", "field": "coffee_composite_cents_per_lb", "baseline_drivers": ["coffee_price_change"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 24.0}}}
+  ]
+}

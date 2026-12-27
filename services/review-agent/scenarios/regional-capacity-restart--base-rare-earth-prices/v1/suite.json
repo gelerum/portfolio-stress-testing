@@ -1,0 +1,15 @@
+{
+  "id": "regional_capacity_restart__base_rare_earth_prices",
+  "version": 1,
+  "target": "base_rare_earth_prices",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-rare-earth-prices/v1/suite.json", "sha256": "c518fb5eddbd5ffa71bb6f65ee345a09b9ffa27995e12e1339fa0572d6e07d75"},
+  "drivers": {"neodymium_oxide_usd_per_kg_change": {"stress": -0.12}, "dysprosium_oxide_usd_per_kg_change": {"stress": -0.13}},
+  "cases": [
+    {"name": "neodymium_oxide_usd_per_kg", "field": "neodymium_oxide_usd_per_kg", "expected": {"series": {"2025-03-01": 50.0, "2025-03-02": 44.0}}},
+    {"name": "neodymium_oxide_usd_per_kg_effect", "field": "neodymium_oxide_usd_per_kg", "baseline_drivers": ["neodymium_oxide_usd_per_kg_change"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -6.0}}},
+    {"name": "dysprosium_oxide_usd_per_kg", "field": "dysprosium_oxide_usd_per_kg", "expected": {"series": {"2025-03-01": 250.0, "2025-03-02": 217.5}}},
+    {"name": "dysprosium_oxide_usd_per_kg_effect", "field": "dysprosium_oxide_usd_per_kg", "baseline_drivers": ["dysprosium_oxide_usd_per_kg_change"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -32.5}}}
+  ]
+}

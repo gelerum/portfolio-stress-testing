@@ -1,0 +1,16 @@
+{
+  "id": "regional_capacity_restart__base_mined_palladium",
+  "version": 1,
+  "target": "base_mined_palladium",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-mined-palladium/v1/suite.json", "sha256": "fae63a394747cd4c059aeeb8d2d0be97bd12d9085ce84511731d7ea1cc2c3c58"},
+  "observations": {"ref_mined_palladium_europe_ex_russia": 1.2, "ref_mined_palladium_asia": 3.63, "ref_mined_palladium_americas": 8.54, "ref_mined_palladium_africa": 11.07, "ref_mined_palladium_russia": 14.88},
+  "cases": [
+    {"name": "mined_palladium_europe_ex_russia", "field": "mined_palladium_europe_ex_russia", "expected": {"series": {"2025-03-01": 1.2, "2025-03-02": 1.2}}},
+    {"name": "mined_palladium_asia", "field": "mined_palladium_asia", "expected": {"series": {"2025-03-01": 3.63, "2025-03-02": 3.63}}},
+    {"name": "mined_palladium_americas", "field": "mined_palladium_americas", "expected": {"series": {"2025-03-01": 8.54, "2025-03-02": 8.54}}},
+    {"name": "mined_palladium_africa", "field": "mined_palladium_africa", "expected": {"series": {"2025-03-01": 11.07, "2025-03-02": 11.07}}},
+    {"name": "mined_palladium_russia", "field": "mined_palladium_russia", "expected": {"series": {"2025-03-01": 14.88, "2025-03-02": 14.88}}}
+  ]
+}

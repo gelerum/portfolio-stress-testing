@@ -20,28 +20,45 @@ LOG = logging.getLogger(__name__)
 PUBLICATION = """r.article_id, left(r.title, 800) AS title,
            left(coalesce(nullif(r.body,''), r.description, r.title), 3000) AS text,
            r.published_at, left(n.source_name, 200) AS source_name"""
-NEIGHBOR_FILTER = """
-    FROM news_embeddings e
-    JOIN news_revisions r USING (article_id, content_version)
-    JOIN news n USING (article_id)
-    WHERE e.embedding_config_id = %(config)s AND n.duplicate_of_id IS NULL
-      AND r.published_at BETWEEN %(since)s AND %(as_of)s
-      AND e.created_at <= %(as_of)s AND r.recorded_at <= %(as_of)s
+VISIBLE = """
+    n.duplicate_of_id IS NULL AND r.published_at BETWEEN %(since)s AND %(as_of)s
+      AND r.recorded_at <= %(as_of)s
       AND NOT EXISTS (SELECT 1 FROM news_revisions newer WHERE newer.article_id = r.article_id
                       AND newer.recorded_at <= %(as_of)s AND (newer.recorded_at, newer.content_version)
                                                         > (r.recorded_at, r.content_version))
-    ORDER BY e.embedding <=> %(vector)s::vector, r.article_id
-    LIMIT 16
+"""
+NEIGHBOR_FILTER = f"""
+    FROM news_embeddings e
+    JOIN news_revisions r USING (article_id, content_version)
+    JOIN news n USING (article_id)
+    WHERE e.embedding_config_id = %(config)s AND e.created_at <= %(as_of)s AND {VISIBLE}
+    ORDER BY e.embedding <=> %(vector)s::vector, r.article_id LIMIT 16
+"""
+# Match the existing GIN expression on immutable revisions.
+FTS_DOCUMENT = "to_tsvector('russian', coalesce(r.title,'') || ' ' || coalesce(r.body,'') || ' ' || coalesce(r.description,''))"
+FTS_PREFIX = """
+    WITH phrases AS (
+        SELECT phraseto_tsquery('russian', term) AS phrase FROM unnest(%(terms)s::text[]) AS terms(term)
+    ), lexical AS (
+        SELECT coalesce(string_agg('(' || phrase::text || ')', ' | ')
+                        FILTER (WHERE numnode(phrase) > 0), '')::tsquery AS query FROM phrases
+    )
+"""
+FTS_FILTER = f"""
+    FROM news_revisions r JOIN news n USING (article_id) CROSS JOIN lexical
+    WHERE numnode(lexical.query) > 0 AND {FTS_DOCUMENT} @@ lexical.query AND {VISIBLE}
+    ORDER BY ts_rank_cd({FTS_DOCUMENT}, lexical.query) DESC, r.published_at DESC, r.article_id LIMIT 8
 """
 
 
-def _nearby_publications(db, params):
+def _nearby_publications(db, params, *, lexical=False):
+    prefix, condition = (FTS_PREFIX, FTS_FILTER) if lexical else ('', NEIGHBOR_FILTER)
     try:
         with db.transaction():
-            return db.execute(f"SELECT {PUBLICATION} {NEIGHBOR_FILTER}", params).fetchall()
+            return db.execute(f"{prefix} SELECT {PUBLICATION} {condition}", params).fetchall()
     except psycopg.errors.CharacterNotInRepertoire:
         # Do not let one damaged RSS revision break every portfolio search.
-        neighbors = db.execute(f"SELECT r.article_id, r.content_version {NEIGHBOR_FILTER}", params).fetchall()
+        neighbors = db.execute(f"{prefix} SELECT r.article_id, r.content_version {condition}", params).fetchall()
         rows = []
         for neighbor in neighbors:
             try:
@@ -55,7 +72,12 @@ def _nearby_publications(db, params):
         return rows
 
 
-def search(dsn, queries, as_of):
+def _merge_candidates(semantic, lexical):
+    # Preserve both channel budgets; one revision per article is visible at as_of.
+    return list({row['article_id']: row for row in [*semantic, *lexical]}.values())
+
+
+def search(dsn, queries, as_of, lexical_queries=None):
     base = os.environ.get("EMBEDDING_BASE_URL", "http://news-embeddings:8000").rstrip("/")
     vectors, configs = [], set()
     for start in range(0, len(queries), 8):  # The embedding API accepts at most eight inputs.
@@ -71,10 +93,14 @@ def search(dsn, queries, as_of):
             SELECT embedding_config_id FROM embedding_configs
             WHERE config_key=%s AND model_id=%s AND model_revision=%s AND dimensions=1024 AND normalize
             """, (os.getenv("EMBEDDING_CONFIG_KEY", DEFAULT_CONFIG_KEY), model, revision)).fetchone()
-        if not config:
-            return [[] for _ in queries]
-        return [_nearby_publications(db, {"config": config["embedding_config_id"], "vector": json.dumps(v),
-                                          "as_of": as_of, "since": as_of - timedelta(days=14)}) for v in vectors]
+        batches = []
+        for vector, terms in zip(vectors, lexical_queries or [()] * len(queries), strict=True):
+            params = {"as_of": as_of, "since": as_of - timedelta(days=14)}
+            semantic = _nearby_publications(db, {**params, "config": config["embedding_config_id"],
+                                                 "vector": json.dumps(vector)}) if config else []
+            lexical = _nearby_publications(db, {**params, "terms": terms}, lexical=True) if terms else []
+            batches.append(_merge_candidates(semantic, lexical))
+        return batches
 
 
 def embed_queries(base, queries):
@@ -112,10 +138,16 @@ class NewsService(rpc.NewsParserServicer):
                 raise ValueError
             if any(not q.strip() or len(q) > 4000 for q in request.queries):
                 raise ValueError
+            lexical = [list(query.terms) for query in request.lexical_queries]
+            if lexical and (len(lexical) != len(request.queries) or any(
+                len(terms) > 16 or any(not term.strip() or len(term) > 120 or '\x00' in term for term in terms)
+                for terms in lexical
+            )):
+                raise ValueError
         except ValueError:
-            context.abort(grpc.StatusCode.INVALID_ARGUMENT, "Expected 1–16 queries and a timezone-aware date")
+            context.abort(grpc.StatusCode.INVALID_ARGUMENT, "Expected 1–16 queries, aligned lexical terms and a timezone-aware date")
         try:
-            batches = search(self.dsn, list(request.queries), as_of)
+            batches = search(self.dsn, list(request.queries), as_of, lexical)
         except (psycopg.Error, OSError, ValueError, OverflowError):
             context.abort(grpc.StatusCode.UNAVAILABLE, "News index unavailable")
         return pb.SearchResponse(batches=[pb.Matches(publications=[pb.Publication(

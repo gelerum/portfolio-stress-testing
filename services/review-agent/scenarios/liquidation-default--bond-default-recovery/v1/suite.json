@@ -1,0 +1,15 @@
+{
+  "id": "liquidation_default__bond_default_recovery",
+  "version": 1,
+  "target": "bond_default_recovery",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for liquidation-default. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../bond-default-recovery/v1/suite.json", "sha256": "6fa912b6a9686bb29dcc75b608389244d152c1f1d39a2156761b28e0382f6dd9"},
+  "drivers": {"bond_outstanding_rub": {"base": 1050}, "bond_dirty_price_rub": {"base": 900}, "bond_quantity": {"base": 20}, "bond_recovery_pv_fraction": {"base": 0.0}},
+  "cases": [
+    {"name": "bond_credit_price_rub", "field": "bond_credit_price_rub", "expected": {"series": {"2025-03-01": 900, "2025-03-02": 0.0}}},
+    {"name": "bond_credit_price_rub_effect", "field": "bond_credit_price_rub", "baseline_drivers": ["issuer_default"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -900.0}}},
+    {"name": "bond_credit_position_rub", "field": "bond_credit_position_rub", "expected": {"series": {"2025-03-01": 18000, "2025-03-02": 0.0}}},
+    {"name": "bond_credit_position_rub_effect", "field": "bond_credit_position_rub", "baseline_drivers": ["issuer_default"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -18000.0}}}
+  ]
+}

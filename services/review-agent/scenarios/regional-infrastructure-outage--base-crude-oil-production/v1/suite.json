@@ -1,0 +1,16 @@
+{
+  "id": "regional_infrastructure_outage__base_crude_oil_production",
+  "version": 1,
+  "target": "base_crude_oil_production",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-infrastructure-outage. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-crude-oil-production/v2/suite.json", "sha256": "5d1eae1680e03fd883bd025a0b089d25c6df5a38ea46357db85d82e3d25ffc6b"},
+  "observations": {"ref_crude_oil_production_europe_ex_russia": 1360.0, "ref_crude_oil_production_asia": 7938.0, "ref_crude_oil_production_americas": 8610.0, "ref_crude_oil_production_africa": 1743.0, "ref_crude_oil_production_russia": 2604.0},
+  "cases": [
+    {"name": "crude_oil_production_europe_ex_russia", "field": "crude_oil_production_europe_ex_russia", "expected": {"series": {"2025-03-01": 1360.0, "2025-03-02": 1360.0}}},
+    {"name": "crude_oil_production_asia", "field": "crude_oil_production_asia", "expected": {"series": {"2025-03-01": 7938.0, "2025-03-02": 7938.0}}},
+    {"name": "crude_oil_production_americas", "field": "crude_oil_production_americas", "expected": {"series": {"2025-03-01": 8610.0, "2025-03-02": 8610.0}}},
+    {"name": "crude_oil_production_africa", "field": "crude_oil_production_africa", "expected": {"series": {"2025-03-01": 1743.0, "2025-03-02": 1743.0}}},
+    {"name": "crude_oil_production_russia", "field": "crude_oil_production_russia", "expected": {"series": {"2025-03-01": 2604.0, "2025-03-02": 2604.0}}}
+  ]
+}

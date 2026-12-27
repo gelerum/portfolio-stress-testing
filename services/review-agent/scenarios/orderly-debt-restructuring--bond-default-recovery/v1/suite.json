@@ -1,0 +1,15 @@
+{
+  "id": "orderly_debt_restructuring__bond_default_recovery",
+  "version": 1,
+  "target": "bond_default_recovery",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for orderly-debt-restructuring. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../bond-default-recovery/v1/suite.json", "sha256": "6fa912b6a9686bb29dcc75b608389244d152c1f1d39a2156761b28e0382f6dd9"},
+  "drivers": {"bond_outstanding_rub": {"base": 800}, "bond_dirty_price_rub": {"base": 680}, "bond_quantity": {"base": 12}, "bond_recovery_pv_fraction": {"base": 0.55}},
+  "cases": [
+    {"name": "bond_credit_price_rub", "field": "bond_credit_price_rub", "expected": {"series": {"2025-03-01": 680, "2025-03-02": 440.0}}},
+    {"name": "bond_credit_price_rub_effect", "field": "bond_credit_price_rub", "baseline_drivers": ["issuer_default"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -240.0}}},
+    {"name": "bond_credit_position_rub", "field": "bond_credit_position_rub", "expected": {"series": {"2025-03-01": 8160, "2025-03-02": 5280.0}}},
+    {"name": "bond_credit_position_rub_effect", "field": "bond_credit_position_rub", "baseline_drivers": ["issuer_default"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -2880.0}}}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "oil_sales_exhaustion_revenue",
+  "version": 1,
+  "target": "oil_sales_revenue",
+  "fixture": "driver_only_v1",
+  "contract": "When the hypothetical sold volume from own oil production goes to zero, that channel's gross revenue is zero at any fixed finite price. No inference about inventories, other revenue, profit or market price.",
+  "specification": {
+    "schema_version": "1",
+    "timeline": {"start": "2026-01-06", "end": "2026-01-06"},
+    "fields": {
+      "baseline_oil_sales_bbl": {"kind": "number", "unit": "bbl", "minimum": 0},
+      "oil_sales_loss_fraction": {"kind": "number", "unit": "1", "minimum": 0, "maximum": 1},
+      "oil_realized_price_usd_per_bbl": {"kind": "number", "unit": "USD/bbl", "minimum": 0},
+      "oil_sales_revenue_usd": {"kind": "number", "unit": "USD", "minimum": 0}
+    },
+    "drivers": {"baseline_oil_sales_bbl": {"default": 800}, "oil_sales_loss_fraction": {"default": 0, "periods": [{"start": "2026-01-06", "end": "2026-01-06", "value": 1}]}, "oil_realized_price_usd_per_bbl": {"default": 75}}
+  },
+  "cases": [
+    {"name": "zero_sold_volume", "field": "oil_sales_revenue_usd", "exact": true, "expected": {"series": {"2026-01-06": 0}}},
+    {"name": "revenue_channel_lost", "field": "oil_sales_revenue_usd", "baseline_drivers": ["oil_sales_loss_fraction"], "expected": {"series": {"2026-01-06": -60000}}}
+  ]
+}

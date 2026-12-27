@@ -101,6 +101,18 @@ def test_daily_reduction_dependencies_and_calendar():
     assert run(spec).days == result.days
 
 
+def test_fsum_preserves_small_residual_and_checks_units():
+    spec = specification()
+    spec["modules"]["valuation"]["outputs"]["price"] = call(
+        "fsum", literal(1e23, "RUB"), literal(1, "RUB"), literal(-1e23, "RUB")
+    )
+    assert run(spec).days[-1].values["price"] == 1
+    spec["modules"]["valuation"]["outputs"]["price"] = call("fsum", literal(1, "RUB"), literal(1, "USD"))
+    reject("type_mismatch", spec)
+    spec["modules"]["valuation"]["outputs"]["price"] = call("fsum", literal(1, "RUB"))
+    reject("wrong_arity", spec)
+
+
 @pytest.mark.parametrize(
     "case,code",
     [

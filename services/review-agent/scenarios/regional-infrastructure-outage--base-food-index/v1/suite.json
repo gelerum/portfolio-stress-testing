@@ -1,0 +1,13 @@
+{
+  "id": "regional_infrastructure_outage__base_food_index",
+  "version": 1,
+  "target": "base_food_index",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-infrastructure-outage. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-food-index/v1/suite.json", "sha256": "93fd243ff88038ed4ce950c7a4f10b77e433c41394674f6197274b41badaeded"},
+  "drivers": {"food_price_index_change": {"stress": 0.17}},
+  "cases": [
+    {"name": "food_price_index", "field": "food_price_index", "expected": {"series": {"2025-03-01": 125.0, "2025-03-02": 146.25}}},
+    {"name": "food_price_index_effect", "field": "food_price_index", "baseline_drivers": ["food_price_index_change"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 21.25}}}
+  ]
+}

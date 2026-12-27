@@ -1,15 +1,15 @@
 # Module Builder
 
-Scenario Agent вызывает `module_builder.v1.ModuleBuilder/Build`, когда для сценария требуется новый расчёт. Builder возвращает точную ссылку Registry на черновик. [Контракт gRPC](../../proto/module_builder/v1/builder.proto)
+[Scenario Agent](../scenario-agent/README.md) calls [`module_builder.v1.ModuleBuilder/Build`](../../proto/module_builder/v1/builder.proto) when a plan needs a new implementation. The result is a Registry reference to a **draft**, not permission to execute it.
 
-## Пример задания
+## Example task
 
 ```json
 {
   "origin_run_id": "29c62e46-a343-4a38-899a-e8cfea94fa31",
   "module_id": "hormuz_transit",
   "version": 1,
-  "requirements": "Драйвер closed имеет тип bool. При закрытом проливе transit_flow равен нулю. При открытом возьми flow за день до старта из eia.hormuz_oil_flow. Тип flow и transit_flow — number, единица — million_bbl/day.",
+  "requirements": "The closed driver is Boolean. When closed, set transit_flow to zero. Otherwise use flow from eia.hormuz_oil_flow one day before the start. Both flow and transit_flow are numeric in million_bbl/day.",
   "outputs": ["transit_flow"],
   "contributions": [],
   "scope": {
@@ -19,32 +19,18 @@ Scenario Agent вызывает `module_builder.v1.ModuleBuilder/Build`, ког�
 }
 ```
 
-Идентификатор и версию назначает вызывающий workflow. В `outputs` он перечисляет вычисляемые поля, в `contributions` — поля сценария, в которые модуль вносит вклад. Хотя бы один из списков должен содержать имя. Смысл полей, единицы и правило расчёта описываются в `requirements`. Scenario Agent передаёт `scope` из подготовленного плана: список полей и точные привязки наблюдаемых рядов. Для прежних прямых клиентов RPC без `scope` сохраняет прежнюю валидацию.
+This illustrates request structure, not an admitted role. The caller assigns ID and version and names at least one output or contribution. Requirements specify semantics and units. `scope` restricts references to named fields and observation bindings. Older direct clients can omit scope; they do not get these additional checks.
 
-Контракт не зависит от тикера или класса активов: по нему можно поставить задачу для облигации, акции, валюты, сырья или другого инструмента либо фактора. Это не обещание поддержки любого произвольного сценария: формула должна выражаться в DSL, данные — быть доступны для конкретной даты, а для роли нужны независимые проверки Review.
+## Generation and validation
 
-1. Builder передаёт задание, схему DSL движка и пример `oil_supply.v1.yaml` в LLM Gateway через `POST /v1/chat/completions`. Модель возвращает JSON-объект с текстом YAML в `module_yaml`.
-2. Builder разбирает YAML с помощью `read_module` и сверяет идентификатор, версию и имена выходов и вкладов с заданием. При наличии `scope` он отклоняет чтение полей вне списка и несовпадающие или необъявленные привязки данных, включая обучающие ряды регрессии. Если проверка выявила ошибку, он один раз повторяет генерацию с её описанием.
-3. Builder передаёт проверенные байты и UUID прогона в `ModuleRegistry.Register`, сверяет SHA-256 и возвращает `ModuleRef`. При конфликте версии вызывающий получает `ALREADY_EXISTS`. Registry сохраняет первую запись. При повторном вызове Build модель может сгенерировать другие байты.
+1. The [model client](src/t_module_builder/gateway.py) sends the task, Engine DSL schema and [oil supply example](../module-registry/modules/base/oil_supply.v1.yaml) through the LLM Gateway's chat completions endpoint. The expected JSON object contains `module_yaml`.
+2. The [server](src/t_module_builder/server.py) parses the document with `read_module` and checks ID, version, outputs and contributions. With scope present it rejects undeclared fields and mismatched observations, including regression training inputs. It can retry generation once after validation feedback.
+3. Builder registers the bytes against the originating run, checks the returned digest and returns `ModuleRef`. An occupied version can return `ALREADY_EXISTS`; repeating generation is not guaranteed to reproduce the same bytes.
 
-Новая версия получает статус `UNVERIFIED`. Соответствие формулы смыслу задания, совместимость со сценарием и результаты тестовых прогонов проверяются на этапе review.
+A new draft is `UNVERIFIED`. The independent review path selects applicable checks and evaluates the candidate. A later rebuild after a recorded review rejection is a **separate** operation with a new version. Expressibility in the DSL does not establish historical input availability or economic validity.
 
-## Запуск
+## Configuration and checks
 
-Заполните корневой `.env` по [шаблону](../../.env.example). Для Builder нужны три значения.
+Use the [root template](../../.env.example). Set distinct `BUILDER_WORKFLOW_TOKEN` and `REGISTRY_BUILDER_TOKEN` values (at least 32 alphanumeric characters each), the Registry database settings and `BUILDER_MODEL`. In Codex mode match the [LLM Gateway](../llm-gateway/README.md) model. On a configured system, run `docker compose -f compose.yaml --profile builder up --build module-builder` from the root. The internal endpoint is `module-builder:50051`; callers supply bearer metadata and a deadline allowing for generation and retry.
 
-- `BUILDER_WORKFLOW_TOKEN` — секрет для вызова Build со стороны Scenario Agent.
-- `REGISTRY_BUILDER_TOKEN` — тот же секрет роли builder, который задан у Registry. Оба токена Builder должны быть разными и содержать минимум 32 латинские буквы или цифры.
-- `BUILDER_MODEL` — идентификатор модели провайдера. В режиме Codex он должен совпадать с `LLM_CODEX_MODEL` шлюза. Порядок входа в подписку описан в [README LLM Gateway](../llm-gateway/README.md).
-
-Из корня репозитория:
-
-```sh
-docker compose --profile builder up --build module-builder
-```
-
-Адрес во внутренней сети Compose — `module-builder:50051`. Передайте gRPC metadata `authorization: Bearer <BUILDER_WORKFLOW_TOKEN>`. Учитывайте время на генерацию и возможную повторную попытку при выборе дедлайна клиента.
-
-## Проверка
-
-Из каталога `services/module-builder` выполните `uv run --locked pytest -q`. Тесты обращаются к Builder по локальному gRPC. Ответ модели и приём регистрации воспроизводятся тестовыми заменами. Настоящий движок исполняет зарегистрированные в тесте байты для двух дней с открытым и закрытым проливом и отдельно проверяет случай с отсутствующим рядом.
+Run `uv run --locked pytest -q` from `services/module-builder`. The local gRPC tests substitute model and Registry responses. Engine execution of test bytes checks open and closed days and a missing series; it does not exercise a live model provider.

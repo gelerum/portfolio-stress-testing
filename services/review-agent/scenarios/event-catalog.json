@@ -1,0 +1,1336 @@
+{
+  "schema_version": 1,
+  "roles": {
+    "political_risk_repricing": "political_risk_discount",
+    "oil_sales_operating_revenue": "oil_sales_revenue",
+    "available_oil_supply": "oil_supply",
+    "brent_repricing": "oil_price",
+    "oil_demand_response": "oil_demand",
+    "asset_repricing_from_brent": "asset_response",
+    "portfolio_mark_to_market": "portfolio",
+    "oil_transit_flow": "transit",
+    "insured_tanker_volume": "insured_tanker_transit",
+    "equity_shock_leader": "equity_shock_leader",
+    "equity_shock_followers": "equity_shock_followers",
+    "bond_coupon_cash": "bond_coupon_cash",
+    "pilot_issuer_positions": "pilot_issuer_positions",
+    "bond_default_recovery": "bond_default_recovery",
+    "fixed_bond_two_flows": "fixed_bond_two_flows",
+    "ofz_zero_coupon": "ofz_zero_coupon",
+    "base_brent": "base_brent",
+    "base_cereal_harvest": "base_cereal_harvest",
+    "base_coal_price": "base_coal_price",
+    "base_coal_production": "base_coal_production",
+    "base_coal_supply_impact": "base_coal_supply_impact",
+    "base_coffee_harvest": "base_coffee_harvest",
+    "base_coffee_price": "base_coffee_price",
+    "base_coffee_supply_impact": "base_coffee_supply_impact",
+    "base_crude_death_rate": "base_crude_death_rate",
+    "base_crude_oil_production": "base_crude_oil_production",
+    "base_crude_steel_production": "base_crude_steel_production",
+    "base_electricity_generation": "base_electricity_generation",
+    "base_electricity_price": "base_electricity_price",
+    "base_electricity_supply_impact": "base_electricity_supply_impact",
+    "base_food_index": "base_food_index",
+    "base_food_supply_impact": "base_food_supply_impact",
+    "base_gold": "base_gold",
+    "base_gold_supply_impact": "base_gold_supply_impact",
+    "base_industrial_roundwood": "base_industrial_roundwood",
+    "base_lithium_price": "base_lithium_price",
+    "base_lithium_supply_impact": "base_lithium_supply_impact",
+    "base_mean_monthly_earnings": "base_mean_monthly_earnings",
+    "base_military_gdp_share": "base_military_gdp_share",
+    "base_military_spending": "base_military_spending",
+    "base_mined_gold": "base_mined_gold",
+    "base_mined_lithium": "base_mined_lithium",
+    "base_mined_nickel": "base_mined_nickel",
+    "base_mined_palladium": "base_mined_palladium",
+    "base_mined_platinum": "base_mined_platinum",
+    "base_mined_silver": "base_mined_silver",
+    "base_nickel_price": "base_nickel_price",
+    "base_nickel_supply_impact": "base_nickel_supply_impact",
+    "base_nominal_gdp": "base_nominal_gdp",
+    "base_oil_supply_impact": "base_oil_supply_impact",
+    "base_palladium_price": "base_palladium_price",
+    "base_palladium_supply_impact": "base_palladium_supply_impact",
+    "base_platinum_price": "base_platinum_price",
+    "base_platinum_supply_impact": "base_platinum_supply_impact",
+    "base_rare_earth_mine_output": "base_rare_earth_mine_output",
+    "base_rare_earth_prices": "base_rare_earth_prices",
+    "base_rare_earth_supply_impact": "base_rare_earth_supply_impact",
+    "base_silver": "base_silver",
+    "base_silver_supply_impact": "base_silver_supply_impact",
+    "base_steel_price": "base_steel_price",
+    "base_steel_supply_impact": "base_steel_supply_impact",
+    "base_timber_price": "base_timber_price",
+    "base_timber_supply_impact": "base_timber_supply_impact",
+    "base_wheat_harvest": "base_wheat_harvest",
+    "base_wheat_price": "base_wheat_price",
+    "base_wheat_supply_impact": "base_wheat_supply_impact",
+    "equity_price_level": "equity_price_level",
+    "lending_rate_sensitivity": "lending_rate_sensitivity"
+  },
+  "modules": {
+    "political_risk_discount": "political_risk_repricing",
+    "oil_sales_revenue": "oil_sales_operating_revenue",
+    "oil_supply": "available_oil_supply",
+    "oil_price": "brent_repricing",
+    "oil_demand": "oil_demand_response",
+    "asset_response": "asset_repricing_from_brent",
+    "portfolio": "portfolio_mark_to_market",
+    "transit": "oil_transit_flow",
+    "insured_tanker_transit": "insured_tanker_volume",
+    "equity_shock_leader": "equity_shock_leader",
+    "equity_shock_followers": "equity_shock_followers",
+    "bond_coupon_cash": "bond_coupon_cash",
+    "pilot_issuer_positions": "pilot_issuer_positions",
+    "bond_default_recovery": "bond_default_recovery",
+    "fixed_bond_two_flows": "fixed_bond_two_flows",
+    "ofz_zero_coupon": "ofz_zero_coupon",
+    "base_brent": "base_brent",
+    "base_cereal_harvest": "base_cereal_harvest",
+    "base_coal_price": "base_coal_price",
+    "base_coal_production": "base_coal_production",
+    "base_coal_supply_impact": "base_coal_supply_impact",
+    "base_coffee_harvest": "base_coffee_harvest",
+    "base_coffee_price": "base_coffee_price",
+    "base_coffee_supply_impact": "base_coffee_supply_impact",
+    "base_crude_death_rate": "base_crude_death_rate",
+    "base_crude_oil_production": "base_crude_oil_production",
+    "base_crude_steel_production": "base_crude_steel_production",
+    "base_electricity_generation": "base_electricity_generation",
+    "base_electricity_price": "base_electricity_price",
+    "base_electricity_supply_impact": "base_electricity_supply_impact",
+    "base_food_index": "base_food_index",
+    "base_food_supply_impact": "base_food_supply_impact",
+    "base_gold": "base_gold",
+    "base_gold_supply_impact": "base_gold_supply_impact",
+    "base_industrial_roundwood": "base_industrial_roundwood",
+    "base_lithium_price": "base_lithium_price",
+    "base_lithium_supply_impact": "base_lithium_supply_impact",
+    "base_mean_monthly_earnings": "base_mean_monthly_earnings",
+    "base_military_gdp_share": "base_military_gdp_share",
+    "base_military_spending": "base_military_spending",
+    "base_mined_gold": "base_mined_gold",
+    "base_mined_lithium": "base_mined_lithium",
+    "base_mined_nickel": "base_mined_nickel",
+    "base_mined_palladium": "base_mined_palladium",
+    "base_mined_platinum": "base_mined_platinum",
+    "base_mined_silver": "base_mined_silver",
+    "base_nickel_price": "base_nickel_price",
+    "base_nickel_supply_impact": "base_nickel_supply_impact",
+    "base_nominal_gdp": "base_nominal_gdp",
+    "base_oil_supply_impact": "base_oil_supply_impact",
+    "base_palladium_price": "base_palladium_price",
+    "base_palladium_supply_impact": "base_palladium_supply_impact",
+    "base_platinum_price": "base_platinum_price",
+    "base_platinum_supply_impact": "base_platinum_supply_impact",
+    "base_rare_earth_mine_output": "base_rare_earth_mine_output",
+    "base_rare_earth_prices": "base_rare_earth_prices",
+    "base_rare_earth_supply_impact": "base_rare_earth_supply_impact",
+    "base_silver": "base_silver",
+    "base_silver_supply_impact": "base_silver_supply_impact",
+    "base_steel_price": "base_steel_price",
+    "base_steel_supply_impact": "base_steel_supply_impact",
+    "base_timber_price": "base_timber_price",
+    "base_timber_supply_impact": "base_timber_supply_impact",
+    "base_wheat_harvest": "base_wheat_harvest",
+    "base_wheat_price": "base_wheat_price",
+    "base_wheat_supply_impact": "base_wheat_supply_impact",
+    "equity_price_level": "equity_price_level",
+    "lending_rate_sensitivity": "lending_rate_sensitivity"
+  },
+  "scenarios": {
+    "open-strait-insurance-withdrawal": {
+      "title": "Условный отказ страховщиков при открытом проливе",
+      "kind": "offline",
+      "channels": {
+        "tanker_volume": {
+          "description": "Временно теряется только заданная отменённая доля объёма затронутой страховой группы.",
+          "roles": {"insured_tanker_volume": [{"id": "open_strait_insurance_withdrawal", "version": 2}]}
+        }
+      }
+    },
+    "open-canal-insurance-renewal": {
+      "title": "Условная задержка продления страхования при открытом канале",
+      "kind": "offline",
+      "channels": {
+        "tanker_volume": {
+          "description": "Часть грузов получает замещающее страхование; незатронутые танкеры продолжают перевозки.",
+          "roles": {"insured_tanker_volume": [{"id": "open_canal_insurance_renewal", "version": 2}]}
+        }
+      }
+    },
+    "political-succession": {
+      "title": "Гипотетическая смена власти после смерти главы государства",
+      "kind": "offline",
+      "channels": {
+        "discount_rate": {
+          "description": "Чувствительность годового денежного потока к заданному повышению премии за риск.",
+          "roles": {"political_risk_repricing": [{"id": "political_succession_discount", "version": 1}]}
+        }
+      }
+    },
+    "political-risk-relief": {
+      "title": "Гипотетическое снижение неопределённости после передачи власти",
+      "kind": "offline",
+      "channels": {
+        "discount_rate": {
+          "description": "Проверка обратного знака: заданное снижение премии повышает приведённую стоимость.",
+          "roles": {"political_risk_repricing": [{"id": "political_risk_relief_discount", "version": 1}]}
+        }
+      }
+    },
+    "russian-oil-export-embargo": {
+      "title": "Гипотетическое эмбарго на экспорт российской нефти",
+      "kind": "offline",
+      "channels": {
+        "export_sales": {
+          "description": "Условная выручка экспортных продаж при заданной потере объёма или заданном дисконте.",
+          "roles": {"oil_sales_operating_revenue": [{"id": "oil_export_embargo_revenue", "version": 1}]}
+        }
+      }
+    },
+    "world-oil-exhaustion": {
+      "title": "Гипотетическое прекращение продаж собственной нефти после исчерпания запасов",
+      "kind": "offline",
+      "channels": {
+        "own_production_sales": {
+          "description": "Обнуление выручки только по каналу продаж собственной нефти при нулевом объёме.",
+          "roles": {"oil_sales_operating_revenue": [{"id": "oil_sales_exhaustion_revenue", "version": 1}]}
+        }
+      }
+    },
+    "hormuz-closure": {
+      "title": "Перекрытие Ормузского пролива",
+      "kind": "offline",
+      "channels": {
+        "oil_supply": {
+          "description": "Сокращение транзита и доступного предложения нефти.",
+          "roles": {
+            "oil_transit_flow": [
+              {
+                "id": "hormuz_transit",
+                "version": 2
+              }
+            ],
+            "available_oil_supply": [
+              {
+                "id": "hormuz_oil_supply",
+                "version": 2
+              }
+            ]
+          }
+        },
+        "oil_market": {
+          "description": "Передача дефицита в Brent и модельный спрос.",
+          "roles": {
+            "brent_repricing": [
+              {
+                "id": "hormuz_oil_price",
+                "version": 4
+              }
+            ],
+            "oil_demand_response": [
+              {
+                "id": "hormuz_oil_demand",
+                "version": 2
+              }
+            ]
+          }
+        },
+        "portfolio": {
+          "description": "Передача изменения Brent в цены акций и стоимость портфеля.",
+          "roles": {
+            "asset_repricing_from_brent": [
+              {
+                "id": "hormuz_asset_response",
+                "version": 2
+              }
+            ],
+            "portfolio_mark_to_market": [
+              {
+                "id": "hormuz_portfolio",
+                "version": 6
+              }
+            ]
+          }
+        },
+        "fx": {
+          "description": "Влияние на USD/RUB не моделируется в этих фикстурах.",
+          "roles": {}
+        }
+      }
+    },
+    "tanker-grounding": {
+      "title": "Синтетическая авария танкера: двухдневная остановка транзита в Ормузе",
+      "kind": "offline",
+      "channels": {
+        "oil_supply": {
+          "description": "Потеря транзита на выходных и восстановление после расчистки.",
+          "roles": {
+            "oil_transit_flow": [
+              {
+                "id": "tanker_grounding_transit",
+                "version": 1
+              }
+            ],
+            "available_oil_supply": [
+              {
+                "id": "tanker_grounding_oil_supply",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "producer-output-expansion": {
+      "title": "Синтетический рост добычи крупного производителя при открытом проливе",
+      "kind": "offline",
+      "channels": {
+        "oil_market": {
+          "description": "Длительный рост предложения снижает Brent и повышает модельный спрос.",
+          "roles": {
+            "brent_repricing": [
+              {
+                "id": "producer_expansion_oil_price",
+                "version": 2
+              }
+            ],
+            "oil_demand_response": [
+              {
+                "id": "producer_expansion_oil_demand",
+                "version": 1
+              }
+            ]
+          }
+        },
+        "portfolio": {
+          "description": "Дешёвая нефть воздействует на выбранные акции и портфель.",
+          "roles": {
+            "asset_repricing_from_brent": [
+              {
+                "id": "producer_expansion_asset_response",
+                "version": 1
+              }
+            ],
+            "portfolio_mark_to_market": [
+              {
+                "id": "producer_expansion_portfolio",
+                "version": 2
+              }
+            ]
+          }
+        }
+      }
+    },
+    "fed-hike-nasdaq100": {
+      "title": "Начало цикла повышения ставки ФРС",
+      "kind": "historical",
+      "channels": {
+        "rates": {
+          "description": "Повышение ставки относительно ожиданий рынка меняет ставку дисконтирования технологических компаний.",
+          "roles": {}
+        }
+      }
+    },
+    "svb-kre": {
+      "title": "Закрытие Silicon Valley Bank",
+      "kind": "historical",
+      "channels": {
+        "bank_funding": {
+          "description": "Отток депозитов и рост стоимости фондирования создают стресс для региональных банков.",
+          "roles": {}
+        }
+      }
+    },
+    "black-sea-wheat": {
+      "title": "Прекращение черноморской зерновой сделки",
+      "kind": "historical",
+      "channels": {
+        "grain_exports": {
+          "description": "Сокращение доступного морского экспорта пшеницы при исходно неизменном урожае увеличивает стоимость поставки.",
+          "roles": {
+            "base_wheat_harvest": [],
+            "base_wheat_supply_impact": [],
+            "base_wheat_price": []
+          }
+        }
+      }
+    },
+    "red-sea-maersk": {
+      "title": "Нарушение судоходства в Красном море",
+      "kind": "historical",
+      "channels": {
+        "shipping": {
+          "description": "Обход Африки увеличивает длительность рейса и расход топлива; изменение фрахтовых ставок одновременно влияет на выручку.",
+          "roles": {}
+        }
+      }
+    },
+    "spot-etf-bitcoin": {
+      "title": "Одобрение спотовых Bitcoin ETF в США",
+      "kind": "historical",
+      "channels": {
+        "capital_flows": {
+          "description": "Доступ через ETF меняет ожидаемые чистые притоки и спрос на биткоин.",
+          "roles": {}
+        }
+      }
+    },
+    "boj-hike-usdjpy": {
+      "title": "Повышение ставки Банком Японии",
+      "kind": "historical",
+      "channels": {
+        "fx": {
+          "description": "Изменение ожидаемой разницы ставок США и Японии стимулирует выкуп иены при закрытии carry trade.",
+          "roles": {}
+        }
+      }
+    },
+    "deepseek-nvda": {
+      "title": "Переоценка спроса на вычисления после новостей о DeepSeek",
+      "kind": "historical",
+      "channels": {
+        "technology": {
+          "description": "Пересмотр ожидаемого спроса на вычислительные мощности меняет оценку NVIDIA.",
+          "roles": {}
+        }
+      }
+    },
+    "china-rare-earth-mp": {
+      "title": "Экспортные ограничения Китая на редкоземельные элементы",
+      "kind": "historical",
+      "channels": {
+        "rare_earth_exports": {
+          "description": "Ограничение экспорта отдельных продуктов меняет доступность поставок и оценку альтернативных производителей.",
+          "roles": {
+            "base_rare_earth_mine_output": [],
+            "base_rare_earth_supply_impact": [],
+            "base_rare_earth_prices": []
+          }
+        }
+      }
+    },
+    "indonesia-nickel-quota": {
+      "title": "Сокращение квот добычи никелевой руды в Индонезии",
+      "kind": "historical",
+      "channels": {
+        "nickel_supply": {
+          "description": "Сокращение квоты ограничивает ожидаемый выпуск содержащегося никеля и меняет мировое предложение.",
+          "roles": {
+            "base_mined_nickel": [],
+            "base_nickel_supply_impact": [],
+            "base_nickel_price": []
+          }
+        }
+      }
+    },
+    "earnings-miss-equity": {
+      "title": "Синтетический промах квартальной отчётности: заданное снижение цены акции",
+      "kind": "offline",
+      "channels": {
+        "equity_marks": {
+          "description": "Условная переоценка каждой позиции при явно заданном ценовом шоке, без прогноза величины шока.",
+          "roles": {
+            "equity_price_level": [
+              {
+                "id": "earnings_miss_equity",
+                "version": 1
+              }
+            ]
+          }
+        },
+        "fixed_equity_exposure": {
+          "description": "fixed equity exposure",
+          "roles": {
+            "equity_shock_leader": [
+              {
+                "id": "earnings_miss_equity__equity_shock_leader",
+                "version": 1
+              }
+            ],
+            "equity_shock_followers": [
+              {
+                "id": "earnings_miss_equity__equity_shock_followers",
+                "version": 1
+              }
+            ],
+            "pilot_issuer_positions": [
+              {
+                "id": "earnings_miss_equity__pilot_issuer_positions",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "takeover-bid-equity": {
+      "title": "Синтетическая оферта на выкуп: заданная премия к цене акции",
+      "kind": "offline",
+      "channels": {
+        "equity_marks": {
+          "description": "Условная переоценка каждой позиции при явно заданном ценовом шоке, без прогноза величины шока.",
+          "roles": {
+            "equity_price_level": [
+              {
+                "id": "takeover_bid_equity",
+                "version": 1
+              }
+            ]
+          }
+        },
+        "fixed_equity_exposure": {
+          "description": "fixed equity exposure",
+          "roles": {
+            "equity_shock_leader": [
+              {
+                "id": "takeover_bid_equity__equity_shock_leader",
+                "version": 1
+              }
+            ],
+            "equity_shock_followers": [
+              {
+                "id": "takeover_bid_equity__equity_shock_followers",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "lending-promo-cut": {
+      "title": "Синтетическая акция банка: снижение ставки по новым кредитам на 1 п.п.",
+      "kind": "offline",
+      "channels": {
+        "gross_interest": {
+          "description": "Годовой валовой процентный доход на неизменном условном остатке; без оценки акций или прибыли банка.",
+          "roles": {
+            "lending_rate_sensitivity": [
+              {
+                "id": "lending_promo_cut",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "lending-risk-repricing": {
+      "title": "Синтетическое повышение надбавки за кредитный риск на 3 п.п.",
+      "kind": "offline",
+      "channels": {
+        "gross_interest": {
+          "description": "Годовой валовой процентный доход на неизменном условном остатке; без оценки акций или прибыли банка.",
+          "roles": {
+            "lending_rate_sensitivity": [
+              {
+                "id": "lending_risk_repricing",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "regional-infrastructure-outage": {
+      "title": "Синтетический инфраструктурный сбой сокращает выпуск и повышает цены",
+      "kind": "offline",
+      "channels": {
+        "production_and_benchmarks": {
+          "description": "production and benchmarks",
+          "roles": {
+            "base_brent": [
+              {
+                "id": "regional_infrastructure_outage__base_brent",
+                "version": 1
+              }
+            ],
+            "base_cereal_harvest": [
+              {
+                "id": "regional_infrastructure_outage__base_cereal_harvest",
+                "version": 1
+              }
+            ],
+            "base_coal_price": [
+              {
+                "id": "regional_infrastructure_outage__base_coal_price",
+                "version": 1
+              }
+            ],
+            "base_coal_production": [
+              {
+                "id": "regional_infrastructure_outage__base_coal_production",
+                "version": 1
+              }
+            ],
+            "base_coal_supply_impact": [
+              {
+                "id": "regional_infrastructure_outage__base_coal_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_crude_oil_production": [
+              {
+                "id": "regional_infrastructure_outage__base_crude_oil_production",
+                "version": 1
+              }
+            ],
+            "base_crude_steel_production": [
+              {
+                "id": "regional_infrastructure_outage__base_crude_steel_production",
+                "version": 1
+              }
+            ],
+            "base_electricity_generation": [
+              {
+                "id": "regional_infrastructure_outage__base_electricity_generation",
+                "version": 1
+              }
+            ],
+            "base_electricity_price": [
+              {
+                "id": "regional_infrastructure_outage__base_electricity_price",
+                "version": 1
+              }
+            ],
+            "base_electricity_supply_impact": [
+              {
+                "id": "regional_infrastructure_outage__base_electricity_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_food_index": [
+              {
+                "id": "regional_infrastructure_outage__base_food_index",
+                "version": 1
+              }
+            ],
+            "base_food_supply_impact": [
+              {
+                "id": "regional_infrastructure_outage__base_food_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_gold": [
+              {
+                "id": "regional_infrastructure_outage__base_gold",
+                "version": 1
+              }
+            ],
+            "base_gold_supply_impact": [
+              {
+                "id": "regional_infrastructure_outage__base_gold_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_industrial_roundwood": [
+              {
+                "id": "regional_infrastructure_outage__base_industrial_roundwood",
+                "version": 1
+              }
+            ],
+            "base_lithium_price": [
+              {
+                "id": "regional_infrastructure_outage__base_lithium_price",
+                "version": 1
+              }
+            ],
+            "base_lithium_supply_impact": [
+              {
+                "id": "regional_infrastructure_outage__base_lithium_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_mined_gold": [
+              {
+                "id": "regional_infrastructure_outage__base_mined_gold",
+                "version": 1
+              }
+            ],
+            "base_mined_lithium": [
+              {
+                "id": "regional_infrastructure_outage__base_mined_lithium",
+                "version": 1
+              }
+            ],
+            "base_mined_nickel": [
+              {
+                "id": "regional_infrastructure_outage__base_mined_nickel",
+                "version": 1
+              }
+            ],
+            "base_mined_palladium": [
+              {
+                "id": "regional_infrastructure_outage__base_mined_palladium",
+                "version": 1
+              }
+            ],
+            "base_mined_platinum": [
+              {
+                "id": "regional_infrastructure_outage__base_mined_platinum",
+                "version": 1
+              }
+            ],
+            "base_mined_silver": [
+              {
+                "id": "regional_infrastructure_outage__base_mined_silver",
+                "version": 1
+              }
+            ],
+            "base_nickel_price": [
+              {
+                "id": "regional_infrastructure_outage__base_nickel_price",
+                "version": 1
+              }
+            ],
+            "base_nickel_supply_impact": [
+              {
+                "id": "regional_infrastructure_outage__base_nickel_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_oil_supply_impact": [
+              {
+                "id": "regional_infrastructure_outage__base_oil_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_palladium_price": [
+              {
+                "id": "regional_infrastructure_outage__base_palladium_price",
+                "version": 1
+              }
+            ],
+            "base_palladium_supply_impact": [
+              {
+                "id": "regional_infrastructure_outage__base_palladium_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_platinum_price": [
+              {
+                "id": "regional_infrastructure_outage__base_platinum_price",
+                "version": 1
+              }
+            ],
+            "base_platinum_supply_impact": [
+              {
+                "id": "regional_infrastructure_outage__base_platinum_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_rare_earth_mine_output": [
+              {
+                "id": "regional_infrastructure_outage__base_rare_earth_mine_output",
+                "version": 1
+              }
+            ],
+            "base_rare_earth_prices": [
+              {
+                "id": "regional_infrastructure_outage__base_rare_earth_prices",
+                "version": 1
+              }
+            ],
+            "base_rare_earth_supply_impact": [
+              {
+                "id": "regional_infrastructure_outage__base_rare_earth_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_silver": [
+              {
+                "id": "regional_infrastructure_outage__base_silver",
+                "version": 1
+              }
+            ],
+            "base_silver_supply_impact": [
+              {
+                "id": "regional_infrastructure_outage__base_silver_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_steel_price": [
+              {
+                "id": "regional_infrastructure_outage__base_steel_price",
+                "version": 1
+              }
+            ],
+            "base_steel_supply_impact": [
+              {
+                "id": "regional_infrastructure_outage__base_steel_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_timber_price": [
+              {
+                "id": "regional_infrastructure_outage__base_timber_price",
+                "version": 1
+              }
+            ],
+            "base_timber_supply_impact": [
+              {
+                "id": "regional_infrastructure_outage__base_timber_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_wheat_harvest": [
+              {
+                "id": "regional_infrastructure_outage__base_wheat_harvest",
+                "version": 1
+              }
+            ],
+            "base_wheat_price": [
+              {
+                "id": "regional_infrastructure_outage__base_wheat_price",
+                "version": 1
+              }
+            ],
+            "base_wheat_supply_impact": [
+              {
+                "id": "regional_infrastructure_outage__base_wheat_supply_impact",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "regional-capacity-restart": {
+      "title": "Синтетический ввод мощностей увеличивает выпуск и снижает цены",
+      "kind": "offline",
+      "channels": {
+        "production_and_benchmarks": {
+          "description": "production and benchmarks",
+          "roles": {
+            "base_brent": [
+              {
+                "id": "regional_capacity_restart__base_brent",
+                "version": 1
+              }
+            ],
+            "base_cereal_harvest": [
+              {
+                "id": "regional_capacity_restart__base_cereal_harvest",
+                "version": 1
+              }
+            ],
+            "base_coal_price": [
+              {
+                "id": "regional_capacity_restart__base_coal_price",
+                "version": 1
+              }
+            ],
+            "base_coal_production": [
+              {
+                "id": "regional_capacity_restart__base_coal_production",
+                "version": 1
+              }
+            ],
+            "base_coal_supply_impact": [
+              {
+                "id": "regional_capacity_restart__base_coal_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_crude_oil_production": [
+              {
+                "id": "regional_capacity_restart__base_crude_oil_production",
+                "version": 1
+              }
+            ],
+            "base_crude_steel_production": [
+              {
+                "id": "regional_capacity_restart__base_crude_steel_production",
+                "version": 1
+              }
+            ],
+            "base_electricity_generation": [
+              {
+                "id": "regional_capacity_restart__base_electricity_generation",
+                "version": 1
+              }
+            ],
+            "base_electricity_price": [
+              {
+                "id": "regional_capacity_restart__base_electricity_price",
+                "version": 1
+              }
+            ],
+            "base_electricity_supply_impact": [
+              {
+                "id": "regional_capacity_restart__base_electricity_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_food_index": [
+              {
+                "id": "regional_capacity_restart__base_food_index",
+                "version": 1
+              }
+            ],
+            "base_food_supply_impact": [
+              {
+                "id": "regional_capacity_restart__base_food_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_gold": [
+              {
+                "id": "regional_capacity_restart__base_gold",
+                "version": 1
+              }
+            ],
+            "base_gold_supply_impact": [
+              {
+                "id": "regional_capacity_restart__base_gold_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_industrial_roundwood": [
+              {
+                "id": "regional_capacity_restart__base_industrial_roundwood",
+                "version": 1
+              }
+            ],
+            "base_lithium_price": [
+              {
+                "id": "regional_capacity_restart__base_lithium_price",
+                "version": 1
+              }
+            ],
+            "base_lithium_supply_impact": [
+              {
+                "id": "regional_capacity_restart__base_lithium_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_mined_gold": [
+              {
+                "id": "regional_capacity_restart__base_mined_gold",
+                "version": 1
+              }
+            ],
+            "base_mined_lithium": [
+              {
+                "id": "regional_capacity_restart__base_mined_lithium",
+                "version": 1
+              }
+            ],
+            "base_mined_nickel": [
+              {
+                "id": "regional_capacity_restart__base_mined_nickel",
+                "version": 1
+              }
+            ],
+            "base_mined_palladium": [
+              {
+                "id": "regional_capacity_restart__base_mined_palladium",
+                "version": 1
+              }
+            ],
+            "base_mined_platinum": [
+              {
+                "id": "regional_capacity_restart__base_mined_platinum",
+                "version": 1
+              }
+            ],
+            "base_mined_silver": [
+              {
+                "id": "regional_capacity_restart__base_mined_silver",
+                "version": 1
+              }
+            ],
+            "base_nickel_price": [
+              {
+                "id": "regional_capacity_restart__base_nickel_price",
+                "version": 1
+              }
+            ],
+            "base_nickel_supply_impact": [
+              {
+                "id": "regional_capacity_restart__base_nickel_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_oil_supply_impact": [
+              {
+                "id": "regional_capacity_restart__base_oil_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_palladium_price": [
+              {
+                "id": "regional_capacity_restart__base_palladium_price",
+                "version": 1
+              }
+            ],
+            "base_palladium_supply_impact": [
+              {
+                "id": "regional_capacity_restart__base_palladium_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_platinum_price": [
+              {
+                "id": "regional_capacity_restart__base_platinum_price",
+                "version": 1
+              }
+            ],
+            "base_platinum_supply_impact": [
+              {
+                "id": "regional_capacity_restart__base_platinum_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_rare_earth_mine_output": [
+              {
+                "id": "regional_capacity_restart__base_rare_earth_mine_output",
+                "version": 1
+              }
+            ],
+            "base_rare_earth_prices": [
+              {
+                "id": "regional_capacity_restart__base_rare_earth_prices",
+                "version": 1
+              }
+            ],
+            "base_rare_earth_supply_impact": [
+              {
+                "id": "regional_capacity_restart__base_rare_earth_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_silver": [
+              {
+                "id": "regional_capacity_restart__base_silver",
+                "version": 1
+              }
+            ],
+            "base_silver_supply_impact": [
+              {
+                "id": "regional_capacity_restart__base_silver_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_steel_price": [
+              {
+                "id": "regional_capacity_restart__base_steel_price",
+                "version": 1
+              }
+            ],
+            "base_steel_supply_impact": [
+              {
+                "id": "regional_capacity_restart__base_steel_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_timber_price": [
+              {
+                "id": "regional_capacity_restart__base_timber_price",
+                "version": 1
+              }
+            ],
+            "base_timber_supply_impact": [
+              {
+                "id": "regional_capacity_restart__base_timber_supply_impact",
+                "version": 1
+              }
+            ],
+            "base_wheat_harvest": [
+              {
+                "id": "regional_capacity_restart__base_wheat_harvest",
+                "version": 1
+              }
+            ],
+            "base_wheat_price": [
+              {
+                "id": "regional_capacity_restart__base_wheat_price",
+                "version": 1
+              }
+            ],
+            "base_wheat_supply_impact": [
+              {
+                "id": "regional_capacity_restart__base_wheat_supply_impact",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "regional-economic-slowdown": {
+      "title": "Синтетическая публикация региональных данных после экономического спада",
+      "kind": "offline",
+      "channels": {
+        "published_macro_data": {
+          "description": "published macro data",
+          "roles": {
+            "base_crude_death_rate": [
+              {
+                "id": "regional_economic_slowdown__base_crude_death_rate",
+                "version": 1
+              }
+            ],
+            "base_mean_monthly_earnings": [
+              {
+                "id": "regional_economic_slowdown__base_mean_monthly_earnings",
+                "version": 1
+              }
+            ],
+            "base_military_gdp_share": [
+              {
+                "id": "regional_economic_slowdown__base_military_gdp_share",
+                "version": 1
+              }
+            ],
+            "base_military_spending": [
+              {
+                "id": "regional_economic_slowdown__base_military_spending",
+                "version": 1
+              }
+            ],
+            "base_nominal_gdp": [
+              {
+                "id": "regional_economic_slowdown__base_nominal_gdp",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "regional-economic-recovery": {
+      "title": "Синтетическая публикация региональных данных после восстановления",
+      "kind": "offline",
+      "channels": {
+        "published_macro_data": {
+          "description": "published macro data",
+          "roles": {
+            "base_crude_death_rate": [
+              {
+                "id": "regional_economic_recovery__base_crude_death_rate",
+                "version": 1
+              }
+            ],
+            "base_mean_monthly_earnings": [
+              {
+                "id": "regional_economic_recovery__base_mean_monthly_earnings",
+                "version": 1
+              }
+            ],
+            "base_military_gdp_share": [
+              {
+                "id": "regional_economic_recovery__base_military_gdp_share",
+                "version": 1
+              }
+            ],
+            "base_military_spending": [
+              {
+                "id": "regional_economic_recovery__base_military_spending",
+                "version": 1
+              }
+            ],
+            "base_nominal_gdp": [
+              {
+                "id": "regional_economic_recovery__base_nominal_gdp",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "coffee-african-drought": {
+      "title": "Синтетическая засуха сокращает урожай кофе в Африке",
+      "kind": "offline",
+      "channels": {
+        "coffee_harvest_and_price": {
+          "description": "coffee harvest and price",
+          "roles": {
+            "base_coffee_harvest": [
+              {
+                "id": "coffee_african_drought__base_coffee_harvest",
+                "version": 1
+              }
+            ],
+            "base_coffee_price": [
+              {
+                "id": "coffee_african_drought__base_coffee_price",
+                "version": 1
+              }
+            ],
+            "base_coffee_supply_impact": [
+              {
+                "id": "coffee_african_drought__base_coffee_supply_impact",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "coffee-american-frost": {
+      "title": "Синтетические заморозки сокращают урожай кофе в Америке",
+      "kind": "offline",
+      "channels": {
+        "coffee_harvest_and_price": {
+          "description": "coffee harvest and price",
+          "roles": {
+            "base_coffee_harvest": [
+              {
+                "id": "coffee_american_frost__base_coffee_harvest",
+                "version": 1
+              }
+            ],
+            "base_coffee_price": [
+              {
+                "id": "coffee_american_frost__base_coffee_price",
+                "version": 1
+              }
+            ],
+            "base_coffee_supply_impact": [
+              {
+                "id": "coffee_american_frost__base_coffee_supply_impact",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "bond-coupon-calendar": {
+      "title": "Синтетическая штатная выплата купона и переход к цене без купона",
+      "kind": "offline",
+      "channels": {
+        "coupon_cash": {
+          "description": "coupon cash",
+          "roles": {
+            "bond_coupon_cash": [
+              {
+                "id": "bond_coupon_calendar__bond_coupon_cash",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "bond-coupon-arrears": {
+      "title": "Синтетическая погашенная задолженность: крупная выплата накопленных купонов",
+      "kind": "offline",
+      "channels": {
+        "coupon_cash": {
+          "description": "coupon cash",
+          "roles": {
+            "bond_coupon_cash": [
+              {
+                "id": "bond_coupon_arrears__bond_coupon_cash",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "orderly-debt-restructuring": {
+      "title": "Синтетическая реструктуризация долга с частичным взысканием",
+      "kind": "offline",
+      "channels": {
+        "recovery_mark": {
+          "description": "recovery mark",
+          "roles": {
+            "bond_default_recovery": [
+              {
+                "id": "orderly_debt_restructuring__bond_default_recovery",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "liquidation-default": {
+      "title": "Синтетический дефолт и ликвидация с нулевым взысканием",
+      "kind": "offline",
+      "channels": {
+        "recovery_mark": {
+          "description": "recovery mark",
+          "roles": {
+            "bond_default_recovery": [
+              {
+                "id": "liquidation_default__bond_default_recovery",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "unexpected-rate-hike": {
+      "title": "Синтетическое неожиданное повышение доходностей облигаций",
+      "kind": "offline",
+      "channels": {
+        "duration": {
+          "description": "duration",
+          "roles": {
+            "fixed_bond_two_flows": [
+              {
+                "id": "unexpected_rate_hike__fixed_bond_two_flows",
+                "version": 1
+              }
+            ],
+            "ofz_zero_coupon": [
+              {
+                "id": "unexpected_rate_hike__ofz_zero_coupon",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "disinflation-rate-rally": {
+      "title": "Синтетическое снижение доходностей на фоне замедления инфляции",
+      "kind": "offline",
+      "channels": {
+        "duration": {
+          "description": "duration",
+          "roles": {
+            "fixed_bond_two_flows": [
+              {
+                "id": "disinflation_rate_rally__fixed_bond_two_flows",
+                "version": 1
+              }
+            ],
+            "ofz_zero_coupon": [
+              {
+                "id": "disinflation_rate_rally__ofz_zero_coupon",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "issuer-credit-downgrade": {
+      "title": "Синтетическое снижение кредитного рейтинга эмитента с заданным падением его акций",
+      "kind": "offline",
+      "channels": {
+        "fixed_equity_exposure": {
+          "description": "fixed equity exposure",
+          "roles": {
+            "pilot_issuer_positions": [
+              {
+                "id": "issuer_credit_downgrade__pilot_issuer_positions",
+                "version": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

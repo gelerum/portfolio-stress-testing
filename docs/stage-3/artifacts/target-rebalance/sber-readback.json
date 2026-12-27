@@ -1,0 +1,940 @@
+{
+  "portfolioSnapshotId": "demo-diversified-a7c0c2058a36372fed2d9366",
+  "valuationDate": "2026-11-28",
+  "runs": [
+    {
+      "number": 101,
+      "description": "Сбер упал на 7%",
+      "textSha256": "d61ac52f96b8e318e4624efbdf829987662ff00669a7620fd2ff23449e07381f",
+      "runId": "8cdacd2e-a84e-4587-a5c0-0aa9bbc1b555",
+      "state": "partial",
+      "code": "",
+      "detail": "",
+      "report": {
+        "scenarioId": "custom-8cdacd2e-a84e-4587-a5c0-0aa9bbc1b555",
+        "coverage": {
+          "modeledPositions": 12,
+          "totalPositions": 15,
+          "comparisonDates": 1
+        },
+        "passport": {
+          "selectionReason": "Сбер упал на 7%",
+          "scenarioAssumptions": [
+            "Модель агента: однократное изменение цены SBER. Стоимость каждой позиции — проверенная начальная цена с применённым шоком × количество бумаг.",
+            "Горизонт: одна условная переоценка (2026-11-30), не прогноз цены на эту дату. Количество бумаг и остальные цены фиксированы; косвенные эффекты не моделируются.",
+            "Market Data: проверены последние отметки в ₽ за бумагу для 12 позиций с публикацией до 2026-11-27 включительно; один снимок для базы и стресса.",
+            "Условие пользователя: цена SBER -7%. Цитата: «Сбер упал на 7%»",
+            "Облигации не входят в базовую и стрессовую оценки: RU000A107RZ0, SU26238RMFS4, SU26243RMFS4."
+          ],
+          "marketCutoff": "2026-11-27",
+          "marketObservations": [
+            "GAZP: moex.close.GAZP (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "LKOH: moex.close.LKOH (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "MTSS: moex.close.MTSS (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "NLMK: moex.close.NLMK (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "NVTK: moex.close.NVTK (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "SBER: moex.close.SBER (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "SIBN: moex.close.SIBN (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "SNGS: moex.close.SNGS (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "T: moex.close.T (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "TATN: moex.close.TATN (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "TRNFP: moex.close.TRNFP (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "YDEX: moex.close.YDEX (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles"
+          ],
+          "snapshotSha256": "edefba6c60c7f9f50fab66ca1ada388ca6cfa7e71e5397296824fae6c79b311e",
+          "modules": [
+            {
+              "id": "equity_price_level",
+              "version": 1582737575,
+              "sha256": "13ceb1052f9faa0542b972bd56fa260bcb6aabd5cb18d9666f24e0e10a7851ec"
+            },
+            {
+              "id": "portfolio",
+              "version": 5,
+              "sha256": "9d5d053c63e690a12f18c746c19e81c99884abb8d1f79bbfa93b43ad4b50e6ad"
+            }
+          ],
+          "stressSha256": "cde41ea75ce16024c47de0a62b7a8d2002374d37ea23692c991b1a01ec5e02c6",
+          "shockOverrides": [
+            "equity_price_ratio_SBER (1): {\"default\":0.93}"
+          ],
+          "sourceIds": [],
+          "comparisonKey": ""
+        },
+        "limitations": [
+          "Модель агента: однократное изменение цены SBER. Стоимость каждой позиции — проверенная начальная цена с применённым шоком × количество бумаг.",
+          "Горизонт: одна условная переоценка (2026-11-30), не прогноз цены на эту дату. Количество бумаг и остальные цены фиксированы; косвенные эффекты не моделируются.",
+          "Market Data: проверены последние отметки в ₽ за бумагу для 12 позиций с публикацией до 2026-11-27 включительно; один снимок для базы и стресса.",
+          "Условие пользователя: цена SBER -7%. Цитата: «Сбер упал на 7%»",
+          "Облигации не входят в базовую и стрессовую оценки: RU000A107RZ0, SU26238RMFS4, SU26243RMFS4.",
+          "GAZP: moex.close.GAZP (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "LKOH: moex.close.LKOH (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "MTSS: moex.close.MTSS (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "NLMK: moex.close.NLMK (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "NVTK: moex.close.NVTK (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "SBER: moex.close.SBER (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "SIBN: moex.close.SIBN (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "SNGS: moex.close.SNGS (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "T: moex.close.T (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "TATN: moex.close.TATN (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "TRNFP: moex.close.TRNFP (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "YDEX: moex.close.YDEX (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles"
+        ],
+        "end": {
+          "date": "2026-11-30",
+          "baseRub": 900000.0001648,
+          "stressRub": 889920.0001640021,
+          "deltaRub": -10080.00000079791,
+          "deltaPct": -1.1199999998835724
+        },
+        "series": [
+          {
+            "date": "2026-11-30",
+            "baseRub": 900000.0001648,
+            "stressRub": 889920.0001640021,
+            "deltaRub": -10080.00000079791,
+            "deltaPct": -1.1199999998835724
+          }
+        ],
+        "positions": [
+          {
+            "ticker": "GAZP",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "LKOH",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "MTSS",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "NLMK",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "NVTK",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "SBER",
+            "deltaRub": -10080.000000797998
+          },
+          {
+            "ticker": "SIBN",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "SNGS",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "T",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "TATN",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "TRNFP",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "YDEX",
+            "deltaRub": 0.0
+          }
+        ],
+        "currency": "RUB",
+        "decision": {
+          "executionModel": "pre-shock-target-weights-lots-v1",
+          "markDate": "2026-11-27",
+          "feeBp": 10,
+          "execution": {
+            "status": "partial",
+            "reason": "target_lots_and_cash",
+            "feesRub": 418.14133,
+            "cashRub": 91789.80867,
+            "startRub": 900000.0001648,
+            "positions": [
+              {
+                "ticker": "GAZP",
+                "initialShares": 432.567529,
+                "shares": 640.567529,
+                "markRub": 104.03,
+                "weightPct": 7.4076905161454025
+              },
+              {
+                "ticker": "LKOH",
+                "initialShares": 12.175531,
+                "shares": 12.175531,
+                "markRub": 5913.5,
+                "weightPct": 8.003718823516442
+              },
+              {
+                "ticker": "MTSS",
+                "initialShares": 419.58042,
+                "shares": 393.58042,
+                "markRub": 171.6,
+                "weightPct": 7.507754787260868
+              },
+              {
+                "ticker": "NLMK",
+                "initialShares": 1297.203805,
+                "shares": 973.203805,
+                "markRub": 69.38,
+                "weightPct": 7.505807206734656
+              },
+              {
+                "ticker": "NVTK",
+                "initialShares": 44.213008,
+                "shares": 65.213008,
+                "markRub": 1017.8,
+                "weightPct": 7.378294581037004
+              },
+              {
+                "ticker": "SBER",
+                "initialShares": 498.960499,
+                "shares": 233.960499,
+                "markRub": 288.6,
+                "weightPct": 7.505820548544389
+              },
+              {
+                "ticker": "SIBN",
+                "initialShares": 71.097067,
+                "shares": 130.097067,
+                "markRub": 506.35,
+                "weightPct": 7.322807727667536
+              },
+              {
+                "ticker": "SNGS",
+                "initialShares": 2244.389027,
+                "shares": 4139.389027,
+                "markRub": 16.04,
+                "weightPct": 7.380740211800223
+              },
+              {
+                "ticker": "T",
+                "initialShares": 757.841555,
+                "shares": 236.841555,
+                "markRub": 285.02,
+                "weightPct": 7.503995255477534
+              },
+              {
+                "ticker": "TATN",
+                "initialShares": 80.085424,
+                "shares": 118.085424,
+                "markRub": 561.9,
+                "weightPct": 7.375893488063878
+              },
+              {
+                "ticker": "TRNFP",
+                "initialShares": 26.061776,
+                "shares": 63.061776,
+                "markRub": 1036.0,
+                "weightPct": 7.262485264056178
+              },
+              {
+                "ticker": "YDEX",
+                "initialShares": 22.089277,
+                "shares": 21.089277,
+                "markRub": 3259.5,
+                "weightPct": 7.6413833500975
+              }
+            ]
+          },
+          "base": {
+            "series": [
+              {
+                "date": "2026-11-30",
+                "holdRub": 900000.0001648,
+                "rebalanceRub": 899581.8588348,
+                "deltaRub": -418.14132999997764
+              }
+            ],
+            "rebalanceDrawdownPct": 0.04646014776926721,
+            "worst": {
+              "date": "2026-11-30",
+              "holdRub": 900000.0001648,
+              "rebalanceRub": 899581.8588348,
+              "deltaRub": -418.14132999997764
+            },
+            "worstPositions": [
+              {
+                "ticker": "GAZP",
+                "deltaRub": 21638.240000000005
+              },
+              {
+                "ticker": "LKOH",
+                "deltaRub": 0.0
+              },
+              {
+                "ticker": "MTSS",
+                "deltaRub": -4461.599999999999
+              },
+              {
+                "ticker": "NLMK",
+                "deltaRub": -22479.120000000006
+              },
+              {
+                "ticker": "NVTK",
+                "deltaRub": 21373.8
+              },
+              {
+                "ticker": "SBER",
+                "deltaRub": -76479.0
+              },
+              {
+                "ticker": "SIBN",
+                "deltaRub": 29874.65000000001
+              },
+              {
+                "ticker": "SNGS",
+                "deltaRub": 30395.8
+              },
+              {
+                "ticker": "T",
+                "deltaRub": -148495.41999999998
+              },
+              {
+                "ticker": "TATN",
+                "deltaRub": 21352.2
+              },
+              {
+                "ticker": "TRNFP",
+                "deltaRub": 38332.0
+              },
+              {
+                "ticker": "YDEX",
+                "deltaRub": -3259.5
+              }
+            ],
+            "worstCashRub": 91789.80867,
+            "holdDrawdownPct": 0.0
+          },
+          "stress": {
+            "series": [
+              {
+                "date": "2026-11-30",
+                "holdRub": 889920.0001640021,
+                "rebalanceRub": 894855.388834002,
+                "deltaRub": 4935.388670000021
+              }
+            ],
+            "holdDrawdownPct": 1.1199999998835697,
+            "rebalanceDrawdownPct": 0.5716234810951071,
+            "worst": {
+              "date": "2026-11-30",
+              "holdRub": 889920.0001640021,
+              "rebalanceRub": 894855.388834002,
+              "deltaRub": 4935.388670000021
+            },
+            "worstPositions": [
+              {
+                "ticker": "GAZP",
+                "deltaRub": 21638.240000000005
+              },
+              {
+                "ticker": "LKOH",
+                "deltaRub": 0.0
+              },
+              {
+                "ticker": "MTSS",
+                "deltaRub": -4461.599999999999
+              },
+              {
+                "ticker": "NLMK",
+                "deltaRub": -22479.120000000006
+              },
+              {
+                "ticker": "NVTK",
+                "deltaRub": 21373.8
+              },
+              {
+                "ticker": "SBER",
+                "deltaRub": -71125.47
+              },
+              {
+                "ticker": "SIBN",
+                "deltaRub": 29874.65000000001
+              },
+              {
+                "ticker": "SNGS",
+                "deltaRub": 30395.8
+              },
+              {
+                "ticker": "T",
+                "deltaRub": -148495.41999999998
+              },
+              {
+                "ticker": "TATN",
+                "deltaRub": 21352.2
+              },
+              {
+                "ticker": "TRNFP",
+                "deltaRub": 38332.0
+              },
+              {
+                "ticker": "YDEX",
+                "deltaRub": -3259.5
+              }
+            ],
+            "worstCashRub": 91789.80867
+          },
+          "limitations": [
+            "Учебная сделка выполнена один раз по общим ценам до шока, только на покрытой части портфеля.",
+            "Целевые веса заданы до расчёта. Комиссии и целые лоты могут оставлять отклонения и остаток денег.",
+            "Модель не выставляет брокерские поручения и не учитывает спред, налоги и дивиденды."
+          ],
+          "targetAllocation": {
+            "id": "demo-diversified-covered-equities",
+            "version": 1,
+            "policySha256": "46b4729dbea18c64ec4715b8cd617886f5e7c14046c4597e8d6a9a5e63b49fb6",
+            "executionSha256": "8394f5a949129cdb82434ee3e17c8d83bee51ada01fe80f2eab3c1bb4c110213",
+            "cashWeightBp": 1000,
+            "weights": [
+              {
+                "ticker": "GAZP",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "LKOH",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "MTSS",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "NLMK",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "NVTK",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "SBER",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "SIBN",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "SNGS",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "T",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "TATN",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "TRNFP",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "YDEX",
+                "weightBp": 750,
+                "lot": 1
+              }
+            ],
+            "educational": true
+          },
+          "sellTicker": "",
+          "buyTicker": "",
+          "targetWeightBp": 0,
+          "sellLot": 0,
+          "buyLot": 0,
+          "sensitivity": []
+        },
+        "scope": "portfolio",
+        "inputBasis": "unqualified",
+        "evidenceSha256": "6a49350a635f19e5770b612b39bc4d7dc1db23e84194f95a7afba4bfced05c77"
+      }
+    },
+    {
+      "number": 102,
+      "description": "SBER упал на 7%",
+      "textSha256": "ef92835136f850840ed93fe2604cb1f2e8d9bb9983a8169e896c17f26c6e81a1",
+      "runId": "91fb70d6-4ee8-4c54-a04d-46a1099e1f2f",
+      "state": "partial",
+      "code": "",
+      "detail": "",
+      "report": {
+        "scenarioId": "custom-91fb70d6-4ee8-4c54-a04d-46a1099e1f2f",
+        "coverage": {
+          "modeledPositions": 12,
+          "totalPositions": 15,
+          "comparisonDates": 1
+        },
+        "passport": {
+          "selectionReason": "SBER упал на 7%",
+          "scenarioAssumptions": [
+            "Модель агента: однократное изменение цены SBER. Стоимость каждой позиции — проверенная начальная цена с применённым шоком × количество бумаг.",
+            "Горизонт: одна условная переоценка (2026-11-30), не прогноз цены на эту дату. Количество бумаг и остальные цены фиксированы; косвенные эффекты не моделируются.",
+            "Market Data: проверены последние отметки в ₽ за бумагу для 12 позиций с публикацией до 2026-11-27 включительно; один снимок для базы и стресса.",
+            "Условие пользователя: цена SBER -7%. Цитата: «SBER упал на 7%»",
+            "Облигации не входят в базовую и стрессовую оценки: RU000A107RZ0, SU26238RMFS4, SU26243RMFS4."
+          ],
+          "marketCutoff": "2026-11-27",
+          "marketObservations": [
+            "GAZP: moex.close.GAZP (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "LKOH: moex.close.LKOH (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "MTSS: moex.close.MTSS (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "NLMK: moex.close.NLMK (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "NVTK: moex.close.NVTK (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "SBER: moex.close.SBER (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "SIBN: moex.close.SIBN (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "SNGS: moex.close.SNGS (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "T: moex.close.T (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "TATN: moex.close.TATN (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "TRNFP: moex.close.TRNFP (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+            "YDEX: moex.close.YDEX (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles"
+          ],
+          "snapshotSha256": "edefba6c60c7f9f50fab66ca1ada388ca6cfa7e71e5397296824fae6c79b311e",
+          "modules": [
+            {
+              "id": "equity_price_level",
+              "version": 1164319244,
+              "sha256": "1a840b1dabdab9a0567fa849b4decb0f9667a6f9837f14c4a6e4fa7b0e888714"
+            },
+            {
+              "id": "portfolio",
+              "version": 5,
+              "sha256": "9d5d053c63e690a12f18c746c19e81c99884abb8d1f79bbfa93b43ad4b50e6ad"
+            }
+          ],
+          "stressSha256": "cde41ea75ce16024c47de0a62b7a8d2002374d37ea23692c991b1a01ec5e02c6",
+          "shockOverrides": [
+            "equity_price_ratio_SBER (1): {\"default\":0.93}"
+          ],
+          "sourceIds": [],
+          "comparisonKey": ""
+        },
+        "limitations": [
+          "Модель агента: однократное изменение цены SBER. Стоимость каждой позиции — проверенная начальная цена с применённым шоком × количество бумаг.",
+          "Горизонт: одна условная переоценка (2026-11-30), не прогноз цены на эту дату. Количество бумаг и остальные цены фиксированы; косвенные эффекты не моделируются.",
+          "Market Data: проверены последние отметки в ₽ за бумагу для 12 позиций с публикацией до 2026-11-27 включительно; один снимок для базы и стресса.",
+          "Условие пользователя: цена SBER -7%. Цитата: «SBER упал на 7%»",
+          "Облигации не входят в базовую и стрессовую оценки: RU000A107RZ0, SU26238RMFS4, SU26243RMFS4.",
+          "GAZP: moex.close.GAZP (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "LKOH: moex.close.LKOH (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "MTSS: moex.close.MTSS (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "NLMK: moex.close.NLMK (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "NVTK: moex.close.NVTK (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "SBER: moex.close.SBER (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "SIBN: moex.close.SIBN (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "SNGS: moex.close.SNGS (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "T: moex.close.T (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "TATN: moex.close.TATN (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "TRNFP: moex.close.TRNFP (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+          "YDEX: moex.close.YDEX (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles"
+        ],
+        "end": {
+          "date": "2026-11-30",
+          "baseRub": 900000.0001648,
+          "stressRub": 889920.0001640021,
+          "deltaRub": -10080.00000079791,
+          "deltaPct": -1.1199999998835724
+        },
+        "series": [
+          {
+            "date": "2026-11-30",
+            "baseRub": 900000.0001648,
+            "stressRub": 889920.0001640021,
+            "deltaRub": -10080.00000079791,
+            "deltaPct": -1.1199999998835724
+          }
+        ],
+        "positions": [
+          {
+            "ticker": "GAZP",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "LKOH",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "MTSS",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "NLMK",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "NVTK",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "SBER",
+            "deltaRub": -10080.000000797998
+          },
+          {
+            "ticker": "SIBN",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "SNGS",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "T",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "TATN",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "TRNFP",
+            "deltaRub": 0.0
+          },
+          {
+            "ticker": "YDEX",
+            "deltaRub": 0.0
+          }
+        ],
+        "currency": "RUB",
+        "decision": {
+          "executionModel": "pre-shock-target-weights-lots-v1",
+          "markDate": "2026-11-27",
+          "feeBp": 10,
+          "execution": {
+            "status": "partial",
+            "reason": "target_lots_and_cash",
+            "feesRub": 418.14133,
+            "cashRub": 91789.80867,
+            "startRub": 900000.0001648,
+            "positions": [
+              {
+                "ticker": "GAZP",
+                "initialShares": 432.567529,
+                "shares": 640.567529,
+                "markRub": 104.03,
+                "weightPct": 7.4076905161454025
+              },
+              {
+                "ticker": "LKOH",
+                "initialShares": 12.175531,
+                "shares": 12.175531,
+                "markRub": 5913.5,
+                "weightPct": 8.003718823516442
+              },
+              {
+                "ticker": "MTSS",
+                "initialShares": 419.58042,
+                "shares": 393.58042,
+                "markRub": 171.6,
+                "weightPct": 7.507754787260868
+              },
+              {
+                "ticker": "NLMK",
+                "initialShares": 1297.203805,
+                "shares": 973.203805,
+                "markRub": 69.38,
+                "weightPct": 7.505807206734656
+              },
+              {
+                "ticker": "NVTK",
+                "initialShares": 44.213008,
+                "shares": 65.213008,
+                "markRub": 1017.8,
+                "weightPct": 7.378294581037004
+              },
+              {
+                "ticker": "SBER",
+                "initialShares": 498.960499,
+                "shares": 233.960499,
+                "markRub": 288.6,
+                "weightPct": 7.505820548544389
+              },
+              {
+                "ticker": "SIBN",
+                "initialShares": 71.097067,
+                "shares": 130.097067,
+                "markRub": 506.35,
+                "weightPct": 7.322807727667536
+              },
+              {
+                "ticker": "SNGS",
+                "initialShares": 2244.389027,
+                "shares": 4139.389027,
+                "markRub": 16.04,
+                "weightPct": 7.380740211800223
+              },
+              {
+                "ticker": "T",
+                "initialShares": 757.841555,
+                "shares": 236.841555,
+                "markRub": 285.02,
+                "weightPct": 7.503995255477534
+              },
+              {
+                "ticker": "TATN",
+                "initialShares": 80.085424,
+                "shares": 118.085424,
+                "markRub": 561.9,
+                "weightPct": 7.375893488063878
+              },
+              {
+                "ticker": "TRNFP",
+                "initialShares": 26.061776,
+                "shares": 63.061776,
+                "markRub": 1036.0,
+                "weightPct": 7.262485264056178
+              },
+              {
+                "ticker": "YDEX",
+                "initialShares": 22.089277,
+                "shares": 21.089277,
+                "markRub": 3259.5,
+                "weightPct": 7.6413833500975
+              }
+            ]
+          },
+          "base": {
+            "series": [
+              {
+                "date": "2026-11-30",
+                "holdRub": 900000.0001648,
+                "rebalanceRub": 899581.8588348,
+                "deltaRub": -418.14132999997764
+              }
+            ],
+            "rebalanceDrawdownPct": 0.04646014776926721,
+            "worst": {
+              "date": "2026-11-30",
+              "holdRub": 900000.0001648,
+              "rebalanceRub": 899581.8588348,
+              "deltaRub": -418.14132999997764
+            },
+            "worstPositions": [
+              {
+                "ticker": "GAZP",
+                "deltaRub": 21638.240000000005
+              },
+              {
+                "ticker": "LKOH",
+                "deltaRub": 0.0
+              },
+              {
+                "ticker": "MTSS",
+                "deltaRub": -4461.599999999999
+              },
+              {
+                "ticker": "NLMK",
+                "deltaRub": -22479.120000000006
+              },
+              {
+                "ticker": "NVTK",
+                "deltaRub": 21373.8
+              },
+              {
+                "ticker": "SBER",
+                "deltaRub": -76479.0
+              },
+              {
+                "ticker": "SIBN",
+                "deltaRub": 29874.65000000001
+              },
+              {
+                "ticker": "SNGS",
+                "deltaRub": 30395.8
+              },
+              {
+                "ticker": "T",
+                "deltaRub": -148495.41999999998
+              },
+              {
+                "ticker": "TATN",
+                "deltaRub": 21352.2
+              },
+              {
+                "ticker": "TRNFP",
+                "deltaRub": 38332.0
+              },
+              {
+                "ticker": "YDEX",
+                "deltaRub": -3259.5
+              }
+            ],
+            "worstCashRub": 91789.80867,
+            "holdDrawdownPct": 0.0
+          },
+          "stress": {
+            "series": [
+              {
+                "date": "2026-11-30",
+                "holdRub": 889920.0001640021,
+                "rebalanceRub": 894855.388834002,
+                "deltaRub": 4935.388670000021
+              }
+            ],
+            "holdDrawdownPct": 1.1199999998835697,
+            "rebalanceDrawdownPct": 0.5716234810951071,
+            "worst": {
+              "date": "2026-11-30",
+              "holdRub": 889920.0001640021,
+              "rebalanceRub": 894855.388834002,
+              "deltaRub": 4935.388670000021
+            },
+            "worstPositions": [
+              {
+                "ticker": "GAZP",
+                "deltaRub": 21638.240000000005
+              },
+              {
+                "ticker": "LKOH",
+                "deltaRub": 0.0
+              },
+              {
+                "ticker": "MTSS",
+                "deltaRub": -4461.599999999999
+              },
+              {
+                "ticker": "NLMK",
+                "deltaRub": -22479.120000000006
+              },
+              {
+                "ticker": "NVTK",
+                "deltaRub": 21373.8
+              },
+              {
+                "ticker": "SBER",
+                "deltaRub": -71125.47
+              },
+              {
+                "ticker": "SIBN",
+                "deltaRub": 29874.65000000001
+              },
+              {
+                "ticker": "SNGS",
+                "deltaRub": 30395.8
+              },
+              {
+                "ticker": "T",
+                "deltaRub": -148495.41999999998
+              },
+              {
+                "ticker": "TATN",
+                "deltaRub": 21352.2
+              },
+              {
+                "ticker": "TRNFP",
+                "deltaRub": 38332.0
+              },
+              {
+                "ticker": "YDEX",
+                "deltaRub": -3259.5
+              }
+            ],
+            "worstCashRub": 91789.80867
+          },
+          "limitations": [
+            "Учебная сделка выполнена один раз по общим ценам до шока, только на покрытой части портфеля.",
+            "Целевые веса заданы до расчёта. Комиссии и целые лоты могут оставлять отклонения и остаток денег.",
+            "Модель не выставляет брокерские поручения и не учитывает спред, налоги и дивиденды."
+          ],
+          "targetAllocation": {
+            "id": "demo-diversified-covered-equities",
+            "version": 1,
+            "policySha256": "46b4729dbea18c64ec4715b8cd617886f5e7c14046c4597e8d6a9a5e63b49fb6",
+            "executionSha256": "8394f5a949129cdb82434ee3e17c8d83bee51ada01fe80f2eab3c1bb4c110213",
+            "cashWeightBp": 1000,
+            "weights": [
+              {
+                "ticker": "GAZP",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "LKOH",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "MTSS",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "NLMK",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "NVTK",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "SBER",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "SIBN",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "SNGS",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "T",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "TATN",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "TRNFP",
+                "weightBp": 750,
+                "lot": 1
+              },
+              {
+                "ticker": "YDEX",
+                "weightBp": 750,
+                "lot": 1
+              }
+            ],
+            "educational": true
+          },
+          "sellTicker": "",
+          "buyTicker": "",
+          "targetWeightBp": 0,
+          "sellLot": 0,
+          "buyLot": 0,
+          "sensitivity": []
+        },
+        "scope": "portfolio",
+        "inputBasis": "unqualified",
+        "evidenceSha256": "11d531f67008610533b8291f0f14558c6b4ac2fae0c96c7ed37d7e523549a278"
+      }
+    }
+  ]
+}

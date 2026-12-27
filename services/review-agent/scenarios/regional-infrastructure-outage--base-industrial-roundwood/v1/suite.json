@@ -1,0 +1,16 @@
+{
+  "id": "regional_infrastructure_outage__base_industrial_roundwood",
+  "version": 1,
+  "target": "base_industrial_roundwood",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-infrastructure-outage. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-industrial-roundwood/v1/suite.json", "sha256": "29252f8fbdd593d8666430e97cc54666c354cc3f600bfcd2189e3cac5fdb1d2b"},
+  "observations": {"ref_industrial_roundwood_europe_ex_russia": 2400.0, "ref_industrial_roundwood_asia": 3240.0, "ref_industrial_roundwood_americas": 4100.0, "ref_industrial_roundwood_africa": 1494.0, "ref_industrial_roundwood_russia": 1848.0},
+  "cases": [
+    {"name": "industrial_roundwood_europe_ex_russia", "field": "industrial_roundwood_europe_ex_russia", "expected": {"series": {"2025-03-01": 2400.0, "2025-03-02": 2400.0}}},
+    {"name": "industrial_roundwood_asia", "field": "industrial_roundwood_asia", "expected": {"series": {"2025-03-01": 3240.0, "2025-03-02": 3240.0}}},
+    {"name": "industrial_roundwood_americas", "field": "industrial_roundwood_americas", "expected": {"series": {"2025-03-01": 4100.0, "2025-03-02": 4100.0}}},
+    {"name": "industrial_roundwood_africa", "field": "industrial_roundwood_africa", "expected": {"series": {"2025-03-01": 1494.0, "2025-03-02": 1494.0}}},
+    {"name": "industrial_roundwood_russia", "field": "industrial_roundwood_russia", "expected": {"series": {"2025-03-01": 1848.0, "2025-03-02": 1848.0}}}
+  ]
+}

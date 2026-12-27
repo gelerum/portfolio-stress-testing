@@ -77,6 +77,7 @@ _ARITHMETIC = {
     "divide": operator.truediv,
     "negate": operator.neg,
     "abs": abs,
+    "fsum": lambda *values: math.fsum(values),
     "power": math.pow,
     "sqrt": math.sqrt,
     "log": math.log,
@@ -142,7 +143,7 @@ class ExpressionCompiler:
 
     def _call(self, expr: Call, location: str, params: Mapping[str, Const]) -> Program:
         op, count = expr.op, len(expr.args)
-        if op in {"min", "max", "and", "or"}:
+        if op in {"min", "max", "fsum", "and", "or"}:
             arity_ok = count >= 2
         else:
             arity_ok = count == (1 if op in _UNARY else 3 if op == "if" else 2)

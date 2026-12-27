@@ -1,17 +1,29 @@
 """Opt-in loopback integration with a real Registry/PostgreSQL and a stub HTTP model."""
+import hashlib
+import json
+import os
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-import json
-import os
 from pathlib import Path
 from threading import Thread
 from uuid import uuid4
 
 import grpc
 import pytest
-
 import server
+import yaml
+from review_agent import issuer_contract
+from review_candidates import candidates
+from simulation_engine.documents import read_module
+
+
+def _current(name):
+    return {"op": "current", "name": name}
+
+
+def _literal(value, unit):
+    return {"op": "literal", "value": value, "unit": unit}
 
 
 def test_exact_version_admission():
@@ -28,6 +40,7 @@ def test_exact_version_admission():
     class Gateway(BaseHTTPRequestHandler):
         def do_POST(self):
             assert self.path == "/v1/chat/completions"
+            assert self.headers["X-LLM-Agent"] == "review-agent"
             payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             task = json.loads(payload["messages"][1]["content"])
             ids = [suite["id"] for suite in task["suites"]]
@@ -88,6 +101,17 @@ def test_exact_version_admission():
             return registry.Register(pb.RegisterRequest(yaml=raw, origin_run_id=origin or str(uuid4())),
                                      metadata=md("builder"), timeout=10).ref
 
+        def register_definition(role, definition, origin):
+            raw = json.dumps({"schema_version": "1", "id": role, "version": 100 + uuid4().int % 2_000_000_000,
+                              "definition": definition}).encode()
+            return registry.Register(pb.RegisterRequest(yaml=raw, origin_run_id=origin),
+                                     metadata=md("builder"), timeout=10).ref
+
+        def stored_result(review_id):
+            with pool.connection() as conn:
+                return conn.execute("SELECT passed, evidence FROM module_reviews WHERE review_id = %s",
+                                    (review_id,)).fetchone()
+
         for role, version in (("oil_supply", 1), ("oil_price", 5)):
             origin = str(uuid4())
             ref = register(role, version, origin=origin)
@@ -110,7 +134,66 @@ def test_exact_version_admission():
         assert failed.outcome == pb.FAILED
         rejects(grpc.StatusCode.FAILED_PRECONDITION, registry.Approve,
                 pb.ApproveRequest(ref=bad_ref, review_id=failed.review_id), "developer")
-        assert received == ["hormuz_oil_supply", "hormuz_oil_price"]
+        assert received == ["hormuz_oil_supply", "tanker_grounding_oil_supply",
+                            "hormuz_oil_price", "producer_expansion_oil_price"]
+
+        equity = {f"asset_price_{ticker}": {"op": "multiply", "args": [
+            _current(f"starting_asset_price_{ticker}"), _current(f"equity_price_ratio_{ticker}")]}
+            for ticker in ("YDEX", "SBER")}
+        interest = {issuer_contract.OUTPUT: {"op": "multiply", "args": [
+            _current(issuer_contract.BALANCE), _current(issuer_contract.DELTA)]}}
+        for role, outputs, events, expected_effects in (
+                ("equity_price_level", equity, ["earnings-miss-equity", "takeover-bid-equity"],
+                 [-50, -125, 30, 200]),
+                (issuer_contract.ROLE, interest, ["lending-promo-cut", "lending-risk-repricing"], [-20000, 90000])):
+            origin = str(uuid4())
+            ref = register_definition(role, {"outputs": outputs}, origin)
+            verdict = review(server.pb.ReviewRequest(ref=ref), metadata=md("workflow"), timeout=10)
+            assert verdict.outcome == pb.PASSED
+            passed, evidence = stored_result(verdict.review_id)
+            assert passed and evidence["scenario_ids"] == events
+            effects = [case for suite in evidence["tests"]["suites"] for case in suite["cases"]
+                       if case.get("comparison") == "stress_minus_baseline"]
+            assert [case["actual"]["series"]["2025-03-02"] for case in effects] == expected_effects
+            assert all(case["passed"] and case["metrics"] == {
+                "max_normalized_error_pct": 0, "mape_pct": None, "nrmse_pct": 0} for case in effects)
+            admission = registry.Resolve(pb.ResolveRequest(ref=ref, run_id=origin), metadata=md("coordinator"))
+            assert admission.status == pb.AUTO_VERIFIED
+
+        # Bias only the closure-day portfolio mark: <1% of the level, >1% of the shock effect.
+        portfolio = yaml.safe_load((library / "portfolio.v5.yaml").read_bytes())["definition"]
+        mark = portfolio["outputs"]["portfolio_rub"]
+        deduction = {"op": "if", "args": [
+            {"op": "eq", "args": [_current("asset_price_SBER"), _literal(100, "RUB/share")]},
+            _literal(6, "RUB"), _literal(0, "RUB")]}
+        portfolio["outputs"]["portfolio_rub"] = {"op": "subtract", "args": [mark, deduction]}
+        origin = str(uuid4())
+        ref = register_definition("portfolio", portfolio, origin)
+        called = received.copy()
+        verdict = review(server.pb.ReviewRequest(ref=ref), metadata=md("workflow"), timeout=10)
+        assert verdict.outcome == pb.FAILED and "stress_minus_baseline" in verdict.reason
+        assert received == called
+        passed, evidence = stored_result(verdict.review_id)
+        assert not passed
+        failures = [case for suite in evidence["tests"]["suites"] for case in suite["cases"] if not case["passed"]]
+        assert [case["name"] for case in failures] == ["portfolio_rub_stress_minus_baseline"]
+        assert failures[0]["metrics"]["max_normalized_error_pct"] == pytest.approx(600 / 460)
+        rejects(grpc.StatusCode.FAILED_PRECONDITION, registry.Resolve,
+                pb.ResolveRequest(ref=ref, run_id=origin), "coordinator")
+        rejects(grpc.StatusCode.FAILED_PRECONDITION, registry.Approve,
+                pb.ApproveRequest(ref=ref, review_id=verdict.review_id), "developer")
+
+        for role, raw in sorted(candidates().items()):
+            origin = str(uuid4())
+            ref = registry.Register(pb.RegisterRequest(yaml=raw, origin_run_id=origin),
+                                    metadata=md("builder"), timeout=10).ref
+            assert (ref.id, ref.version, ref.sha256) == (role, read_module(raw).version, hashlib.sha256(raw).digest())
+            verdict = review(server.pb.ReviewRequest(ref=ref), metadata=md("workflow"), timeout=15)
+            assert verdict.outcome == pb.PASSED, (role, verdict.reason)
+            passed, evidence = stored_result(verdict.review_id)
+            assert passed and len(evidence["scenario_ids"]) >= 2, role
+            admit = registry.Resolve(pb.ResolveRequest(ref=ref, run_id=origin), metadata=md("coordinator"))
+            assert admit.status == pb.AUTO_VERIFIED, role
 
         unavailable.add("hormuz_oil_supply")
         draft = register("oil_supply", 1)

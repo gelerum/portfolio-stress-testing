@@ -1,0 +1,16 @@
+schema_version: '1'
+id: insured_tanker_transit
+version: 1
+definition:
+  outputs:
+    retained_tanker_oil_flow:
+      op: multiply
+      args:
+        - {op: current, name: baseline_tanker_oil_flow}
+        - op: subtract
+          args:
+            - {op: literal, value: 1, unit: '1'}
+            - op: multiply
+              args:
+                - {op: current, name: affected_insurance_volume_share}
+                - {op: current, name: unreplaced_cancelled_volume_share}

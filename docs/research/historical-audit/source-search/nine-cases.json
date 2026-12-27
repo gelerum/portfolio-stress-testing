@@ -1,0 +1,1204 @@
+[
+  {
+    "control": {
+      "state": "no_exact_price_adapter"
+    },
+    "discovery": {
+      "interpretation": "candidates only; no automatic event-model or PIT proof",
+      "search_attempts": [
+        {
+          "allowlisted_candidates": [
+            "https://fred.stlouisfed.org/",
+            "https://fred.stlouisfed.org/categories"
+          ],
+          "provider": "bing_rss",
+          "query": "FRED NASDAQ100 March 2022 DGS2 vintage",
+          "role": "price",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        },
+        {
+          "allowlisted_candidates": [],
+          "provider": "bing_rss",
+          "query": "Federal Reserve FOMC monetary policy surprise 2022 futures",
+          "role": "mechanism",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        }
+      ],
+      "source_attempts": [
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "0449910c583e4efdce05699ccdba2c03df09febe40dd233d73da67969ee109a4",
+          "status": "unverified_candidate",
+          "url": "https://fred.stlouisfed.org/series/NASDAQ100"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "46fae334c60e77e13e88ab3590feec88f85de796c5e93f0c8ac36493499b89b1",
+          "status": "unverified_candidate",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 58998,
+          "prefix_sha256": "069f6aacb2a2140f3e90b90b6a7975261102cfe0d042b574bed6f1a8e217b4c0",
+          "status": "unverified_candidate",
+          "url": "https://fred.stlouisfed.org/"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 47555,
+          "prefix_sha256": "4ead7d925377454fb6807dcc86b9021283607407975b91caa23df826e8ace5ef",
+          "status": "unverified_candidate",
+          "url": "https://fred.stlouisfed.org/categories"
+        }
+      ]
+    },
+    "event_run_id": "98a1d2fd-7110-4d6a-956d-d79e3d06269b",
+    "event_score": {
+      "checkpoints": {
+        "-25": {
+          "base": {
+            "date": "2022-09-16",
+            "error_percentage_points": 11.86739145941319,
+            "forecast_price": 13458.56,
+            "forecast_return_pct": 0.0,
+            "observed_price": 11861.38,
+            "observed_return_pct": -11.86739145941319
+          },
+          "mae_pp": {
+            "base": 14.593574646916164,
+            "stress": 11.857206804010055
+          },
+          "stress": {
+            "date": "2022-09-16",
+            "error_percentage_points": 9.131023616507083,
+            "forecast_price": 13090.284292041775,
+            "forecast_return_pct": -2.7363678429061067,
+            "observed_price": 11861.38,
+            "observed_return_pct": -11.86739145941319
+          }
+        },
+        "25": {
+          "base": {
+            "date": "2022-09-16",
+            "error_percentage_points": 11.86739145941319,
+            "forecast_price": 13458.56,
+            "forecast_return_pct": 0.0,
+            "observed_price": 11861.38,
+            "observed_return_pct": -11.86739145941319
+          },
+          "mae_pp": {
+            "base": 14.593574646916164,
+            "stress": 17.32994248982228
+          },
+          "stress": {
+            "date": "2022-09-16",
+            "error_percentage_points": 14.603759302319308,
+            "forecast_price": 13826.835707958226,
+            "forecast_return_pct": 2.736367842906118,
+            "observed_price": 11861.38,
+            "observed_return_pct": -11.86739145941319
+          }
+        }
+      },
+      "main_shock_bp": 25,
+      "source": {
+        "dataset": "alfred.NASDAQ100",
+        "last_observation": "2022-09-16",
+        "origin": "live",
+        "rows": 129,
+        "sha256": "e8278ebeb148f9a629dc24a13b4555f8ca215c345d2f0ab3cc69c3652826c571",
+        "source_unit": "index_points",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=NASDAQ100&cosd=2022-03-15&coed=2022-09-16&vintage_date=2022-09-19",
+        "vintage": "2022-09-19"
+      }
+    },
+    "event_status": "sealed",
+    "plan": {
+      "as_of": "2022-03-15",
+      "event": "Начало цикла повышения ставки ФРС",
+      "event_date": "2022-03-16",
+      "horizon": "6M",
+      "id": "fed-hike-nasdaq100",
+      "instrument": "NASDAQ-100",
+      "requirements": [
+        {
+          "dataset": "alfred.NASDAQ100",
+          "key": "index_history",
+          "kind": "observation",
+          "unit": "index_points",
+          "vintage": "2022-03-15"
+        },
+        {
+          "dataset": "alfred.DGS2",
+          "key": "yield_history",
+          "kind": "observation",
+          "unit": "percent",
+          "vintage": "2022-03-15"
+        },
+        {
+          "kind": "model",
+          "role": "index_yield_response"
+        },
+        {
+          "basis": "illustrative",
+          "kind": "shock_parameter",
+          "main_bp": 25,
+          "parameter": "yield_shock_ratio",
+          "sensitivity_bp": [
+            -25,
+            0,
+            25
+          ]
+        }
+      ],
+      "shock": "Повышение ставки относительно ожиданий рынка меняет ставку дисконтирования технологических компаний.",
+      "unit": "index_points"
+    },
+    "research_event_candidate": null
+  },
+  {
+    "control": {
+      "actual_source": {
+        "currency": "USD",
+        "sha256": "a8515c1fe55649e8bf7cc839dd113f1297cf388133fff1cacabdad48559e6cef",
+        "status": "retrospective_vendor_reconstruction",
+        "symbol": "KRE",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/KRE?period1=1678320000&period2=1680739200&interval=1d&events=splits"
+      },
+      "anchor_date": "2023-03-09",
+      "anchor_price": 53.02000045776367,
+      "end_date": "2023-04-05",
+      "flat_error_pp": 20.765752623863442,
+      "input_source": {
+        "currency": "USD",
+        "sha256": "f82e6d50a28ebcbb68d42fb44259f30d3a0291d805011602167f092e5a8507ab",
+        "status": "retrospective_vendor_reconstruction",
+        "symbol": "KRE",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/KRE?period1=1552176000&period2=1678406400&interval=1d&events=splits"
+      },
+      "inside_empirical_range": false,
+      "median_error_pp": 21.836624793245615,
+      "observed_return_pct": -20.765752623863442,
+      "requested_cutoff": "2023-03-09",
+      "scope": "market_risk_control_not_an_event_model",
+      "seal_sha256": "d589aa0e7f62534f6ab0f12ab6da94b690ef2decbfe50827d4fabedaf14dab39",
+      "state": "retrospective_control_scored",
+      "terminal_prices": {
+        "center": 53.58777688687216,
+        "flat": 53.02000045776367,
+        "lower": 48.834132640787566,
+        "upper": 58.71410707123493
+      },
+      "training_prices_sha256": "73489b7657b11d6311535507881a64988e88d89611865e54fe070e4ac7ab20d5",
+      "training_return_samples": 988
+    },
+    "discovery": {
+      "interpretation": "candidates only; no automatic event-model or PIT proof",
+      "search_attempts": [
+        {
+          "allowlisted_candidates": [],
+          "provider": "bing_rss",
+          "query": "State Street KRE historical NAV March 2023 close",
+          "role": "price",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        },
+        {
+          "allowlisted_candidates": [
+            "https://www.fdic.gov/",
+            "https://www.fdic.gov/about"
+          ],
+          "provider": "bing_rss",
+          "query": "FDIC SVB deposits March 2023 bank funding H8",
+          "role": "mechanism",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        }
+      ],
+      "source_attempts": [
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "87a1818437ad81e2f66063fad7e7992e29c98ae792c4f882c0b4f52c8a04a0df",
+          "status": "unverified_candidate",
+          "url": "https://www.fdic.gov/resources/resolutions/bank-failures/failed-bank-list/silicon-valley.html"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "e07ca08e70c770a160c83313daec87b0528119c3406fc69c774cb92d2d4b07ab",
+          "status": "unverified_candidate",
+          "url": "https://www.federalreserve.gov/releases/h8/"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "ed827a147f666c81a119662611c80b10bf24dcca2283bba5540de5c28a02b15a",
+          "status": "unverified_candidate",
+          "url": "https://www.fdic.gov/"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "786730347ecdfa3ab0b08b5351b52938a985863793134771d174a5d254a46e61",
+          "status": "unverified_candidate",
+          "url": "https://www.fdic.gov/about"
+        }
+      ]
+    },
+    "event_run_id": null,
+    "event_score": null,
+    "event_status": "no_validated_event_model",
+    "plan": {
+      "as_of": "2023-03-09",
+      "event": "Закрытие Silicon Valley Bank",
+      "event_date": "2023-03-10",
+      "horizon": "1M",
+      "id": "svb-kre",
+      "instrument": "KRE",
+      "requirements": [
+        {
+          "kind": "observation",
+          "query": "Котировки ETF KRE"
+        },
+        {
+          "kind": "observation",
+          "query": "Показатели депозитов или стоимости фондирования региональных банков"
+        },
+        {
+          "kind": "model",
+          "query": "Отклик банковского ETF на стресс фондирования."
+        }
+      ],
+      "shock": "Отток депозитов и рост стоимости фондирования создают стресс для региональных банков.",
+      "unit": "USD/share"
+    },
+    "research_event_candidate": null
+  },
+  {
+    "control": {
+      "http_status": 404,
+      "state": "source_http_error"
+    },
+    "discovery": {
+      "interpretation": "candidates only; no automatic event-model or PIT proof",
+      "search_attempts": [
+        {
+          "allowlisted_candidates": [],
+          "provider": "bing_rss",
+          "query": "CME CBOT September 2023 wheat ZWU23 settlement July August",
+          "role": "price",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        },
+        {
+          "allowlisted_candidates": [
+            "https://www.un.org/",
+            "https://www.un.org/en/"
+          ],
+          "provider": "bing_rss",
+          "query": "UN Black Sea Grain Initiative vessel movements historical July 2023",
+          "role": "mechanism",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        }
+      ],
+      "source_attempts": [
+        {
+          "https_status": 403,
+          "status": "not_retrieved",
+          "url": "https://www.cmegroup.com/markets/agriculture/grains/wheat.settlements.html"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "5e01d6c5a0507df45d27d9fa542485fbd729a8b31b970b72532b86e908bdece3",
+          "status": "unverified_candidate",
+          "url": "https://www.un.org/en/black-sea-grain-initiative/data"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 10212,
+          "prefix_sha256": "2c12f9db0e1953ade0e7042277040d1ab2cb031a32cfb0b127fcfac08fb704a7",
+          "status": "unverified_candidate",
+          "url": "https://www.un.org/"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "da6a4d54ae820f3d0cbd9c880c1dd22af6f213c8fcf7efbc3e39074313934b30",
+          "status": "unverified_candidate",
+          "url": "https://www.un.org/en/"
+        }
+      ]
+    },
+    "event_run_id": null,
+    "event_score": null,
+    "event_status": "no_validated_event_model",
+    "plan": {
+      "as_of": "2023-07-14",
+      "event": "Прекращение черноморской зерновой сделки",
+      "event_date": "2023-07-17",
+      "horizon": "1M",
+      "id": "black-sea-wheat",
+      "instrument": "CBOT ZW Sep 2023",
+      "requirements": [
+        {
+          "kind": "observation",
+          "query": "Дневные расчётные цены сентябрьского контракта ZW 2023"
+        },
+        {
+          "kind": "observation",
+          "query": "Объём экспорта через черноморский коридор"
+        },
+        {
+          "kind": "observation",
+          "query": "Пропускная способность альтернативных маршрутов"
+        },
+        {
+          "kind": "model",
+          "query": "Доступный экспорт и его передача в ZW. Текущая цепочка связывает урожай с месячной ценой HRW в USD/т."
+        }
+      ],
+      "shock": "Сокращение доступного морского экспорта пшеницы при исходно неизменном урожае увеличивает стоимость поставки.",
+      "unit": "USD/bu"
+    },
+    "research_event_candidate": null
+  },
+  {
+    "control": {
+      "actual_source": {
+        "currency": "DKK",
+        "sha256": "a0f008a7d9d71308927d215e98a733c00816a912ebfe68e65ddb7986d0370f1b",
+        "status": "retrospective_vendor_reconstruction",
+        "symbol": "MAERSK-B.CO",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/MAERSK-B.CO?period1=1702512000&period2=1711497600&interval=1d&events=splits"
+      },
+      "anchor_date": "2023-12-14",
+      "anchor_price": 10960.0,
+      "end_date": "2024-03-26",
+      "flat_error_pp": 19.124087591240876,
+      "input_source": {
+        "currency": "DKK",
+        "sha256": "d9b7832483cbbf6ce96b8cb8b21934a5ef56ce381e7dd53c89ab32702ca29900",
+        "status": "retrospective_vendor_reconstruction",
+        "symbol": "MAERSK-B.CO",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/MAERSK-B.CO?period1=1576368000&period2=1702598400&interval=1d&events=splits"
+      },
+      "inside_empirical_range": true,
+      "median_error_pp": 25.851881052801605,
+      "observed_return_pct": -19.12408759124088,
+      "requested_cutoff": "2023-12-14",
+      "scope": "market_risk_control_not_an_event_model",
+      "seal_sha256": "c7cb8dc6ef3e601d9529ad68940dcf0b7c2ad3317ab128fd94c75131bb16a3ae",
+      "state": "retrospective_control_scored",
+      "terminal_prices": {
+        "center": 11697.366163387056,
+        "flat": 10960.0,
+        "lower": 8403.084675416856,
+        "upper": 14886.658160596387
+      },
+      "training_prices_sha256": "aac2ee436265140153a2cea561b3a39b233dcf7ac57b6c2751055ae1c0b03b11",
+      "training_return_samples": 932
+    },
+    "discovery": {
+      "interpretation": "candidates only; no automatic event-model or PIT proof",
+      "search_attempts": [
+        {
+          "allowlisted_candidates": [
+            "https://www.nasdaq.com/",
+            "https://www.nasdaq.com/market-activity/stocks"
+          ],
+          "provider": "bing_rss",
+          "query": "Nasdaq Copenhagen MAERSK B historical December 2023",
+          "role": "price",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        },
+        {
+          "allowlisted_candidates": [],
+          "provider": "bing_rss",
+          "query": "Maersk Red Sea December 2023 shipping freight fuel rerouting",
+          "role": "mechanism",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        }
+      ],
+      "source_attempts": [
+        {
+          "https_status": 302,
+          "status": "not_retrieved",
+          "url": "https://www.nasdaq.com/european-market-activity/shares/maersk-b"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 45544,
+          "prefix_sha256": "2ec0d81c97dde76a5fb4006be2ca8f3fc3ad753f1b55eede8e3080d99cd1fcb4",
+          "status": "unverified_candidate",
+          "url": "https://www.maersk.com/news"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "e8205cbe136a94fc8fae601d7b0aa5ed5748064b1c6712841556e75594d58db7",
+          "status": "unverified_candidate",
+          "url": "https://www.nasdaq.com/"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "ad1dddd9239e57f183b1369c84b8d0707c44f55496722ed390bf9fc497b4ae46",
+          "status": "unverified_candidate",
+          "url": "https://www.nasdaq.com/market-activity/stocks"
+        }
+      ]
+    },
+    "event_run_id": null,
+    "event_score": null,
+    "event_status": "no_validated_event_model",
+    "plan": {
+      "as_of": "2023-12-14",
+      "event": "Нарушение судоходства в Красном море",
+      "event_date": "2023-12-15",
+      "horizon": "3M",
+      "id": "red-sea-maersk",
+      "instrument": "MAERSK-B.CO",
+      "requirements": [
+        {
+          "kind": "observation",
+          "query": "Котировки и корпоративные действия Maersk B"
+        },
+        {
+          "kind": "observation",
+          "query": "Фрахтовые ставки, объёмы перевозок, длительность маршрута и цена топлива"
+        },
+        {
+          "kind": "model",
+          "query": "Экономика контейнерного маршрута и отклик оценки перевозчика."
+        }
+      ],
+      "shock": "Обход Африки увеличивает длительность рейса и расход топлива; изменение фрахтовых ставок одновременно влияет на выручку.",
+      "unit": "DKK/share"
+    },
+    "research_event_candidate": null
+  },
+  {
+    "control": {
+      "actual_source": {
+        "sha256": "67884ee883828a450db873bfddffe56574877f7167c9938eab24ce1dd6a005f6",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CBBTCUSD&cosd=2024-01-09&coed=2024-04-10&vintage_date=2024-04-12",
+        "vintage": "2024-04-12"
+      },
+      "anchor_date": "2024-01-09",
+      "anchor_price": 46103.0,
+      "end_date": "2024-04-10",
+      "flat_error_pp": -53.03726438626555,
+      "input_source": {
+        "dataset": "alfred.CBBTCUSD",
+        "last_observation": "2024-01-09",
+        "origin": "live",
+        "rows": 2199,
+        "sha256": "2cc58fb40647cdca7276302a2b7e414426054a2ee596ac5e169ec17734647bee",
+        "source_unit": "USD/BTC",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CBBTCUSD&cosd=2018-01-01&coed=2024-01-09&vintage_date=2024-01-09",
+        "vintage": "2024-01-09"
+      },
+      "inside_empirical_range": true,
+      "median_error_pp": -52.17315852622346,
+      "observed_return_pct": 53.03726438626555,
+      "requested_cutoff": "2024-01-09",
+      "scope": "market_risk_control_not_an_event_model",
+      "seal_sha256": "da16fa6ea214633cd52e14c216b56402943f4038a583eb55c1dc9a213b137ad7",
+      "state": "retrospective_control_scored",
+      "terminal_prices": {
+        "center": 46501.3787246552,
+        "flat": 46103.0,
+        "lower": 29449.069071598256,
+        "upper": 85054.42036610653
+      },
+      "training_prices_sha256": "d9c9eab077da732b8fdb15c38edf330f98b5dc9929342f1671f53aa199deda77",
+      "training_return_samples": 2107
+    },
+    "discovery": {
+      "interpretation": "candidates only; no automatic event-model or PIT proof",
+      "search_attempts": [
+        {
+          "allowlisted_candidates": [
+            "https://fred.stlouisfed.org/",
+            "https://fred.stlouisfed.org/categories"
+          ],
+          "provider": "bing_rss",
+          "query": "FRED Coinbase CBBTCUSD January 2024 vintage",
+          "role": "price",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        },
+        {
+          "allowlisted_candidates": [
+            "https://www.sec.gov/",
+            "https://www.sec.gov/search-filings"
+          ],
+          "provider": "bing_rss",
+          "query": "SEC spot bitcoin ETF January 2024 anticipated net inflows forecast",
+          "role": "mechanism",
+          "search_error": null,
+          "search_result_count": 9,
+          "searxng_error": "Upstream request failed"
+        }
+      ],
+      "source_attempts": [
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "15be044f91eaea9698811d7f37def4b92b76729078301abaccc57f8ee189e35c",
+          "status": "unverified_candidate",
+          "url": "https://fred.stlouisfed.org/series/CBBTCUSD"
+        },
+        {
+          "https_status": 403,
+          "status": "not_retrieved",
+          "url": "https://www.sec.gov/files/rules/sro/nysearca/2024/34-99306.pdf"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 58998,
+          "prefix_sha256": "069f6aacb2a2140f3e90b90b6a7975261102cfe0d042b574bed6f1a8e217b4c0",
+          "status": "unverified_candidate",
+          "url": "https://fred.stlouisfed.org/"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 47555,
+          "prefix_sha256": "4ead7d925377454fb6807dcc86b9021283607407975b91caa23df826e8ace5ef",
+          "status": "unverified_candidate",
+          "url": "https://fred.stlouisfed.org/categories"
+        },
+        {
+          "https_status": 403,
+          "status": "not_retrieved",
+          "url": "https://www.sec.gov/"
+        },
+        {
+          "https_status": 403,
+          "status": "not_retrieved",
+          "url": "https://www.sec.gov/search-filings"
+        }
+      ]
+    },
+    "event_run_id": null,
+    "event_score": null,
+    "event_status": "no_validated_event_model",
+    "plan": {
+      "as_of": "2024-01-09",
+      "event": "Одобрение спотовых Bitcoin ETF в США",
+      "event_date": "2024-01-10",
+      "horizon": "3M",
+      "id": "spot-etf-bitcoin",
+      "instrument": "BTC/USD",
+      "requirements": [
+        {
+          "kind": "observation",
+          "query": "Суточная цена BTC/USD с фиксированным временем закрытия"
+        },
+        {
+          "kind": "observation",
+          "query": "Сценарные ожидания притока на дату оценки"
+        },
+        {
+          "kind": "model",
+          "query": "Отклик BTC на приток капитала через ETF."
+        },
+        {
+          "dataset": "alfred.CBBTCUSD",
+          "key": "btc_history",
+          "kind": "observation",
+          "unit": "USD/BTC",
+          "vintage": "2024-01-09"
+        }
+      ],
+      "shock": "Доступ через ETF меняет ожидаемые чистые притоки и спрос на биткоин.",
+      "unit": "USD/BTC"
+    },
+    "research_event_candidate": null
+  },
+  {
+    "control": {
+      "actual_source": {
+        "extended_sha256": "275e17440eee2b1d258029427cd1696a2cb009236542ce5ca6a82df08e527c26",
+        "extended_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXJPUS&cosd=2024-07-26&coed=2024-08-14&vintage_date=2024-08-20",
+        "sha256": "516b7af11cdc88a642692d94ff318079fb3229924e9bffdc778b0d712ba79d5b",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXJPUS&cosd=2024-07-30&coed=2024-08-14&vintage_date=2024-08-20",
+        "vintage": "2024-08-20"
+      },
+      "anchor_date": "2024-07-26",
+      "anchor_price": 153.86,
+      "end_date": "2024-08-14",
+      "flat_error_pp": 4.549590536851683,
+      "input_source": {
+        "dataset": "alfred.DEXJPUS",
+        "last_observation": "2024-07-26",
+        "origin": "live",
+        "rows": 1640,
+        "sha256": "357c1f9caa128701044cf5a2544064fc76e74f6e9e4ce386ae7bc82719b3f259",
+        "source_unit": "JPY/USD",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXJPUS&cosd=2018-01-01&coed=2024-07-30&vintage_date=2024-07-30",
+        "vintage": "2024-07-30"
+      },
+      "inside_empirical_range": false,
+      "median_error_pp": 4.895579792974777,
+      "observed_return_pct": -4.549590536851678,
+      "requested_cutoff": "2024-07-30",
+      "scope": "market_risk_control_not_an_event_model",
+      "seal_sha256": "cc014c9ff60c96aaab914984a017774e0a9583512da7d0d172f7cf6347236c10",
+      "state": "retrospective_control_scored",
+      "terminal_prices": {
+        "center": 154.392339069471,
+        "flat": 153.86,
+        "lower": 150.86201951037498,
+        "upper": 157.79364989866437
+      },
+      "training_prices_sha256": "4e0509b8dcb59cdfcd39734739579e0e73db5691f56d454f056246ce9c7be248",
+      "training_return_samples": 1627
+    },
+    "discovery": {
+      "interpretation": "candidates only; no automatic event-model or PIT proof",
+      "search_attempts": [
+        {
+          "allowlisted_candidates": [
+            "https://fred.stlouisfed.org/",
+            "https://fred.stlouisfed.org/categories"
+          ],
+          "provider": "bing_rss",
+          "query": "FRED DEXJPUS 2024 July 30 ALFRED vintage",
+          "role": "price",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        },
+        {
+          "allowlisted_candidates": [],
+          "provider": "bing_rss",
+          "query": "Japan MOF two year JGB yield July 2024 release daily vintage",
+          "role": "mechanism",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        }
+      ],
+      "source_attempts": [
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "d5484c1beb4e50e4d54c336212bd64c6725e73060ec32d1b8f52e4697aa4ae00",
+          "status": "unverified_candidate",
+          "url": "https://fred.stlouisfed.org/series/DEXJPUS"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "e4e78289ad718a05f5a16aca297a87cc75a9e9519bf0a87e91d5def1cf2bdd3c",
+          "status": "unverified_candidate",
+          "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 58998,
+          "prefix_sha256": "069f6aacb2a2140f3e90b90b6a7975261102cfe0d042b574bed6f1a8e217b4c0",
+          "status": "unverified_candidate",
+          "url": "https://fred.stlouisfed.org/"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 47555,
+          "prefix_sha256": "4ead7d925377454fb6807dcc86b9021283607407975b91caa23df826e8ace5ef",
+          "status": "unverified_candidate",
+          "url": "https://fred.stlouisfed.org/categories"
+        }
+      ]
+    },
+    "event_run_id": null,
+    "event_score": null,
+    "event_status": "no_validated_event_model",
+    "plan": {
+      "as_of": "2024-07-30",
+      "event": "Повышение ставки Банком Японии",
+      "event_date": "2024-07-31",
+      "horizon": "14D",
+      "id": "boj-hike-usdjpy",
+      "instrument": "USD/JPY",
+      "requirements": [
+        {
+          "kind": "observation",
+          "query": "Дневной курс в иенах за доллар"
+        },
+        {
+          "kind": "observation",
+          "query": "Ожидаемые ставки США и Японии"
+        },
+        {
+          "kind": "model",
+          "query": "Курсовой отклик на дифференциал ставок."
+        },
+        {
+          "dataset": "alfred.DEXJPUS",
+          "key": "boj_fx_history",
+          "kind": "observation",
+          "unit": "JPY/USD",
+          "vintage": "2024-07-30"
+        },
+        {
+          "dataset": "alfred.DGS2",
+          "key": "boj_us_yield",
+          "kind": "observation",
+          "unit": "percent",
+          "vintage": "2024-07-30"
+        }
+      ],
+      "shock": "Изменение ожидаемой разницы ставок США и Японии стимулирует выкуп иены при закрытии carry trade.",
+      "unit": "JPY/USD"
+    },
+    "research_event_candidate": {
+      "actual_price": 146.86,
+      "anchor_date": "2024-07-26",
+      "anchor_value": 153.86,
+      "blocker": "retrospective MOF archive does not prove exact historical release vintage; shock is illustrative",
+      "end_date": "2024-08-14",
+      "end_prices": {
+        "base": 153.86,
+        "conditional": 152.2497717353281
+      },
+      "evaluation_source": {
+        "extended_sha256": "275e17440eee2b1d258029427cd1696a2cb009236542ce5ca6a82df08e527c26",
+        "extended_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXJPUS&cosd=2024-07-26&coed=2024-08-14&vintage_date=2024-08-20",
+        "sha256": "516b7af11cdc88a642692d94ff318079fb3229924e9bffdc778b0d712ba79d5b",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXJPUS&cosd=2024-07-30&coed=2024-08-14&vintage_date=2024-08-20",
+        "vintage": "2024-08-20"
+      },
+      "fit": {
+        "beta": 4.186216728641406,
+        "intercept_not_used": 0.00015176543551901456,
+        "n": 1458,
+        "r2": 0.2040463012112822,
+        "range": [
+          "2018-01-05",
+          "2024-07-26"
+        ]
+      },
+      "fx_source": {
+        "dataset": "alfred.DEXJPUS",
+        "last_observation": "2024-07-26",
+        "origin": "live",
+        "rows": 1640,
+        "sha256": "357c1f9caa128701044cf5a2544064fc76e74f6e9e4ce386ae7bc82719b3f259",
+        "source_unit": "JPY/USD",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXJPUS&cosd=2018-01-01&coed=2024-07-30&vintage_date=2024-07-30",
+        "vintage": "2024-07-30"
+      },
+      "mof_last_used": "2024-07-26",
+      "mof_sha256": "d327abd86fe879f48775a7be025c1dc76e66c4968380e734932f6a2b59079ee4",
+      "mof_url": "https://www.mof.go.jp/jgbs/reference/interest_rate/data/jgbcm_all.csv",
+      "seal_sha256": "c535f2b966b7fe1cf9a4864bce72bad1a80d7143b51ae9fdaf71092846bfc601",
+      "signed_error_pp": {
+        "base": 4.549590536851683,
+        "conditional": 3.5030363546913312
+      },
+      "spread_shock_bp": -25,
+      "status": "research_event_sensitivity_not_admitted",
+      "us_yield_source": {
+        "dataset": "alfred.DGS2",
+        "last_observation": "2024-07-29",
+        "origin": "live",
+        "rows": 1644,
+        "sha256": "b7d2e438f77e1a0eb509340e3aa9e662b5fc93b64ee5906b1491d54f05fddfcd",
+        "source_unit": "percent",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS2&cosd=2018-01-01&coed=2024-07-30&vintage_date=2024-07-30",
+        "vintage": "2024-07-30"
+      }
+    }
+  },
+  {
+    "control": {
+      "actual_source": {
+        "currency": "USD",
+        "sha256": "b03302e182e778c8209da49890087e7a21a386a585f901b0cd232f7a745e7498",
+        "status": "retrospective_vendor_reconstruction",
+        "symbol": "NVDA",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?period1=1737676800&period2=1740700800&interval=1d&events=splits"
+      },
+      "anchor_date": "2025-01-24",
+      "anchor_price": 142.6199951171875,
+      "end_date": "2025-02-27",
+      "flat_error_pp": 15.755149600759365,
+      "input_source": {
+        "currency": "USD",
+        "sha256": "b6932b48bd297d876fad1ac4150c035ce59d32cd1aa72bc01c91dcfbb92fa5ea",
+        "status": "retrospective_vendor_reconstruction",
+        "symbol": "NVDA",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?period1=1611532800&period2=1737763200&interval=1d&events=splits"
+      },
+      "inside_empirical_range": false,
+      "median_error_pp": 16.23883229514235,
+      "observed_return_pct": -15.755149600759367,
+      "requested_cutoff": "2025-01-24",
+      "scope": "market_risk_control_not_an_event_model",
+      "seal_sha256": "30989813405338dc051ef5a5db9579bcbe9bec27d9a453f4ba5f0604f79d7252",
+      "state": "retrospective_control_scored",
+      "terminal_prices": {
+        "center": 143.3098233522992,
+        "flat": 142.6199951171875,
+        "lower": 126.64840200425951,
+        "upper": 168.3510586052366
+      },
+      "training_prices_sha256": "c778134c6990224cc468f5e40a1f7e4adf54e8ab9b44d5976467dd58df18dab7",
+      "training_return_samples": 134
+    },
+    "discovery": {
+      "interpretation": "candidates only; no automatic event-model or PIT proof",
+      "search_attempts": [
+        {
+          "allowlisted_candidates": [
+            "https://www.nasdaq.com/",
+            "https://www.nasdaq.com/market-activity/stocks"
+          ],
+          "provider": "bing_rss",
+          "query": "Nasdaq NVDA split adjusted historical January 2025",
+          "role": "price",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        },
+        {
+          "allowlisted_candidates": [],
+          "provider": "bing_rss",
+          "query": "NVIDIA filings DeepSeek compute demand January 2025",
+          "role": "mechanism",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        }
+      ],
+      "source_attempts": [
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "73ba0d8220501e4650ecb9ef6012ba9d86670a86eb1ca121197fb7e8d77085d8",
+          "status": "unverified_candidate",
+          "url": "https://www.nasdaq.com/market-activity/stocks/nvda/historical"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "72f1ebb3d8aac9fedacc10b55b4d1c409fe33a8012ef04e4b86548ed7f5a0a44",
+          "status": "unverified_candidate",
+          "url": "https://data.sec.gov/submissions/CIK0001045810.json"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "e8205cbe136a94fc8fae601d7b0aa5ed5748064b1c6712841556e75594d58db7",
+          "status": "unverified_candidate",
+          "url": "https://www.nasdaq.com/"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "ad1dddd9239e57f183b1369c84b8d0707c44f55496722ed390bf9fc497b4ae46",
+          "status": "unverified_candidate",
+          "url": "https://www.nasdaq.com/market-activity/stocks"
+        }
+      ]
+    },
+    "event_run_id": null,
+    "event_score": null,
+    "event_status": "no_validated_event_model",
+    "plan": {
+      "as_of": "2025-01-24",
+      "event": "Переоценка спроса на вычисления после новостей о DeepSeek",
+      "event_date": "2025-01-27",
+      "horizon": "1M",
+      "id": "deepseek-nvda",
+      "instrument": "NVDA",
+      "requirements": [
+        {
+          "kind": "observation",
+          "query": "Скорректированные котировки NVDA"
+        },
+        {
+          "kind": "observation",
+          "query": "Рыночный или отраслевой индекс"
+        },
+        {
+          "kind": "observation",
+          "query": "Независимая сценарная величина пересмотра спроса"
+        },
+        {
+          "kind": "model",
+          "query": "Отклик NVDA на технологический шок с учётом рыночного фактора."
+        }
+      ],
+      "shock": "Пересмотр ожидаемого спроса на вычислительные мощности меняет оценку NVIDIA.",
+      "unit": "USD/share"
+    },
+    "research_event_candidate": null
+  },
+  {
+    "control": {
+      "actual_source": {
+        "currency": "USD",
+        "sha256": "0c63c6898847b22ee792769d9eebe894ee2129a2ed85f4fce69eef43d2111c67",
+        "status": "retrospective_vendor_reconstruction",
+        "symbol": "MP",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/MP?period1=1743638400&period2=1751587200&interval=1d&events=splits"
+      },
+      "anchor_date": "2025-04-03",
+      "anchor_price": 24.81999969482422,
+      "end_date": "2025-07-03",
+      "flat_error_pp": -28.28364441611001,
+      "input_source": {
+        "currency": "USD",
+        "sha256": "15e3c8e3789ca9a99021ecdc8b922680a615aada4dd9313b5907c65f62e49ed0",
+        "status": "retrospective_vendor_reconstruction",
+        "symbol": "MP",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/MP?period1=1617494400&period2=1743724800&interval=1d&events=splits"
+      },
+      "inside_empirical_range": true,
+      "median_error_pp": -30.716627532321855,
+      "observed_return_pct": 28.283644416110022,
+      "requested_cutoff": "2025-04-03",
+      "scope": "market_risk_control_not_an_event_model",
+      "seal_sha256": "dbe5aa165c5bb917123671fbfb753cfb230d2f6b14df50a7b9f0902c4c36d999",
+      "state": "retrospective_control_scored",
+      "terminal_prices": {
+        "center": 24.216133292805313,
+        "flat": 24.81999969482422,
+        "lower": 17.980493017271147,
+        "upper": 32.43751524989523
+      },
+      "training_prices_sha256": "494eadd043f90bc76789c82639c2a512a6a977d42ab4d9899e397ace5e0ec4e7",
+      "training_return_samples": 942
+    },
+    "discovery": {
+      "interpretation": "candidates only; no automatic event-model or PIT proof",
+      "search_attempts": [
+        {
+          "allowlisted_candidates": [],
+          "provider": "bing_rss",
+          "query": "NYSE MP Materials historical price April 2025 July 2025",
+          "role": "price",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        },
+        {
+          "allowlisted_candidates": [],
+          "provider": "bing_rss",
+          "query": "USGS MOFCOM rare earth export April 2025 MP Materials product exposure",
+          "role": "mechanism",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        }
+      ],
+      "source_attempts": [
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "36a173b2f6824092f48f81a1c1d17f7e8670d315e76b2591c224307afe5dc626",
+          "status": "unverified_candidate",
+          "url": "https://data.sec.gov/submissions/CIK0001801368.json"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "6798f5c12a9cf51e00cda159665c2f6f342a87cf8fe039f325d01de07220c452",
+          "status": "unverified_candidate",
+          "url": "https://www.usgs.gov/centers/national-minerals-information-center/rare-earths-statistics-and-information"
+        }
+      ]
+    },
+    "event_run_id": null,
+    "event_score": null,
+    "event_status": "no_validated_event_model",
+    "plan": {
+      "as_of": "2025-04-03",
+      "event": "Экспортные ограничения Китая на редкоземельные элементы",
+      "event_date": "2025-04-04",
+      "horizon": "3M",
+      "id": "china-rare-earth-mp",
+      "instrument": "MP",
+      "requirements": [
+        {
+          "kind": "observation",
+          "query": "Перечень затронутых продуктов и их экспорт"
+        },
+        {
+          "kind": "observation",
+          "query": "Продуктовая структура выручки MP Materials"
+        },
+        {
+          "kind": "observation",
+          "query": "Котировки MP"
+        },
+        {
+          "kind": "model",
+          "query": "Ограничение экспорта конкретных продуктов и передача изменения цен в стоимость акции MP."
+        }
+      ],
+      "shock": "Ограничение экспорта отдельных продуктов меняет доступность поставок и оценку альтернативных производителей.",
+      "unit": "USD/share"
+    },
+    "research_event_candidate": null
+  },
+  {
+    "control": {
+      "actual_source": {
+        "series": "LME Nickel Cash Settlement",
+        "source_unit": "USD/t",
+        "sources": [
+          {
+            "rows_in_window": 62,
+            "sha256": "930fe15645895ea71dcf869fae2a4d17101da00d9840efbbfd8fe53ea31e1b9c",
+            "url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Ni_cash&year=2026"
+          }
+        ],
+        "status": "retrospective_vendor_reconstruction"
+      },
+      "anchor_date": "2026-02-10",
+      "anchor_price": 16980.0,
+      "end_date": "2026-05-11",
+      "flat_error_pp": -11.63133097762073,
+      "input_source": {
+        "series": "LME Nickel Cash Settlement",
+        "source_unit": "USD/t",
+        "sources": [
+          {
+            "rows_in_window": 223,
+            "sha256": "ee7248435ecbb0f5be47941787cd511cd58804cb30af2359f202cd75bd1d4b09",
+            "url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Ni_cash&year=2022"
+          },
+          {
+            "rows_in_window": 251,
+            "sha256": "669acc76b4dd433773fefa9d172890526f7918f447bea5fa10a721b9e6570cdb",
+            "url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Ni_cash&year=2023"
+          },
+          {
+            "rows_in_window": 254,
+            "sha256": "edbccc4f9291f895cd650b514796b0edda2075f4cbf30db96599914b084ff4b8",
+            "url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Ni_cash&year=2024"
+          },
+          {
+            "rows_in_window": 253,
+            "sha256": "b9a9677fc89e60e89fa8a47c1e70d9b137cb7d30bb7afcac78375dd0bdf4a1ff",
+            "url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Ni_cash&year=2025"
+          },
+          {
+            "rows_in_window": 28,
+            "sha256": "930fe15645895ea71dcf869fae2a4d17101da00d9840efbbfd8fe53ea31e1b9c",
+            "url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Ni_cash&year=2026"
+          }
+        ],
+        "status": "retrospective_vendor_reconstruction"
+      },
+      "inside_empirical_range": true,
+      "median_error_pp": -14.659142801881082,
+      "observed_return_pct": 11.631330977620724,
+      "requested_cutoff": "2026-02-10",
+      "scope": "market_risk_control_not_an_event_model",
+      "seal_sha256": "9cd0984de95577f857b045de9dfba849194010d15d1241dd3a2d7aee3da4bc47",
+      "state": "retrospective_control_scored",
+      "terminal_prices": {
+        "center": 16465.877552240592,
+        "flat": 16980.0,
+        "lower": 13811.090097437045,
+        "upper": 19698.672828733303
+      },
+      "training_prices_sha256": "a628b42f31da7cf21a81abcba9c0cfcf2ad9f66841e2b2d17020a5a3dc13ce2f",
+      "training_return_samples": 948
+    },
+    "discovery": {
+      "interpretation": "candidates only; no automatic event-model or PIT proof",
+      "search_attempts": [
+        {
+          "allowlisted_candidates": [],
+          "provider": "bing_rss",
+          "query": "Westmetall LME Nickel Cash Settlement February May 2026",
+          "role": "price",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        },
+        {
+          "allowlisted_candidates": [],
+          "provider": "bing_rss",
+          "query": "Indonesia ESDM RKAB 2026 nickel ore quota production official",
+          "role": "mechanism",
+          "search_error": null,
+          "search_result_count": 10,
+          "searxng_error": "Upstream request failed"
+        }
+      ],
+      "source_attempts": [
+        {
+          "https_status": 200,
+          "prefix_bytes": 33306,
+          "prefix_sha256": "930fe15645895ea71dcf869fae2a4d17101da00d9840efbbfd8fe53ea31e1b9c",
+          "status": "unverified_candidate",
+          "url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Ni_cash"
+        },
+        {
+          "https_status": 200,
+          "prefix_bytes": 65536,
+          "prefix_sha256": "8150616b1067c545bdd979aa8d3bde6c9375fb11a9ad831b3e18a375cf797c74",
+          "status": "unverified_candidate",
+          "url": "https://www.esdm.go.id/en"
+        }
+      ]
+    },
+    "event_run_id": null,
+    "event_score": null,
+    "event_status": "no_validated_event_model",
+    "plan": {
+      "as_of": "2026-02-10",
+      "event": "Сокращение квот добычи никелевой руды в Индонезии",
+      "event_date": "2026-02-11",
+      "horizon": "3M",
+      "id": "indonesia-nickel-quota",
+      "instrument": "LME Nickel Cash",
+      "requirements": [
+        {
+          "kind": "observation",
+          "query": "Квоты, ожидаемая загрузка и содержание никеля в руде"
+        },
+        {
+          "kind": "observation",
+          "query": "Доля Индонезии в выпуске региона"
+        },
+        {
+          "kind": "observation",
+          "query": "Дневной LME Nickel Cash Settlement"
+        },
+        {
+          "kind": "model",
+          "query": "Квота страны → изменение регионального выпуска с задержкой. Для дневной цены требуется модель точного ориентира LME Cash."
+        }
+      ],
+      "shock": "Сокращение квоты ограничивает ожидаемый выпуск содержащегося никеля и меняет мировое предложение.",
+      "unit": "USD/t"
+    },
+    "research_event_candidate": null
+  }
+]

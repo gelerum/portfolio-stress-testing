@@ -39,3 +39,30 @@ def suite_for(definition):
         suite["cases"].append({"name": "reject_ratio_outside_contract_" + ticker, "driver_values": {ratio: 0.49},
                                "expected": {"error": "out_of_range"}})
     return json.dumps(suite, sort_keys=True, allow_nan=False).encode()
+
+
+def materialize_event(template, definition):
+    """Expand trusted event inputs for every ticker in the candidate contract."""
+    component = suite_for(definition)
+    if component is None:
+        return None
+    if template.get("target") != ROLE:
+        raise ValueError("equity event targets the wrong role")
+    suite = json.loads(component)
+    outputs = suite["test_outputs"]
+    event_cases = template["cases"]
+    if len(event_cases) != 4:
+        raise ValueError("equity event must provide four independent reference marks")
+    suite.update(id=template["id"], version=template["version"], target=ROLE,
+                 contract=template["contract"], cases=[])
+    for name, row in zip(outputs, event_cases):
+        ticker = name.removeprefix("asset_price_")
+        mark, ratio = f"starting_asset_price_{ticker}", f"equity_price_ratio_{ticker}"
+        suite["test_drivers"][mark]["base"] = row["mark"]
+        suite["test_drivers"][ratio]["stress"] = template["price_ratio"]
+        for suffix, expected, comparison in (
+                ("level", [row["mark"], row["price"]], {}),
+                ("effect", [0, row["effect"]], {"baseline_drivers": [ratio]})):
+            suite["cases"].append({"name": f"{ticker}_{suffix}", "field": name, **comparison,
+                                   "expected": {"series": dict(zip((START, END), expected, strict=True))}})
+    return suite

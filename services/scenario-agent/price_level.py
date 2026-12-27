@@ -5,10 +5,21 @@ from decimal import Decimal
 
 # Field contract for the reviewed portfolio aggregation module. The digest pins
 # its exact units, slot layout and one-step lag requirements (not the hypothesis).
-PORTFOLIO_SHA = bytes.fromhex("97f841a26ccae9825fbc6ddf125b62a3216c533be1de520a95a56faad5fc6e7c")
+PORTFOLIO_VERSION = 5
+PORTFOLIO_SHA = bytes.fromhex("9d5d053c63e690a12f18c746c19e81c99884abb8d1f79bbfa93b43ad4b50e6ad")
 SLOTS = ("SBER", "T", "NLMK", "SNGS", "GAZP", "SIBN", "LKOH", "TATN", "MTSS", "NVTK", "TRNFP", "YDEX", "SBMM")
 ROLE = "equity_price_level"
+BASE_PRICE_SHA = bytes.fromhex("c0ce20e809e9796628cf3372cc3045f5fe25fef0ed877fc694af6c9d327793c1")
+BASE_PRICE_SLOTS = frozenset({"NLMK", "SBER", "T", "YDEX"})
+
+
+def _price_slots(ref, tickers):
+    if ref is not None and ref.version == 1 and ref.sha256 == BASE_PRICE_SHA and set(tickers) <= BASE_PRICE_SLOTS:
+        return BASE_PRICE_SLOTS
+    return tickers
 MAX_AGE = 7
+MAX_PRICE_SHOCK_PCT = 50
+PRICE_SENSITIVITY_PCT = (5, 10, 15)
 
 
 def describe(ref):
@@ -23,6 +34,7 @@ def compatible_price_module(doc, ref, tickers):
             or not isinstance(definition, dict) or not definition.keys() <= {"inputs", "outputs", "contributions"}
             or definition.get("inputs") or definition.get("contributions")):
         return False
+    tickers = _price_slots(ref, tickers)
     outputs = definition.get("outputs")
     if not isinstance(outputs, dict) or set(outputs) != {f"asset_price_{ticker}" for ticker in tickers}:
         return False
@@ -44,6 +56,7 @@ def valuation_day(as_of):
 
 def build_entry(portfolio, start, ratios, valuation_ref, price_ref):
     fields, drivers, initial, marks = {}, {}, {}, {}
+    price_slots = _price_slots(price_ref, ratios)
 
     def field(name, unit, bounds=None):
         fields[name] = {"kind": "number", "unit": unit}
@@ -60,14 +73,14 @@ def build_entry(portfolio, start, ratios, valuation_ref, price_ref):
         drivers[quantity] = {"default": float(portfolio[3].get(ticker, 0))}
         # Unheld slots of the approved module have zero quantity. Their inert
         # seed is a contract constant, not a quoted mark or a portfolio position.
-        targets = [mark] if ticker in ratios else [mark, price]
+        targets = [mark] if ticker in price_slots else [mark, price]
         for target in targets:
             drivers[target] = {"default": 1}
         initial[price] = [1]
         if ticker in portfolio[3]:
             marks[ticker] = {"dataset": f"moex.close.{ticker}", "unit": "RUB/share", "max_age_days": MAX_AGE,
                              "drivers": targets, "initial": [price]}
-        if ticker in ratios:
+        if ticker in price_slots:
             ratio = f"equity_price_ratio_{ticker}"
             field(ratio, "1", (0.5, 1.5))
             drivers[ratio] = {"default": 1}
@@ -100,13 +113,13 @@ def sensitivity(shocks, ratios, marks, quantities):
     """Linear attribution for the same, pinned starting marks. No extra execution."""
     if not any(item["basis"] == "qualitative" for item in shocks):
         return None
-    low, middle, high = (Decimal(i) / 100 for i in (5, 10, 15))
     values = []
-    for scale in (low, middle, high):
+    for pct in PRICE_SENSITIVITY_PCT:
+        scale = Decimal(pct) / 100
         total = Decimal(0)
         for item in shocks:
             ticker = item["ticker"]
             move = (scale if item["direction"] == "up" else -scale) if item["basis"] == "qualitative" else ratios[ticker] - 1
             total += quantities[ticker] * Decimal(str(marks[ticker].value)) * move
-        values.append(f"{scale * 100:.0f}% → {total:+.2f} ₽")
+        values.append(f"{pct}% → {total:+.2f} ₽")
     return "Чувствительность к масштабу условного шока (прочие параметры фиксированы): " + "; ".join(values) + "."

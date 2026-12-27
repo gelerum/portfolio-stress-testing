@@ -1,0 +1,62 @@
+{
+  "scenarioNumber": 9,
+  "environment": "local_isolated_postgresql_http",
+  "readAfterServiceRestart": true,
+  "storedProtoSha256": "a8de1afa20d3cca6195f6ed481dfa4372b49df7aa635390ac1b1632b412af625",
+  "state": "partial",
+  "report": {
+    "scenarioId": "custom-edbcc5e4-cf6d-417e-86e7-a7e42a87562d",
+    "runId": "edbcc5e4-cf6d-417e-86e7-a7e42a87562d",
+    "title": "Снижение квот ОПЕК+ через месяц после смягчения санкций",
+    "source": "Окно и группа — из текста, доли — иллюстративная сетка Scenario Agent",
+    "limitations": [
+      "Из текста: сначала США смягчают нефтяные санкции против Венесуэлы; затем через месяц ОПЕК+ снижает квоты.",
+      "Указанное позднее решение не уменьшает квоты в первом месяце. Объём венесуэльского экспорта не выведен из смягчения санкций.",
+      "Иллюстративно: сокращение на 1%, 3% или 5% прежней суммарной квоты затронутой группы ОПЕК+.",
+      "Квота не равна фактической добыче; объёмы двух этапов не складываются, стоимость портфеля не оценивалась."
+    ],
+    "series": [],
+    "positions": [],
+    "coverage": {
+      "modeledPositions": 0,
+      "totalPositions": 0,
+      "comparisonDates": 0
+    },
+    "passport": {
+      "selectionReason": "США смягчают нефтяные санкции против Венесуэлы, но через месяц ОПЕК+ снижает квоты на добычу. Размер сокращения заранее не объявлен.",
+      "scenarioAssumptions": [
+        "Из текста: сначала США смягчают нефтяные санкции против Венесуэлы; затем через месяц ОПЕК+ снижает квоты.",
+        "Указанное позднее решение не уменьшает квоты в первом месяце. Объём венесуэльского экспорта не выведен из смягчения санкций.",
+        "Иллюстративно: сокращение на 1%, 3% или 5% прежней суммарной квоты затронутой группы ОПЕК+.",
+        "Квота не равна фактической добыче; объёмы двух этапов не складываются, стоимость портфеля не оценивалась."
+      ],
+      "sourceIds": [],
+      "marketCutoff": "",
+      "marketObservations": [],
+      "snapshotSha256": "",
+      "modules": [],
+      "comparisonKey": "",
+      "stressSha256": "",
+      "shockOverrides": []
+    },
+    "scopedQuantity": {
+      "channel": "OPEC_PLUS_QUOTA_REDUCTION",
+      "parameterBasis": "agent_illustrative",
+      "points": [
+        {
+          "restrictedPct": 1,
+          "notRestrictedByThisMeasurePct": 99
+        },
+        {
+          "restrictedPct": 3,
+          "notRestrictedByThisMeasurePct": 97
+        },
+        {
+          "restrictedPct": 5,
+          "notRestrictedByThisMeasurePct": 95
+        }
+      ],
+      "relativeStart": "one_month_after_relief"
+    }
+  }
+}

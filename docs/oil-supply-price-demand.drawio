@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="pi-drawio" agent="pi" version="24.0.0">
+<diagram id="page-1" name="Как предложение нефти влияет на цену и спрос">
+<mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+  <root>
+<mxCell id="0" />
+<mxCell id="1" parent="0" />
+<mxCell id="title" value="Как предложение нефти влияет на цену и спрос" style="text;html=0;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1"><mxGeometry x="26" y="22" width="794" height="46" as="geometry" /></mxCell>
+<mxCell id="event" value="Сценарий&#xa;Перекрытие пролива" style="rounded=1;whiteSpace=wrap;html=0;fontSize=14;fillColor=#F1F5F9;strokeColor=#64748B;" vertex="1" parent="1"><mxGeometry x="26" y="193" width="165" height="72" as="geometry" /></mxCell>
+<mxCell id="supply" value="Предложение нефти&#xa;oil_supply" style="rounded=1;whiteSpace=wrap;html=0;fontSize=14;fillColor=#DBEAFE;strokeColor=#3B82F6;" vertex="1" parent="1"><mxGeometry x="229" y="193" width="165" height="72" as="geometry" /></mxCell>
+<mxCell id="price" value="Цена Brent&#xa;oil_price" style="rounded=1;whiteSpace=wrap;html=0;fontSize=14;fillColor=#EDE9FE;strokeColor=#8B5CF6;" vertex="1" parent="1"><mxGeometry x="432" y="193" width="165" height="72" as="geometry" /></mxCell>
+<mxCell id="demand" value="Объём спроса&#xa;oil_demand" style="rounded=1;whiteSpace=wrap;html=0;fontSize=14;fillColor=#D1FAE5;strokeColor=#10B981;" vertex="1" parent="1"><mxGeometry x="635" y="193" width="165" height="72" as="geometry" /></mxCell>
+<mxCell id="elasticity" value="Эластичность спроса&#xa;Задана в сценарии" style="rounded=1;whiteSpace=wrap;html=0;fontSize=14;fillColor=#FEF3C7;strokeColor=#F59E0B;" vertex="1" parent="1"><mxGeometry x="432" y="85" width="368" height="58" as="geometry" /></mxCell>
+<mxCell id="note" value="Объём спроса считается после цены и не подаётся обратно в её расчёт." style="text;html=0;align=left;verticalAlign=middle;fontSize=15;fontColor=#475569;" vertex="1" parent="1"><mxGeometry x="26" y="289" width="774" height="32" as="geometry" /></mxCell>
+<mxCell id="e1" style="exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="event" target="supply"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e2" style="exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="supply" target="price"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e3" style="exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;" edge="1" parent="1" source="price" target="demand"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e4" style="exitX=0.224;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#B45309;" edge="1" parent="1" source="elasticity" target="price"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e5" style="exitX=0.776;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#B45309;" edge="1" parent="1" source="elasticity" target="demand"><mxGeometry relative="1" as="geometry" /></mxCell>
+  </root>
+</mxGraphModel>
+</diagram>
+</mxfile>

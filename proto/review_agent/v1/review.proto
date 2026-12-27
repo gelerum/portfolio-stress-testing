@@ -16,5 +16,6 @@ message ReviewRequest {
 message ReviewResult {
   string review_id = 1; // Receipt from Registry, present for either decision.
   module_registry.v1.ReviewOutcome outcome = 2;
-  string reason = 3;
+  string reason = 3; // Audit reason, may contain test fixture details.
+  string repair_hint = 4; // Guidance for Builder after a recorded failure, not test evidence.
 }

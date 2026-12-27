@@ -2,7 +2,9 @@
 services:
   issuer-credit-market:
     extends: {file: compose.yaml, service: market-data-rpc}
+    depends_on: !reset []
     environment:
+      MARKET_CLOSE_RECOVERY_DB: ""
       MARKET_DATA_HISTORY_SHA256: ${ISSUER_CREDIT_ARCHIVE_SHA256:?pin the reviewed archive digest}
       MARKET_DATA_SNAPSHOT_TOKEN: ${ISSUER_CREDIT_MARKET_TOKEN:?set pilot Market Data token}
       MARKET_DATA_PROBE_TOKEN: ${ISSUER_CREDIT_PROBE_TOKEN:?set pilot archive probe token}

@@ -1,0 +1,58 @@
+- generic [ref=e5]:
+  - generic [ref=e7]: 09:28
+  - main [ref=e13]:
+    - generic [aria-hidden] [ref=e15]: 🎁
+    - generic [ref=e23]: Бумага, инвестор, пост
+    - generic [ref=e30]:
+      - generic [aria-hidden] [ref=e31]: $
+      - strong [ref=e32]: 1 050 000,00 ₽
+      - status [ref=e33]: Учебный портфель · Оценка на 28.11.2026
+      - generic [ref=e34]:
+        - button "Пополнить" [disabled] [ref=e35]
+        - button "Операции" [disabled] [ref=e40]
+        - button "Аналитика" [ref=e45] [cursor=pointer]
+        - button "Избранное" [disabled] [ref=e50]
+    - generic [ref=e54]:
+      - button "0 ₽ ИИС ›" [ref=e55] [cursor=pointer]:
+        - strong [ref=e56]: 0 ₽
+        - generic [ref=e57]: ИИС ›
+      - generic [ref=e58]:
+        - generic [ref=e60]: Рубль
+        - generic [ref=e61]: 0 ₽
+    - generic [ref=e62]:
+      - button "1 050 000,00 ₽ Брокерский счёт ›" [ref=e63] [cursor=pointer]:
+        - strong [ref=e64]: 1 050 000,00 ₽
+        - generic [ref=e65]: Брокерский счёт ›
+      - button "Сбер SBER · Финансы 240 000,00 ₽" [ref=e66] [cursor=pointer]:
+        - generic [ref=e67]:
+          - text: Сбер
+          - generic [ref=e68]: SBER · Финансы
+        - generic [ref=e69]: 240 000,00 ₽
+        - generic [aria-hidden] [ref=e70]: ›
+      - button "Т-Технологии T · Финансы 90 000,00 ₽" [ref=e71] [cursor=pointer]:
+        - generic [ref=e72]:
+          - text: Т-Технологии
+          - generic [ref=e73]: T · Финансы
+        - generic [ref=e74]: 90 000,00 ₽
+        - generic [aria-hidden] [ref=e75]: ›
+      - button "НЛМК NLMK · Металлургия 100 000,00 ₽" [ref=e76] [cursor=pointer]:
+        - generic [ref=e77]:
+          - text: НЛМК
+          - generic [ref=e78]: NLMK · Металлургия
+        - generic [ref=e79]: 100 000,00 ₽
+        - generic [aria-hidden] [ref=e80]: ›
+      - button "Все позиции (13)" [ref=e81] [cursor=pointer]
+    - generic [ref=e82]:
+      - heading "Хочу" [level=2] [ref=e83]
+      - button "◕ Понять риск портфеля Открыть аналитику" [ref=e84] [cursor=pointer]:
+        - generic [ref=e85]: ◕
+        - generic [ref=e86]:
+          - text: Понять риск портфеля
+          - generic [ref=e87]: Открыть аналитику
+        - generic [aria-hidden] [ref=e88]: ›
+  - navigation "Разделы приложения" [ref=e89]:
+    - generic [ref=e90]: Портфель
+    - generic [ref=e93]: Что купить
+    - generic [ref=e96]: Пульс
+    - generic [ref=e99]: Чат
+    - generic [ref=e102]: Профиль

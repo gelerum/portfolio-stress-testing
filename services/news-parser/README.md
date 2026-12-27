@@ -1,22 +1,26 @@
-# Новостной парсер и Polymarket
+# News and Polymarket ingestion
 
-Рабочий парсер Alpha перенесён в `services/news-parser/`; сервис модели — в `services/news-embeddings/`. Парсер повторно просматривает источники за последние 7 дней, сохраняет публикации по источникам, создаёт ревизии при изменении текста и исключает точные дубли из векторизации. После сбора он отправляет отсутствующие векторы актуальных ревизий в Qwen3-Embedding-0.6B пакетами до 8 текстов и пишет нормализованные 1024-мерные векторы в `news_embeddings`. Как в Alpha, бюджет фазы векторизации по умолчанию — 20 минут, пауза **после** прохода — 30 минут. Обработка оставшихся ревизий продолжится в следующем проходе. `run_parser.py --once` выполняет один цикл.
+The active Alpha-derived [parser](run_parser.py) and [embedding service](../news-embeddings/) feed a shared PostgreSQL/pgvector index. Articles and open-market questions are searchable together, but a market question is a **hypothesis**, not a reported event.
 
-## Общая БД
+## Storage and refresh
 
-`news-db` — PostgreSQL с pgvector. При инициализации нового тома применяется `schema.sql`. Разовый сервис `news-schema` применяет идемпотентную миграцию `polymarket_schema.sql` и к новому, и к существующему тому; удалять том не нужно.
+- The parser revisits a seven-day source window by default, records changed text as revisions and avoids embedding exact duplicates. The [embedding worker](embedder.py) batches missing current-revision vectors for Qwen3-Embedding-0.6B, storing normalized 1,024-dimensional vectors with their configuration. The default batch size is eight. The embedding phase has a time budget; unfinished work carries over. `run_parser.py --once` runs a single cycle.
+- New database volumes use [schema.sql](schema.sql). The `news-schema` job applies the [Polymarket migration](polymarket_schema.sql) to new or existing volumes. Do not remove the data volume to apply it.
+- [Polymarket ingestion](polymarket.py) checks up to 50 open geopolitical events by volume every 30 minutes. The latest full payloads, markets, feed state and rotation live in the same PostgreSQL database. Events that leave the feed remain archived. Temporary Gamma API failure can leave the last successful feed in use. Older SQLite history is not automatically imported.
+- Active, unexpired questions enter `news` and `news_revisions` under market-specific identities. Changed wording creates a revision; repeated text does not. Raw responses remain in `polymarket_events`. Market prices and probabilities are not embedded as article text.
 
-`polymarket-parser` каждые 30 минут проверяет до 50 открытых геополитических событий Gamma API по объёму. Последние полные ответы по событиям и их рынкам, состояние ленты и ротация хранятся **в той же PostgreSQL**. Выпавшие из ленты события остаются в архиве. При временной ошибке Gamma API используется предыдущая успешная лента. SQLite больше не используется для Polymarket; данные старого `polymarket-history.sqlite3` автоматически не импортируются.
+## Search
 
-Вопросы активных, ещё не истёкших рынков сохраняются в `news` и `news_revisions` с явной пометкой **гипотеза рынка, не свершившееся событие**. Они проходят через тот же Alpha-эмбеддер и поиск, что и публикации. Идентификатор записи привязан к рынку; исправление текста создаёт ревизию, повторный сбор того же текста — нет. Сырые ответы API остаются в `polymarket_events`; цены и вероятности не включаются в текст для эмбеддинга.
+[NewsParser.Search](../../proto/news_parser/v1/news.proto) supports optional lexical phrases for each vector query. The [RPC implementation](news_rpc.py) uses Russian `phraseto_tsquery` and a revision GIN index. It merges candidates by article ID before reranking. A lexical match need not already have an embedding. Clients omitting lexical queries retain vector search. The retrieval window is 14 days at the requested cutoff, distinct from the parser's refresh window.
 
-## Запуск
+## Run
 
-```sh
-# Сначала задайте NEWS_DB_PASSWORD в корневом .env по .env.example.
-docker compose --profile discovery up -d --build news-parser polymarket-parser news-ranker
+With `NEWS_DB_PASSWORD` and `NEWS_PARSER_RPC_TOKEN` set in the root environment, run from the root:
+
+```bash
+docker compose -f compose.yaml --profile discovery up -d --build news-parser polymarket-parser news-ranker news-rpc
 ```
 
-Для запуска на хосте: `uv sync --project services/news-parser --locked`. Задайте `DATABASE_URL` к PostgreSQL с применёнными SQL-файлами и `EMBEDDING_BASE_URL` к сервису модели. `polymarket.py --watch` использует `POLYMARKET_DATABASE_URL`, `DISCOVERY_NEWS_DSN` или `DATABASE_URL`. Процесс `news_rpc.py` использует `DATABASE_URL`, `EMBEDDING_BASE_URL` и `NEWS_PARSER_RPC_TOKEN`; он предоставляет поиск по общему индексу и подбор открытых рынков. В Compose это `news-rpc:50055`, на хосте — `127.0.0.1:50055`. Для ручного запуска из корня добавьте `proto/` в `PYTHONPATH`. Для автономного **новостного** сбора без PostgreSQL запустите `python services/news-parser/collect_news.py --local --watch`: этот режим обновляет `data/latest.json` и не сохраняет Polymarket локально.
+This path contacts external sources and can download model weights. For a host setup, use `uv sync --project services/news-parser --locked`, a migrated `DATABASE_URL` and `EMBEDDING_BASE_URL`. `polymarket.py --watch` accepts `POLYMARKET_DATABASE_URL`, `DISCOVERY_NEWS_DSN` or `DATABASE_URL`. The RPC server also needs `NEWS_PARSER_RPC_TOKEN` and `proto/` on `PYTHONPATH`. The Compose address is `news-rpc:50055` and the default host address is `127.0.0.1:50055`.
 
-Интеграционный тест (создаёт временную схему; используйте тестовую БД): `NEWS_PARSER_TEST_DSN=… uv run --project services/news-parser --locked pytest services/news-parser/tests`.
+For standalone news collection without PostgreSQL, use `uv run --project services/news-parser --locked python services/news-parser/collect_news.py --local --watch`. It writes `data/latest.json` and does not persist Polymarket locally. For integration tests, set `NEWS_PARSER_TEST_DSN` to a disposable database before running `uv run --project services/news-parser --locked pytest services/news-parser/tests`; the tests create a temporary schema.

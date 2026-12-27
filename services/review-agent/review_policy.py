@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from scenario_catalog import load_catalog, select_checks
 
 SCENARIOS = Path(__file__).resolve().with_name("scenarios")
 
@@ -45,3 +46,21 @@ def load_policy(suites, policy_path):
 
 SUITES = suite_catalog()
 REVIEW_POLICY, POLICY_SHA256 = load_policy(SUITES, SCENARIOS / "review-policy.json")
+PARAMETERIZED_ROLES = {"equity_price_level", "lending_rate_sensitivity"}
+MODULE_ROLES, SCENARIO_CHECKS, CATALOG_SHA256 = load_catalog(
+    SCENARIOS / "event-catalog.json", SUITES, REVIEW_POLICY.keys() | PARAMETERIZED_ROLES
+)
+
+
+def parameterized_suite(target, definition):
+    if target == "equity_price_level":
+        from price_level_policy import suite_for
+    elif target == "lending_rate_sensitivity":
+        from interest_policy import suite_for
+    else:
+        raise ValueError(f"no parameterized suite for {target}")
+    return suite_for(definition)
+
+
+def review_plan(module_id):
+    return select_checks(module_id, MODULE_ROLES, SCENARIO_CHECKS)

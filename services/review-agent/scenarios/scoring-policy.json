@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "max_normalized_error_pct": 1,
+  "exact_zero_fields": ["transit_flow", "hormuz_scenario_flow"]
+}

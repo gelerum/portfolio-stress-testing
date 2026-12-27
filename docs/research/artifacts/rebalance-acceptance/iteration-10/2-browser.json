@@ -1,0 +1,336 @@
+{
+  "scenarioId": "e1d6e67410e4cfc3df1b4d5fb8c994526cd0939157a7c7108cb3045ea932523c",
+  "runId": "5a8605d2-0fb1-4c63-8df8-c42f778ff8a3",
+  "title": "Brent: холд или ребаланс LKOH → SBMM",
+  "currency": "RUB",
+  "startDate": "2026-11-30",
+  "endDate": "2026-11-30",
+  "series": [
+    {
+      "date": "2026-11-30",
+      "baseRub": 59092.557441245444,
+      "stressRub": 59098.39035714439,
+      "deltaRub": 5.832915898943611,
+      "deltaPct": 0.009870813096460013
+    }
+  ],
+  "end": {
+    "date": "2026-11-30",
+    "baseRub": 59092.557441245444,
+    "stressRub": 59098.39035714439,
+    "deltaRub": 5.832915898943611,
+    "deltaPct": 0.009870813096460013
+  },
+  "worst": null,
+  "contributionDate": "2026-11-30",
+  "positions": [
+    {
+      "ticker": "LKOH",
+      "deltaRub": 5.832915898943611
+    }
+  ],
+  "coverage": {
+    "modeledPositions": 1,
+    "totalPositions": 1,
+    "comparisonDates": 1,
+    "endBaseValueShare": 1
+  },
+  "source": "news:1b6d3f993ffc30fbd5f4879ee7ff9f2b",
+  "limitations": [
+    "Условный шок доступного предложения −5%, эластичность спроса 1; параметры не извлечены из новости.",
+    "Одна сессия; фиксированные позиции учебного портфеля; прогнозом не является.",
+    "Brent дорожает на фоне риска перебоев с поставками через Ормузский пролив. Степень переноса роста Brent на цены реализации нефти «Лукойла» не задана.",
+    "Перенос из LKOH в SBMM с целью 20%; лот 1 шт. и комиссия 10 б.п. на сторону заданы для модели; сделок в реальности нет.",
+    "GAZP: moex.close.GAZP (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+    "LKOH: moex.close.LKOH (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+    "MTSS: moex.close.MTSS (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+    "NLMK: moex.close.NLMK (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+    "NVTK: moex.close.NVTK (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+    "SBER: moex.close.SBER (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+    "SBMM: moex.close.SBMM (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+    "SIBN: moex.close.SIBN (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+    "SNGS: moex.close.SNGS (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+    "T: moex.close.T (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+    "TATN: moex.close.TATN (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+    "TRNFP: moex.close.TRNFP (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+    "YDEX: moex.close.YDEX (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+    "brent: fred.brent_spot (2026-11-24); https://alfred.stlouisfed.org/series/downloaddata?seid=DCOILBRENTEU"
+  ],
+  "decision": {
+    "executionModel": "pre-shock-common-mark-lots-v1",
+    "markDate": "2026-11-27",
+    "sellTicker": "LKOH",
+    "buyTicker": "SBMM",
+    "targetWeightBp": 2000,
+    "feeBp": 10,
+    "sellLot": 1,
+    "buyLot": 1,
+    "execution": {
+      "status": "partial",
+      "reason": "lots_or_sell_limit",
+      "feesRub": 23.6224735,
+      "cashRub": 7.9040265,
+      "startRub": 59135,
+      "positions": [
+        {
+          "ticker": "LKOH",
+          "initialShares": 10,
+          "shares": 8,
+          "markRub": 5913.5,
+          "weightPct": 80.03197012079701
+        },
+        {
+          "ticker": "SBMM",
+          "shares": 591,
+          "markRub": 19.9585,
+          "weightPct": 19.954658466066057,
+          "initialShares": 0
+        }
+      ]
+    },
+    "base": {
+      "series": [
+        {
+          "date": "2026-11-30",
+          "holdRub": 59092.557441245444,
+          "rebalanceRub": 59084.46162158782,
+          "deltaRub": -8.095819657625142
+        }
+      ],
+      "holdDrawdownPct": 0.07177231547231822,
+      "rebalanceDrawdownPct": 0.08546271820779605,
+      "worst": {
+        "date": "2026-11-30",
+        "holdRub": 59092.557441245444,
+        "rebalanceRub": 59084.46162158782,
+        "deltaRub": -8.095819657625142
+      },
+      "worstPositions": [
+        {
+          "ticker": "LKOH",
+          "deltaRub": -11818.511488249089
+        },
+        {
+          "ticker": "SBMM",
+          "deltaRub": 11802.511642091464
+        }
+      ],
+      "worstCashRub": 7.9040265
+    },
+    "stress": {
+      "series": [
+        {
+          "date": "2026-11-30",
+          "holdRub": 59098.39035714439,
+          "rebalanceRub": 59089.127954306976,
+          "deltaRub": -9.262402837414228
+        }
+      ],
+      "holdDrawdownPct": 0.06190858688697176,
+      "rebalanceDrawdownPct": 0.07757173533952111,
+      "worst": {
+        "date": "2026-11-30",
+        "holdRub": 59098.39035714439,
+        "rebalanceRub": 59089.127954306976,
+        "deltaRub": -9.262402837414228
+      },
+      "worstPositions": [
+        {
+          "ticker": "LKOH",
+          "deltaRub": -11819.678071428878
+        },
+        {
+          "ticker": "SBMM",
+          "deltaRub": 11802.511642091464
+        }
+      ],
+      "worstCashRub": 7.9040265
+    },
+    "sensitivity": [
+      {
+        "baseEndDeltaRub": 15.538562712242099,
+        "stressEndDeltaRub": 15.538562712242099,
+        "stressWorstDeltaRub": 15.538562712242099,
+        "executionStatus": "partial",
+        "amplitudePct": 0,
+        "feeBp": 0
+      },
+      {
+        "amplitudePct": 25,
+        "baseEndDeltaRub": 15.538562712242099,
+        "stressEndDeltaRub": 15.246916917295282,
+        "stressWorstDeltaRub": 15.246916917295282,
+        "executionStatus": "partial",
+        "feeBp": 0
+      },
+      {
+        "amplitudePct": 50,
+        "baseEndDeltaRub": 15.538562712242099,
+        "stressEndDeltaRub": 14.955271122348465,
+        "stressWorstDeltaRub": 14.955271122348465,
+        "executionStatus": "partial",
+        "feeBp": 0
+      },
+      {
+        "amplitudePct": 100,
+        "baseEndDeltaRub": 15.538562712242099,
+        "stressEndDeltaRub": 14.371979532453013,
+        "stressWorstDeltaRub": 14.371979532453013,
+        "executionStatus": "partial",
+        "feeBp": 0
+      },
+      {
+        "feeBp": 10,
+        "baseEndDeltaRub": -8.095819657625142,
+        "stressEndDeltaRub": -8.095819657625142,
+        "stressWorstDeltaRub": -8.095819657625142,
+        "executionStatus": "partial",
+        "amplitudePct": 0
+      },
+      {
+        "amplitudePct": 25,
+        "feeBp": 10,
+        "baseEndDeltaRub": -8.095819657625142,
+        "stressEndDeltaRub": -8.38746545257196,
+        "stressWorstDeltaRub": -8.38746545257196,
+        "executionStatus": "partial"
+      },
+      {
+        "amplitudePct": 50,
+        "feeBp": 10,
+        "baseEndDeltaRub": -8.095819657625142,
+        "stressEndDeltaRub": -8.679111247518776,
+        "stressWorstDeltaRub": -8.679111247518776,
+        "executionStatus": "partial"
+      },
+      {
+        "amplitudePct": 100,
+        "feeBp": 10,
+        "baseEndDeltaRub": -8.095819657625142,
+        "stressEndDeltaRub": -9.262402837414228,
+        "stressWorstDeltaRub": -9.262402837414228,
+        "executionStatus": "partial"
+      },
+      {
+        "feeBp": 40,
+        "baseEndDeltaRub": -78.69153963709229,
+        "stressEndDeltaRub": -78.69153963709229,
+        "stressWorstDeltaRub": -78.69153963709229,
+        "executionStatus": "partial",
+        "amplitudePct": 0
+      },
+      {
+        "amplitudePct": 25,
+        "feeBp": 40,
+        "baseEndDeltaRub": -78.69153963709229,
+        "stressEndDeltaRub": -78.98318543203911,
+        "stressWorstDeltaRub": -78.98318543203911,
+        "executionStatus": "partial"
+      },
+      {
+        "amplitudePct": 50,
+        "feeBp": 40,
+        "baseEndDeltaRub": -78.69153963709229,
+        "stressEndDeltaRub": -79.27483122698592,
+        "stressWorstDeltaRub": -79.27483122698592,
+        "executionStatus": "partial"
+      },
+      {
+        "amplitudePct": 100,
+        "feeBp": 40,
+        "baseEndDeltaRub": -78.69153963709229,
+        "stressEndDeltaRub": -79.85812281688138,
+        "stressWorstDeltaRub": -79.85812281688138,
+        "executionStatus": "partial"
+      },
+      {
+        "feeBp": 100,
+        "baseEndDeltaRub": -218.63364372616297,
+        "stressEndDeltaRub": -218.63364372616297,
+        "stressWorstDeltaRub": -218.63364372616297,
+        "executionStatus": "partial",
+        "amplitudePct": 0
+      },
+      {
+        "amplitudePct": 25,
+        "feeBp": 100,
+        "baseEndDeltaRub": -218.63364372616297,
+        "stressEndDeltaRub": -218.9252895211098,
+        "stressWorstDeltaRub": -218.9252895211098,
+        "executionStatus": "partial"
+      },
+      {
+        "amplitudePct": 50,
+        "feeBp": 100,
+        "baseEndDeltaRub": -218.63364372616297,
+        "stressEndDeltaRub": -219.2169353160566,
+        "stressWorstDeltaRub": -219.2169353160566,
+        "executionStatus": "partial"
+      },
+      {
+        "amplitudePct": 100,
+        "feeBp": 100,
+        "baseEndDeltaRub": -218.63364372616297,
+        "stressEndDeltaRub": -219.80022690595206,
+        "stressWorstDeltaRub": -219.80022690595206,
+        "executionStatus": "partial"
+      }
+    ],
+    "limitations": [
+      "Одна расчётная сделка до шока по общей отметке закрытия.",
+      "Нет брокерского исполнения, спреда, налогов или дивидендов."
+    ]
+  },
+  "passport": {
+    "selectionReason": "Операторская карточка на основе закреплённого источника Discovery. Учебный портфель, архивные цены и условный нефтяной шок.",
+    "sourceIds": [
+      "1b6d3f993ffc30fbd5f4879ee7ff9f2b"
+    ],
+    "scenarioAssumptions": [
+      "Условный шок доступного предложения −5%, эластичность спроса 1; параметры не извлечены из новости.",
+      "Одна сессия; фиксированные позиции учебного портфеля; прогнозом не является.",
+      "Brent дорожает на фоне риска перебоев с поставками через Ормузский пролив. Степень переноса роста Brent на цены реализации нефти «Лукойла» не задана.",
+      "Перенос из LKOH в SBMM с целью 20%; лот 1 шт. и комиссия 10 б.п. на сторону заданы для модели; сделок в реальности нет."
+    ],
+    "marketCutoff": "2026-11-29",
+    "marketObservations": [
+      "GAZP: moex.close.GAZP (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "LKOH: moex.close.LKOH (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "MTSS: moex.close.MTSS (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "NLMK: moex.close.NLMK (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "NVTK: moex.close.NVTK (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "SBER: moex.close.SBER (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "SBMM: moex.close.SBMM (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "SIBN: moex.close.SIBN (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "SNGS: moex.close.SNGS (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "T: moex.close.T (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "TATN: moex.close.TATN (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "TRNFP: moex.close.TRNFP (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "YDEX: moex.close.YDEX (2026-11-27); https://developer.tbank.ru/invest/api/market-data-service-get-candles",
+      "brent: fred.brent_spot (2026-11-24); https://alfred.stlouisfed.org/series/downloaddata?seid=DCOILBRENTEU"
+    ],
+    "snapshotSha256": "5eeaf1c0c9cb5aa4347b3442b9f4e96b1ccdd7155bb44f86fc5aca88255a0be1",
+    "modules": [
+      {
+        "id": "asset_response",
+        "version": 6,
+        "sha256": "818644004392e7694fdc1c8e68afa5b4b4e9fd30123edddbc9d240a533e73ed9"
+      },
+      {
+        "id": "oil_price",
+        "version": 5,
+        "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+      },
+      {
+        "id": "portfolio",
+        "version": 3,
+        "sha256": "97f841a26ccae9825fbc6ddf125b62a3216c533be1de520a95a56faad5fc6e7c"
+      }
+    ],
+    "comparisonKey": "26e380bf02e9a970da585d7093e07e627c05dc3a42269525b1287e0835e41c64",
+    "stressSha256": "1c7b01c50fa8a1c75887b64a7a619d4c3ab90fbab30a2cc36662a14f42a5f587",
+    "shockOverrides": [
+      "supply_ratio (1): {\"default\":0.95}"
+    ]
+  }
+}

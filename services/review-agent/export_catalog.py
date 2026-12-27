@@ -2,7 +2,7 @@
 import hashlib
 import json
 
-from review_policy import REVIEW_POLICY, SCENARIOS, SUITES
+from review_policy import PARAMETERIZED_ROLES, REVIEW_POLICY, SCENARIOS, SUITES, review_plan
 from scenario_runner import LIBRARY, load_suite
 from simulation_engine.documents import read_module
 
@@ -36,16 +36,18 @@ def build_catalog():
     suite_refs = {path: {"id": key[0], "version": key[1]} for key, path in SUITES.items()}
     entries = []
     for name, (module, raw, path) in sorted(latest.items()):
-        required = REVIEW_POLICY[name]
-        # Fixture metadata describes the contract; required suites are selected separately by policy.
+        _, target, checks = review_plan(name)
+        parameterized = target in PARAMETERIZED_ROLES
+        required = (tuple(check.suite for check in checks) if parameterized else REVIEW_POLICY[target])
+        definition = module.definition.model_dump(mode="json", exclude_unset=True)
+        # Fixture metadata describes the contract; the event review plan is selected separately.
         matching = []
         for candidate in (SCENARIOS / name.replace("_", "-")).glob("v*/suite.json"):
             meta = json.loads(candidate.read_bytes())
             if (meta.get("target", meta["id"]) == name
                     and meta.get("target_version", meta["version"]) == module.version):
                 matching.append((meta["version"], candidate))
-        suite, _ = load_suite(max(matching)[1] if matching else required[0])
-        definition = module.definition.model_dump(mode="json", exclude_unset=True)
+        suite, _ = load_suite(max(matching)[1] if matching else required[0], definition=definition)
         spec = suite["specification"]
         outputs = definition.get("outputs", {})
         contributions = definition.get("contributions", {})
@@ -54,6 +56,7 @@ def build_catalog():
             "id": name, "version": module.version, "sha256": hashlib.sha256(raw).hexdigest(),
             "file": path.relative_to(MODULES).as_posix(),
             "required_suites": [suite_refs[item] for item in required],
+            **({"parameterized_component_review": True} if parameterized else {}),
             "suite_id": suite["id"], "suite_version": suite["version"],
             "requirements": suite["contract"],
             "datasets": {key: {**item, **spec["observed"][key]}

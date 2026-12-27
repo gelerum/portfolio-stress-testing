@@ -1,0 +1,16 @@
+schema_version: '1'
+id: oil_sales_revenue
+version: 1
+definition:
+  outputs:
+    oil_sales_revenue_usd:
+      op: multiply
+      args:
+        - op: multiply
+          args:
+            - {op: current, name: baseline_oil_sales_bbl}
+            - op: subtract
+              args:
+                - {op: literal, value: 1, unit: '1'}
+                - {op: current, name: oil_sales_loss_fraction}
+        - {op: current, name: oil_realized_price_usd_per_bbl}

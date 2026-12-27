@@ -1,0 +1,16 @@
+{
+  "id": "regional_capacity_restart__base_cereal_harvest",
+  "version": 1,
+  "target": "base_cereal_harvest",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-cereal-harvest/v2/suite.json", "sha256": "759eced7c05ae53972ae3a6f123f179fce45cd8cae2aa4650c5d675ff332122d"},
+  "observations": {"ref_cereal_harvest_europe_ex_russia": 348000.0, "ref_cereal_harvest_asia": 968000.0, "ref_cereal_harvest_americas": 671000.0, "ref_cereal_harvest_africa": 92250.0, "ref_cereal_harvest_russia": 136400.0},
+  "cases": [
+    {"name": "cereal_harvest_europe_ex_russia", "field": "cereal_harvest_europe_ex_russia", "expected": {"series": {"2025-03-01": 348000.0, "2025-03-02": 348000.0}}},
+    {"name": "cereal_harvest_asia", "field": "cereal_harvest_asia", "expected": {"series": {"2025-03-01": 968000.0, "2025-03-02": 968000.0}}},
+    {"name": "cereal_harvest_americas", "field": "cereal_harvest_americas", "expected": {"series": {"2025-03-01": 671000.0, "2025-03-02": 671000.0}}},
+    {"name": "cereal_harvest_africa", "field": "cereal_harvest_africa", "expected": {"series": {"2025-03-01": 92250.0, "2025-03-02": 92250.0}}},
+    {"name": "cereal_harvest_russia", "field": "cereal_harvest_russia", "expected": {"series": {"2025-03-01": 136400.0, "2025-03-02": 136400.0}}}
+  ]
+}

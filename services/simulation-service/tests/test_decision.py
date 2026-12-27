@@ -2,21 +2,36 @@ import hashlib
 import json
 import os
 from copy import deepcopy
+from decimal import Decimal
+from time import monotonic, sleep
 from uuid import uuid4
 
 import grpc
 import pytest
 from simulation_engine.server import create_server as create_engine
 
-from t_simulation_service.decision import compare_decisions
+from t_simulation_service.decision import _execution, compare_decisions
 from t_simulation_service.report_store import ReportStore
 from t_simulation_service.server import create_server, market_pb, report_pb, report_rpc
 
 registry_pb = grpc.protos("module_registry/v1/registry.proto")
 engine_rpc = grpc.services("engine_rpc/v1/engine.proto")
-scenario_rpc = grpc.services("scenario_agent/v1/scenario.proto")
+scenario_pb, scenario_rpc = grpc.protos_and_services("scenario_agent/v1/scenario.proto")
 SERVICE = ("A" * 32, "R" * 32, "E" * 32)
 MARK = "2026-01-09"
+
+
+@pytest.mark.parametrize(('other_mark', 'executes'), [(401_246, False), (401_247, True), (401_248, True)])
+def test_exact_sell_lot_boundary(other_mark, executes):
+    spec = report_pb.RebalanceSpec(sell_ticker='SELL', buy_ticker='BUY', target_weight_bp=1894, sell_lot=1, buy_lot=1)
+    initial = {'SELL': Decimal(1), 'OTHER': Decimal(1), 'BUY': Decimal(0)}
+    marks = {'SELL': Decimal(95647), 'OTHER': Decimal(other_mark), 'BUY': Decimal(1000)}
+    execution = _execution(spec, initial, marks, 100)
+    actual = {row.ticker: row.shares for row in execution.positions}
+    assert actual == {'SELL': 0 if executes else 1, 'OTHER': 1, 'BUY': 93 if executes else 0}
+    assert execution.status == ('partial' if executes else 'skipped')
+    assert execution.fees_rub == (1886.47 if executes else 0)
+    assert execution.cash_rub == (760.53 if executes else 0)
 
 
 def current(name):
@@ -182,7 +197,8 @@ def test_decision_rpc_persist_before_response_and_read_after_restart(plan, stora
     try:
         with grpc.insecure_channel(f"127.0.0.1:{port}") as engine_channel:
 
-            def call(fn, backing):
+            def call(fn, backing, *, run_workers=False):
+                workers = []
                 server = create_server(
                     Registry(),
                     engine_rpc.SimulationEngineStub(engine_channel),
@@ -193,6 +209,7 @@ def test_decision_rpc_persist_before_response_and_read_after_restart(plan, stora
                     planner=Planner(),
                     plan_token="P" * 32,
                     gateway_token="G" * 32,
+                    workers=workers if run_workers else None,
                 )
                 service_port = server.add_insecure_port("127.0.0.1:0")
                 server.start()
@@ -200,9 +217,13 @@ def test_decision_rpc_persist_before_response_and_read_after_restart(plan, stora
                     with grpc.insecure_channel(f"127.0.0.1:{service_port}") as channel:
                         return fn(channel)
                 finally:
+                    for worker in workers:
+                        worker.stop.set()
+                        for thread in worker.threads:
+                            thread.join(5)
                     server.stop(0).wait()
 
-            request_type = grpc.protos("scenario_agent/v1/scenario.proto").RunScenarioRequest
+            request_type = scenario_pb.RunScenarioRequest
             response = call(
                 lambda ch: scenario_rpc.ScenarioRunnerStub(ch).RunScenario(request_type(**selection), **auth),
                 store,
@@ -244,6 +265,28 @@ def test_decision_rpc_persist_before_response_and_read_after_restart(plan, stora
                 deterministic=True
             )
             assert saved.base.result.snapshot_sha256 == saved.stress.result.snapshot_sha256
+            if storage == 'postgres':
+                run_id = str(uuid4())
+                submission = scenario_pb.SubmitRunRequest(idempotency_key=run_id, selection=request_type(**selection))
+                lookup = scenario_pb.SavedReportRequest(run_id=run_id, portfolio_sha256=selection['portfolio_sha256'])
+
+                def submit_and_wait(ch):
+                    runner = scenario_rpc.ScenarioRunnerStub(ch)
+                    accepted = runner.SubmitRun(submission, **auth)
+                    assert (accepted.run_id, accepted.state, accepted.lane) == (run_id, 'queued', 'ready')
+                    end = monotonic() + 5
+                    while monotonic() < end:
+                        state = runner.GetRun(lookup, **auth)
+                        if state.state in {'complete', 'partial', 'blocked', 'failed'}:
+                            assert state.state in {'complete', 'partial'}, state
+                            return
+                        sleep(.05)
+                    pytest.fail('async run did not finish')
+
+                call(submit_and_wait, store, run_workers=True)
+                recovered = call(lambda ch: scenario_rpc.ScenarioRunnerStub(ch).GetSavedReport(lookup, **auth), store)
+                assert recovered.run_id == run_id and recovered.decision == d
+                assert market.calls == 2
             market.dates[1] = "2026-01-08"
             with pytest.raises(grpc.RpcError) as err:
                 call(

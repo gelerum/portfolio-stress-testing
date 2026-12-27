@@ -62,7 +62,7 @@ class CodexBackend:
         )
         self.slot = threading.BoundedSemaphore(1)
 
-    def complete(self, payload):
+    def complete(self, payload, *, usage):
         if payload["model"] != self.model:
             raise BackendError(400, "unsupported_codex_model")
         if payload.keys() - {"model", "messages", "stream", "response_format"}:
@@ -89,7 +89,7 @@ class CodexBackend:
         if not self.slot.acquire(blocking=False):
             raise BackendError(429, "codex_busy")
         try:
-            content = asyncio.run(self._complete(messages, schema))
+            content = asyncio.run(self._complete(messages, schema, usage))
         except TimeoutError:
             raise BackendError(504, "upstream_timeout") from None
         except (OSError, ValueError, KeyError, TypeError, RecursionError):
@@ -109,7 +109,7 @@ class CodexBackend:
                          "finish_reason": "stop"}],
         }
 
-    async def _complete(self, messages, schema):
+    async def _complete(self, messages, schema, usage):
         env = {k: os.environ[k] for k in ("PATH", "HOME", "LANG", "SSL_CERT_FILE", "SSL_CERT_DIR") if k in os.environ}
         env["CODEX_HOME"] = self.home
         with tempfile.TemporaryDirectory(prefix="llm-codex-") as cwd:
@@ -120,7 +120,7 @@ class CodexBackend:
                     limit=2 * 1024 * 1024,
                 )
                 try:
-                    return await self._turn(proc, cwd, messages, schema)
+                    return await self._turn(proc, cwd, messages, schema, usage)
                 finally:
                     if proc.returncode is None:
                         try:
@@ -130,7 +130,7 @@ class CodexBackend:
                     # Drain the pipe after killing so wait() can finish even if it was full.
                     await proc.communicate()
 
-    async def _turn(self, proc, cwd, messages, schema):
+    async def _turn(self, proc, cwd, messages, schema, usage):
         consumed = 0
 
         async def send(message):
@@ -165,7 +165,9 @@ class CodexBackend:
                     if "error" in event:
                         raise BackendError(502, rpc_errors[method])
                     return event["result"]
-                if number == 4 and event.get("method") in {"item/completed", "turn/completed"}:
+                if number == 4 and event.get("method") in {
+                    "item/completed", "turn/completed", "thread/tokenUsage/updated",
+                }:
                     early.append(event)
 
         await rpc(1, "initialize", {"clientInfo": {"name": "tsimulation_llm_gateway", "version": "0.1.0"},
@@ -197,11 +199,24 @@ class CodexBackend:
             details = event.get("params", {})
             if details.get("threadId") != thread:
                 continue
-            if event.get("method") == "item/completed" and details.get("turnId") == turn:
+            method = event.get("method")
+            if method == "thread/tokenUsage/updated" and details.get("turnId") == turn:
+                # Each request owns a fresh ephemeral thread. Use its cumulative
+                # counters, not the last model call or the sum of notifications.
+                token_usage = details.get("tokenUsage")
+                total = token_usage.get("total") if isinstance(token_usage, dict) else None
+                if isinstance(total, dict):
+                    for source, target in (("inputTokens", "prompt_tokens"),
+                                           ("outputTokens", "completion_tokens"),
+                                           ("totalTokens", "total_tokens")):
+                        value = total.get(source)
+                        if type(value) is int and value >= 0:
+                            usage[target] = value
+            if method == "item/completed" and details.get("turnId") == turn:
                 item = details["item"]
                 if item.get("type") == "agentMessage" and item.get("phase") != "commentary":
                     replies.append(item["text"])
-            if event.get("method") == "turn/completed" and details["turn"]["id"] == turn:
+            if method == "turn/completed" and details["turn"]["id"] == turn:
                 if details["turn"]["status"] != "completed":
                     raise turn_failure(details["turn"])
                 if not replies or not replies[-1]:

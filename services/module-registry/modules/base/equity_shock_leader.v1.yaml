@@ -1,0 +1,10 @@
+schema_version: '1'
+id: equity_shock_leader
+version: 1
+definition:
+  outputs:
+    asset_price_SBER:
+      op: multiply
+      args:
+        - {op: current, name: starting_asset_price_SBER}
+        - {op: current, name: equity_price_ratio_SBER}

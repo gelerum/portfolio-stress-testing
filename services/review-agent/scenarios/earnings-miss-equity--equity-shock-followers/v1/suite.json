@@ -1,0 +1,15 @@
+{
+  "id": "earnings_miss_equity__equity_shock_followers",
+  "version": 1,
+  "target": "equity_shock_followers",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for earnings-miss-equity. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../equity-shock-followers/v1/suite.json", "sha256": "b1609377bb7f31fab39c33880b3367860f36ab39f24dd5d45cf768805b593306"},
+  "drivers": {"starting_asset_price_YDEX": {"base": 280.0}, "equity_price_ratio_YDEX": {"stress": 0.79}, "starting_asset_price_NLMK": {"base": 540.0}, "equity_price_ratio_NLMK": {"stress": 0.83}},
+  "cases": [
+    {"name": "asset_price_YDEX", "field": "asset_price_YDEX", "expected": {"series": {"2025-03-01": 280.0, "2025-03-02": 221.2}}},
+    {"name": "asset_price_YDEX_effect", "field": "asset_price_YDEX", "baseline_drivers": ["equity_price_ratio_YDEX"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -58.8}}},
+    {"name": "asset_price_NLMK", "field": "asset_price_NLMK", "expected": {"series": {"2025-03-01": 540.0, "2025-03-02": 448.2}}},
+    {"name": "asset_price_NLMK_effect", "field": "asset_price_NLMK", "baseline_drivers": ["equity_price_ratio_NLMK"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -91.8}}}
+  ]
+}

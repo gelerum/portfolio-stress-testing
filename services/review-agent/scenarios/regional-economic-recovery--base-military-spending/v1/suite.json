@@ -1,0 +1,16 @@
+{
+  "id": "regional_economic_recovery__base_military_spending",
+  "version": 1,
+  "target": "base_military_spending",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-economic-recovery. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-military-spending/v2/suite.json", "sha256": "954eb9167661f49f6e9f53c526ffc46cd81f19d7d67c60154b331ec2540db067"},
+  "observations": {"ref_military_spending_europe_ex_russia": 288.0, "ref_military_spending_asia": 726.0, "ref_military_spending_americas": 915.0, "ref_military_spending_africa": 61.5, "ref_military_spending_russia": 74.4},
+  "cases": [
+    {"name": "military_spending_europe_ex_russia", "field": "military_spending_europe_ex_russia", "expected": {"series": {"2025-03-01": 288.0, "2025-03-02": 288.0}}},
+    {"name": "military_spending_asia", "field": "military_spending_asia", "expected": {"series": {"2025-03-01": 726.0, "2025-03-02": 726.0}}},
+    {"name": "military_spending_americas", "field": "military_spending_americas", "expected": {"series": {"2025-03-01": 915.0, "2025-03-02": 915.0}}},
+    {"name": "military_spending_africa", "field": "military_spending_africa", "expected": {"series": {"2025-03-01": 61.5, "2025-03-02": 61.5}}},
+    {"name": "military_spending_russia", "field": "military_spending_russia", "expected": {"series": {"2025-03-01": 74.4, "2025-03-02": 74.4}}}
+  ]
+}

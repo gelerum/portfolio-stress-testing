@@ -1,0 +1,18 @@
+{
+  "id": "regional_capacity_restart__base_oil_supply_impact",
+  "version": 1,
+  "target": "base_oil_supply_impact",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-oil-supply-impact/v4/suite.json", "sha256": "ae2085b0941c1fde37154723ebf1a7734292e12906e67182e42bd50239aa5750"},
+  "drivers": {"oil_output_change_asia": {"stress": 0.16}},
+  "cases": [
+    {"name": "oil_world_output", "field": "oil_world_output", "expected": {"series": {"2025-03-01": 1000.0, "2025-03-02": 1000.0}}},
+    {"name": "oil_world_output_delta", "field": "oil_world_output_delta", "expected": {"series": {"2025-03-01": 0, "2025-03-02": 40.0}}},
+    {"name": "oil_world_output_delta_effect", "field": "oil_world_output_delta", "baseline_drivers": ["oil_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 40.0}}},
+    {"name": "available_oil_supply", "field": "available_oil_supply", "expected": {"series": {"2025-03-01": 2.73972602739726, "2025-03-02": 2.8493150684931505}}},
+    {"name": "available_oil_supply_effect", "field": "available_oil_supply", "baseline_drivers": ["oil_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 0.1095890410958904}}},
+    {"name": "brent_usd", "field": "brent_usd", "expected": {"series": {"2025-03-01": 80.0, "2025-03-02": 76.92307692307692}}},
+    {"name": "brent_usd_effect", "field": "brent_usd", "baseline_drivers": ["oil_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -3.076923076923077}}}
+  ]
+}

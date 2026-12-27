@@ -8,8 +8,8 @@ from http.server import ThreadingHTTPServer
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from threading import Thread
-from urllib.request import urlopen
 from unittest.mock import Mock, patch
+from urllib.request import urlopen
 
 import grpc
 
@@ -19,7 +19,6 @@ spec = spec_from_file_location("api_gateway_under_test", SERVICES / "api-gateway
 gateway = module_from_spec(spec)
 spec.loader.exec_module(gateway)
 from scenario_discovery.server import create_server, pb, rpc
-from scenario_discovery.scenarios.llm import QUESTION
 
 news_pb, news_rpc = grpc.protos_and_services("news_parser/v1/news.proto")
 NEWS_TOKEN = "n" * 32
@@ -54,7 +53,7 @@ class RpcTests(unittest.TestCase):
             task = json.loads(payload["messages"][1]["content"])
             if task["existing_events"]:
                 return []
-            return [{"title": QUESTION + "экспорт нефти сократится?", "description": "Меньший объём экспортных поставок.",
+            return [{"event": "Перспективы экспорта нефти", "description": "Меньший объём экспортных поставок.",
                      "factor_ids": task["articles"][0]["factor_ids"], "source_ids": ["p1"],
                      "assumptions": ["Спрос не изменится."],
                      "event_context": "Источник описывает возможное снижение экспорта.",
@@ -112,5 +111,5 @@ class RpcTests(unittest.TestCase):
         self.assertEqual(len(catalog["candidates"]), 2)
         self.assertTrue(all(not item["available"] for item in catalog["candidates"]))
         self.assertEqual([(item["kind"], item["title"], item["available"]) for item in catalog["candidates"][:2]],
-                         [("portfolio", "Экспорт нефти сократится", False),
+                         [("portfolio", "Перспективы экспорта нефти", False),
                           ("global", "Подписание договора к 2030 году", False)])

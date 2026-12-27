@@ -113,7 +113,8 @@ def live_batch(portfolios):
 from urllib.request import Request, urlopen
 body=json.load(sys.stdin); body["model"]=os.environ["LLM_CODEX_MODEL"]
 assert os.environ["LLM_BACKEND"]=="codex"
-req=Request("http://localhost:8080/v1/chat/completions", data=json.dumps(body).encode(), headers={"Content-Type":"application/json"})
+req=Request("http://localhost:8080/v1/chat/completions", data=json.dumps(body).encode(),
+            headers={"Content-Type":"application/json", "X-LLM-Agent":"experiment-template-selection"})
 with urlopen(req, timeout=125) as response:
  print(json.dumps({"model":body["model"],"content":json.load(response)["choices"][0]["message"]["content"]}))
 '''

@@ -1,65 +1,55 @@
-# Шаблон подключения источника
+# Adding a market data source
 
-Если нужный ряд доступен через существующий загрузчик, добавьте запись в `CATALOG`, обновите архив (`python -m history`) и проверьте её через `get_market_data()`. Для нового формата ответа или способа загрузки добавьте функцию в `loaders.py`.
+Start with the [catalog](catalog.py). Reuse a loader only if it preserves the source's units, publication rules and revisions. New response formats need an adapter in [loaders.py](loaders.py) and a compatible [archive refresh](history.py). A catalog entry alone does not populate history.
 
-## Запись в каталоге
+## Define the series
 
-Скопируйте запись в `CATALOG` в [catalog.py](catalog.py). Ниже условный пример одного выпуска с месячными данными.
-
-```python
-"example.monthly_supply": {
-    "provider": "example",
-    "source_url": "https://example.org/monthly-supply.csv",
-    "description": "Месячный объём предложения нефти",
-    "unit": "mb/d",
-    "frequency": "monthly",
-    "published_at": date(2026, 2, 10),
-    "params": {"column": "supply"},
-},
-```
-
-Укажите ссылку первоисточника, единицу измерения и код показателя или столбца. В описании уточните, что именно измеряет ряд. Загрузчик приводит значения к указанной единице. Для месячных и квартальных наблюдений датой служит первый день периода. Если источник требует ключ, загрузчик читает его из окружения или из корневого `.env`.
-
-## Загрузка и даты доступности
-
-Для обычного CSV с колонками `date` и `supply` добавьте эту функцию в `loaders.py` и импортируйте `csv`.
+Illustrative entry for a single monthly release, not a live endpoint:
 
 ```python
-def _load_example(series):
-    """Читает даты и значения из CSV поставщика."""
-    column = series["params"]["column"]
-    with urlopen(series["source_url"], timeout=20) as response:
-        content = response.read().decode("utf-8-sig")
+from datetime import date
 
-    reader = csv.DictReader(io.StringIO(content))
-    if not {"date", column}.issubset(reader.fieldnames or []):
-        raise ValueError("В CSV отсутствует столбец даты или значения.")
-
-    points = []
-    for row in reader:
-        if row[column] in {"", "."}:
-            continue
-        day = date.fromisoformat(row["date"])
-        points.append((day, float(row[column])))
-    return points
+example = {
+    'provider': 'example',
+    'source_url': 'https://example.org/monthly-supply.csv',
+    'description': 'Monthly average crude oil supply',
+    'unit': 'million_bbl/day',
+    'frequency': 'monthly',
+    'published_at': date(2026, 2, 10),
+    'params': {'column': 'supply'},
+}
 ```
 
-Зарегистрируйте функцию в `_load_points()` перед обработкой неизвестного поставщика.
+Use a stable ID such as `example.monthly_supply`. Specify the primary source and column, distinguish flows from totals and convert values to the declared unit. Monthly and quarterly observations use the first day of their period. Read credentials from the environment, never from the catalog.
+
+## Parse and date observations
+
+Keep transport separate from parsing. This example accepts an already downloaded, size-limited CSV body with ISO dates. It skips source missing-value markers, not numeric zeros.
 
 ```python
-if provider == "example":
-    return _load_example(series)
+import csv
+import io
+from datetime import date
+
+
+def parse_example(content, series):
+    column = series['params']['column']
+    reader = csv.DictReader(io.StringIO(content.decode('utf-8-sig')))
+    if not {'date', column}.issubset(reader.fieldnames or []):
+        raise ValueError('Missing date or value column')
+    return [(date.fromisoformat(row['date']), float(row[column]))
+            for row in reader if row[column] not in {'', '.'}]
 ```
 
-Выберите правило доступности, подтверждённое источником.
+For simple pairs, dispatch from `_load_points` and confirm `observation_available_at` gives the correct date. `load_observations` filters the period and checks duplicates and finite values on the generic path. Use more than a date/value pair where necessary:
 
-- Если у всего файла одна дата выпуска, укажите `published_at` в каталоге. Для данных, доступных в день наблюдения, достаточно пары `(date, value)`.
-- Если поставщик публикует версии файла, загружайте выпуски в архив с их датами публикации и ссылками. При чтении выбирайте выпуск, доступный к `as_of`. Пример — STEO в [history.py](history.py).
-- Если значения пересматриваются, сохраняйте интервалы действия всех версий, включая удаления значений. Пример — `load_alfred_history()` в [alfred_data.py](alfred_data.py).
+- **Single release:** record `published_at` and check eligibility before the first publication. Do not treat the first day of a monthly period as its publication date.
+- **Multiple releases:** preserve each release date and URL and select an eligible vintage at `as_of`, as for STEO.
+- **Revisions and deletions:** keep validity intervals, including removed values. See `load_alfred_history` in [alfred_data.py](alfred_data.py).
 
-## Проверка перед добавлением
+## Acceptance checks
 
-- Сверьте несколько значений, единицы и даты с первоисточником.
-- Проверьте `list_series()` и `get_market_data()` с новым идентификатором. В снимке должны быть правильные значения, даты доступности и ссылка на источник.
-- Вызовите `check_coverage()` до и после публикации. Для примера выше на 9 февраля ожидается `not_yet_published`, а на 10 февраля при наличии наблюдений — `available`.
-- Проверьте пустой диапазон и сбой источника. `check_coverage()` должен возвращать `no_data_as_of` для пустого результата. Сбой источника при обновлении не должен заменять существующий архив. Проверьте, что дублирующие версии, `NaN` и бесконечные значения приводят к ошибке загрузки.
+1. Compare a sample of values, units and dates against the primary source. Check `list_series()` and `get_market_data()` for identity, availability and attribution.
+2. Test `check_coverage()` before and after release. For the illustration, expect `not_yet_published` on February 9 and `available` on February 10 if eligible rows exist. Check the Engine's separate next-midnight convention.
+3. Test an empty period (`no_data_as_of`), duplicate dates or versions, `NaN`, infinities and a failed refresh. A failed refresh must not replace the previous archive.
+4. Add a later revision and confirm that it cannot alter a historical selection before its availability. Check any derived values against the latest availability of all their inputs.

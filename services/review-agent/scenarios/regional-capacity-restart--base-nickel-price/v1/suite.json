@@ -1,0 +1,13 @@
+{
+  "id": "regional_capacity_restart__base_nickel_price",
+  "version": 1,
+  "target": "base_nickel_price",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-nickel-price/v1/suite.json", "sha256": "eb4c37bcedd07c9ea7b3311328a3ee1e15d8a271c7bd48fcdbec1815e122651c"},
+  "drivers": {"nickel_usd_per_t_change": {"stress": -0.12}},
+  "cases": [
+    {"name": "nickel_usd_per_t", "field": "nickel_usd_per_t", "expected": {"series": {"2025-03-01": 15000.0, "2025-03-02": 13200.0}}},
+    {"name": "nickel_usd_per_t_effect", "field": "nickel_usd_per_t", "baseline_drivers": ["nickel_usd_per_t_change"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -1800.0}}}
+  ]
+}

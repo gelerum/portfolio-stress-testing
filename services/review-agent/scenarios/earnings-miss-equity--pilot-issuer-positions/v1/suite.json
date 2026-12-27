@@ -1,0 +1,16 @@
+{
+  "id": "earnings_miss_equity__pilot_issuer_positions",
+  "version": 1,
+  "target": "pilot_issuer_positions",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for earnings-miss-equity. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../pilot-issuer-positions/v1/suite.json", "sha256": "aa3e66d6afb1495438d2562fea4626a144820f051dfeda527584b053960359ff"},
+  "drivers": {"equity_mark": {"base": 350.0}, "quantity_SMLT": {"base": 18}, "bond_credit_position_rub": {"base": 6400.0}, "equity_ratio": {"stress": 0.8}},
+  "cases": [
+    {"name": "position_value_SMLT", "field": "position_value_SMLT", "expected": {"series": {"2025-03-01": 6300.0, "2025-03-02": 5040.0}}},
+    {"name": "position_value_SMLT_effect", "field": "position_value_SMLT", "baseline_drivers": ["equity_ratio"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -1260.0}}},
+    {"name": "position_value_RU000A107RZ0", "field": "position_value_RU000A107RZ0", "expected": {"series": {"2025-03-01": 6400.0, "2025-03-02": 6400.0}}},
+    {"name": "portfolio_rub", "field": "portfolio_rub", "expected": {"series": {"2025-03-01": 12700.0, "2025-03-02": 11440.0}}},
+    {"name": "portfolio_rub_effect", "field": "portfolio_rub", "baseline_drivers": ["equity_ratio"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -1260.0}}}
+  ]
+}

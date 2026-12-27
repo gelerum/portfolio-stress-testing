@@ -5,6 +5,7 @@ package market_data.v1;
 service MarketData {
   rpc CheckArchive(ArchiveRequest) returns (ArchiveStatus);
   rpc EquityCloseMove(EquityCloseMoveRequest) returns (EquityCloseMoveResult);
+  rpc ReferenceCapacity(ReferenceCapacityRequest) returns (ReferenceCapacityResult);
   rpc PrepareSnapshot(SnapshotRequest) returns (SnapshotResult);
   rpc CheckCoverage(SnapshotRequest) returns (CoverageResult);
 }
@@ -22,6 +23,27 @@ message EquityCloseMoveResult {
   string previous_day = 1;
   double previous_close = 2;
   double close = 3;
+}
+
+message ReferenceCapacityRequest {
+  string dataset = 1;
+  string as_of = 2;
+}
+
+message CapacityEdition {
+  string edition_date = 1;
+  uint32 bcf_per_year = 2;
+  string source_url = 3;
+  uint32 source_table = 4;
+  string sha256 = 5;
+  string available_from = 6;
+  string availability_evidence_url = 7;
+}
+
+message ReferenceCapacityResult {
+  string dataset = 1;
+  string as_of = 2;
+  repeated CapacityEdition editions = 3;
 }
 
 message Binding {
@@ -42,7 +64,10 @@ message SnapshotRequest {
 message CoverageResult {
   bytes snapshot_sha256 = 1;
   map<string, Baseline> baselines = 2;
+  map<string, CheckedRows> exact_lagged_observations = 3;
 }
+
+message CheckedRows { repeated Baseline rows = 1; }
 
 message Baseline {
   string day = 1;

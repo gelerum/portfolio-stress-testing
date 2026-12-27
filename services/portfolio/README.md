@@ -1,13 +1,27 @@
 # Portfolio
 
-В Compose `portfolio:50058` отдаёт по gRPC точные байты одного опубликованного снимка и его SHA‑256. Gateway передаёт эти байты в Discovery; Scenario Agent независимо читает снимок и сверяет хеш с запросом Gateway и манифестом. RPC не обращается к брокеру и не меняет снимок во время запроса.
+[Portfolio RPC](portfolio_rpc.py) serves the bytes and SHA-256 digest of one published snapshot at `portfolio:50058` in Compose. The Gateway supplies the bytes to Discovery; Scenario Agent independently checks the revision against the request and applicable manifest. Reads do not refresh holdings or contact the broker.
 
-1. Задайте `PORTFOLIO_RPC_TOKEN` в корневом `.env`. `PORTFOLIO_HOST_DIR` указывает на каталог, который монтируется только для чтения; `PORTFOLIO_FILE` — имя файла в нём. UID/GID контейнера должны позволять читать снимок (`PORTFOLIO_READER_UID/GID`). Вместо прежнего `DISCOVERY_PORTFOLIO_HOST_PATH` задайте каталог и имя отдельно: это позволяет атомарно заменять файл.
-2. Для реального счёта задайте в корневом `.env` токен только для чтения `T_INVEST_TOKEN` и `T_INVEST_PORTFOLIO_ACCOUNT_ID`. Из корня репозитория запустите:
+## Serve a snapshot
 
-   ```sh
-   uv run --project services/portfolio --locked python services/portfolio/tinvest_snapshot.py /path/to/holdings/portfolio.json
-   ```
+Set `PORTFOLIO_RPC_TOKEN` in the root `.env`. Use `PORTFOLIO_HOST_DIR` for the read-only directory mount and `PORTFOLIO_FILE` for the filename. Mounting the directory rather than a single file permits atomic replacement. See the [educational example](../scenario-discovery/examples/portfolio.json).
 
-   Команда читает `OperationsService/GetPortfolio` и разрешает UID через `ShareBy`/`EtfBy`. Поддерживаются длинные акции и ETF с RUB-ценами. Денежные позиции не входят в расчёт; иные типы, короткие позиции и отсутствующие цены отклоняются. Ошибка не меняет предыдущий снимок. Файл публикуется атомарно с правами `0600`; контейнер RPC не получает брокерский токен или ID счёта.
-3. Обновите утверждённый манифест после проверки нового снимка. Новый захват даёт новый ID; старые утверждения не переносятся автоматически. Формат показан в [`examples/portfolio.json`](../scenario-discovery/examples/portfolio.json). `as_of` для брокерского снимка — время получения ответа, не историческая биржевая дата. Ряды для моделирования поставляет Market Data.
+For `503 portfolio_not_available`, check container access:
+
+```bash
+docker compose -f compose.yaml --profile recommendations exec -T portfolio sh -c 'test -r "$PORTFOLIO_PATH"'
+```
+
+Check directory traversal as well as file readability. Rootless UID mappings can differ from host ownership. Set `PORTFOLIO_READER_UID` and `PORTFOLIO_READER_GID` appropriately rather than making private holdings world-readable.
+
+## Optional read-only import
+
+The [T-Invest importer](tinvest_snapshot.py) is a separate operator action, not a UI synchronization feature. Use an authorized read-only `T_INVEST_TOKEN` and `T_INVEST_PORTFOLIO_ACCOUNT_ID` in the root `.env`. From the repository root, replace the destination with a private path outside Git:
+
+```bash
+uv run --project services/portfolio --locked python services/portfolio/tinvest_snapshot.py /path/to/holdings/portfolio.json
+```
+
+The importer calls `OperationsService/GetPortfolio` and resolves instrument UIDs through `ShareBy` or `EtfBy`. It accepts long shares and ETFs priced in RUB. Cash is excluded; unsupported types, short positions and missing prices are rejected. The importer publishes a private file by atomic replacement, leaving the previous snapshot in place on import failure. The RPC container does not require the broker token or account ID.
+
+Review the new snapshot and update matching scenario pins. The capture has a new ID; an old approval does not bind it automatically. Broker `as_of` is the response capture time, not a historical exchange date. Market Data supplies the time series separately.

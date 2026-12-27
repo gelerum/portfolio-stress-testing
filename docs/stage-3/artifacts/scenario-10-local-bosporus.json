@@ -1,0 +1,62 @@
+{
+  "scenarioNumber": 10,
+  "environment": "local_isolated_postgresql_http",
+  "readAfterServiceRestart": true,
+  "storedProtoSha256": "ff3b3e49276dceb8f2657a65be368c16f49945c68b2936dfa0f17dc430de0405",
+  "state": "partial",
+  "report": {
+    "scenarioId": "custom-c647d69a-db99-4c70-8b1b-4e2ae66d7454",
+    "runId": "c647d69a-db99-4c70-8b1b-4e2ae66d7454",
+    "title": "Чувствительность нефтетанкерного потока через Босфор",
+    "source": "Окно и группа — из текста, доли — иллюстративная сетка Scenario Agent",
+    "limitations": [
+      "Из текста: три месяца ограничений для нефтяных танкеров; контейнерные перевозки без новых ограничений.",
+      "Деноминатор: ожидаемый без меры объём груза нефтяных танкеров через Босфор за те же три месяца.",
+      "Иллюстративные потери: 5%, 15%, 30% этого объёма. Результат — не потеря пропускной способности.",
+      "Абсолютный поток, глобальное предложение нефти и стоимость портфеля не оценивались."
+    ],
+    "series": [],
+    "positions": [],
+    "coverage": {
+      "modeledPositions": 0,
+      "totalPositions": 0,
+      "comparisonDates": 0
+    },
+    "passport": {
+      "selectionReason": "Турция на три месяца ограничивает проход нефтяных танкеров через Босфор из-за новых требований к безопасности. Контейнерные перевозки продолжаются без ограничений.",
+      "scenarioAssumptions": [
+        "Из текста: три месяца ограничений для нефтяных танкеров; контейнерные перевозки без новых ограничений.",
+        "Деноминатор: ожидаемый без меры объём груза нефтяных танкеров через Босфор за те же три месяца.",
+        "Иллюстративные потери: 5%, 15%, 30% этого объёма. Результат — не потеря пропускной способности.",
+        "Абсолютный поток, глобальное предложение нефти и стоимость портфеля не оценивались."
+      ],
+      "sourceIds": [],
+      "marketCutoff": "",
+      "marketObservations": [],
+      "snapshotSha256": "",
+      "modules": [],
+      "comparisonKey": "",
+      "stressSha256": "",
+      "shockOverrides": []
+    },
+    "scopedQuantity": {
+      "channel": "BOSPORUS_OIL_TANKER_FLOW",
+      "months": 3,
+      "parameterBasis": "agent_illustrative",
+      "points": [
+        {
+          "restrictedPct": 5,
+          "notRestrictedByThisMeasurePct": 95
+        },
+        {
+          "restrictedPct": 15,
+          "notRestrictedByThisMeasurePct": 85
+        },
+        {
+          "restrictedPct": 30,
+          "notRestrictedByThisMeasurePct": 70
+        }
+      ]
+    }
+  }
+}

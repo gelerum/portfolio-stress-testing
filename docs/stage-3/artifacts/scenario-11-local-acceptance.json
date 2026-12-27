@@ -1,0 +1,76 @@
+{
+  "scenarioNumber": 11,
+  "environment": "local_isolated_postgresql_http",
+  "readAfterServiceRestart": true,
+  "storedProtoSha256": "9c6e1422393211d07d5dd4496aec9ea2d971eaf39ddf0d93b5862572ea7cbcaa",
+  "state": "partial",
+  "report": {
+    "scenarioId": "custom-4a031a8f-1229-4b74-be00-32358f9461c9",
+    "runId": "4a031a8f-1229-4b74-be00-32358f9461c9",
+    "title": "Пропускная способность газопровода через Марокко",
+    "source": "EIA Country Analysis Brief: Algeria, две опубликованные редакции",
+    "limitations": [
+      "Первые шесть месяцев — 6/12 года, загрузка — 50% опубликованной мощности.",
+      "Значения EIA расходятся. Это два технических ориентира, не прогноз фактических поставок.",
+      "Направление — из Алжира через Марокко. Реверс и стоимость портфеля не оценивались."
+    ],
+    "series": [],
+    "positions": [],
+    "coverage": {
+      "modeledPositions": 0,
+      "totalPositions": 0,
+      "comparisonDates": 0
+    },
+    "passport": {
+      "selectionReason": "Алжир и Марокко восстанавливают дипломатические отношения. Газопровод через Марокко снова запускают, но первые полгода он работает на половине мощности.",
+      "sourceIds": [
+        "https://www.eia.gov/international/content/analysis/countries_long/Algeria/algeria.pdf",
+        "https://www.eia.gov/international/content/analysis/countries_long/algeria/archive/pdf/algeria_2023.pdf"
+      ],
+      "scenarioAssumptions": [
+        "Первые шесть месяцев — 6/12 года, загрузка — 50% опубликованной мощности.",
+        "Значения EIA расходятся. Это два технических ориентира, не прогноз фактических поставок.",
+        "Направление — из Алжира через Марокко. Реверс и стоимость портфеля не оценивались."
+      ],
+      "marketCutoff": "2026-11-27",
+      "marketObservations": [],
+      "snapshotSha256": "",
+      "modules": [],
+      "comparisonKey": "",
+      "stressSha256": "",
+      "shockOverrides": []
+    },
+    "gasCapacity": {
+      "reference": {
+        "dataset": "eia.maghreb_europe.reference_capacity",
+        "asOf": "2026-11-27",
+        "editions": [
+          {
+            "editionDate": "2025-06-05",
+            "bcfPerYear": 359,
+            "sourceUrl": "https://www.eia.gov/international/content/analysis/countries_long/Algeria/algeria.pdf",
+            "sourceTable": 4,
+            "sha256": "082f958c0da1aeb4396e7730357751e625d725e63a75173cc39588ed0109462a",
+            "availableFrom": "2025-07-08",
+            "availabilityEvidenceUrl": "https://web.archive.org/web/20250707112646id_/https://www.eia.gov/international/content/analysis/countries_long/Algeria/algeria.PDF"
+          },
+          {
+            "editionDate": "2023-03-02",
+            "bcfPerYear": 424,
+            "sourceUrl": "https://www.eia.gov/international/content/analysis/countries_long/algeria/archive/pdf/algeria_2023.pdf",
+            "sourceTable": 6,
+            "sha256": "e44b313e6202c9d82088124e9b5f8ee6627b24a6cc203ddde6ace48b929b63d1",
+            "availableFrom": "2024-05-30",
+            "availabilityEvidenceUrl": "https://web.archive.org/web/20240529190429id_/https://www.eia.gov/international/content/analysis/countries_long/Algeria/algeria.pdf"
+          }
+        ]
+      },
+      "months": 6,
+      "utilization": 0.5,
+      "volumeBcm": [
+        2.54,
+        3.0
+      ]
+    }
+  }
+}

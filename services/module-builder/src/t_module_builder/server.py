@@ -51,6 +51,16 @@ def task_for(request):
         task["scenario_scope"] = {"fields": sorted(fields), "observed": {
             key: {"dataset": item.dataset, "kind": item.kind, "unit": item.unit}
             for key, item in observed.items()}}
+    if request.HasField("review_feedback"):
+        feedback = request.review_feedback
+        ref = feedback.rejected_ref
+        if (ref.id != request.module_id or not 1 <= ref.version <= 2_147_483_647 or ref.version == request.version
+                or len(ref.sha256) != 32 or not 1 <= len(feedback.review_id) <= 128
+                or not feedback.review_id.isprintable() or not feedback.review_id.strip()
+                or not 1 <= len(feedback.hint) <= 1000 or not feedback.hint.isprintable() or not feedback.hint.strip()):
+            raise ValueError("invalid review feedback")
+        task["review_feedback"] = {"rejected_version": ref.version, "rejected_sha256": ref.sha256.hex(),
+                                   "review_id": feedback.review_id, "hint": feedback.hint}
     return run_id, task
 
 

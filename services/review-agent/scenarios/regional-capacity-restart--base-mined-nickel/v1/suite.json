@@ -1,0 +1,16 @@
+{
+  "id": "regional_capacity_restart__base_mined_nickel",
+  "version": 1,
+  "target": "base_mined_nickel",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-mined-nickel/v1/suite.json", "sha256": "37f2aae495a50c0d4468842e85d4f17f2c3c6bffe6274ada2b70bba0bd36b55e"},
+  "observations": {"ref_mined_nickel_europe_ex_russia": 144.0, "ref_mined_nickel_asia": 605.0, "ref_mined_nickel_americas": 378.2, "ref_mined_nickel_africa": 221.4, "ref_mined_nickel_russia": 334.8},
+  "cases": [
+    {"name": "mined_nickel_europe_ex_russia", "field": "mined_nickel_europe_ex_russia", "expected": {"series": {"2025-03-01": 144.0, "2025-03-02": 144.0}}},
+    {"name": "mined_nickel_asia", "field": "mined_nickel_asia", "expected": {"series": {"2025-03-01": 605.0, "2025-03-02": 605.0}}},
+    {"name": "mined_nickel_americas", "field": "mined_nickel_americas", "expected": {"series": {"2025-03-01": 378.2, "2025-03-02": 378.2}}},
+    {"name": "mined_nickel_africa", "field": "mined_nickel_africa", "expected": {"series": {"2025-03-01": 221.4, "2025-03-02": 221.4}}},
+    {"name": "mined_nickel_russia", "field": "mined_nickel_russia", "expected": {"series": {"2025-03-01": 334.8, "2025-03-02": 334.8}}}
+  ]
+}

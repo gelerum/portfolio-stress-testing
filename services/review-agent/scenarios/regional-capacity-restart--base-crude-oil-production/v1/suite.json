@@ -1,0 +1,16 @@
+{
+  "id": "regional_capacity_restart__base_crude_oil_production",
+  "version": 1,
+  "target": "base_crude_oil_production",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-crude-oil-production/v2/suite.json", "sha256": "5d1eae1680e03fd883bd025a0b089d25c6df5a38ea46357db85d82e3d25ffc6b"},
+  "observations": {"ref_crude_oil_production_europe_ex_russia": 2040.0, "ref_crude_oil_production_asia": 11858.0, "ref_crude_oil_production_americas": 12810.0, "ref_crude_oil_production_africa": 2583.0, "ref_crude_oil_production_russia": 3844.0},
+  "cases": [
+    {"name": "crude_oil_production_europe_ex_russia", "field": "crude_oil_production_europe_ex_russia", "expected": {"series": {"2025-03-01": 2040.0, "2025-03-02": 2040.0}}},
+    {"name": "crude_oil_production_asia", "field": "crude_oil_production_asia", "expected": {"series": {"2025-03-01": 11858.0, "2025-03-02": 11858.0}}},
+    {"name": "crude_oil_production_americas", "field": "crude_oil_production_americas", "expected": {"series": {"2025-03-01": 12810.0, "2025-03-02": 12810.0}}},
+    {"name": "crude_oil_production_africa", "field": "crude_oil_production_africa", "expected": {"series": {"2025-03-01": 2583.0, "2025-03-02": 2583.0}}},
+    {"name": "crude_oil_production_russia", "field": "crude_oil_production_russia", "expected": {"series": {"2025-03-01": 3844.0, "2025-03-02": 3844.0}}}
+  ]
+}

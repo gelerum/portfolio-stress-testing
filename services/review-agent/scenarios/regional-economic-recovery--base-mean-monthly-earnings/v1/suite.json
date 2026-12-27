@@ -1,0 +1,16 @@
+{
+  "id": "regional_economic_recovery__base_mean_monthly_earnings",
+  "version": 1,
+  "target": "base_mean_monthly_earnings",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-economic-recovery. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-mean-monthly-earnings/v2/suite.json", "sha256": "3378511b4d7dbd98da86d3f519fcd83f711527e967b6906e7c2d39fa2b2d6b26"},
+  "observations": {"ref_mean_monthly_earnings_europe_ex_russia": 3240.0, "ref_mean_monthly_earnings_asia": 1936.0, "ref_mean_monthly_earnings_americas": 2318.0, "ref_mean_monthly_earnings_africa": 553.5, "ref_mean_monthly_earnings_russia": 1364.0},
+  "cases": [
+    {"name": "mean_monthly_earnings_europe_ex_russia", "field": "mean_monthly_earnings_europe_ex_russia", "expected": {"series": {"2025-03-01": 3240.0, "2025-03-02": 3240.0}}},
+    {"name": "mean_monthly_earnings_asia", "field": "mean_monthly_earnings_asia", "expected": {"series": {"2025-03-01": 1936.0, "2025-03-02": 1936.0}}},
+    {"name": "mean_monthly_earnings_americas", "field": "mean_monthly_earnings_americas", "expected": {"series": {"2025-03-01": 2318.0, "2025-03-02": 2318.0}}},
+    {"name": "mean_monthly_earnings_africa", "field": "mean_monthly_earnings_africa", "expected": {"series": {"2025-03-01": 553.5, "2025-03-02": 553.5}}},
+    {"name": "mean_monthly_earnings_russia", "field": "mean_monthly_earnings_russia", "expected": {"series": {"2025-03-01": 1364.0, "2025-03-02": 1364.0}}}
+  ]
+}

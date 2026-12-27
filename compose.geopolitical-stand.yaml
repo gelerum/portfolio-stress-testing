@@ -1,0 +1,19 @@
+# Runtime delta recovered from the running local recommendations stand.
+# Merge with compose.yaml; credentials continue to come from the usual .env.
+services:
+  portfolio:
+    environment:
+      PORTFOLIO_PATH: /holdings/portfolio.json
+    volumes:
+      # The runtime manifest below is tied to this exact synthetic snapshot.
+      - ./services/market-data/data/public-test-v8:/holdings:ro
+  scenario-agent:
+    volumes:
+      - ./services/market-data/data/public-test-v8/manifest-runtime-recipe.json:/scenarios.json:ro
+  recommendations-gateway:
+    environment:
+      GATEWAY_HOST: 0.0.0.0
+    ports: !reset []
+  frontend-recommendations:
+    ports: !override
+      - "0.0.0.0:8081:8080"

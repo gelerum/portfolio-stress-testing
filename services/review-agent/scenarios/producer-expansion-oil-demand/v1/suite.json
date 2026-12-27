@@ -1,0 +1,29 @@
+{
+  "id": "producer_expansion_oil_demand",
+  "version": 1,
+  "target": "oil_demand",
+  "contract": "At unit elasticity, the 80 to 64 Brent move lifts demand from 100 to 125 with the lower price persisting.",
+  "fixture": "producer_expansion_v1",
+  "dependencies": [
+    {
+      "id": "oil_price",
+      "version": 5,
+      "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+    }
+  ],
+  "cases": [
+    {
+      "name": "modeled_oil_demand",
+      "field": "modeled_oil_demand",
+      "expected": {
+        "series": {
+          "2026-02-26": 100,
+          "2026-02-27": 125,
+          "2026-02-28": 125,
+          "2026-03-01": 125,
+          "2026-03-02": 125
+        }
+      }
+    }
+  ]
+}

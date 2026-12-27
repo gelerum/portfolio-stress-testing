@@ -1,0 +1,18 @@
+{
+  "id": "coffee_african_drought__base_coffee_supply_impact",
+  "version": 1,
+  "target": "base_coffee_supply_impact",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for coffee-african-drought. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-coffee-supply-impact/v2/suite.json", "sha256": "026886a24d492e0caba3c10e41f0dd3b72002f07519de80db681d7c93064893d"},
+  "drivers": {"coffee_loss_fraction_europe_ex_russia": {"stress": 0}, "coffee_loss_fraction_asia": {"stress": 0}, "coffee_loss_fraction_americas": {"stress": 0}, "coffee_loss_fraction_africa": {"stress": 0.25}, "coffee_loss_fraction_russia": {"stress": 0}, "coffee_loss_fraction_other_regions": {"stress": 0}},
+  "cases": [
+    {"name": "coffee_world_harvest", "field": "coffee_world_harvest", "expected": {"series": {"2025-03-01": 10000000.0, "2025-03-02": 10000000.0}}},
+    {"name": "coffee_harvest_shortfall", "field": "coffee_harvest_shortfall", "expected": {"series": {"2025-03-01": 0, "2025-03-02": 200000.0}}},
+    {"name": "coffee_harvest_shortfall_effect", "field": "coffee_harvest_shortfall", "baseline_drivers": ["coffee_loss_fraction_africa"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 200000.0}}},
+    {"name": "coffee_world_shortfall_fraction", "field": "coffee_world_shortfall_fraction", "expected": {"series": {"2025-03-01": 0, "2025-03-02": 0.02}}},
+    {"name": "coffee_world_shortfall_fraction_effect", "field": "coffee_world_shortfall_fraction", "baseline_drivers": ["coffee_loss_fraction_africa"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 0.02}}},
+    {"name": "coffee_price_change", "field": "coffee_price_change", "expected": {"series": {"2025-03-01": 0, "2025-03-02": 0.04}}},
+    {"name": "coffee_price_change_effect", "field": "coffee_price_change", "baseline_drivers": ["coffee_loss_fraction_africa"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 0.04}}}
+  ]
+}

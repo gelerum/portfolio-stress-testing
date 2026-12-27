@@ -1,0 +1,16 @@
+{
+  "id": "regional_infrastructure_outage__base_mined_silver",
+  "version": 1,
+  "target": "base_mined_silver",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-infrastructure-outage. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-mined-silver/v2/suite.json", "sha256": "96ba7a126347ca0d59f589b473fd61b90b16d775d7d80742799e5c546d511fc6"},
+  "observations": {"ref_mined_silver_europe_ex_russia": 1200.0, "ref_mined_silver_asia": 6480.0, "ref_mined_silver_americas": 10250.0, "ref_mined_silver_africa": 747.0, "ref_mined_silver_russia": 420.0},
+  "cases": [
+    {"name": "mined_silver_europe_ex_russia", "field": "mined_silver_europe_ex_russia", "expected": {"series": {"2025-03-01": 1200.0, "2025-03-02": 1200.0}}},
+    {"name": "mined_silver_asia", "field": "mined_silver_asia", "expected": {"series": {"2025-03-01": 6480.0, "2025-03-02": 6480.0}}},
+    {"name": "mined_silver_americas", "field": "mined_silver_americas", "expected": {"series": {"2025-03-01": 10250.0, "2025-03-02": 10250.0}}},
+    {"name": "mined_silver_africa", "field": "mined_silver_africa", "expected": {"series": {"2025-03-01": 747.0, "2025-03-02": 747.0}}},
+    {"name": "mined_silver_russia", "field": "mined_silver_russia", "expected": {"series": {"2025-03-01": 420.0, "2025-03-02": 420.0}}}
+  ]
+}

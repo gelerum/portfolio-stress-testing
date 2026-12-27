@@ -1,0 +1,16 @@
+{
+  "id": "regional_economic_slowdown__base_nominal_gdp",
+  "version": 1,
+  "target": "base_nominal_gdp",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-economic-slowdown. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-nominal-gdp/v2/suite.json", "sha256": "04aa4f176cf5c3a91735474cfc976b9cc48b621c1a205393641cdbb8ce2bf289"},
+  "observations": {"ref_nominal_gdp_europe_ex_russia": 11040.0, "ref_nominal_gdp_asia": 16200.0, "ref_nominal_gdp_americas": 24600.0, "ref_nominal_gdp_africa": 1660.0, "ref_nominal_gdp_russia": 1008.0},
+  "cases": [
+    {"name": "nominal_gdp_europe_ex_russia", "field": "nominal_gdp_europe_ex_russia", "expected": {"series": {"2025-03-01": 11040.0, "2025-03-02": 11040.0}}},
+    {"name": "nominal_gdp_asia", "field": "nominal_gdp_asia", "expected": {"series": {"2025-03-01": 16200.0, "2025-03-02": 16200.0}}},
+    {"name": "nominal_gdp_americas", "field": "nominal_gdp_americas", "expected": {"series": {"2025-03-01": 24600.0, "2025-03-02": 24600.0}}},
+    {"name": "nominal_gdp_africa", "field": "nominal_gdp_africa", "expected": {"series": {"2025-03-01": 1660.0, "2025-03-02": 1660.0}}},
+    {"name": "nominal_gdp_russia", "field": "nominal_gdp_russia", "expected": {"series": {"2025-03-01": 1008.0, "2025-03-02": 1008.0}}}
+  ]
+}

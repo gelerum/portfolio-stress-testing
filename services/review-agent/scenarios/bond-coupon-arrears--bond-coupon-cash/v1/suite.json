@@ -1,0 +1,17 @@
+{
+  "id": "bond_coupon_arrears__bond_coupon_cash",
+  "version": 1,
+  "target": "bond_coupon_cash",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for bond-coupon-arrears. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../bond-coupon-cash/v1/suite.json", "sha256": "71c34f0c9f30cd3c86a87cba1e721912d94cfd980ea0b75bbcc3bfc97f47b9b8"},
+  "drivers": {"bond_quantity": {"base": 4}, "bond_credit_position_rub": {"base": 3600, "stress": 3360}, "bond_coupon_paid_per_bond_rub": {"stress": 65}},
+  "cases": [
+    {"name": "bond_coupon_cash_today_rub", "field": "bond_coupon_cash_today_rub", "expected": {"series": {"2025-03-01": 0, "2025-03-02": 260}}},
+    {"name": "bond_coupon_cash_today_rub_effect", "field": "bond_coupon_cash_today_rub", "baseline_drivers": ["bond_coupon_paid_per_bond_rub"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 260.0}}},
+    {"name": "bond_coupon_cash_total_rub", "field": "bond_coupon_cash_total_rub", "expected": {"series": {"2025-03-01": 0, "2025-03-02": 260}}},
+    {"name": "bond_coupon_cash_total_rub_effect", "field": "bond_coupon_cash_total_rub", "baseline_drivers": ["bond_coupon_paid_per_bond_rub"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 260.0}}},
+    {"name": "bond_wealth_rub", "field": "bond_wealth_rub", "expected": {"series": {"2025-03-01": 3600, "2025-03-02": 3620}}},
+    {"name": "bond_wealth_rub_effect", "field": "bond_wealth_rub", "baseline_drivers": ["bond_coupon_paid_per_bond_rub", "bond_credit_position_rub"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 20.0}}}
+  ]
+}

@@ -1,0 +1,6 @@
+# Keep only the archived public inputs to the reproducible audit.
+!/CBBTCUSD.eval.csv
+!/CBBTCUSD.pit.csv
+!/DEXJPUS.eval.csv
+!/DEXJPUS.pit.csv
+!/DGS2.pit.csv

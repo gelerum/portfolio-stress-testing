@@ -1,9 +1,9 @@
-# Покрытие архива LKOH/SBMM
+# LKOH/SBMM archive coverage
 
-Read-only проверка `services/market-data/data/market-history.json`: [списки дат и SHA-256](artifacts/experiment-plan/archive-coverage.json). В обоих рядах одна редакция без `published_at`, первая отметка 2022-01-03, последняя 2026-11-30. Всего 1 369 отметок LKOH и 1 298 SBMM. Это дневные свечи Т‑Инвестиций, не независимый календарь торгов MOEX.
+This audit describes the archive used for the [historical replay](rebalance-replay.md). The [saved date lists and hashes](artifacts/experiment-plan/archive-coverage.json) record 1,369 LKOH and 1,298 SBMM daily T-Invest marks, from 2022-01-03 through 2026-11-30. Each series had one revision without `published_at`. These observations are not an independent MOEX trading calendar.
 
-| Окно | Общие отметки | Из них сб/вс | Только LKOH | Из них сб/вс | Только SBMM |
-|---|---:|---:|---:|---:|---:|
+| Window | Common | Common weekends | LKOH only | LKOH-only weekends | SBMM only |
+| --- | ---: | ---: | ---: | ---: | ---: |
 | 2023 H2 | 130 | 0 | 0 | 0 | 0 |
 | 2024 H1 | 124 | 1 | 0 | 0 | 0 |
 | 2024 H2 | 132 | 2 | 0 | 0 | 0 |
@@ -11,20 +11,26 @@ Read-only проверка `services/market-data/data/market-history.json`: [с�
 | 2025 H2 | 131 | 1 | 38 | 38 | 0 |
 | 2026 H1 | 160 | 34 | 4 | 4 | 0 |
 
-**Вывод:** все 68 односторонних пропусков в окнах replay приходятся на субботу/воскресенье. Это сужает поиск причины, но не показывает, был ли SBMM допущен к конкретной сессии, торговался ли он и не потерял ли свечу поставщик. Общие отметки включают выходные: нельзя фильтровать их по дню недели. Даты, отсутствующие одновременно в обоих рядах, этот аудит не классифицирует. Сценарий 15 марта 2026 использует общую архивную отметку, не независимо подтверждённое закрытие основной сессии.
+All 68 unmatched dates fell on weekends. This does not distinguish an ineligible session from no trades or a missing provider candle. Removing all weekends would also remove valid paired observations. Dates absent in both series are unclassified. The 2026-03-15 scenario uses a shared archive mark, not an independently confirmed main-session close.
 
-**Сверка с MOEX ISS.** Повторный запрос с проверкой TLS и отдельным [публичным CA bundle](https://gu-st.ru/content/Other/doc/russiantrustedca.pem) подтвердил точное совпадение наборов дат за шесть окон: 868 дат LKOH и 800 SBMM. Сравнивали дневные свечи с указанной ценой закрытия (`close` не `null`) и положительным объёмом; `start` увеличивали на размер страницы до пустого ответа. Для LKOH брали TQBR, для SBMM — TQTF по 19.06.2026 и TQBR с 22.06.2026. Все 68 односторонних дат воспроизвелись. Это отсутствие свечи на запрошенных режимах, а не доказательство отсутствия торгов. [Сводка и запросы](artifacts/experiment-plan/iss-coverage.json). Полный [торговый календарь MOEX](https://www.moex.com/s2119) вернул HTTP 403. Единственное расхождение цены больше половины копейки: LKOH 10.04.2025, 6 375,50 ₽ в архиве против 6 393 ₽ в свече ISS. Архив не изменён.
+## Cross-checks recorded in the experiment
 
-**Корпоративные действия.** [Таблица ЛУКОЙЛа](https://www.lukoil.com/InvestorAndShareholderCenter/Securities/Dividends) подтверждает дивиденды внутри периода. [API дивидендов ISS CCI](https://iss.moex.com/iss/reference/921) вернул страницу о подписке вместо данных; пустой ответ [API дроблений](https://iss.moex.com/iss/reference/57) не доказывает отсутствия событий. Выплаты SBMM, даты отсечек для расчёта полной доходности и исторические версии данных не сверены. Replay остаётся **price-only**; пропуски не заполняем.
+**MOEX ISS.** The [saved queries and summary](artifacts/experiment-plan/iss-coverage.json) matched all 868 LKOH and 800 SBMM dates across these windows. The audit paginated daily candles to exhaustion and required non-null closes and positive volume. It used TQBR for LKOH, TQTF through 2026-06-19 and TQBR from 2026-06-22 for SBMM. All 68 unmatched dates persisted on those boards. The [full calendar](https://www.moex.com/s2119) returned HTTP 403. The only price difference over 0.005 RUB was LKOH on 2025-04-10: 6,375.50 RUB in the archive versus 6,393 RUB on ISS. The archive was not modified.
 
-**Чувствительность к цене закрытия.** Заменили только отметку LKOH 10.04.2025 в памяти; повторили 30 пар расчётов 2025 H1 (пять правил × три комиссии × два способа исполнения). Максимальное изменение дневной оценки — 1 965,74 ₽ на стартовый миллион. Итоговая стоимость, максимальная просадка, оборот и число ребалансировок не изменились ни в одной паре. Лидер по конечной стоимости остался `drift-band` во всех шести сочетаниях комиссии и исполнения. Это контроль одного наблюдения, не проверка корректировок корпоративных действий. [Построчные результаты](artifacts/experiment-plan/iss-replay-sensitivity.json).
+**Corporate actions.** [LUKOIL's dividend history](https://www.lukoil.com/InvestorAndShareholderCenter/Securities/Dividends) records distributions during the sample. The [ISS dividends API](https://iss.moex.com/iss/reference/921) returned subscription information. An empty [split response](https://iss.moex.com/iss/reference/57) does not establish that no events occurred. SBMM distributions, total-return entitlement dates and historical vintages remain unverified.
+
+**Sensitivity.** The [paired results](artifacts/experiment-plan/iss-replay-sensitivity.json) replace only the disputed close in memory for 2025 H1. Across 30 pairs (five rules, three fee levels, two execution methods), the largest daily valuation change was 1,965.74 RUB per initial million. Terminal wealth, maximum drawdown, turnover and trade counts did not change. Drift-band retained the highest terminal value for all six fee/execution combinations. This checks one mark, not corporate-action adjustments.
+
+## Audit commands
+
+Run from the root with a local archive. The second command contacts ISS. Use a separately verified CA bundle if required by your environment; the original audit used a [public bundle](https://gu-st.ru/content/Other/doc/russiantrustedca.pem). Do not disable TLS verification.
 
 ```bash
 archive=services/market-data/data/market-history.json
+out=$(mktemp -d)
 uv run --no-project python examples/archive_coverage_check.py "$archive"
-# Если системное хранилище не доверяет ISS, используйте отдельный CA bundle.
 uv run --no-project python examples/iss_coverage_check.py "$archive" \
-  --ca-bundle /path/to/verified-ca.pem > /tmp/iss-coverage.json
-PYTHONPATH="$PWD/services/market-data" uv run --offline --directory services/market-data --locked \
-  python ../../examples/iss_replay_sensitivity.py data/market-history.json /tmp/iss-coverage.json
+  --ca-bundle /path/to/verified-ca.pem > "$out/iss-coverage.json"
+PYTHONPATH=services/market-data uv run --project services/market-data --locked \
+  python examples/iss_replay_sensitivity.py "$archive" "$out/iss-coverage.json"
 ```

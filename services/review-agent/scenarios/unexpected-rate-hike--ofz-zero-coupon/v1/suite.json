@@ -1,0 +1,13 @@
+{
+  "id": "unexpected_rate_hike__ofz_zero_coupon",
+  "version": 1,
+  "target": "ofz_zero_coupon",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for unexpected-rate-hike. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../ofz-zero-coupon/v2/suite.json", "sha256": "054f96d3dfc357c6407b497684205025498572c49bd8c997c5d2c7eea85163f0"},
+  "drivers": {"ofz_start_value_rub": {"base": 1250}, "ofz_maturity_years": {"base": 15}, "ofz_yield_pct": {"base": 9}, "ofz_shock_bp": {"stress": 350}},
+  "cases": [
+    {"name": "ofz_position_value_rub", "field": "ofz_position_value_rub", "expected": {"series": {"2025-03-01": 1250, "2025-03-02": 778.0717464908514}}},
+    {"name": "ofz_position_value_rub_effect", "field": "ofz_position_value_rub", "baseline_drivers": ["ofz_shock_bp"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -471.9282535091486}}}
+  ]
+}

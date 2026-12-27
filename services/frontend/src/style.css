@@ -1,19 +1,20 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font:
     15px/1.42 Roboto,
     Arial,
     sans-serif;
-  color: #f5f5f5;
-  background: #252528;
-  --screen: #121212;
-  --card: #1c1c1e;
-  --control: #303032;
-  --muted: #a4a7af;
-  --blue: #72aaff;
+  color: #2b2c2d;
+  background: #eef1f4;
+  --screen: #f9fafa;
+  --card: #fff;
+  --control: #f4f6f6;
+  --control-hover: #e9edf0;
+  --muted: #596574;
+  --blue: #1c61ca;
   --yellow: #ffdd2d;
-  --red: #ff7468;
-  --line: #363639;
+  --red: #c62828;
+  --line: #e9ebed;
 }
 * {
   box-sizing: border-box;
@@ -74,10 +75,10 @@ h1:focus {
   transform: scale(var(--phone-scale, 0));
   transform-origin: top left;
   padding: calc(9px / (var(--reference-ratio)) - 1px) 8px;
-  background: #080808;
-  border: 1px solid #4d4d50;
+  background: #fff;
+  border: 1px solid #c9d1da;
   border-radius: 40px;
-  box-shadow: 0 20px 60px #0008;
+  box-shadow: 0 20px 60px #16202a26;
 }
 .phone-display {
   height: 100%;
@@ -163,7 +164,7 @@ p + p {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   align-items: center;
-  color: #dedee2;
+  color: inherit;
   font-weight: 700;
 }
 .brand-shield {
@@ -179,7 +180,7 @@ p + p {
   padding: 3px 8px;
 }
 .app-search {
-  background: #272729;
+  background: var(--control);
   border-radius: 10px;
   font-size: 13px;
   color: var(--muted);
@@ -234,13 +235,13 @@ p + p {
   border-radius: 13px;
   background: var(--control);
   font-size: 21px;
-  color: #e2e3e5;
+  color: inherit;
 }
 .app-action:disabled {
-  color: #bfc0c3;
+  color: var(--muted);
 }
 .app-action:not(:disabled):hover span {
-  background: #414144;
+  background: var(--control-hover);
 }
 .account-title {
   border: 0;
@@ -256,7 +257,7 @@ p + p {
 }
 .account-title small {
   margin-top: 1px;
-  color: #e1e2e7;
+  color: var(--muted);
 }
 .app-row {
   border: 0;
@@ -271,7 +272,7 @@ p + p {
   text-align: left;
 }
 .app-row + .app-row {
-  border-top: 1px solid #2b2b2d;
+  border-top: 1px solid var(--line);
 }
 .row-label {
   flex: 1;
@@ -324,8 +325,8 @@ p + p {
   color: white;
 }
 .round-icon {
-  background: #333338;
-  color: #dedee3;
+  background: #536477;
+  color: #fff;
 }
 .instrument-icon {
   color: #fff;
@@ -334,7 +335,7 @@ p + p {
 }
 .asset-head > .instrument-icon { margin-top: 6px; }
 .risk-icon {
-  background: #303c50;
+  background: #e3edff;
   color: var(--blue);
 }
 .app-tabbar {
@@ -342,8 +343,8 @@ p + p {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   padding: 4px 4px 2px;
-  background: #19191b;
-  border-top: 1px solid #27272a;
+  background: var(--card);
+  border-top: 1px solid var(--line);
   text-align: center;
   color: var(--muted);
   font-size: 10px;
@@ -357,7 +358,7 @@ p + p {
   line-height: 20px;
 }
 .app-tabbar .current {
-  color: #fff;
+  color: #17191c;
   font-weight: 700;
 }
 .app-toolbar {
@@ -369,7 +370,7 @@ p + p {
 .icon-button {
   border: 0;
   background: none;
-  color: #ececef;
+  color: #202a35;
   width: 38px;
   height: 38px;
   margin-left: -5px;
@@ -385,10 +386,10 @@ p + p {
 }
 .account-chip,
 .segments button {
-  background: #2a2a2c;
+  background: var(--control);
   border: 0;
   border-radius: 100px;
-  color: #f0f0f1;
+  color: inherit;
   font-size: 12px;
   white-space: nowrap;
 }
@@ -406,8 +407,8 @@ p + p {
   flex: none;
 }
 .segments button[aria-pressed="true"] {
-  color: #161616;
-  background: #fafafa;
+  color: #174783;
+  background: #e3edff;
   font-weight: 700;
 }
 .portfolio-chart > p {
@@ -417,7 +418,7 @@ p + p {
 .rub-chip {
   float: right;
   color: var(--blue);
-  background: #2e3036;
+  background: var(--control);
   border-radius: 50%;
   width: 25px;
   height: 25px;
@@ -447,9 +448,9 @@ p + p {
   font-size: 13px;
   margin-top: 12px;
 }
-.app-secondary:hover,
-.secondary:hover {
-  background: #3a3a3d;
+.app-secondary:not(:disabled):hover,
+.secondary:not(:disabled):hover {
+  background: var(--control-hover);
 }
 .stress-entry .app-row {
   padding-bottom: 2px;
@@ -466,7 +467,7 @@ p + p {
   display: block;
   height: 15px;
   border-radius: 4px;
-  background: #39393c;
+  background: var(--line);
   margin-bottom: 4px;
 }
 .payment-note {
@@ -480,7 +481,7 @@ p + p {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #38383b;
+  background: var(--control);
   padding: 6px;
 }
 .portfolio-ring > div {
@@ -519,10 +520,6 @@ p + p {
 .account-hero {
   margin: 0 -12px 15px;
   padding: 0 16px 12px;
-  background: radial-gradient(ellipse at 90% 5%, #414150, transparent 65%);
-}
-.account-hero.broker {
-  background: radial-gradient(ellipse at 95% 4%, #30415a, #121212 64%);
 }
 .account-hero h1 {
   font-size: 20px;
@@ -548,21 +545,19 @@ p + p {
   height: 40px;
   border-radius: 50%;
 }
-.account-hero .app-action:disabled span { background: #27272b; }
 .flat-block {
   padding: 12px 6px;
 }
 .asset-head {
-  background: #07509b;
-  padding: 14px 12px;
-  margin: 0 -12px;
+  padding: 0 12px;
+  margin: 0 -15px 12px;
 }
 .asset-head h1 {
   font-size: 23px;
   margin: 0 0 2px;
 }
 .asset-head small {
-  color: #c4d9f1;
+  color: var(--muted);
 }
 .filter-row {
   display: flex;
@@ -592,19 +587,6 @@ p + p {
   font-size: 14px;
   margin-bottom: 14px;
 }
-.context {
-  display: grid;
-  gap: 3px;
-  background: var(--card);
-  padding: 11px 15px;
-  border-radius: 12px;
-  margin: 0 0 12px;
-  font-size: 13px;
-}
-.context span {
-  color: var(--muted);
-}
-.selection-grid,
 .results-grid {
   display: block;
 }
@@ -613,15 +595,15 @@ p + p {
 }
 .notice {
   border-radius: 10px;
-  background: #2c2920;
-  color: #f3e3a2;
+  background: #fff6d8;
+  color: #654813;
   padding: 9px 11px;
   font-size: 13px;
   margin-bottom: 12px;
 }
 .error {
-  background: #362220;
-  color: #ffb2a9;
+  background: #fcebea;
+  color: #972b27;
   margin: 10px 0;
 }
 .notice + p {
@@ -633,39 +615,12 @@ fieldset {
   margin: 12px 0 0;
   min-inline-size: 0;
 }
-.scenario {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  background: #29292c;
-  padding: 11px;
-  border-radius: 12px;
-  margin-bottom: 7px;
-  cursor: pointer;
-}
-.scenario:has(input:checked) {
-  box-shadow: inset 0 0 0 1px var(--blue);
-}
-.scenario input {
-  accent-color: var(--blue);
-  margin: 4px 0 0;
-}
-.scenario small {
-  display: block;
-  color: var(--muted);
-  margin-top: 3px;
-  font-size: 12px;
-}
-.custom-option,
-.refresh-scenarios { margin-top: 12px; }
 .scenario-details {
   margin: 0 11px 12px;
   overflow-wrap: anywhere;
   color: var(--muted);
 }
-#custom-editor label,
 #custom-editor textarea,
-#custom-editor #custom-note,
 #custom-editor #custom-error {
   font-size: 16px;
   line-height: 1.4;
@@ -686,14 +641,8 @@ fieldset {
   background: #ffea74;
 }
 .primary:disabled {
-  background: #3a3a3c;
-  color: #dadada;
-}
-.launch-note {
-  margin-top: 9px;
-}
-.selected {
-  font-weight: 700;
+  background: #edf0f2;
+  color: var(--muted);
 }
 .link {
   background: none;
@@ -702,9 +651,6 @@ fieldset {
   padding: 8px 0;
   min-height: 40px;
   text-align: left;
-}
-.more {
-  display: block;
 }
 .rerun {
   width: 100%;
@@ -715,9 +661,9 @@ fieldset {
 textarea {
   width: 100%;
   display: block;
-  border: 1px solid #464649;
+  border: 1px solid #9aa5b0;
   border-radius: 9px;
-  background: #151517;
+  background: var(--card);
   color: inherit;
   padding: 9px;
   margin: 5px 0;
@@ -756,7 +702,7 @@ textarea {
   color: var(--red);
 }
 .positive {
-  color: #61ce7a;
+  color: #17733d;
 }
 .pair {
   display: flex;
@@ -869,17 +815,6 @@ thead {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.asset-head {
-  background: #0879e8;
-  padding: 0 12px;
-  margin-bottom: 12px;
-}
-.asset-head .icon-button {
-  color: #fff;
-}
-.asset-head small {
-  color: #e2effe;
-}
 .market-tabs {
   display: flex;
   justify-content: space-between;
@@ -888,13 +823,14 @@ thead {
   overflow: auto;
   white-space: nowrap;
   font-size: 12px;
-  color: #ecf5ff;
+  color: var(--muted);
 }
 .market-tabs span {
   padding: 0 0 7px;
 }
 .market-tabs span:first-child {
-  border-bottom: 2px solid #fff;
+  color: var(--blue);
+  border-bottom: 2px solid currentColor;
 }
 .consensus-bar {
   display: flex;
@@ -964,11 +900,20 @@ thead {
   padding: 9px 10px;
 }
 .stress-entry .app-row:hover {
-  background: #3a3a3d;
+  background: var(--control-hover);
 }
 .result-scope {
   margin-bottom: 10px;
 }
+.report-scope {
+  border-inline-start: 2px solid var(--line);
+  padding-inline-start: 10px;
+  margin-block: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.report-scope p { margin: 3px 0; }
 .rounding-note {
   margin: 0 0 10px;
   font-size: 12px;

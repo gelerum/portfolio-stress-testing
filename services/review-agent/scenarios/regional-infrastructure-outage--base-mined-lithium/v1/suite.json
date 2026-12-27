@@ -1,0 +1,16 @@
+{
+  "id": "regional_infrastructure_outage__base_mined_lithium",
+  "version": 1,
+  "target": "base_mined_lithium",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-infrastructure-outage. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-mined-lithium/v1/suite.json", "sha256": "c1e1f9c29c1801f77424186b53494c71334fc601759dd694dc14668a55ebc797"},
+  "observations": {"ref_mined_lithium_europe_ex_russia": 160.0, "ref_mined_lithium_asia": 324.0, "ref_mined_lithium_americas": 574.0, "ref_mined_lithium_africa": 498.0, "ref_mined_lithium_russia": 252.0},
+  "cases": [
+    {"name": "mined_lithium_europe_ex_russia", "field": "mined_lithium_europe_ex_russia", "expected": {"series": {"2025-03-01": 160.0, "2025-03-02": 160.0}}},
+    {"name": "mined_lithium_asia", "field": "mined_lithium_asia", "expected": {"series": {"2025-03-01": 324.0, "2025-03-02": 324.0}}},
+    {"name": "mined_lithium_americas", "field": "mined_lithium_americas", "expected": {"series": {"2025-03-01": 574.0, "2025-03-02": 574.0}}},
+    {"name": "mined_lithium_africa", "field": "mined_lithium_africa", "expected": {"series": {"2025-03-01": 498.0, "2025-03-02": 498.0}}},
+    {"name": "mined_lithium_russia", "field": "mined_lithium_russia", "expected": {"series": {"2025-03-01": 252.0, "2025-03-02": 252.0}}}
+  ]
+}

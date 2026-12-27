@@ -1,0 +1,15 @@
+{
+  "id": "takeover_bid_equity__equity_shock_followers",
+  "version": 1,
+  "target": "equity_shock_followers",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for takeover-bid-equity. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../equity-shock-followers/v1/suite.json", "sha256": "b1609377bb7f31fab39c33880b3367860f36ab39f24dd5d45cf768805b593306"},
+  "drivers": {"starting_asset_price_YDEX": {"base": 160.0}, "equity_price_ratio_YDEX": {"stress": 1.22}, "starting_asset_price_NLMK": {"base": 235.0}, "equity_price_ratio_NLMK": {"stress": 1.23}},
+  "cases": [
+    {"name": "asset_price_YDEX", "field": "asset_price_YDEX", "expected": {"series": {"2025-03-01": 160.0, "2025-03-02": 195.2}}},
+    {"name": "asset_price_YDEX_effect", "field": "asset_price_YDEX", "baseline_drivers": ["equity_price_ratio_YDEX"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 35.2}}},
+    {"name": "asset_price_NLMK", "field": "asset_price_NLMK", "expected": {"series": {"2025-03-01": 235.0, "2025-03-02": 289.05}}},
+    {"name": "asset_price_NLMK_effect", "field": "asset_price_NLMK", "baseline_drivers": ["equity_price_ratio_NLMK"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 54.05}}}
+  ]
+}

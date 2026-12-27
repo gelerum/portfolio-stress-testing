@@ -1,0 +1,28 @@
+{
+  "id": "open_canal_insurance_renewal",
+  "version": 1,
+  "target": "insured_tanker_transit",
+  "fixture": "driver_only_v1",
+  "contract": "A different route remains open during a renewal gap. Some affected cargo finds replacement coverage; losing all of the affected cohort still does not remove other tanker cargo. Explicit tanker-volume shares, no scenario-to-shock inference and no effect on non-tanker transport.",
+  "specification": {
+    "schema_version": "1",
+    "timeline": {"start": "2026-02-02", "end": "2026-02-02"},
+    "fields": {
+      "baseline_tanker_oil_flow": {"kind": "number", "unit": "million_bbl/day", "minimum": 0},
+      "affected_insurance_volume_share": {"kind": "number", "unit": "1", "minimum": 0, "maximum": 1},
+      "unreplaced_cancelled_volume_share": {"kind": "number", "unit": "1", "minimum": 0, "maximum": 1},
+      "retained_tanker_oil_flow": {"kind": "number", "unit": "million_bbl/day", "minimum": 0}
+    },
+    "drivers": {
+      "baseline_tanker_oil_flow": {"default": 4},
+      "affected_insurance_volume_share": {"default": 0, "periods": [{"start": "2026-02-02", "end": "2026-02-02", "value": 0.25}]},
+      "unreplaced_cancelled_volume_share": {"default": 0.5}
+    }
+  },
+  "cases": [
+    {"name": "mixed_renewal_outcome", "field": "retained_tanker_oil_flow", "expected": {"series": {"2026-02-02": 3.5}}},
+    {"name": "renewal_gap_delta", "field": "retained_tanker_oil_flow", "baseline_drivers": ["affected_insurance_volume_share"], "expected": {"series": {"2026-02-02": -0.5}}},
+    {"name": "all_affected_cancel_but_others_continue", "field": "retained_tanker_oil_flow", "driver_values": {"unreplaced_cancelled_volume_share": 1}, "expected": {"series": {"2026-02-02": 3}}},
+    {"name": "empty_baseline_stays_empty", "field": "retained_tanker_oil_flow", "driver_values": {"baseline_tanker_oil_flow": 0}, "expected": {"series": {"2026-02-02": 0}}}
+  ]
+}

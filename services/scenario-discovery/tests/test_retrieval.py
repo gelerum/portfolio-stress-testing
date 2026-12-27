@@ -47,6 +47,7 @@ class RetrievalTests(unittest.TestCase):
         request = make_request(SimpleNamespace(SearchRequest=SimpleNamespace))
         self.assertEqual(request.as_of, as_of.isoformat())
         self.assertEqual(len(request.queries), 2)
+        self.assertIn("Brent", request.lexical_queries[0]["terms"])
         self.assertTrue(request.queries[0].endswith("Добыча и экспорт сырой нефти."))
         self.assertEqual(post.call_args_list[0].args[1]["query"], request.queries[0])
         self.assertEqual(post.call_args.args[1]["documents"][0], credit.title + "\n" + credit.text)

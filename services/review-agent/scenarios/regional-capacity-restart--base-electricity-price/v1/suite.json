@@ -1,0 +1,21 @@
+{
+  "id": "regional_capacity_restart__base_electricity_price",
+  "version": 1,
+  "target": "base_electricity_price",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-electricity-price/v2/suite.json", "sha256": "e2722fac4e1780faea354d45c3fb6001c7adf4f01416a4b14522262d37d0bd7a"},
+  "drivers": {"electricity_delta_europe_ex_russia": {"stress": -8.0}, "electricity_delta_asia": {"stress": -10.0}, "electricity_delta_americas": {"stress": -12.0}, "electricity_delta_africa": {"stress": -14.0}, "electricity_delta_russia": {"stress": -16.0}},
+  "cases": [
+    {"name": "electricity_usd_mwh_europe_ex_russia", "field": "electricity_usd_mwh_europe_ex_russia", "expected": {"series": {"2025-03-01": 80.0, "2025-03-02": 72.0}}},
+    {"name": "electricity_usd_mwh_europe_ex_russia_effect", "field": "electricity_usd_mwh_europe_ex_russia", "baseline_drivers": ["electricity_delta_europe_ex_russia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -8.0}}},
+    {"name": "electricity_usd_mwh_asia", "field": "electricity_usd_mwh_asia", "expected": {"series": {"2025-03-01": -10.0, "2025-03-02": -20.0}}},
+    {"name": "electricity_usd_mwh_asia_effect", "field": "electricity_usd_mwh_asia", "baseline_drivers": ["electricity_delta_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -10.0}}},
+    {"name": "electricity_usd_mwh_americas", "field": "electricity_usd_mwh_americas", "expected": {"series": {"2025-03-01": 50.0, "2025-03-02": 38.0}}},
+    {"name": "electricity_usd_mwh_americas_effect", "field": "electricity_usd_mwh_americas", "baseline_drivers": ["electricity_delta_americas"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -12.0}}},
+    {"name": "electricity_usd_mwh_africa", "field": "electricity_usd_mwh_africa", "expected": {"series": {"2025-03-01": 45.0, "2025-03-02": 31.0}}},
+    {"name": "electricity_usd_mwh_africa_effect", "field": "electricity_usd_mwh_africa", "baseline_drivers": ["electricity_delta_africa"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -14.0}}},
+    {"name": "electricity_usd_mwh_russia", "field": "electricity_usd_mwh_russia", "expected": {"series": {"2025-03-01": 33.0, "2025-03-02": 17.0}}},
+    {"name": "electricity_usd_mwh_russia_effect", "field": "electricity_usd_mwh_russia", "baseline_drivers": ["electricity_delta_russia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -16.0}}}
+  ]
+}

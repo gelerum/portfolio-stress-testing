@@ -1,0 +1,18 @@
+{
+  "id": "regional_capacity_restart__base_food_supply_impact",
+  "version": 1,
+  "target": "base_food_supply_impact",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-food-supply-impact/v4/suite.json", "sha256": "08ac59c0f57f90288fd099f7cb5d9cd92d2617831d76d91619549d437fb06f9e"},
+  "drivers": {"food_output_change_asia": {"stress": 0.16}},
+  "cases": [
+    {"name": "food_world_output", "field": "food_world_output", "expected": {"series": {"2025-03-01": 1000.0, "2025-03-02": 1000.0}}},
+    {"name": "food_world_output_delta", "field": "food_world_output_delta", "expected": {"series": {"2025-03-01": 0, "2025-03-02": 40.0}}},
+    {"name": "food_world_output_delta_effect", "field": "food_world_output_delta", "baseline_drivers": ["food_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 40.0}}},
+    {"name": "food_price_index", "field": "food_price_index", "expected": {"series": {"2025-03-01": 125.0, "2025-03-02": 115.0}}},
+    {"name": "food_price_index_effect", "field": "food_price_index", "baseline_drivers": ["food_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -10.0}}},
+    {"name": "food_price_index_change", "field": "food_price_index_change", "expected": {"series": {"2025-03-01": 0, "2025-03-02": -0.08}}},
+    {"name": "food_price_index_change_effect", "field": "food_price_index_change", "baseline_drivers": ["food_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -0.08}}}
+  ]
+}

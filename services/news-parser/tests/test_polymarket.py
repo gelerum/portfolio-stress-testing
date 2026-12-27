@@ -57,6 +57,33 @@ def news_db():
             db.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(schema)))
 
 
+def test_hybrid_search_includes_unembedded_news_and_uses_visible_revision(news_db):
+    from news_rpc import search
+
+    with psycopg.connect(news_db) as db:
+        db.execute("""
+            INSERT INTO news (article_id, canonical_url, source_name, title, content_version, duplicate_of_id)
+            VALUES ('visible', 'https://test/visible', 'test', 'future text', 'new', NULL),
+                   ('future', 'https://test/future', 'test', 'Лукойл', 'one', NULL),
+                   ('duplicate', 'https://test/copy', 'test', 'Лукойл', 'one', 'visible'),
+                   ('outside', 'https://test/old', 'test', 'Лукойл', 'one', NULL)
+        """)
+        db.execute("""
+            INSERT INTO news_revisions (article_id, content_version, title, published_at, recorded_at)
+            VALUES ('visible', 'old', 'Лукойл опубликовал отчёт', '2026-01-09', '2026-01-09'),
+                   ('visible', 'new', 'Исправление материала', '2026-01-09', '2026-01-11'),
+                   ('future', 'one', 'Лукойл', '2026-01-09', '2026-01-11'),
+                   ('duplicate', 'one', 'Лукойл', '2026-01-09', '2026-01-09'),
+                   ('outside', 'one', 'Лукойл', '2025-12-01', '2025-12-01')
+        """)
+    encoded = {"model": "absent", "revision": "absent"}
+    with patch("news_rpc.embed_queries", return_value=(encoded, [[1.0] + [0.0] * 1023])):
+        cutoff = datetime(2026, 1, 10, tzinfo=UTC)
+        assert search(news_db, ["Добыча"], cutoff) == [[]]
+        batch, = search(news_db, ["Добыча"], cutoff, [["Лукойл"]])
+    assert [(r["article_id"], r["title"]) for r in batch] == [("visible", "Лукойл опубликовал отчёт")]
+
+
 def test_market_feed_rotation_and_incremental_embeddings(news_db):
     events = [event(str(i), title) for i, title in enumerate(
         ["Trade volume", "Election results", "Military withdrawal", "Ceasefire by 2030"])]
@@ -110,6 +137,13 @@ def test_market_feed_rotation_and_incremental_embeddings(news_db):
                 assert denied.value.code() == grpc.StatusCode.PERMISSION_DENIED
                 with patch("news_rpc.embed_queries", return_value=(encoded, [[1.0] + [0.0] * 1023])):
                     result = stub.Search(request, metadata=metadata, timeout=5)
+                    request.lexical_queries.add(terms=["Ceasefire by 2031"])
+                    hybrid = stub.Search(request, metadata=metadata, timeout=5)
+                    assert hybrid == result  # the lexical hit is already in the vector candidates
+                    request.lexical_queries.add(terms=["wrong number of batches"])
+                    with pytest.raises(grpc.RpcError) as malformed:
+                        stub.Search(request, metadata=metadata, timeout=5)
+                    assert malformed.value.code() == grpc.StatusCode.INVALID_ARGUMENT
                 titles = [publication.title for publication in result.batches[0].publications]
                 assert len(titles) == 4
                 assert any("2031" in title for title in titles)

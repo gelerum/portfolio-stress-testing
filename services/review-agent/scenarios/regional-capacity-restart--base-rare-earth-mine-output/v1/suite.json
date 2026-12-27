@@ -1,0 +1,16 @@
+{
+  "id": "regional_capacity_restart__base_rare_earth_mine_output",
+  "version": 1,
+  "target": "base_rare_earth_mine_output",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-rare-earth-mine-output/v2/suite.json", "sha256": "2699defc9a4b5a0e426a797ece9ebc5aac2b927965cb82692721f0f5c1536cf2"},
+  "observations": {"ref_rare_earth_mine_output_europe_ex_russia": 36.0, "ref_rare_earth_mine_output_asia": 363000.0, "ref_rare_earth_mine_output_americas": 54900.0, "ref_rare_earth_mine_output_africa": 270.6, "ref_rare_earth_mine_output_russia": 86.8},
+  "cases": [
+    {"name": "rare_earth_mine_output_europe_ex_russia", "field": "rare_earth_mine_output_europe_ex_russia", "expected": {"series": {"2025-03-01": 36.0, "2025-03-02": 36.0}}},
+    {"name": "rare_earth_mine_output_asia", "field": "rare_earth_mine_output_asia", "expected": {"series": {"2025-03-01": 363000.0, "2025-03-02": 363000.0}}},
+    {"name": "rare_earth_mine_output_americas", "field": "rare_earth_mine_output_americas", "expected": {"series": {"2025-03-01": 54900.0, "2025-03-02": 54900.0}}},
+    {"name": "rare_earth_mine_output_africa", "field": "rare_earth_mine_output_africa", "expected": {"series": {"2025-03-01": 270.6, "2025-03-02": 270.6}}},
+    {"name": "rare_earth_mine_output_russia", "field": "rare_earth_mine_output_russia", "expected": {"series": {"2025-03-01": 86.8, "2025-03-02": 86.8}}}
+  ]
+}

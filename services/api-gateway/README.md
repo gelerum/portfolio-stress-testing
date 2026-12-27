@@ -1,57 +1,49 @@
 # API Gateway
 
-## Подключение Scenario Discovery
+[Gateway](gateway.py) exposes the HTTP API used by the [web client](../frontend/README.md). It reads the configured [Portfolio snapshot](../portfolio/README.md), binds a selection to its exact bytes and calls gRPC services. Module selection, market data preparation and valuation happen downstream.
 
-Из корня репозитория выполните в PowerShell:
+## Live recommendations over gRPC
 
-```powershell
-services/scenario-discovery/.venv/Scripts/python.exe services/api-gateway/connect_discovery.py
+Follow the [stack configuration](../../README.md#configure-a-local-service-stack). The recommendations profile connects to Scenario Discovery, News Parser, Company Profiler and the LLM Gateway. Configure separate `NEWS_DB_PASSWORD`, `NEWS_PARSER_RPC_TOKEN`, `DISCOVERY_RPC_TOKEN` and portfolio and profile credentials. A browse-only deployment can display hypotheses without a connected runner. `planningRequired` and `customScenarioSupported` describe possible requests, not guaranteed results.
+
+```bash
+curl -fsS http://127.0.0.1:8001/api/v1/scenarios
 ```
 
-Адаптер подбирает события для тестовой книги `oil_portfolio.xlsx`, сохраняет каталог и запускает Gateway. Список доступен по `GET http://127.0.0.1:8000/api/v1/scenarios`. Параметр `--demo` использует учебные события без сетевых запросов. Параметр `--export-only` обновляет каталог для уже работающего процесса; следующий GET читает новую версию. Чтение каталога не вызывает LLM. Карточки содержат `kind=portfolio` или `kind=global` и `available=false`, пока расчёт для них не подключён. Путь к каталогу переопределяется через `SCENARIO_CATALOG_PATH`.
+| Method and path under `/api/v1` | Behavior |
+| --- | --- |
+| `GET /portfolio` | Educational holdings summary, not an account export. No instrument UIDs or share counts. |
+| `GET /scenarios` | Read the current catalog. A new revision can start with prepared cards or a starter hypothesis. Reading does not start a new Discovery search. |
+| `GET /scenarios/prepared` | Inspect prepared plans separately. `limitedPortfolioCoverage` flags known exclusions. A `preparedTicket` binds the card to a portfolio revision, not to guaranteed successful execution. |
+| `POST /scenarios/refreshes` | Submit `{}` or a `portfolioSnapshotId` plus `exclude` array. Returns HTTP 202 and `id`. Matching concurrent requests share the task; conflicting filters return 429. |
+| `GET /scenarios/refreshes/{id}` | `running`, `completed`, `unchanged` or `failed`. Read the catalog again after `completed`. |
 
-## Живые рекомендации по gRPC
+Search runs in a background thread. Empty results and failures leave the old catalog intact. A nonempty replacement may contain fewer than four cards. Filtering by ID, normalized title and source IDs may exclude a distinct hypothesis about the same source; it cannot detect every paraphrase. Refresh status is process-local (up to 32 completed results for an hour).
 
-Задайте `NEWS_DB_PASSWORD`, `NEWS_PARSER_RPC_TOKEN` и отдельный `DISCOVERY_RPC_TOKEN` в корневом `.env`. Настройте [LLM Gateway](../scenario-discovery/README.md#запуск-с-новостями-и-моделью), затем запустите из корня:
+With `DISCOVERY_ISSUED_DB`, SQLite stores the catalog, history and exact issued JSON. Without it, process restart loses this state and the in-memory recommendation cache holds at most 1,024 entries for up to one hour. `rec-` identifiers refer to server-side selections, not client-authored formulas. The Gateway forwards the selected hypothesis rather than rerunning Discovery. Timing signals include `elapsed_ms` in logs and `discovery:first-runnable-catalog` and `discovery:fresh-catalog` in the browser.
 
-```sh
-docker compose --profile llm --profile discovery --profile recommendations up --build recommendations-gateway
-curl http://127.0.0.1:8001/api/v1/scenarios
-```
+## Submit and retrieve a run
 
-Gateway передаёт JSON настроенного портфеля в `ScenarioDiscovery.Recommend` и возвращает карточки гипотез. Снимок отдаёт [Portfolio RPC](../portfolio/README.md); по умолчанию используется учебный JSON. Без настройки Scenario Agent карточки доступны только для просмотра (`available=false`). Если Agent включён, карточку можно передать на подготовку плана (`available=true`, `planningRequired=true`); это не обещание расчёта. Выдача не подмешивает планы из манифеста или учебные заглушки. При сбое Discovery возвращает пустую подборку с `recommendationsUnavailable=true`. [Фронтенд гипотез](../frontend/README.md#живые-гипотезы-scenario-discovery) из того же профиля проксирует запросы к `recommendations-gateway`.
-
-## Интерфейс запуска расчёта
-
-Gateway передаёт ввод и SHA‑256 точных байтов снимка портфеля, но сам не выбирает модули, не готовит рыночный снимок и не считает результат. В штатном Compose снимок приходит через Portfolio RPC.
-
-- `GET /api/v1/scenarios` — до четырёх рекомендаций в порядке Discovery. Discovery получает только портфель. `customScenarioSupported` означает, что свободное описание можно отправить в Planner, а не что для любой гипотезы доступен расчёт. `eventContext` и `outcomes` остаются качественными гипотезами.
-- Для выбранной рекомендации Gateway передаёт серверную копию гипотезы в Runner → Scenario Agent. `rec-<hash>` пинит SHA‑256 портфеля и точный канонический JSON гипотезы. Выданная карточка хранится в процессе Gateway до часа (в пределах 1024 карточек); после рестарта или истечения срока нужно обновить подборку. Agent ищет план только с этим ключом; без пина возвращает `recommendation_plan_unavailable`, не подставляя другое событие и не запуская Builder без контракта.
-- Повторный `GET /api/v1/scenarios?forPortfolio=<snapshot>&exclude=<key>&exclude=<key>` исключает ранее выданные `historyKeys` по ID, нормализованному заголовку и каждому ID источника. Это отсеивает перефразированную карточку даже после добавления к ней новой публикации, но сознательно исключает и другие гипотезы на уже использованном источнике. Совпадение смысла при полностью новых источниках не гарантируется. При исчерпании пул может вернуть меньше четырёх карточек или пустой список; новый снимок использует независимую историю.
-- `GET /api/v1/portfolio` — только явно учебный снимок: тикеры, типы, суммы и дата оценки без UID и количества. Не вызывает Discovery.
-- `POST /api/v1/runs` — принимает `portfolioSnapshotId` и **ровно одно** из `scenarioId` (выбор карточки) или `description` (ручной ввод в режиме `discovery`). Не вызывает `Recommend`.
-- `GET /api/v1/reports/<run_id>` с `X-Report-Receipt` — чтение того же результата без пересчёта. Receipt выдаётся с паспортом, привязан к UUID и байтам текущего портфеля и не входит в экспорт. Для отчётов без паспорта и при несовпадении receipt отчёт не выдаётся.
-
-В режиме `agent` без отдельного runner POST вызывает [`ScenarioAgent.RunScenario`](../../proto/scenario_agent/v1/scenario.proto). В штатном Compose `ScenarioRunner.RunScenario` передаёт заявку в Planner; правила ручного ввода, допуск и проверка снимка описаны в [Scenario Agent](../scenario-agent/README.md). Если расчёт недоступен, Gateway возвращает ошибку, а не запускает другую модель.
-
-В Compose старый режим `demo` доступен только с профилем `legacy-demo`. Для отдельного локального запуска режима `agent` передайте переменные из корневого `.env` в окружение процесса (тот же внутренний токен должен быть настроен на Agent), задайте `DISCOVERY_PORTFOLIO_PATH` для чтения идентичного файла портфеля и подключите каталог как файл только для чтения, например через Compose override с томом `./scenarios.json:/config/scenarios.json:ro`. Нужен доступный в сети Compose Scenario Agent. Порт Gateway не публикуется напрямую.
-
-Пока каталог задаётся серверным JSON-файлом, например:
+For an `asyncRuns: true` catalog, send `POST /api/v1/runs` with `Content-Type: application/json` and a fresh UUID in `Idempotency-Key`. The following is the **shape** of a prepared request. Replace each placeholder with values from the same catalog; omit `preparedTicket` if absent.
 
 ```json
 {
-  "portfolioSnapshotId": "demo-hormuz-v1",
-  "portfolioLabel": "Демонстрационный портфель",
-  "positionCount": 13,
-  "valuationDate": "2026-02-24",
-  "candidates": [{
-    "id": "hormuz-closure",
-    "title": "Перекрытие Ормузского пролива",
-    "reason": "Оцениваем реакцию портфеля на изменение цены нефти",
-    "endDate": "2026-03-10",
-    "available": false
-  }]
+  "portfolioSnapshotId": "<catalog portfolioSnapshotId>",
+  "scenarioId": "<candidate id>",
+  "preparedTicket": "<candidate preparedTicket>"
 }
 ```
 
-`available` выставляет тот, кто готовит каталог. `false` запрещает запуск. Это не проверка готовности Agent.
+Supply exactly one of `scenarioId` and `description`. Custom text requires Discovery mode. Only eligible prepared scenarios accept `endDate` (`YYYY-MM-DD` from `selectableEndDates`); omission uses the full period. A malformed date returns 400. An unsupported horizon can produce synchronous 422 or asynchronous `blocked` with `scenario_horizon_unavailable`.
+
+1. HTTP 202 means the job was accepted, not that the report exists. Keep `runId` and `reportReceipt` private. If the response is lost, resend the **same body and key**. Reusing an accepted key with a different selection, including a different horizon, can return 409.
+2. Poll `GET /api/v1/runs/{runId}` with `X-Report-Receipt` set to the receipt. Nonterminal states are `queued`, `preparing` and `executing`. Retry a failed read rather than submitting a new job.
+3. For `complete` or `partial`, send `GET /api/v1/reports/{runId}` with the same header. This reads the saved report without rerunning the model. For `blocked` or `failed`, inspect the reason code instead. See the [queue lifecycle](../simulation-service/README.md#run-lifecycle).
+
+The receipt is bound to the run and current portfolio digest. Changing the snapshot or relevant service secret can prevent reopening an older report. Client-facing retrieval requires report provenance (the passport). Receipts are omitted from the UI export. These checks are not a multi-user identity system.
+
+## Compatibility paths
+
+Without an idempotency key, POST remains synchronous: the configured runner calls `ScenarioRunner.RunScenario`; standalone agent mode without that runner calls `ScenarioAgent.RunScenario`. See the [planning contract](../scenario-agent/README.md). File-based agent mode needs `DISCOVERY_PORTFOLIO_PATH`, the same portfolio bytes as the planner, a read-only server catalog and matching service credentials. A file's `available` flag is not a readiness probe.
+
+For the older catalog adapter, run `services/scenario-discovery/.venv/Scripts/python.exe services/api-gateway/connect_discovery.py --demo` in PowerShell from the root after setting up Discovery. It uses `oil_portfolio.xlsx` and illustrative events. `--export-only` updates the file instead of starting the Gateway; `SCENARIO_CATALOG_PATH` overrides its location. The local catalog endpoint defaults to port 8000. This adapter and the `legacy-demo` Compose profile are separate from the durable run workflow.

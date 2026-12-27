@@ -1,68 +1,57 @@
-# Scenario Agent: расчёт рекомендации
+# Scenario Agent
 
-`Frontend → Gateway → Simulation Service.RunScenario → Scenario Agent.BuildScenario → Simulation Service → Registry / Engine / Market Data`.
-Gateway передаёт ID рекомендации, ID портфеля и SHA‑256 снимка. API не принимает пользовательский YAML, список модулей или снимок цен. Gateway вызывает `ListSupported` у Agent, а Simulation Service выделяет UUID и запрашивает `BuildScenario`. Agent читает утверждённый манифест, проверяет снимок из Portfolio RPC и возвращает общие спецификации и привязки. Simulation Service сам проверяет допуск точных ссылок, запрашивает снимок Market Data и сохраняет результат.
+The [planner](scenario_workflow.py) turns a supported selection into a calculation contract. It receives a prepared ID, the server's copy of an issued recommendation or custom text, together with the portfolio identity and digest. [Simulation Service](../simulation-service/README.md) calls `ScenarioPlanner.BuildScenario` and owns execution and storage. The planner is not a trading agent.
 
-## Настройка
+## Planning and coverage
 
-1. Настройте [Portfolio RPC](../portfolio/README.md). В корневом `.env` задайте разные `SCENARIO_AGENT_GATEWAY_TOKEN` (каталог), `SIMULATION_GATEWAY_TOKEN` (пользовательский запуск), `SCENARIO_PLAN_TOKEN` (внутреннее планирование) и `SIMULATION_AGENT_TOKEN` (прямые внутренние Run/ReportStore). Настройте Engine, Registry, LLM и новости по README сервисов.
-2. Обновите архив из `services/market-data/` командой `uv run --locked python -m history`. Если архив в другом каталоге, задайте `MARKET_DATA_HISTORY_HOST_DIR`: `market-data-rpc` ожидает там файл `market-history.json` и монтирует каталог только для чтения. `MARKET_DATA_READER_UID/GID` задают UID/GID владельца архива (по умолчанию `1000:1000`); для файла манифеста у агента отдельно настраиваются `SCENARIO_INPUT_UID/GID`. Задайте разные `MARKET_DATA_PROBE_TOKEN` и `MARKET_DATA_SNAPSHOT_TOKEN`: агент получает только токен проверки доступности, Simulation Service — только токен подготовки снимка. Если архив обновляет текущий пользователь, перед командой Compose используйте `export MARKET_DATA_READER_UID="$(id -u)" MARKET_DATA_READER_GID="$(id -g)"`. Обновление сохраняет права `0600`; делать архив общедоступным не нужно. Для обогащения Discovery загрузите каталог в [Company Profiler](../company-profiler/README.md).
-3. Получите рекомендацию в `GET /api/v1/scenarios`. После проверки источника и расчётных допущений сохраните карточку и сценарий в операторский файл. Укажите путь через `SCENARIO_MANIFEST_HOST_PATH`. Пустой репозиторный манифест оставляет все живые рекомендации read-only; тестовый сценарий и модули не одобряются автоматически.
-4. Из корня репозитория запустите:
+A recommendation is not a price model. The same narrative can admit a narrower measurable result, require parameters or have no supported calculation. Examples:
 
-   ```sh
-   docker compose \
-     --profile llm --profile discovery --profile recommendations --profile simulation \
-     up --build frontend-recommendations simulation-service
-   ```
+| Input | What a matching contract can calculate |
+| --- | --- |
+| Explicit equity price change | Reprice the specified holdings against unchanged baseline marks. The magnitude is an assumption. |
+| Repeat a historical close move | Read two archived closes, check the rounded card movement and apply their exact ratio. This does not predict repetition. |
+| Change in lending rate | Conditional gross interest sensitivity for a specified or normalized exposure, not the issuer's equity value. |
+| Restricted tanker flow | A quantity or parameter sensitivity under stated assumptions, not automatically a Brent or portfolio shock. |
 
-   Откройте `http://127.0.0.1:8081` → **Стресс-тест портфеля**. Сохранённая гипотеза не исчезает из подборки, если следующая генерация LLM выдаст другую формулировку или Discovery вернёт ошибку. Запуск повторно сверяет ID и SHA‑256 портфеля между Gateway, агентом и манифестом, но не регенерирует подборку. Для сценария с рыночными входами карточка доступна только если архив читается и покрывает дату оценки; полнота конкретных рядов и статусы Registry проверяются при расчёте.
+Use the original `rec-` ID from the issuing Gateway. Searching again by title can produce a different hypothesis. A matching manifest entry does not publish a card. Direct equity recipes check dates, tickers, magnitudes and applicable drivers. Historical checks precede building a missing role. A failed match does not authorize substitution of a related news story.
 
-## Свой сценарий
+For model-assisted planning, the LLM proposes a structured interpretation. Code checks the evidence, parameters, applicable contract, data coverage and module eligibility. Some paths use explicitly illustrative grids; do not treat these as empirical estimates. `SCENARIO_AUTO_PARAMETERS` controls optional automatic parameter handling. A substantive planning rejection can trigger one revised proposal for the same hypothesis under the remaining deadline. Transport failures are not evidence that a different hypothesis should be used.
 
-Discovery получает только снимок портфеля и предлагает гипотезы на входе. Для запуска Gateway отправляет в Scenario Agent либо `scenarioId`, либо `description` (`POST /api/v1/runs`); он не вызывает Discovery повторно. Отправка обоих полей — `400`.
+A `planning_gap` indicates a missing link, not zero impact. See [Gateway outcomes](../api-gateway/README.md#submit-and-retrieve-a-run) for synchronous versus queued behavior. Distinguish an unavailable observation from an unsupported financial mechanism: adding prices cannot establish how an event affects those prices.
 
-Интерфейс принимает произвольную гипотезу. Если нет допущенного способа связать её с моделью, Planner возвращает `422 custom_model_unavailable` и не подставляет другую карточку. Пока для свободного ввода подключена одна параметризация: если для точных байтов портфеля есть **один** совместимый шаблон с `custom_oil_supply: true`, можно задать `Предложение нефти: −7,25%` (от 0,01% до 20% снижения). Необязательная строка `Гипотеза: сокращение экспорта` перед допущением попадает в отчёт, но не влияет на формулу. Горизонт, эластичность, ряды и контракты закреплены в шаблоне; этот стресс не меняет позиции и не запускает ребаланс.
+## Missing modules
 
-Строка нефтяного допущения без корректного параметра возвращает `422 custom_needs_parameters`, недопустимый процент — `422 custom_shock_out_of_range`, отсутствие шаблона для портфеля — `422 custom_template_unavailable`. Это не свободное проектирование моделей: роли остаются операторскими, а любая сборка недостающего модуля проходит существующий независимый Review.
+A plan may request up to four missing roles. The [Builder](../module-builder/README.md) receives a contract for each. Review selects tests independently of the Builder. Following a recorded `FAILED` verdict with a usable repair hint, `_build_and_review` can request one new version of the same role under the same contract. The replacement needs its own review. A second rejection, missing feedback or an RPC failure does not authorize bypassing review.
 
-## Недостающие модули
+The [Registry](../module-registry/src/t_module_registry/store.py) resolves exact ID, version and digest. A passed review can yield `AUTO_VERIFIED` for the originating run. Reuse requires `DEVELOPER_APPROVED`. An operator can inspect `RunReport.context.generated_modules` for the exact reference and review ID and use the [library client](../../examples/local_library.py) for explicit approval. Pin an approved reference in `modules` instead of leaving the role in `missing_modules`.
 
-Если в контракте утверждённого сценария нет подходящей закреплённой версии, укажите роль в `missing_modules`, например `{"transit":{"requirements":"<контракт>","outputs":["transit_flow"]}}`. Ручная заявка на модуль не нужна: по пользовательскому запуску `BuildScenario` сам вызывает Builder с UUID исходного прогона, затем Review Agent с точной ссылкой. Список карточек ничего не генерирует. Профиль `simulation` поднимает Builder и Review Agent; в `.env` задайте их модели и рабочие токены по шаблону. Если роль не имеет независимых обязательных проверок, ревью не пройдено или сервис недоступен, расчёт не запускается.
+## Manifest contract
 
-Один план может запросить до четырёх ролей. Builder получает отдельный контракт на каждую роль; Review независимо проверяет каждый точный ref. Неуспех любой роли отменяет расчёт всего сценария (`422 module_review_failed` при отрицательном вердикте), но не других выбранных сценариев.
+The outer shape is `{"schema_version": 1, "scenarios": []}`. The [default file](scenarios.empty.json) does not seed a portfolio scenario. See `_load_manifest`, `_prepare` and `_comparison_request` in [scenario_workflow.py](scenario_workflow.py) for validation and routing.
 
-В манифесте из `examples/prepare_public_demo.py` прямой шок SBER (−10%) требует одной роли, совместное снижение SBER/YDEX/NLMK (−10/−8/−6%) — двух. Остальные цены и все позиции фиксированы. Это учебные величины, а не наблюдения или модель реакции на рост ставок.
+| Fields | Meaning |
+| --- | --- |
+| `scenario_id`, `kind`, `title`, `description`, `source_ids` | Identity, portfolio or global scope, description and source references. |
+| `source`, `assumptions` | Evidence and explicitly conditional inputs carried into the report. |
+| `portfolio_snapshot_id`, `portfolio_sha256` | Exact published revision. Changing the bytes requires rechecking the entry. |
+| `history_start`, `bindings` | Archive history start and dataset/unit mapping for each observation, with applicable lag or carry rules. |
+| `base`, `stress_drivers` | Engine specification without embedded modules and overrides of existing drivers. Keep quantities fixed across the shock and supply explicit sessions where required. |
+| `market_baselines` | Shared archived marks and their declared target drivers or initial values. A maximum age can constrain acceptable observations. |
+| `variant_group` | Up to six labeled variants with common portfolio, baseline, bindings, horizon and references but distinct overrides. Each has its own ID. |
+| `direct_equity_recommendation` | Opt into a matching direct price recipe with unit baseline ratios and point-in-time `moex.close.<TICKER>` bindings in `RUB/share`. |
+| `custom_oil_supply` | Opt into a vetted supply template with a baseline ratio of one and a bounded `supply_ratio` override. |
+| `modules`, `missing_modules` | Pinned references or role contracts with requirements and outputs or contributions. |
 
-После прохождения независимых тестов и семантического ревью версия `AUTO_VERIFIED` сразу используется в обеих ветках того же прогона. Она не попадает в библиотечный допуск автоматически. Для будущего переиспользования разработчик берёт `ref` и `review_id` из `RunReport.context.generated_modules` и одобряет уже проверенную версию:
+A portfolio branch must provide `position_value_<TICKER>` for each modeled holding. A shorter `endDate` is allowed only on suitable plans and shortens both branches. The fixed weekly demo schedule is not an exchange calendar generator.
 
-```sh
-uv run --no-project python examples/local_library.py approve transit --version <version> --sha256 <digest> --review-id <review-id>
+## Configuration and offline checks
+
+Use the [root Compose instructions](../../README.md#configure-a-local-service-stack). Configure [Portfolio](../portfolio/README.md), the local archive, `SCENARIO_MANIFEST_HOST_PATH`, `SCENARIO_PLANNER_MODEL` (defaults to `DISCOVERY_LLM_MODEL` in Compose) and separate Gateway, planner, Registry, Market Data, Builder and Review credentials from [the template](../../.env.example). Ensure the manifest and snapshot mounts are readable by the configured container users. Refreshing history is a separate provider operation; do not refresh during a reproducibility check.
+
+From the root on Linux:
+
+```bash
+PYTHONPATH=proto:services/portfolio:services/scenario-agent uv run --project services/scenario-agent --locked --with pytest python -m pytest -q services/scenario-agent
 ```
 
-Затем точный ref закрепляется в `modules` вместо записи этой роли в `missing_modules`.
-
-## Манифест
-
-Внешний объект: `{"schema_version": 1, "scenarios": [...]}`. Для каждой записи:
-
-| Поле | Содержимое |
-| --- | --- |
-| `scenario_id`, `kind`, `title`, `description`, `source_ids` | ID, вид (`portfolio`/`global`), заголовок, описание и ID источников из карточки Discovery. |
-| `source`, `assumptions` | Проверяемый первоисточник для отчёта, список допущений. В частности, описать базовый уровень, характер шока и ограничения рыночного календаря. |
-| `portfolio_snapshot_id`, `portfolio_sha256` | ID и хеш точных байтов файла (`sha256sum …`). Изменившийся файл требует обновить и заново проверить запись. |
-| `history_start` | Начальная дата чтения архива, не ранее `2022-01-01`. |
-| `base`, `stress_drivers` | Спецификация Engine (JSON-объект, без `modules`) и словарь замен существующих драйверов для стресса. `base.timeline.start` позже UTC-дня оценки портфеля. Для моделей с сессионной оценкой укажите `timeline.sessions` явно; рабочие дни нельзя выводить из одного правила «понедельник–пятница». `quantity_<TICKER>` должен совпадать с фиксированными позициями и не может меняться в стрессовой ветке. |
-| `bindings` | По одной привязке `{ "dataset": "…", "unit": "…" }` для каждого `base.observed`; опции `lags`, `carry_latest_hormuz` — см. [Market Data](../market-data/README.md). |
-| `market_baselines` | Необязательные последние доступные значения из локального архива, одинаковые для обеих веток. Например `{"brent": {"dataset": "fred.brent_spot", "unit": "USD/bbl", "drivers": ["base_brent_usd"], "initial": ["brent_usd", "last_traded_brent_usd"], "max_age_days": 7}}`. Цели должны быть уже объявлены в `base`; `initial` требует одну отметку, драйвер — без календарных переопределений. |
-| `variant_group` | Необязательные `id`, `title`, `description`, `label` для объединения до шести вариантов одной модели. Интерфейс запускает набор целиком, если доступно от четырёх до шести вариантов. Снимок портфеля, база, рыночные привязки, горизонт и точные модули должны совпадать, а стрессовые переопределения и подписи — различаться. Каждая строка запускается по собственному `scenario_id`. |
-| `direct_equity_recommendation` | Опциональный допуск рецепта для явно заданного однодневного прямого шока цен акций. Требуются тот же снимок, точная дата и тот же набор драйверов `equity_price_ratio_<TICKER>` с базой 1. Каждая моделируемая позиция должна иметь свою point-in-time привязку `moex.close.<TICKER>` в `RUB/share` для базовой отметки и лагов; для неизменных позиций ряд также задаёт текущую цену. |
-| `custom_oil_supply` | Опциональный флаг; включать только на проверенном шаблоне прямого шока предложения. `base.drivers.supply_ratio` должен быть `{ "default": 1 }`, `supply_ratio` — единственная замена стресса, поле безразмерное и допускает диапазон 0,8–1. Исторический манифест не меняйте ради включения. |
-| `modules` | `[{"id": "…", "version": 1, "sha256": "…"}]`: закреплённые версии должны быть `DEVELOPER_APPROVED`. Может быть пустым, если есть недостающие роли. |
-| `missing_modules` | До четырёх отсутствующих ролей с `requirements`, `outputs` и/или `contributions`. Версии выдаёт Agent, а тесты и критерии выбирает независимая политика Review. |
-
-Для живой карточки используйте `rec-…` из ответа того Gateway, который её выдал, и точный SHA снимка портфеля. Если отдельного `rec-…` в манифесте нет, Agent может собрать план по разрешённому рецепту прямого шока цены: например, заголовок `Прямой стресс цены акций: SBER` и полное описание `Прямой стресс цены акций на 2026-11-30: SBER −7.25%.` означают условный шок, а не оценку реакции на новость. Требуются точные дата и тикеры, явные величины до 50% и отсутствие дополнительных условий; совпадение рецепта должно быть единственным. План использует точные refs рецепта и передаёт незаполненные роли в Builder/Review только после запуска. Агент не преобразует новости о ставках, валюте или событиях в шок акций по сходству. Для карточки «Повтор движения SBER» Agent отдельно перечитывает через Market Data два исторических закрытия на дату портфеля, сверяет округлённый процент карточки и применяет точное отношение закрытий на дате однодневного рецепта. Если данные или рецепт не сходятся, Builder не вызывается. Не ищите карточку заново по названию для запуска: новая гипотеза может получить другой ID. Перед добавлением записи проверьте, что условие, горизонт и единицы плана соответствуют карточке, данные доступны на нужную дату, а численные шоки заданы явно и не выдаются за предсказание или числа из новости. Существование похожего шаблона не является основанием для записи. Манифест не добавляет карточку в живую выдачу. При запуске Gateway должен ещё хранить её исходную серверную копию.
-
-Отчёт сравнивает рублёвые траектории и требует `position_value_<TICKER>` по каждой позиции. Пока Local Portfolio поддерживает только длинные позиции в акциях и ETF, в штуках и с valuation currency RUB. Синтетические проверки, исторический диагностический отчёт и приёмочный прогон с реальными источниками — разные задачи.
-
-Компонентные тесты из этого каталога: `PYTHONPATH=../../proto:../portfolio uv run --locked python -m unittest -q`.
+These component tests do not exercise live model providers or establish that arbitrary text produces a numerical report.

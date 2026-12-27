@@ -1,0 +1,16 @@
+schema_version: '1'
+id: index_yield_response
+version: 1
+definition:
+  outputs:
+    stressed_index_points:
+      op: multiply
+      args:
+        - {op: current, name: starting_index_points}
+        - op: add
+          args:
+            - {op: literal, value: 1, unit: '1'}
+            - op: multiply
+              args:
+                - {op: current, name: index_yield_beta}
+                - {op: current, name: yield_shock_ratio}

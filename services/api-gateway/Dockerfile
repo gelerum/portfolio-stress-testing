@@ -5,6 +5,7 @@ COPY services/api-gateway/pyproject.toml services/api-gateway/uv.lock ./
 RUN uv sync --locked --no-dev
 ENV PYTHONPATH=/app/proto:/app/legacy/research_v2/core SIM_CORE_DIR=/app/legacy/research_v2/core PYTHONDONTWRITEBYTECODE=1 GATEWAY_HOST=0.0.0.0
 COPY proto/scenario_agent /app/proto/scenario_agent
+COPY proto/market_data /app/proto/market_data
 COPY proto/discovery_rpc /app/proto/discovery_rpc
 COPY legacy/research_v2/core/tsim2 ./legacy/research_v2/core/tsim2
 COPY legacy/research_v2/core/scenarios/hormuz_mvp.json ./legacy/research_v2/core/scenarios/hormuz_mvp.json

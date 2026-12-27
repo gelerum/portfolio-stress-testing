@@ -70,7 +70,10 @@ class ReportService(rpc.ReportStoreServicer):
     def SaveReport(self, request, context):
         self.authorize(context)
         run_id = self.run_id(request.context.run_id, context)
-        if (not request.base.result.days or not request.stress.result.days or not request.report.series
+        tanker = request.report.HasField("tanker_flow")
+        if (not request.base.result.days or not request.stress.result.days
+                or (not request.report.tanker_flow.days if tanker else not request.report.series)
+                or (tanker and (request.report.series or not request.context.HasField("tanker_flow")))
                 or not request.context.scenario_id or request.report.scenario_id != request.context.scenario_id):
             context.abort(grpc.StatusCode.INVALID_ARGUMENT, "expected a completed run report")
         return self.persist(request, run_id, context)

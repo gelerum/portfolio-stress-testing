@@ -4,10 +4,14 @@ WORKDIR /app/services/api-gateway
 COPY services/api-gateway/pyproject.toml services/api-gateway/uv.lock ./
 RUN uv sync --locked --no-dev && useradd --system --no-create-home gateway
 COPY proto/scenario_agent /app/proto/scenario_agent
+COPY proto/market_data /app/proto/market_data
 COPY proto/discovery_rpc /app/proto/discovery_rpc
 COPY proto/portfolio /app/proto/portfolio
 COPY services/api-gateway/gateway.py services/portfolio/portfolio_client.py .
 ENV PYTHONPATH=/app/proto PYTHONDONTWRITEBYTECODE=1 GATEWAY_HOST=0.0.0.0 GATEWAY_MODE=discovery
-RUN chmod -R a+rX /app/proto && chmod a+r ./*.py
+RUN chmod -R a+rX /app/proto && chmod a+r ./*.py \
+    && install -d -m 0700 -o gateway /var/lib/recommendations
 USER gateway
+# Fail the build if a runtime proto or any of its imports is missing.
+RUN .venv/bin/python -c 'import grpc; grpc.protos_and_services("scenario_agent/v1/scenario.proto"); grpc.protos_and_services("discovery_rpc/v1/discovery.proto"); grpc.protos_and_services("portfolio/v1/portfolio.proto")'
 CMD [".venv/bin/python", "gateway.py"]

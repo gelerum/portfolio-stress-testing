@@ -6,10 +6,17 @@ from unittest import TestCase
 import grpc
 from portfolio_client import PortfolioClient
 from portfolio_rpc import create_server
+from portfolio_snapshot import parse_portfolio
 from tinvest_snapshot import build_snapshot, publish
 
 
 class PortfolioTests(TestCase):
+    def test_default_compose_snapshot_is_valid_and_explicitly_synthetic(self):
+        path = Path(__file__).resolve().parents[1] / "scenario-discovery/examples/portfolio.json"
+        raw = path.read_bytes()
+        parse_portfolio(raw)
+        self.assertIs(json.loads(raw)["synthetic_holdings"], True)
+
     def test_broker_mapping_and_rpc_preserve_published_bytes(self):
         def broker(method, payload, token):
             if method == "OperationsService/GetPortfolio":

@@ -1,0 +1,18 @@
+{
+  "id": "regional_capacity_restart__base_lithium_supply_impact",
+  "version": 1,
+  "target": "base_lithium_supply_impact",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-lithium-supply-impact/v4/suite.json", "sha256": "c5635daa6d3eb51bc193726c78270974006c8a4482f9c052fa4dfc95658ce277"},
+  "drivers": {"lithium_output_change_asia": {"stress": 0.16}},
+  "cases": [
+    {"name": "lithium_world_output", "field": "lithium_world_output", "expected": {"series": {"2025-03-01": 1000.0, "2025-03-02": 1000.0}}},
+    {"name": "lithium_world_output_delta", "field": "lithium_world_output_delta", "expected": {"series": {"2025-03-01": 0, "2025-03-02": 40.0}}},
+    {"name": "lithium_world_output_delta_effect", "field": "lithium_world_output_delta", "baseline_drivers": ["lithium_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 40.0}}},
+    {"name": "lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 12000.0, "2025-03-02": 11040.0}}},
+    {"name": "lithium_carbonate_usd_per_t_effect", "field": "lithium_carbonate_usd_per_t", "baseline_drivers": ["lithium_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -960.0}}},
+    {"name": "lithium_carbonate_usd_per_t_change", "field": "lithium_carbonate_usd_per_t_change", "expected": {"series": {"2025-03-01": 0, "2025-03-02": -0.08}}},
+    {"name": "lithium_carbonate_usd_per_t_change_effect", "field": "lithium_carbonate_usd_per_t_change", "baseline_drivers": ["lithium_output_change_asia"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -0.08}}}
+  ]
+}

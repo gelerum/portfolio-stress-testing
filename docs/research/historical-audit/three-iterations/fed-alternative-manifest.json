@@ -1,0 +1,68 @@
+{
+  "admission": {
+    "id": "index_yield_response",
+    "independent_review_passed": true,
+    "origin_run_id": "f2dfd585-124d-4529-b79d-b18b4f120df4",
+    "other_run": "FAILED_PRECONDITION",
+    "review_receipt_present": true,
+    "sha256": "57cb30de0cf32427bf3c55e5712ca394720c35f22efcfb6620c56c0e218a1bbc",
+    "status": "AUTO_VERIFIED",
+    "version": 1
+  },
+  "calibration": {
+    "anchor": 13458.56,
+    "beta": 7.045752459191079,
+    "fit_sessions": 5,
+    "intercept_not_used": 0.003980899182143451,
+    "last_index": "2022-03-15",
+    "last_yield": "2022-03-14",
+    "observations": 209,
+    "pair_range": [
+      "2018-01-09",
+      "2022-03-10"
+    ],
+    "r_squared_in_sample": 0.032344056462113135
+  },
+  "experiment": {
+    "as_of": "2022-03-15",
+    "case": "fed-hike-nasdaq100",
+    "conditional_shock_bp": 25,
+    "cutoff": "2022-03-16T00:00:00-04:00",
+    "evaluation_dates": [
+      "2022-03-15",
+      "2022-06-16",
+      "2022-09-16"
+    ],
+    "evaluation_end": "2022-09-16",
+    "event_date": "2022-03-16",
+    "fit_sessions": 5,
+    "minimum_pairs": 120,
+    "model": "Non-overlapping five-session changes fitted before cutoff; same conditional level shift.",
+    "portfolio": {
+      "instrument": "NASDAQ-100",
+      "quantity": 1,
+      "unit": "index_points"
+    },
+    "training_start": "2018-01-01"
+  },
+  "leakage_tests": {
+    "appended_future_rows_invariant": true,
+    "engine_rejected": [
+      "future_date",
+      "late_revision"
+    ]
+  },
+  "output_sha256": {
+    "base": "f1ffebc011505cb992d8b79ae0b6ca368f01a7f0777db441d3489138c0335fe3",
+    "stress": "366640ed9a1cd30db27e5001c2b43aac4478884adf67f3113cd24c24e6d9896b"
+  },
+  "snapshot_sha256": "1683cb6af11e5dd4aba4ea2a8be4e5cd94d393d44b0dfc1e72e67cabfd26f944",
+  "source_sha256": {
+    "DGS2": "774a5ebc862cbe99730c25a022c55b528bdc6734d55e7e2feffbbf816b936e43",
+    "NASDAQ100": "d5c9d863e2d1c4e11f76f1b0aff314b13a1931b3934257198ff937171833494d"
+  },
+  "spec_sha256": {
+    "base": "1b24ac1780f76612958148195d69de3566c07aca3e02294c5ee110d3c364f93e",
+    "stress": "48064e9af97dc0d8e615ad8c8e40071d6f1b7ac9d0162129b49975dfaf0c3734"
+  }
+}

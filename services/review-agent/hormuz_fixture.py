@@ -74,3 +74,20 @@ def market_fixture(stage):
             "reducers": {"available_oil_supply": {"mode": "baseline", "base": {"op": "current", "name": "world_baseline_supply"}}}}
     snapshot = {"schema_version": "1", "version": "hormuz-market-v1", "cutoff": "2026-02-26T00:00:00Z", "series": series}
     return spec, snapshot
+
+
+def producer_expansion_fixture(stage):
+    """A sustained upstream production increase, without any transit disruption."""
+    spec, snapshot = market_fixture(stage)
+    del spec["drivers"]["closure_active"], spec["drivers"]["world_baseline_supply"]
+    for name in ("closure_active", "world_baseline_supply", "hormuz_baseline_flow", "hormuz_scenario_flow",
+                 "gross_supply_loss", "supply_compensation", "available_oil_supply"):
+        del spec["fields"][name]
+    del spec["reducers"], spec["observed"]["hormuz_flow"], snapshot["series"]["hormuz_flow"]
+    snapshot["version"] = "producer-expansion-v1"
+    spec["fields"]["supply_ratio"]["maximum"] = 100
+    spec["drivers"]["supply_ratio"] = {"default": 1, "periods": [
+        {"start": "2026-02-27", "end": "2026-03-02", "value": 1.25}]}
+    if stage == "portfolio":
+        del spec["initial"]["portfolio_rub"]
+    return spec, snapshot

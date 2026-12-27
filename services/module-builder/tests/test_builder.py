@@ -61,6 +61,7 @@ def test_repair_register_and_simulate(service, monkeypatch):
     registry.Register.return_value = registry_pb.ModuleVersion(ref=expected, status=registry_pb.UNVERIFIED)
     assert stub.Build(request, metadata=AUTH, timeout=10) == expected
     assert model.call_count == 2
+    assert all(call.args[0].get_header("X-llm-agent") == "module-builder" for call in model.call_args_list)
     payload = json.loads(model.call_args.args[0].data)
     assert payload["model"] == "test-model"
     assert "validation error" in payload["messages"][-1]["content"]
@@ -135,6 +136,32 @@ def test_scope_accepts_new_bond_role_with_no_external_inputs(service, monkeypatc
     sent = json.loads(payload["messages"][1]["content"])
     assert sent["scenario_scope"] == {"fields": sorted(request.scope.fields), "observed": {}}
     assert registry.Register.call_args.args[0].yaml == raw
+
+
+def test_review_feedback_informs_new_draft_without_changing_contract(service, monkeypatch):
+    stub, registry, request = service
+    request.version = 2
+    request.review_feedback.CopyFrom(pb.ReviewFeedback(
+        rejected_ref=registry_pb.ModuleRef(id="transit", version=1, sha256=b"a" * 32),
+        review_id="review-1", hint="Fix the sign according to the contract."))
+    raw = DRAFT.replace("version: 1", "version: 2")
+    model = Mock(return_value=completion(json.dumps({"module_yaml": raw})))
+    monkeypatch.setattr("t_module_builder.gateway.urlopen", model)
+    expected = registry_pb.ModuleRef(id="transit", version=2, sha256=hashlib.sha256(raw.encode()).digest())
+    registry.Register.return_value = registry_pb.ModuleVersion(ref=expected, status=registry_pb.UNVERIFIED)
+    assert stub.Build(request, metadata=AUTH, timeout=10) == expected
+    payload = json.loads(model.call_args.args[0].data)
+    task = json.loads(payload["messages"][1]["content"])
+    assert task["version"] == 2 and task["requirements"] == request.requirements
+    assert task["review_feedback"] == {"review_id": "review-1", "rejected_version": 1,
+                                       "rejected_sha256": (b"a" * 32).hex(), "hint": request.review_feedback.hint}
+    assert registry.Register.call_args.args[0].origin_run_id == RUN
+    request.review_feedback.rejected_ref.version = request.version
+    with pytest.raises(grpc.RpcError) as error:
+        stub.Build(request, metadata=AUTH, timeout=10)
+    assert error.value.code() == grpc.StatusCode.INVALID_ARGUMENT
+    model.assert_called_once()
+    registry.Register.assert_called_once()
 
 
 def test_reject_before_llm(service, monkeypatch):

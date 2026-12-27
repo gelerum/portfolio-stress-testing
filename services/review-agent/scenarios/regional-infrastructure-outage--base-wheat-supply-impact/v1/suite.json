@@ -1,0 +1,18 @@
+{
+  "id": "regional_infrastructure_outage__base_wheat_supply_impact",
+  "version": 1,
+  "target": "base_wheat_supply_impact",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-infrastructure-outage. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-wheat-supply-impact/v4/suite.json", "sha256": "0987511ea758c120f91f2c32892569c6806bc4644576638a24bbda6816b9129b"},
+  "drivers": {"wheat_output_change_americas": {"stress": -0.32}},
+  "cases": [
+    {"name": "wheat_world_output", "field": "wheat_world_output", "expected": {"series": {"2025-03-01": 1000.0, "2025-03-02": 1000.0}}},
+    {"name": "wheat_world_output_delta", "field": "wheat_world_output_delta", "expected": {"series": {"2025-03-01": 0, "2025-03-02": -96.0}}},
+    {"name": "wheat_world_output_delta_effect", "field": "wheat_world_output_delta", "baseline_drivers": ["wheat_output_change_americas"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -96.0}}},
+    {"name": "wheat_us_hrw_usd_per_t", "field": "wheat_us_hrw_usd_per_t", "expected": {"series": {"2025-03-01": 250.0, "2025-03-02": 298.0}}},
+    {"name": "wheat_us_hrw_usd_per_t_effect", "field": "wheat_us_hrw_usd_per_t", "baseline_drivers": ["wheat_output_change_americas"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 48.0}}},
+    {"name": "wheat_us_hrw_usd_per_t_change", "field": "wheat_us_hrw_usd_per_t_change", "expected": {"series": {"2025-03-01": 0, "2025-03-02": 0.192}}},
+    {"name": "wheat_us_hrw_usd_per_t_change_effect", "field": "wheat_us_hrw_usd_per_t_change", "baseline_drivers": ["wheat_output_change_americas"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 0.192}}}
+  ]
+}

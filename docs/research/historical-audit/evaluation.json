@@ -1,0 +1,150 @@
+{
+  "black-sea-wheat": {
+    "actual_external_source": null,
+    "actual_source_sha256": null,
+    "approved_event_path": false,
+    "catalog_check": {
+      "catalog_only_return_pct": -10.88435374149661
+    },
+    "fx_research_older_anchor": null,
+    "hold_final_error_pp": null,
+    "independent_checkpoints": []
+  },
+  "boj-hike-usdjpy": {
+    "actual_external_source": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXJPUS&cosd=2024-07-30&coed=2024-08-14&vintage_date=2024-08-20",
+    "actual_source_sha256": "516b7af11cdc88a642692d94ff318079fb3229924e9bffdc778b0d712ba79d5b",
+    "approved_event_path": false,
+    "catalog_check": {
+      "catalog_only_return_pct": -4.462659380692157
+    },
+    "fx_research_older_anchor": {
+      "2024-08-05": {
+        "actual": 143.95,
+        "hold": 153.86,
+        "observed_return_from_older_anchor_pct": -6.440920317171472,
+        "stress": 152.2497717353281
+      },
+      "2024-08-14": {
+        "actual": 146.86,
+        "hold": 153.86,
+        "observed_return_from_older_anchor_pct": -4.549590536851678,
+        "stress": 152.2497717353281
+      }
+    },
+    "hold_final_error_pp": null,
+    "independent_checkpoints": [
+      {
+        "catalog": 153.72,
+        "day": "2024-07-30",
+        "source": 153.72
+      },
+      {
+        "catalog": 143.95,
+        "day": "2024-08-05",
+        "source": 143.95
+      },
+      {
+        "catalog": 146.86,
+        "day": "2024-08-14",
+        "source": 146.86
+      }
+    ]
+  },
+  "china-rare-earth-mp": {
+    "actual_external_source": null,
+    "actual_source_sha256": null,
+    "approved_event_path": false,
+    "catalog_check": "the PDF gives an approximate window; verify the endpoints before comparison",
+    "fx_research_older_anchor": null,
+    "hold_final_error_pp": null,
+    "independent_checkpoints": []
+  },
+  "deepseek-nvda": {
+    "actual_external_source": null,
+    "actual_source_sha256": null,
+    "approved_event_path": false,
+    "catalog_check": {
+      "catalog_only_return_pct": -15.753954305799645
+    },
+    "fx_research_older_anchor": null,
+    "hold_final_error_pp": null,
+    "independent_checkpoints": []
+  },
+  "indonesia-nickel-quota": {
+    "actual_external_source": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Ni_cash",
+    "actual_source_sha256": "c2d826a5bea268390314fa347c9853adeeb0d508934487be62c561a0669fba08",
+    "approved_event_path": false,
+    "catalog_check": {
+      "catalog_only_return_pct": 11.631330977620724
+    },
+    "fx_research_older_anchor": null,
+    "hold_final_error_pp": null,
+    "independent_checkpoints": [
+      {
+        "catalog": 16980,
+        "day": "2026-02-10",
+        "source": 16980.0
+      },
+      {
+        "catalog": 17720,
+        "day": "2026-02-11",
+        "source": 17720.0
+      },
+      {
+        "catalog": 16665,
+        "day": "2026-02-17",
+        "source": 16665.0
+      },
+      {
+        "catalog": 18955,
+        "day": "2026-05-11",
+        "source": 18955.0
+      }
+    ]
+  },
+  "red-sea-maersk": {
+    "actual_external_source": null,
+    "actual_source_sha256": null,
+    "approved_event_path": false,
+    "catalog_check": "the PDF gives an approximate window; verify the endpoints before comparison",
+    "fx_research_older_anchor": null,
+    "hold_final_error_pp": null,
+    "independent_checkpoints": []
+  },
+  "spot-etf-bitcoin": {
+    "actual_external_source": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CBBTCUSD&cosd=2024-01-09&coed=2024-04-10&vintage_date=2024-04-12",
+    "actual_source_sha256": "67884ee883828a450db873bfddffe56574877f7167c9938eab24ce1dd6a005f6",
+    "approved_event_path": false,
+    "catalog_check": {
+      "catalog_only_return_pct": 53.076077994593284
+    },
+    "fx_research_older_anchor": null,
+    "hold_final_error_pp": -53.03726438626555,
+    "independent_checkpoints": [
+      {
+        "catalog": 46112.94,
+        "day": "2024-01-09",
+        "source": 46103.0
+      },
+      {
+        "catalog": 41545.78,
+        "day": "2024-01-21",
+        "source": 41565.85
+      },
+      {
+        "catalog": 70587.88,
+        "day": "2024-04-10",
+        "source": 70554.77
+      }
+    ]
+  },
+  "svb-kre": {
+    "actual_external_source": null,
+    "actual_source_sha256": null,
+    "approved_event_path": false,
+    "catalog_check": "the PDF gives an approximate window; verify the endpoints before comparison",
+    "fx_research_older_anchor": null,
+    "hold_final_error_pp": null,
+    "independent_checkpoints": []
+  }
+}

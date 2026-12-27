@@ -2,7 +2,13 @@ import hashlib
 
 import pytest
 
-from t_simulation_service.result_delivery import assemble_report, compare_branches, pb
+from t_simulation_service.result_delivery import (
+    assemble_report,
+    compare_branches,
+    compare_issuer_interest,
+    pb,
+    validate_issuer_drivers,
+)
 
 
 @pytest.fixture
@@ -63,12 +69,62 @@ def test_compare_branches_calculates_effects_and_evaluates_contributions(inputs)
     report = compare_branches(context, base, stress, ("T",)).report
     assert report.worst.date == "2026-03-02" and report.worst.delta_pct == -10
     assert report.positions[0].delta_rub == -10 and report.coverage.total_positions == 1
+    assert report.coverage.end_base_value_share == 1
     partial = compare_branches(context, base, stress, ("T",), unmodeled_positions=1).report
     assert partial.coverage.modeled_positions == 1 and partial.coverage.total_positions == 2
     assert partial.worst == report.worst and partial.positions == report.positions
+    assert not partial.coverage.HasField('end_base_value_share')
+    # Deltas still reconcile, but the end-date position valuation does not.
+    for branch in (base, stress):
+        branch.result.days[0].values['position_value_T'].number -= 20
+    unreconciled = compare_branches(context, base, stress, ('T',)).report
+    assert not unreconciled.coverage.HasField('end_base_value_share')
     stress.modules[0].version += 1
     with pytest.raises(ValueError, match="same module versions"):
         compare_branches(context, base, stress, ("T",))
+
+
+def test_issuer_sensitivity_is_not_a_valuation(inputs):
+    context, base, stress, _ = inputs
+    scope = context.issuer_interest
+    scope.ticker = "SBER"
+    scope.reference_balance_rub = 1_000_000
+    scope.quoted_rate_delta_pp = -1
+    for branch, value in ((base, 0), (stress, -10_000)):
+        branch.modules[0].id = "lending_rate_sensitivity"
+        del branch.result.days[:]
+        branch.result.days.add(day="2026-03-02").values["annual_gross_interest_change_rub"].number = value
+    report = compare_issuer_interest(context, base, stress, 13).report
+    assert report.issuer_interest == scope
+    assert report.series[0].delta_rub == -10_000 and not report.series[0].HasField("delta_pct")
+    assert report.coverage.total_positions == 13 and report.coverage.modeled_positions == 0 and not report.positions
+    with pytest.raises(ValueError, match="portfolio comparison"):
+        compare_branches(context, base, stress, ("SBER",))
+    scope.quoted_rate_delta_pp = -0.5
+    with pytest.raises(ValueError, match="fixed exposure"):
+        compare_issuer_interest(context, base, stress, 13)
+
+
+def test_issuer_driver_validation_rejects_equivalent_product_from_different_inputs(inputs):
+    scope = inputs[0].issuer_interest
+    scope.reference_balance_rub = 1_000_000
+    scope.quoted_rate_delta_pp = -1
+
+    def scenario(balance, rate):
+        return {"drivers": {"reference_balance_rub": {"default": balance},
+                            "lending_rate_change_ratio": {"default": rate}}}
+
+    neutral = scenario(1_000_000, 0)
+    validate_issuer_drivers(scope, neutral, scenario(1_000_000, -.01))
+    for base, stress in ((neutral, scenario(2_000_000, -.005)),
+                         (scenario(2_000_000, 0), scenario(1_000_000, -.01)),
+                         (scenario(1_000_000, False), scenario(1_000_000, -.01))):
+        with pytest.raises(ValueError, match="does not match reported scope"):
+            validate_issuer_drivers(scope, base, stress)
+    scheduled = scenario(1_000_000, -.01)
+    scheduled["drivers"]["lending_rate_change_ratio"]["periods"] = [{"value": -.02}]
+    with pytest.raises(ValueError, match="does not match reported scope"):
+        validate_issuer_drivers(scope, neutral, scheduled)
 
 
 def test_no_underperformance_has_no_worst(inputs):

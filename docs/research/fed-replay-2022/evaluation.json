@@ -1,0 +1,63 @@
+{
+  "actual_sha256": "e8278ebeb148f9a629dc24a13b4555f8ca215c345d2f0ab3cc69c3652826c571",
+  "actual_source": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=NASDAQ100&cosd=2022-03-15&coed=2022-09-16&vintage_date=2022-09-19",
+  "case": "fed-hike-nasdaq100",
+  "checkpoints": {
+    "base": [
+      {
+        "date": "2022-03-15",
+        "error_percentage_points": 0.0,
+        "forecast_price": 13458.56,
+        "forecast_return_pct": 0.0,
+        "observed_price": 13458.56,
+        "observed_return_pct": 0.0
+      },
+      {
+        "date": "2022-06-16",
+        "error_percentage_points": 17.319757834419136,
+        "forecast_price": 13458.56,
+        "forecast_return_pct": 0.0,
+        "observed_price": 11127.57,
+        "observed_return_pct": -17.319757834419136
+      },
+      {
+        "date": "2022-09-16",
+        "error_percentage_points": 11.86739145941319,
+        "forecast_price": 13458.56,
+        "forecast_return_pct": 0.0,
+        "observed_price": 11861.38,
+        "observed_return_pct": -11.86739145941319
+      }
+    ],
+    "stress": [
+      {
+        "date": "2022-03-15",
+        "error_percentage_points": 0.0,
+        "forecast_price": 13458.56,
+        "forecast_return_pct": 0.0,
+        "observed_price": 13458.56,
+        "observed_return_pct": 0.0
+      },
+      {
+        "date": "2022-06-16",
+        "error_percentage_points": 20.056125677325255,
+        "forecast_price": 13826.835707958226,
+        "forecast_return_pct": 2.736367842906118,
+        "observed_price": 11127.57,
+        "observed_return_pct": -17.319757834419136
+      },
+      {
+        "date": "2022-09-16",
+        "error_percentage_points": 14.603759302319308,
+        "forecast_price": 13826.835707958226,
+        "forecast_return_pct": 2.736367842906118,
+        "observed_price": 11861.38,
+        "observed_return_pct": -11.86739145941319
+      }
+    ]
+  },
+  "mae_pp_excluding_anchor": {
+    "base": 14.593574646916164,
+    "stress": 17.32994248982228
+  }
+}

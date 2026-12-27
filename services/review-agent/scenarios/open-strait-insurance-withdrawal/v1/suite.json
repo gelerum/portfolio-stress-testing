@@ -1,0 +1,27 @@
+{
+  "id": "open_strait_insurance_withdrawal",
+  "version": 1,
+  "target": "insured_tanker_transit",
+  "fixture": "driver_only_v1",
+  "contract": "The route stays open. Given baseline tanker oil flow Q, share f of that volume in the affected insurance cohort, and conditional share c of that cohort actually cancelled after replacement options, retained flow is Q * (1 - f * c). Both shares are volume-weighted fractions in [0,1] and explicitly assumed, not estimated by the module. It must not change non-tanker transport, infer supply or prices, or set a closure flag.",
+  "specification": {
+    "schema_version": "1",
+    "timeline": {"start": "2026-01-05", "end": "2026-01-07"},
+    "fields": {
+      "baseline_tanker_oil_flow": {"kind": "number", "unit": "million_bbl/day", "minimum": 0},
+      "affected_insurance_volume_share": {"kind": "number", "unit": "1", "minimum": 0, "maximum": 1},
+      "unreplaced_cancelled_volume_share": {"kind": "number", "unit": "1", "minimum": 0, "maximum": 1},
+      "retained_tanker_oil_flow": {"kind": "number", "unit": "million_bbl/day", "minimum": 0}
+    },
+    "drivers": {
+      "baseline_tanker_oil_flow": {"default": 12},
+      "affected_insurance_volume_share": {"default": 0, "periods": [{"start": "2026-01-06", "end": "2026-01-06", "value": 0.5}]},
+      "unreplaced_cancelled_volume_share": {"default": 0.25}
+    }
+  },
+  "cases": [
+    {"name": "effect_only_during_withdrawal", "field": "retained_tanker_oil_flow", "expected": {"series": {"2026-01-05": 12, "2026-01-06": 10.5, "2026-01-07": 12}}},
+    {"name": "loss_is_only_the_cancelled_part_of_the_cohort", "field": "retained_tanker_oil_flow", "baseline_drivers": ["affected_insurance_volume_share"], "expected": {"series": {"2026-01-05": 0, "2026-01-06": -1.5, "2026-01-07": 0}}},
+    {"name": "replacement_prevents_loss", "field": "retained_tanker_oil_flow", "driver_values": {"unreplaced_cancelled_volume_share": 0}, "expected": {"series": {"2026-01-05": 12, "2026-01-06": 12, "2026-01-07": 12}}}
+  ]
+}

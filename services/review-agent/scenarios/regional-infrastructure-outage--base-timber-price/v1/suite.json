@@ -1,0 +1,13 @@
+{
+  "id": "regional_infrastructure_outage__base_timber_price",
+  "version": 1,
+  "target": "base_timber_price",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-infrastructure-outage. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-timber-price/v2/suite.json", "sha256": "b09c68908b3defa68b5aecc973593e2be58baab8e08ab3afd859ba1c67b02ea3"},
+  "drivers": {"logs_africa_usd_per_m3_change": {"stress": 0.17}},
+  "cases": [
+    {"name": "logs_africa_usd_per_m3", "field": "logs_africa_usd_per_m3", "expected": {"series": {"2025-03-01": 400.0, "2025-03-02": 468.0}}},
+    {"name": "logs_africa_usd_per_m3_effect", "field": "logs_africa_usd_per_m3", "baseline_drivers": ["logs_africa_usd_per_m3_change"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 68.0}}}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "index_yield_response",
+  "version": 1,
+  "fixture": "regional_asof_v1",
+  "contract": "Pure mapping of today's yield LEVEL shift to index level: starting_index_points × (1 + index_yield_beta × yield_shock_ratio). This driver is NOT a one-day impulse. The caller holds it constant for a persistent scenario, and can reset the level by passing zero. Do not retain, accumulate, or compound yesterday's shift. No future observations, built-in beta, or intercept. Inputs and outputs are bounded by the caller.",
+  "test_observations": {},
+  "test_drivers": {
+    "starting_index_points": {"field": {"unit": "index_points", "minimum": 1, "maximum": 10000000}, "base": 10000},
+    "index_yield_beta": {"field": {"unit": "1", "minimum": -100, "maximum": 100}, "base": -4},
+    "yield_shock_ratio": {"field": {"unit": "1", "minimum": -0.005, "maximum": 0.005}, "base": 0, "stress": 0.0025}
+  },
+  "test_outputs": {"stressed_index_points": {"unit": "index_points", "minimum": 0.5, "maximum": 15000000}},
+  "cases": [
+    {"name": "neutral_then_higher_yield", "field": "stressed_index_points", "expected": {"series": {"2025-03-01": 10000, "2025-03-02": 9900}}},
+    {"name": "lower_yield_and_different_starting_index", "field": "stressed_index_points", "driver_values": {"starting_index_points": 15000, "yield_shock_ratio": -0.005}, "expected": {"series": {"2025-03-01": 15300, "2025-03-02": 14850}}},
+    {"name": "positive_beta_not_hardcoded", "field": "stressed_index_points", "driver_values": {"index_yield_beta": 2, "yield_shock_ratio": 0.005}, "expected": {"series": {"2025-03-01": 10100, "2025-03-02": 10050}}},
+    {"name": "constant_level_shift_does_not_compound", "field": "stressed_index_points", "driver_values": {"yield_shock_ratio": 0.0025}, "expected": {"series": {"2025-03-01": 9900, "2025-03-02": 9900}}},
+    {"name": "zero_beta_no_effect", "field": "stressed_index_points", "driver_values": {"index_yield_beta": 0, "yield_shock_ratio": 0.005}, "expected": {"series": {"2025-03-01": 10000, "2025-03-02": 10000}}},
+    {"name": "reject_shock_outside_tested_range", "driver_values": {"yield_shock_ratio": 0.006}, "expected": {"error": "out_of_range"}}
+  ]
+}

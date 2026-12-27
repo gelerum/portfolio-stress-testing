@@ -1,0 +1,25 @@
+schema_version: '1'
+id: equity_price_level
+version: 1
+definition:
+  outputs:
+    asset_price_NLMK:
+      op: multiply
+      args:
+        - {op: current, name: starting_asset_price_NLMK}
+        - {op: current, name: equity_price_ratio_NLMK}
+    asset_price_SBER:
+      op: multiply
+      args:
+        - {op: current, name: starting_asset_price_SBER}
+        - {op: current, name: equity_price_ratio_SBER}
+    asset_price_T:
+      op: multiply
+      args:
+        - {op: current, name: starting_asset_price_T}
+        - {op: current, name: equity_price_ratio_T}
+    asset_price_YDEX:
+      op: multiply
+      args:
+        - {op: current, name: starting_asset_price_YDEX}
+        - {op: current, name: equity_price_ratio_YDEX}

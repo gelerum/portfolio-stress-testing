@@ -1,0 +1,13 @@
+{
+  "id": "regional_capacity_restart__base_platinum_price",
+  "version": 1,
+  "target": "base_platinum_price",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-platinum-price/v1/suite.json", "sha256": "c549b4fa41530e09bb5c8953fed08b4d9e32c10c30a2e103372f516b0e7db62a"},
+  "drivers": {"platinum_usd_per_toz_change": {"stress": -0.12}},
+  "cases": [
+    {"name": "platinum_usd_per_toz", "field": "platinum_usd_per_toz", "expected": {"series": {"2025-03-01": 950.0, "2025-03-02": 836.0}}},
+    {"name": "platinum_usd_per_toz_effect", "field": "platinum_usd_per_toz", "baseline_drivers": ["platinum_usd_per_toz_change"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -114.0}}}
+  ]
+}

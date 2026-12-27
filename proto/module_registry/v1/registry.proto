@@ -12,7 +12,10 @@ service ModuleRegistry {
 }
 
 // Search by the library's role ID; results are candidates, not an admission receipt.
-message FindApprovedRequest { string module_id = 1; }
+message FindApprovedRequest {
+  string module_id = 1;
+  uint32 before_version = 2; // Exclusive descending cursor; 0 starts at latest.
+}
 message FindApprovedResult { repeated ModuleRef refs = 1; }
 
 message ModuleRef {

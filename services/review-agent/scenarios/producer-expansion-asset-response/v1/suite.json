@@ -1,0 +1,55 @@
+{
+  "id": "producer_expansion_asset_response",
+  "version": 1,
+  "target": "asset_response",
+  "contract": "With fixed pre-event betas of 1 and 2, the -20% Brent move implies SBER and T marks of 64 and 48 RUB; cash-like SBMM is unchanged.",
+  "fixture": "producer_expansion_v1",
+  "dependencies": [
+    {
+      "id": "oil_price",
+      "version": 5,
+      "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+    }
+  ],
+  "cases": [
+    {
+      "name": "asset_price_SBER",
+      "field": "asset_price_SBER",
+      "expected": {
+        "series": {
+          "2026-02-26": 80,
+          "2026-02-27": 64,
+          "2026-02-28": 64,
+          "2026-03-01": 64,
+          "2026-03-02": 64
+        }
+      }
+    },
+    {
+      "name": "asset_price_T",
+      "field": "asset_price_T",
+      "expected": {
+        "series": {
+          "2026-02-26": 80,
+          "2026-02-27": 48,
+          "2026-02-28": 48,
+          "2026-03-01": 48,
+          "2026-03-02": 48
+        }
+      }
+    },
+    {
+      "name": "asset_price_SBMM",
+      "field": "asset_price_SBMM",
+      "expected": {
+        "series": {
+          "2026-02-26": 100,
+          "2026-02-27": 100,
+          "2026-02-28": 100,
+          "2026-03-01": 100,
+          "2026-03-02": 100
+        }
+      }
+    }
+  ]
+}

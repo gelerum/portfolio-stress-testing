@@ -1,0 +1,14 @@
+# Local demo stand: keep holdings, scenarios, target policy and market data in sync.
+services:
+  portfolio:
+    volumes:
+      - ./services/market-data/data/public-test-v11:/holdings:ro
+  scenario-agent:
+    volumes:
+      - ./services/market-data/data/public-test-v11/manifest.json:/scenarios.json:ro
+  simulation-service:
+    volumes:
+      - ./services/market-data/data/public-test-v11/target-profile.json:/target-policy/profile.json:ro
+  market-data-rpc:
+    environment:
+      MARKET_DATA_HISTORY_PATH: /market-data/market-history-20261205.json

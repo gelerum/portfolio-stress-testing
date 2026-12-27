@@ -10,6 +10,9 @@ from urllib.request import Request, urlopen
 
 import grpc
 
+from .news_events import group_events
+from .news_queries import news_queries
+
 LOG = logging.getLogger(__name__)
 
 
@@ -56,30 +59,26 @@ def select_markets():
 
 
 def ranked_news(context, as_of, *, limit=8, equity_close_search=False):
-    factors = context["factors"]
-    if not factors:
+    queries = news_queries(context, equity_close_search=equity_close_search)
+    if not queries:
         return []
-    queries = [f'{f["name"]}. События, влияющие на компании {", ".join(f["tickers"])}. '
-               f'{f.get("profile_context", "")}'.strip()[:4000] for f in factors]
-    if equity_close_search and (sber := next((f for f in factors if "SBER" in f["tickers"]), None)):
-        factors = [*factors, sber]
-        queries.append("Акции Сбербанка SBER на Московской бирже: изменение цены и итоговые котировки "
-                       "на закрытии пятничной торговой сессии, в рублях и процентах. Не прогноз.")
     started = monotonic()
-    response = _news_call("Search", lambda pb: pb.SearchRequest(queries=queries, as_of=as_of.isoformat()), 310)
+    response = _news_call("Search", lambda pb: pb.SearchRequest(
+        queries=[q.text for q in queries], as_of=as_of.isoformat(),
+        lexical_queries=[{"terms": q.terms} for q in queries]), 310)
     searched = monotonic()
     count = 0
-    if len(response.batches) != len(factors):
+    if len(response.batches) != len(queries):
         raise RetrievalUnavailable("News Parser вернул неверное число пакетов")
     ranker_url = os.getenv("DISCOVERY_RANKER_URL", "http://127.0.0.1:8095").rstrip("/")
     articles = {}
     fields = ("article_id", "title", "text", "published_at", "source_name")
-    for factor, query, batch in zip(factors, queries, response.batches, strict=True):
+    for query, batch in zip(queries, response.batches, strict=True):
         rows = [{field: getattr(pub, field) for field in fields} for pub in batch.publications]
         if not rows:
             continue
         documents = [(r["title"] + "\n" + r["text"])[:4500] for r in rows]
-        result = post_json(ranker_url + "/rerank", {"query": query, "documents": documents})
+        result = post_json(ranker_url + "/rerank", {"query": query.text, "documents": documents})
         count += len(documents)
         scores = result.get("scores") if isinstance(result, dict) else None
         if (not isinstance(scores, list) or len(scores) != len(rows)
@@ -88,13 +87,20 @@ def ranked_news(context, as_of, *, limit=8, equity_close_search=False):
         for row, margin in zip(rows, scores, strict=True):
             if margin <= 0:
                 continue
-            relevance = factor["weight"] / (1 + math.exp(-margin))
+            relevance = query.weight / (1 + math.exp(-margin))
             key = row["article_id"]
-            if key not in articles:
-                articles[key] = {**row, "factor_ids": [], "relevance": 0}
-            if factor["id"] not in articles[key]["factor_ids"]:
-                articles[key]["factor_ids"].append(factor["id"])
-            articles[key]["relevance"] = max(articles[key]["relevance"], relevance)
-    LOG.info("Discovery retrieval: factors=%d candidates=%d search=%.2fs rank=%.2fs",
-             len(factors), count, searched - started, monotonic() - searched)
-    return sorted(articles.values(), key=lambda a: (a["relevance"], a["published_at"], a["article_id"]), reverse=True)[:limit]
+            candidate = articles.setdefault(key, {**row, "factor_ids": [], "relevance": 0, "ticker_scope": {}})
+            for factor_id in query.factor_ids:
+                if factor_id not in candidate["factor_ids"]:
+                    candidate["factor_ids"].append(factor_id)
+                prior = candidate["ticker_scope"].setdefault(factor_id, [])
+                candidate["ticker_scope"][factor_id] = (
+                    sorted(set(prior).union(query.scope)) if prior is not None and query.scope else None
+                )
+            candidate["relevance"] = max(candidate["relevance"], relevance)
+    ranked = sorted(articles.values(), key=lambda a: (a["relevance"], a["published_at"], a["article_id"]), reverse=True)
+    # The verified close path needs the original price evidence before grouping.
+    events = ranked if equity_close_search else group_events(ranked)
+    LOG.info("Discovery retrieval: queries=%d candidates=%d events=%d search=%.2fs rank=%.2fs",
+             len(queries), count, len(events), searched - started, monotonic() - searched)
+    return events[:limit]

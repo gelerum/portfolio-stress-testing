@@ -1,0 +1,13 @@
+{
+  "case": "fed-hike-nasdaq100",
+  "as_of": "2022-03-15",
+  "cutoff": "2022-03-16T00:00:00-04:00",
+  "training_start": "2018-01-01",
+  "minimum_pairs": 250,
+  "event_date": "2022-03-16",
+  "evaluation_end": "2022-09-16",
+  "conditional_shock_bp": 25,
+  "evaluation_dates": ["2022-03-15", "2022-06-16", "2022-09-16"],
+  "model": "OLS of daily arithmetic index return versus two-year yield change in decimal yield units, with an intercept in training. In the stress use only beta × shock (no drift): one persistent level repricing, no propagation or future rate path.",
+  "portfolio": {"instrument": "NASDAQ-100", "quantity": 1, "unit": "index_points"}
+}

@@ -1,0 +1,13 @@
+{
+  "id": "regional_infrastructure_outage__base_silver",
+  "version": 1,
+  "target": "base_silver",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-infrastructure-outage. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-silver/v1/suite.json", "sha256": "2083a13b8555bebedcdd758f951394cc3239f00f25fe9a426b2e28cb1f9ff141"},
+  "drivers": {"silver_usd_per_toz_change": {"stress": 0.17}},
+  "cases": [
+    {"name": "silver_usd_per_toz", "field": "silver_usd_per_toz", "expected": {"series": {"2025-03-01": 25.0, "2025-03-02": 29.25}}},
+    {"name": "silver_usd_per_toz_effect", "field": "silver_usd_per_toz", "baseline_drivers": ["silver_usd_per_toz_change"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 4.25}}}
+  ]
+}

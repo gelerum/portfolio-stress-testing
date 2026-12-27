@@ -36,13 +36,16 @@ services:
       dockerfile: services/api-gateway/Dockerfile.recommendations
     environment:
       GATEWAY_MODE: discovery
+      DISCOVERY_ISSUED_DB: /var/lib/recommendations/issued.sqlite3
       SCENARIO_AGENT_GATEWAY_TOKEN: ${SCENARIO_AGENT_GATEWAY_TOKEN:-}
       SIMULATION_GATEWAY_TARGET: simulation-service:50052
       SIMULATION_GATEWAY_TOKEN: ${SIMULATION_GATEWAY_TOKEN:-}
       DISCOVERY_RPC_TOKEN: ${DISCOVERY_RPC_TOKEN:-}
       PORTFOLIO_RPC_TARGET: portfolio:50058
       PORTFOLIO_RPC_TOKEN: ${PORTFOLIO_RPC_TOKEN:-}
-    ports: ["127.0.0.1:8001:8000"]
+    ports: ["127.0.0.1:${RECOMMENDATIONS_GATEWAY_PORT:-8001}:8000"]
+    volumes:
+      - issued-recommendations:/var/lib/recommendations
     depends_on:
       scenario-discovery-rpc:
         condition: service_started
@@ -70,6 +73,9 @@ services:
     environment:
       SCENARIO_AGENT_GATEWAY_TOKEN: ${SCENARIO_AGENT_GATEWAY_TOKEN:-}
       SCENARIO_PLAN_TOKEN: ${SCENARIO_PLAN_TOKEN:-}
+      SCENARIO_PLANNER_MODEL: ${SCENARIO_PLANNER_MODEL:-${DISCOVERY_LLM_MODEL:-}}
+      SCENARIO_AUTO_PARAMETERS: ${SCENARIO_AUTO_PARAMETERS:-1}
+      REGISTRY_COORDINATOR_TOKEN: ${REGISTRY_COORDINATOR_TOKEN:-}
       BUILDER_WORKFLOW_TOKEN: ${BUILDER_WORKFLOW_TOKEN:-}
       REVIEW_WORKFLOW_TOKEN: ${REVIEW_WORKFLOW_TOKEN:-}
       MARKET_DATA_PROBE_TOKEN: ${MARKET_DATA_PROBE_TOKEN:-}
@@ -83,6 +89,7 @@ services:
       - portfolio
       - module-builder
       - review-agent
+      - module-registry
 
   simulation-service:
     profiles: [simulation]
@@ -100,6 +107,9 @@ services:
       PGHOST: run-results-db
       PGDATABASE: run_results
       PGUSER: simulation
+      SIMULATION_TARGET_PROFILE_PATH: /target-policy/profile.json
+    volumes:
+      - ./services/simulation-service/profiles/demo-diversified-target-v1.json:/target-policy/profile.json:ro
     networks: [default, run-results]
     depends_on:
       scenario-agent:
@@ -149,8 +159,44 @@ services:
       MARKET_DATA_SNAPSHOT_TOKEN: ${MARKET_DATA_SNAPSHOT_TOKEN:-}
       MARKET_DATA_PROBE_TOKEN: ${MARKET_DATA_PROBE_TOKEN:-}
       MARKET_DATA_HISTORY_PATH: /market-data/market-history.json
+      MARKET_REFERENCE_ARCHIVE: /market-recovery/verified-references.sqlite3
+      SEARXNG_URL: ${SEARXNG_URL:-}
+      SEARXNG_API_KEY: ${SEARXNG_API_KEY:-}
+      SEARXNG_AUTH: ${SEARXNG_AUTH:-x-api-key}
+      MARKET_CLOSE_RECOVERY_DB: /market-recovery/closes.sqlite3
     volumes:
       - "${MARKET_DATA_HISTORY_HOST_DIR:-./services/market-data/data}:/market-data:ro"
+      - market-close-recovery:/market-recovery
+    depends_on: [market-data-search, market-data-verify]
+
+  market-data-search: &market-close-agent
+    profiles: [simulation]
+    build:
+      context: .
+      dockerfile: services/market-data/Dockerfile
+    command: [".venv/bin/python", "-m", "close_recovery", "search"]
+    user: "${MARKET_DATA_READER_UID:-1000}:${MARKET_DATA_READER_GID:-1000}"
+    environment:
+      MARKET_CLOSE_RECOVERY_DB: /market-recovery/closes.sqlite3
+    volumes: [market-close-recovery:/market-recovery]
+    restart: unless-stopped
+
+  market-data-verify:
+    <<: *market-close-agent
+    command: [".venv/bin/python", "-m", "close_recovery", "verify"]
+
+  market-data-web-discovery:
+    profiles: [data-discovery]
+    build:
+      context: .
+      dockerfile: services/market-data/Dockerfile
+    command: [".venv/bin/python", "-m", "web_discovery", "--archive", "/market-recovery/verified-references.sqlite3"]
+    user: "${MARKET_DATA_READER_UID:-1000}:${MARKET_DATA_READER_GID:-1000}"
+    environment:
+      SEARXNG_URL: ${SEARXNG_URL:-}
+      SEARXNG_API_KEY: ${SEARXNG_API_KEY:-}
+      SEARXNG_AUTH: ${SEARXNG_AUTH:-x-api-key}
+    volumes: [market-close-recovery:/market-recovery]
 
   simulation-engine:
     profiles: [simulation]
@@ -243,6 +289,7 @@ services:
       LLM_CODEX_REASONING_EFFORT: ${LLM_CODEX_REASONING_EFFORT:-medium}
     volumes:
       - llm-codex-home:/codex-home
+      - llm-gateway-logs:/var/log/llm-gateway
 
   polymarket-parser:
     profiles: [discovery, recommendations]
@@ -453,10 +500,13 @@ networks:
     internal: true
 
 volumes:
+  issued-recommendations:
+  market-close-recovery:
   company-profiles-data:
   run-results-data:
   registry-data:
   llm-codex-home:
+  llm-gateway-logs:
   discovery-news:
   discovery-embeddings:
   discovery-ranker:

@@ -19,12 +19,113 @@ service ScenarioPlanner {
 message BuildScenarioRequest {
   scenario_agent.v1.RunScenarioRequest selection = 1;
   string run_id = 2;
+  bool ready_only = 3; // No module construction or LLM in the ready lane.
 }
 message PlannedScenario {
   ComparisonRequest comparison = 1;
   // Only versions created and independently verified during this BuildScenario call.
   repeated ModuleQualification generated = 2;
+  NonPortfolioPlan non_portfolio_plan = 3;
 }
+
+// Specialized input shapes declare units, denominators and evidence without
+// admitting computed quantities. Engine plans keep their existing contract.
+message NonPortfolioPlan {
+  oneof requested_outcome {
+    StatedTransferInputs stated_transfers = 1;
+    TechnicalGasCapacityInputs gas_capacity = 2;
+    TankerSensitivityInputs tanker_sensitivity = 3;
+    FixedBaseCostInputs fixed_base_cost = 6;
+    ScopedQuantityInputs scoped_quantity = 7;
+    CohortSensitivityInputs cohort_sensitivity = 8;
+    ConditionalMetricInputs conditional_metric = 9;
+  }
+  repeated UncoveredEffect uncovered_effects = 4;
+  bool no_module = 5;
+}
+
+enum InputBasis {
+  INPUT_BASIS_UNSPECIFIED = 0;
+  SUPPLIED_IN_TEXT = 1;
+  VERIFIED_REFERENCE = 2;
+  AGENT_ILLUSTRATIVE = 3;
+}
+
+enum UncoveredEffect {
+  UNCOVERED_EFFECT_UNSPECIFIED = 0;
+  PORTFOLIO_VALUATION = 1;
+  MARKET_REACTION = 2;
+  ABSOLUTE_TANKER_FLOW = 3;
+  ACTUAL_GAS_DELIVERIES = 4;
+  EXPORT_VOLUMES = 5;
+  ABSOLUTE_TRANSIT_VOLUME = 6;
+  ACTUAL_VOYAGE_RETURNS = 7;
+  ACTUAL_LNG_DELIVERIES = 8;
+  ACTUAL_CRUDE_OUTPUT = 9;
+  OTHER_EVENT_CHANNELS = 10;
+  ACTUAL_ACTIVITY = 11;
+}
+
+message StatedTransferInputs {
+  uint32 days_before_suspension = 1;
+  optional uint32 completed_transfers = 2;
+  InputBasis basis = 3;
+}
+
+message TechnicalGasCapacityInputs {
+  market_data.v1.ReferenceCapacityResult rated_capacity_bcf_per_year = 1;
+  uint32 months = 2;
+  uint32 utilization_pct = 3;
+  InputBasis operating_condition_basis = 4;
+  InputBasis rating_basis = 5;
+}
+
+message TankerSensitivityInputs {
+  uint32 months = 1;
+  repeated uint32 affected_pct_of_baseline = 2;
+  repeated uint32 cancelled_pct_of_affected_after_replacement = 3;
+  InputBasis horizon_basis = 4;
+  InputBasis grid_basis = 5;
+  string grid_version = 6;
+}
+
+message FixedBaseCostInputs {
+  string channel = 1;
+  uint32 exposure_units = 2;
+  repeated uint32 rate_decrease_bps = 3;
+  InputBasis exposure_basis = 4;
+  InputBasis rate_basis = 5;
+  string grid_version = 6;
+}
+
+message ScopedQuantityInputs {
+  scenario_agent.v1.ScopedQuantityChannel channel = 1;
+  uint32 months = 2;
+  repeated uint32 restricted_pct = 3;
+  InputBasis period_basis = 4;
+  InputBasis share_basis = 5;
+  string grid_version = 6;
+  string relative_end = 7;
+  string relative_start = 8;
+}
+
+message CohortSensitivityInputs {
+  scenario_agent.v1.CohortChannel channel = 1;
+  repeated uint32 cohort_share_pct = 2;
+  repeated uint32 within_cohort_pct = 3;
+  InputBasis grid_basis = 4;
+  string grid_version = 5;
+  string denominator = 6;
+  string first_axis = 7;
+  string second_axis = 8;
+}
+
+message ConditionalMetricInputs {
+  scenario_agent.v1.ConditionalChannel channel = 1;
+  string evidence = 2; // Exact quote from the pinned input.
+  InputBasis basis = 3;
+}
+
 message ModuleQualification {
   module_registry.v1.ModuleRef ref = 1;
   string review_id = 2;
@@ -77,6 +178,11 @@ message ReportContext {
   string selection_reason = 10;
   repeated string shock_overrides = 11;
   bytes selected_recommendation_json = 12; // Exact Discovery payload, internal audit only.
+  scenario_agent.v1.IssuerInterestScope issuer_interest = 13;
+  scenario_agent.v1.TankerFlowScope tanker_flow = 14; // Trusted planner only, no portfolio outputs.
+  scenario_agent.v1.StatedTransferOutcome stated_transfers = 15; // From the explicit user condition; never an Engine driver.
+  scenario_agent.v1.GasCapacityOutcome gas_capacity = 16; // Trusted planning reference and hypothesis inputs.
+  scenario_agent.v1.TankerSensitivity tanker_sensitivity = 17; // Planner-supplied illustrative grid, no absolute volume.
 }
 
 message Branch {
@@ -108,6 +214,7 @@ message RunReport {
   Branch base = 2;
   Branch stress = 3;
   scenario_agent.v1.ScenarioReport report = 4; // Existing Gateway contract.
+  NonPortfolioPlan non_portfolio_plan = 5; // Internal audit; absent in legacy records.
 }
 
 // Internal API on the Simulation Service endpoint, for the trusted workflow.

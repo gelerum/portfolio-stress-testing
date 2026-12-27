@@ -1,0 +1,12 @@
+{
+  "id": "regional_infrastructure_outage__base_brent",
+  "version": 1,
+  "target": "base_brent",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-infrastructure-outage. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-brent/v1/suite.json", "sha256": "32a65525b47a0809b9d2a13a31c7d8ac5d0a1ff012d4c8e1e4c5fabdbdbfdfd0"},
+  "observations": {"ref_base_brent_usd": 64.0},
+  "cases": [
+    {"name": "base_brent_usd", "field": "base_brent_usd", "expected": {"series": {"2025-03-01": 64.0, "2025-03-02": 64.0}}}
+  ]
+}

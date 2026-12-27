@@ -11,7 +11,7 @@ COPY proto/market_data proto/market_data
 COPY proto/portfolio proto/portfolio
 WORKDIR /app/services/scenario-agent
 COPY services/scenario-agent/pyproject.toml services/scenario-agent/uv.lock ./
-COPY services/scenario-agent/scenario_workflow.py services/portfolio/portfolio_snapshot.py services/portfolio/portfolio_client.py ./
+COPY services/scenario-agent/scenario_workflow.py services/scenario-agent/semantic_planner.py services/scenario-agent/price_level.py services/scenario-agent/issuer_interest.py services/scenario-agent/tanker_flow_intake.py services/portfolio/portfolio_snapshot.py services/portfolio/portfolio_client.py ./
 RUN uv sync --locked --no-dev && useradd --system --no-create-home scenario
 ENV PYTHONPATH=/app/proto PYTHONDONTWRITEBYTECODE=1
 RUN chmod -R a+rX /app/proto && chmod a+r ./*.py

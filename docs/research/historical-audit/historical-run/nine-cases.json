@@ -1,0 +1,462 @@
+[
+  {
+    "artifacts": {
+      "-25": "6b243ece37f1f8899b7f27e5c670bc43f52d523def8f390d873122ba7cfe92b3",
+      "25": "babfa785ded46b38af2244b4d14ead6c03c70a7a4d9931799a10210050c7a950"
+    },
+    "evaluation": {
+      "checkpoints": {
+        "-25": {
+          "base": {
+            "date": "2022-09-16",
+            "error_percentage_points": 11.86739145941319,
+            "forecast_price": 13458.56,
+            "forecast_return_pct": 0.0,
+            "observed_price": 11861.38,
+            "observed_return_pct": -11.86739145941319
+          },
+          "mae_pp": {
+            "base": 14.593574646916164,
+            "stress": 11.857206804010055
+          },
+          "stress": {
+            "date": "2022-09-16",
+            "error_percentage_points": 9.131023616507083,
+            "forecast_price": 13090.284292041775,
+            "forecast_return_pct": -2.7363678429061067,
+            "observed_price": 11861.38,
+            "observed_return_pct": -11.86739145941319
+          }
+        },
+        "25": {
+          "base": {
+            "date": "2022-09-16",
+            "error_percentage_points": 11.86739145941319,
+            "forecast_price": 13458.56,
+            "forecast_return_pct": 0.0,
+            "observed_price": 11861.38,
+            "observed_return_pct": -11.86739145941319
+          },
+          "mae_pp": {
+            "base": 14.593574646916164,
+            "stress": 17.32994248982228
+          },
+          "stress": {
+            "date": "2022-09-16",
+            "error_percentage_points": 14.603759302319308,
+            "forecast_price": 13826.835707958226,
+            "forecast_return_pct": 2.736367842906118,
+            "observed_price": 11861.38,
+            "observed_return_pct": -11.86739145941319
+          }
+        }
+      },
+      "main_shock_bp": 25,
+      "source": {
+        "dataset": "alfred.NASDAQ100",
+        "last_observation": "2022-09-16",
+        "origin": "live",
+        "rows": 129,
+        "sha256": "e8278ebeb148f9a629dc24a13b4555f8ca215c345d2f0ab3cc69c3652826c571",
+        "source_unit": "index_points",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=NASDAQ100&cosd=2022-03-15&coed=2022-09-16&vintage_date=2022-09-19",
+        "vintage": "2022-09-19"
+      }
+    },
+    "independent_admission": "archived_run_scoped_evidence_not_a_new_registry_admission",
+    "observations": [
+      {
+        "dataset": "alfred.NASDAQ100",
+        "last_observation": "2022-03-15",
+        "origin": "live",
+        "rows": 1059,
+        "sha256": "d5c9d863e2d1c4e11f76f1b0aff314b13a1931b3934257198ff937171833494d",
+        "source_unit": "index_points",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=NASDAQ100&cosd=2018-01-01&coed=2022-03-15&vintage_date=2022-03-15",
+        "vintage": "2022-03-15"
+      },
+      {
+        "dataset": "alfred.DGS2",
+        "last_observation": "2022-03-14",
+        "origin": "live",
+        "rows": 1050,
+        "sha256": "774a5ebc862cbe99730c25a022c55b528bdc6734d55e7e2feffbbf816b936e43",
+        "source_unit": "percent",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS2&cosd=2018-01-01&coed=2022-03-15&vintage_date=2022-03-15",
+        "vintage": "2022-03-15"
+      }
+    ],
+    "plan": {
+      "as_of": "2022-03-15",
+      "event": "Начало цикла повышения ставки ФРС",
+      "event_date": "2022-03-16",
+      "horizon": "6M",
+      "id": "fed-hike-nasdaq100",
+      "instrument": "NASDAQ-100",
+      "requirements": [
+        {
+          "dataset": "alfred.NASDAQ100",
+          "key": "index_history",
+          "kind": "observation",
+          "unit": "index_points",
+          "vintage": "2022-03-15"
+        },
+        {
+          "dataset": "alfred.DGS2",
+          "key": "yield_history",
+          "kind": "observation",
+          "unit": "percent",
+          "vintage": "2022-03-15"
+        },
+        {
+          "kind": "model",
+          "role": "index_yield_response"
+        },
+        {
+          "basis": "illustrative",
+          "kind": "shock_parameter",
+          "main_bp": 25,
+          "parameter": "yield_shock_ratio",
+          "sensitivity_bp": [
+            -25,
+            0,
+            25
+          ]
+        }
+      ],
+      "shock": "Повышение ставки относительно ожиданий рынка меняет ставку дисконтирования технологических компаний.",
+      "unit": "index_points"
+    },
+    "qualification": "archived",
+    "run_id": "e8f875bb-b9b8-4469-ad31-54ce7722dbd8",
+    "source": "live",
+    "state": "sealed"
+  },
+  {
+    "blocker": "No verified data adapter or executable historical route for this case.",
+    "evaluation": null,
+    "plan": {
+      "as_of": "2023-03-09",
+      "event": "Закрытие Silicon Valley Bank",
+      "event_date": "2023-03-10",
+      "horizon": "1M",
+      "id": "svb-kre",
+      "instrument": "KRE",
+      "requirements": [
+        {
+          "kind": "observation",
+          "query": "Котировки ETF KRE"
+        },
+        {
+          "kind": "observation",
+          "query": "Показатели депозитов или стоимости фондирования региональных банков"
+        },
+        {
+          "kind": "model",
+          "query": "Отклик банковского ETF на стресс фондирования."
+        }
+      ],
+      "shock": "Отток депозитов и рост стоимости фондирования создают стресс для региональных банков.",
+      "unit": "USD/share"
+    },
+    "qualification": "archived",
+    "run_id": "ce860e36-b878-4558-b45a-5a48b09bcd8b",
+    "source": "live",
+    "state": "blocked_unsupported_adapter"
+  },
+  {
+    "blocker": "No verified data adapter or executable historical route for this case.",
+    "evaluation": null,
+    "plan": {
+      "as_of": "2023-07-14",
+      "event": "Прекращение черноморской зерновой сделки",
+      "event_date": "2023-07-17",
+      "horizon": "1M",
+      "id": "black-sea-wheat",
+      "instrument": "CBOT ZW Sep 2023",
+      "requirements": [
+        {
+          "kind": "observation",
+          "query": "Дневные расчётные цены сентябрьского контракта ZW 2023"
+        },
+        {
+          "kind": "observation",
+          "query": "Объём экспорта через черноморский коридор"
+        },
+        {
+          "kind": "observation",
+          "query": "Пропускная способность альтернативных маршрутов"
+        },
+        {
+          "kind": "model",
+          "query": "Доступный экспорт и его передача в ZW. Текущая цепочка связывает урожай с месячной ценой HRW в USD/т."
+        }
+      ],
+      "shock": "Сокращение доступного морского экспорта пшеницы при исходно неизменном урожае увеличивает стоимость поставки.",
+      "unit": "USD/bu"
+    },
+    "qualification": "archived",
+    "run_id": "ab8b757a-a216-4a96-acda-84ab048c2482",
+    "source": "live",
+    "state": "blocked_unsupported_adapter"
+  },
+  {
+    "blocker": "No verified data adapter or executable historical route for this case.",
+    "evaluation": null,
+    "plan": {
+      "as_of": "2023-12-14",
+      "event": "Нарушение судоходства в Красном море",
+      "event_date": "2023-12-15",
+      "horizon": "3M",
+      "id": "red-sea-maersk",
+      "instrument": "MAERSK-B.CO",
+      "requirements": [
+        {
+          "kind": "observation",
+          "query": "Котировки и корпоративные действия Maersk B"
+        },
+        {
+          "kind": "observation",
+          "query": "Фрахтовые ставки, объёмы перевозок, длительность маршрута и цена топлива"
+        },
+        {
+          "kind": "model",
+          "query": "Экономика контейнерного маршрута и отклик оценки перевозчика."
+        }
+      ],
+      "shock": "Обход Африки увеличивает длительность рейса и расход топлива; изменение фрахтовых ставок одновременно влияет на выручку.",
+      "unit": "DKK/share"
+    },
+    "qualification": "archived",
+    "run_id": "37b8fc5e-002d-4c90-b2a2-2eb10de07ed2",
+    "source": "live",
+    "state": "blocked_unsupported_adapter"
+  },
+  {
+    "blocker": "No PIT estimate of net ETF inflows or admitted price response.",
+    "evaluation": null,
+    "observations": [
+      {
+        "dataset": "alfred.CBBTCUSD",
+        "last_observation": "2024-01-09",
+        "origin": "live",
+        "rows": 2199,
+        "sha256": "2cc58fb40647cdca7276302a2b7e414426054a2ee596ac5e169ec17734647bee",
+        "source_unit": "USD/BTC",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CBBTCUSD&cosd=2018-01-01&coed=2024-01-09&vintage_date=2024-01-09",
+        "vintage": "2024-01-09"
+      }
+    ],
+    "plan": {
+      "as_of": "2024-01-09",
+      "event": "Одобрение спотовых Bitcoin ETF в США",
+      "event_date": "2024-01-10",
+      "horizon": "3M",
+      "id": "spot-etf-bitcoin",
+      "instrument": "BTC/USD",
+      "requirements": [
+        {
+          "kind": "observation",
+          "query": "Суточная цена BTC/USD с фиксированным временем закрытия"
+        },
+        {
+          "kind": "observation",
+          "query": "Сценарные ожидания притока на дату оценки"
+        },
+        {
+          "kind": "model",
+          "query": "Отклик BTC на приток капитала через ETF."
+        },
+        {
+          "dataset": "alfred.CBBTCUSD",
+          "key": "btc_history",
+          "kind": "observation",
+          "unit": "USD/BTC",
+          "vintage": "2024-01-09"
+        }
+      ],
+      "shock": "Доступ через ETF меняет ожидаемые чистые притоки и спрос на биткоин.",
+      "unit": "USD/BTC"
+    },
+    "qualification": "archived",
+    "run_id": "00630364-465e-4cd7-bc65-ce251a793764",
+    "source": "live",
+    "state": "blocked_missing_model"
+  },
+  {
+    "blocker": "Exact cutoff FX mark and JGB vintages unavailable; no admitted spread-to-FX model.",
+    "evaluation": null,
+    "observations": [
+      {
+        "dataset": "alfred.DEXJPUS",
+        "last_observation": "2024-07-26",
+        "origin": "live",
+        "rows": 1640,
+        "sha256": "357c1f9caa128701044cf5a2544064fc76e74f6e9e4ce386ae7bc82719b3f259",
+        "source_unit": "JPY/USD",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXJPUS&cosd=2018-01-01&coed=2024-07-30&vintage_date=2024-07-30",
+        "vintage": "2024-07-30"
+      },
+      {
+        "dataset": "alfred.DGS2",
+        "last_observation": "2024-07-29",
+        "origin": "live",
+        "rows": 1644,
+        "sha256": "b7d2e438f77e1a0eb509340e3aa9e662b5fc93b64ee5906b1491d54f05fddfcd",
+        "source_unit": "percent",
+        "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS2&cosd=2018-01-01&coed=2024-07-30&vintage_date=2024-07-30",
+        "vintage": "2024-07-30"
+      }
+    ],
+    "plan": {
+      "as_of": "2024-07-30",
+      "event": "Повышение ставки Банком Японии",
+      "event_date": "2024-07-31",
+      "horizon": "14D",
+      "id": "boj-hike-usdjpy",
+      "instrument": "USD/JPY",
+      "requirements": [
+        {
+          "kind": "observation",
+          "query": "Дневной курс в иенах за доллар"
+        },
+        {
+          "kind": "observation",
+          "query": "Ожидаемые ставки США и Японии"
+        },
+        {
+          "kind": "model",
+          "query": "Курсовой отклик на дифференциал ставок."
+        },
+        {
+          "dataset": "alfred.DEXJPUS",
+          "key": "boj_fx_history",
+          "kind": "observation",
+          "unit": "JPY/USD",
+          "vintage": "2024-07-30"
+        },
+        {
+          "dataset": "alfred.DGS2",
+          "key": "boj_us_yield",
+          "kind": "observation",
+          "unit": "percent",
+          "vintage": "2024-07-30"
+        }
+      ],
+      "shock": "Изменение ожидаемой разницы ставок США и Японии стимулирует выкуп иены при закрытии carry trade.",
+      "unit": "JPY/USD"
+    },
+    "qualification": "archived",
+    "run_id": "6e0b58db-a4f0-4183-864c-248453b23782",
+    "source": "live",
+    "state": "blocked_missing_model"
+  },
+  {
+    "blocker": "No verified data adapter or executable historical route for this case.",
+    "evaluation": null,
+    "plan": {
+      "as_of": "2025-01-24",
+      "event": "Переоценка спроса на вычисления после новостей о DeepSeek",
+      "event_date": "2025-01-27",
+      "horizon": "1M",
+      "id": "deepseek-nvda",
+      "instrument": "NVDA",
+      "requirements": [
+        {
+          "kind": "observation",
+          "query": "Скорректированные котировки NVDA"
+        },
+        {
+          "kind": "observation",
+          "query": "Рыночный или отраслевой индекс"
+        },
+        {
+          "kind": "observation",
+          "query": "Независимая сценарная величина пересмотра спроса"
+        },
+        {
+          "kind": "model",
+          "query": "Отклик NVDA на технологический шок с учётом рыночного фактора."
+        }
+      ],
+      "shock": "Пересмотр ожидаемого спроса на вычислительные мощности меняет оценку NVIDIA.",
+      "unit": "USD/share"
+    },
+    "qualification": "archived",
+    "run_id": "b0d16c58-31d3-4e00-99e2-4d59e98afe95",
+    "source": "live",
+    "state": "blocked_unsupported_adapter"
+  },
+  {
+    "blocker": "No verified data adapter or executable historical route for this case.",
+    "evaluation": null,
+    "plan": {
+      "as_of": "2025-04-03",
+      "event": "Экспортные ограничения Китая на редкоземельные элементы",
+      "event_date": "2025-04-04",
+      "horizon": "3M",
+      "id": "china-rare-earth-mp",
+      "instrument": "MP",
+      "requirements": [
+        {
+          "kind": "observation",
+          "query": "Перечень затронутых продуктов и их экспорт"
+        },
+        {
+          "kind": "observation",
+          "query": "Продуктовая структура выручки MP Materials"
+        },
+        {
+          "kind": "observation",
+          "query": "Котировки MP"
+        },
+        {
+          "kind": "model",
+          "query": "Ограничение экспорта конкретных продуктов и передача изменения цен в стоимость акции MP."
+        }
+      ],
+      "shock": "Ограничение экспорта отдельных продуктов меняет доступность поставок и оценку альтернативных производителей.",
+      "unit": "USD/share"
+    },
+    "qualification": "archived",
+    "run_id": "49bc5850-e237-4d22-90a7-733262af52e3",
+    "source": "live",
+    "state": "blocked_unsupported_adapter"
+  },
+  {
+    "blocker": "No verified data adapter or executable historical route for this case.",
+    "evaluation": null,
+    "plan": {
+      "as_of": "2026-02-10",
+      "event": "Сокращение квот добычи никелевой руды в Индонезии",
+      "event_date": "2026-02-11",
+      "horizon": "3M",
+      "id": "indonesia-nickel-quota",
+      "instrument": "LME Nickel Cash",
+      "requirements": [
+        {
+          "kind": "observation",
+          "query": "Квоты, ожидаемая загрузка и содержание никеля в руде"
+        },
+        {
+          "kind": "observation",
+          "query": "Доля Индонезии в выпуске региона"
+        },
+        {
+          "kind": "observation",
+          "query": "Дневной LME Nickel Cash Settlement"
+        },
+        {
+          "kind": "model",
+          "query": "Квота страны → изменение регионального выпуска с задержкой. Для дневной цены требуется модель точного ориентира LME Cash."
+        }
+      ],
+      "shock": "Сокращение квоты ограничивает ожидаемый выпуск содержащегося никеля и меняет мировое предложение.",
+      "unit": "USD/t"
+    },
+    "qualification": "archived",
+    "run_id": "27a297dc-ae3a-4476-926b-5da3d6df2e8d",
+    "source": "live",
+    "state": "blocked_unsupported_adapter"
+  }
+]

@@ -47,6 +47,21 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(proposal["source_ids"], [])
         self.assertEqual(proposal["description"], data["custom_text"])
 
+    def test_generation_timing_logs_counts_and_failures(self):
+        data = self.data()
+        data["mode"] = "llm"
+        logger = "scenario_discovery.scenarios.discovery"
+        with (patch(f"{logger}.generate_with_llm", return_value=[]),
+              self.assertLogs(logger, level="INFO") as logs):
+            self.assertEqual(discover(data)["scenarios"], [])
+        self.assertRegex(logs.output[0], r"candidates=\d+ cards=0 duration=\d+\.\d+s")
+        with (patch(f"{logger}.generate_with_llm", side_effect=ValueError("private source text")),
+              self.assertLogs(logger, level="INFO") as logs,
+              self.assertRaises(ValueError)):
+            discover(data)
+        self.assertIn("result=ValueError", logs.output[0])
+        self.assertNotIn("private source text", logs.output[0])
+
     def test_multi_factor_article_keeps_second_topic_and_output_has_no_urls(self):
         data = self.data()
         oil = next(article for article in data["news_pack"]["articles"] if "нефти" in article["title"])
@@ -103,6 +118,6 @@ class DiscoveryTests(unittest.TestCase):
             validate_scenarios(scenarios, result["context"], result["articles"])
         data = self.data()
         data["mode"] = "llm"
-        with patch("scenario_discovery.scenarios.llm.urlopen", side_effect=TimeoutError):
-            with self.assertRaisesRegex(ValueError, "LLM недоступна"):
-                discover(data)
+        with (patch("scenario_discovery.scenarios.llm.urlopen", side_effect=TimeoutError),
+              self.assertRaisesRegex(ValueError, "LLM недоступна")):
+            discover(data)

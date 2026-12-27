@@ -1,0 +1,10 @@
+{
+  "id": "index_yield_response",
+  "independent_review_passed": true,
+  "origin_run_id": "c886ecb9-9243-47b7-9d3f-f15922556660",
+  "other_run": "FAILED_PRECONDITION",
+  "review_receipt_present": true,
+  "sha256": "57cb30de0cf32427bf3c55e5712ca394720c35f22efcfb6620c56c0e218a1bbc",
+  "status": "AUTO_VERIFIED",
+  "version": 1
+}

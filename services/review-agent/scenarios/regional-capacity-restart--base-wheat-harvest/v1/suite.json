@@ -1,0 +1,16 @@
+{
+  "id": "regional_capacity_restart__base_wheat_harvest",
+  "version": 1,
+  "target": "base_wheat_harvest",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-wheat-harvest/v1/suite.json", "sha256": "2f30a62dd054d93808e3069d5a7cf178f73d236afab8c0de8d5ee16c8db66ae9"},
+  "observations": {"ref_wheat_harvest_europe_ex_russia": 7800.0, "ref_wheat_harvest_asia": 11011.0, "ref_wheat_harvest_americas": 8540.0, "ref_wheat_harvest_africa": 1230.0, "ref_wheat_harvest_russia": 4960.0},
+  "cases": [
+    {"name": "wheat_harvest_europe_ex_russia", "field": "wheat_harvest_europe_ex_russia", "expected": {"series": {"2025-03-01": 7800.0, "2025-03-02": 7800.0}}},
+    {"name": "wheat_harvest_asia", "field": "wheat_harvest_asia", "expected": {"series": {"2025-03-01": 11011.0, "2025-03-02": 11011.0}}},
+    {"name": "wheat_harvest_americas", "field": "wheat_harvest_americas", "expected": {"series": {"2025-03-01": 8540.0, "2025-03-02": 8540.0}}},
+    {"name": "wheat_harvest_africa", "field": "wheat_harvest_africa", "expected": {"series": {"2025-03-01": 1230.0, "2025-03-02": 1230.0}}},
+    {"name": "wheat_harvest_russia", "field": "wheat_harvest_russia", "expected": {"series": {"2025-03-01": 4960.0, "2025-03-02": 4960.0}}}
+  ]
+}

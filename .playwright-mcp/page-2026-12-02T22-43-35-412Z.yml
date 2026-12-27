@@ -1,0 +1,38 @@
+- generic [ref=e5]:
+  - generic [ref=e7]: 09:28
+  - main [ref=e13]:
+    - generic [ref=e202]:
+      - button "К аналитике" [ref=e203] [cursor=pointer]
+      - generic [ref=e206]: Аналитика
+    - heading "Стресс-тест портфеля" [level=1] [ref=e207]
+    - generic [ref=e208]:
+      - strong [ref=e209]: Учебный портфель
+      - generic [ref=e210]: "Позиций: 13 · 28.11.2026"
+    - generic [ref=e211]:
+      - button "Свой сценарий Опишите, что хотите проверить" [expanded] [ref=e212] [cursor=pointer]:
+        - generic [ref=e213]:
+          - strong [ref=e214]: Свой сценарий
+          - generic [ref=e215]: Опишите, что хотите проверить
+      - generic [ref=e241]:
+        - text: Описание сценария
+        - textbox "Описание сценария" [active] [ref=e242]:
+          - /placeholder: "Например: акции МТС подешевеют на 7%"
+    - region "Сценарии" [ref=e216]:
+      - generic [ref=e217]:
+        - heading "Сценарии" [level=2] [ref=e218]
+        - button "Обновить" [disabled] [ref=e219]
+      - status [ref=e222]
+      - status [ref=e225]: Ищем свежие гипотезы. Подготовленные сценарии уже доступны для запуска.
+      - group "Выбор сценария" [ref=e226]:
+        - generic [ref=e228]:
+          - generic [ref=e229] [cursor=pointer]:
+            - checkbox "Изменение предложения нефти" [ref=e230]
+            - generic [ref=e231]:
+              - strong [ref=e232]: Изменение предложения нефти
+              - generic [ref=e233]: Как изменение предложения нефти через цену Brent влияет на позиции портфеля?
+              - generic [ref=e235]: Подготовлен · ограниченное покрытие портфеля
+          - 'button "Детали: Изменение предложения нефти" [ref=e236] [cursor=pointer]': Детали
+    - paragraph [ref=e237]: Стресс-тест сравнивает сценарий с базой. Это не прогноз.
+  - generic [ref=e238]:
+    - status [ref=e239]: Обновляем подборку
+    - button "Рассчитать" [disabled] [ref=e240]

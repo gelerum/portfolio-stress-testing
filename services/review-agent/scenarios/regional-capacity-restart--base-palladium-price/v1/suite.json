@@ -1,0 +1,13 @@
+{
+  "id": "regional_capacity_restart__base_palladium_price",
+  "version": 1,
+  "target": "base_palladium_price",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-palladium-price/v1/suite.json", "sha256": "5fffbf1d11c261c0d8d366f2429bbf1ab0f23e35a3a072bdf38864dd765d8170"},
+  "drivers": {"palladium_usd_per_toz_change": {"stress": -0.12}},
+  "cases": [
+    {"name": "palladium_usd_per_toz", "field": "palladium_usd_per_toz", "expected": {"series": {"2025-03-01": 1000.0, "2025-03-02": 880.0}}},
+    {"name": "palladium_usd_per_toz_effect", "field": "palladium_usd_per_toz", "baseline_drivers": ["palladium_usd_per_toz_change"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": -120.0}}}
+  ]
+}

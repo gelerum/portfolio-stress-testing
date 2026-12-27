@@ -1,0 +1,164 @@
+{
+  "id": "tanker_grounding_oil_supply",
+  "version": 1,
+  "target": "oil_supply",
+  "contract": "For a temporary grounding under an 80 million bbl/day world baseline, a 20 million bbl/day transit loss reduces available supply to 60. The pinned inverse-elasticity Brent stage reprices 75 to 100 and returns to 75 after clearance.",
+  "dependencies": [
+    {
+      "id": "oil_price",
+      "version": 5,
+      "sha256": "bbbf2a3b237f3e53a0a5066be0e4ee5cf83767d5870c66ddb62a4922570e7bca"
+    }
+  ],
+  "snapshot": {
+    "file": "../../hormuz-oil-supply/v2/snapshot.json",
+    "sha256": "ef1d440537e7e19cfd26fa186f16d103ea4fdc95b0d0241e7810cb54906dc09a"
+  },
+  "specification": {
+    "schema_version": "1",
+    "timeline": {
+      "start": "2026-02-26",
+      "end": "2026-03-02"
+    },
+    "fields": {
+      "closure_active": {
+        "kind": "bool"
+      },
+      "world_baseline_supply": {
+        "kind": "number",
+        "unit": "million_bbl/day",
+        "minimum": 5e-324
+      },
+      "hormuz_baseline_flow": {
+        "kind": "number",
+        "unit": "million_bbl/day",
+        "minimum": 0
+      },
+      "hormuz_scenario_flow": {
+        "kind": "number",
+        "unit": "million_bbl/day",
+        "minimum": 0
+      },
+      "gross_supply_loss": {
+        "kind": "number",
+        "unit": "million_bbl/day",
+        "minimum": 0
+      },
+      "supply_compensation": {
+        "kind": "number",
+        "unit": "million_bbl/day",
+        "minimum": 0
+      },
+      "available_oil_supply": {
+        "kind": "number",
+        "unit": "million_bbl/day",
+        "minimum": 5e-324
+      },
+      "supply_ratio": {
+        "kind": "number",
+        "unit": "1",
+        "minimum": 5e-324,
+        "maximum": 1
+      },
+      "base_brent_usd": {
+        "kind": "number",
+        "unit": "USD/bbl"
+      },
+      "oil_demand_elasticity": {
+        "kind": "number",
+        "unit": "1"
+      },
+      "brent_usd": {
+        "kind": "number",
+        "unit": "USD/bbl"
+      },
+      "brent_daily_return": {
+        "kind": "number",
+        "unit": "1"
+      }
+    },
+    "observed": {
+      "hormuz_flow": {
+        "kind": "number",
+        "unit": "million_bbl/day"
+      }
+    },
+    "drivers": {
+      "world_baseline_supply": {
+        "default": 80
+      },
+      "closure_active": {
+        "default": false,
+        "periods": [
+          {
+            "start": "2026-02-28",
+            "end": "2026-03-01",
+            "value": true
+          }
+        ]
+      },
+      "base_brent_usd": {
+        "default": 75
+      },
+      "oil_demand_elasticity": {
+        "default": 1
+      }
+    },
+    "reducers": {
+      "available_oil_supply": {
+        "mode": "baseline",
+        "base": {
+          "op": "current",
+          "name": "world_baseline_supply"
+        }
+      }
+    },
+    "initial": {
+      "brent_usd": [
+        75
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "available_oil_supply",
+      "field": "available_oil_supply",
+      "expected": {
+        "series": {
+          "2026-02-26": 80,
+          "2026-02-27": 80,
+          "2026-02-28": 60,
+          "2026-03-01": 60,
+          "2026-03-02": 80
+        }
+      }
+    },
+    {
+      "name": "supply_ratio",
+      "field": "supply_ratio",
+      "expected": {
+        "series": {
+          "2026-02-26": 1,
+          "2026-02-27": 1,
+          "2026-02-28": 0.75,
+          "2026-03-01": 0.75,
+          "2026-03-02": 1
+        }
+      }
+    },
+    {
+      "name": "brent_usd",
+      "field": "brent_usd",
+      "exact": false,
+      "expected": {
+        "series": {
+          "2026-02-26": 75,
+          "2026-02-27": 75,
+          "2026-02-28": 100,
+          "2026-03-01": 100,
+          "2026-03-02": 75
+        }
+      }
+    }
+  ]
+}

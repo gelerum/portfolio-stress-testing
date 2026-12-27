@@ -1,0 +1,105 @@
+{
+  "scenarioNumber": 6,
+  "environment": "local_isolated_postgresql_http",
+  "readAfterServiceRestart": true,
+  "state": "partial",
+  "report": {
+    "scenarioId": "custom-bb932611-91c6-4ff5-b941-ad32cef1c817",
+    "runId": "bb932611-91c6-4ff5-b941-ad32cef1c817",
+    "title": "Чувствительность танкерного потока через Ормуз",
+    "source": "Условие пользователя и иллюстративная сетка Scenario Agent",
+    "limitations": [
+      "Из текста: пролив открыт; окно — один месяц; прочие суда не затронуты.",
+      "Допущение агента: 25%, 50%, 75% базового танкерного объёма затронуты.",
+      "Допущение агента: после замещения отменено 10%, 25%, 50% затронутого объёма.",
+      "Потеря как доля от базы = затронутая доля × доля отмен внутри неё.",
+      "Это сетка чувствительности, не прогноз или оценка вероятности. Базовый поток в баррелях и стоимость портфеля не оценивались."
+    ],
+    "series": [],
+    "positions": [],
+    "coverage": {
+      "modeledPositions": 0,
+      "totalPositions": 0,
+      "comparisonDates": 0
+    },
+    "passport": {
+      "selectionReason": "Ормузский пролив открыт, но крупные страховщики на месяц перестают покрывать проход танкеров. Другие суда продолжают ходить по прежнему расписанию.",
+      "scenarioAssumptions": [
+        "Из текста: пролив открыт; окно — один месяц; прочие суда не затронуты.",
+        "Допущение агента: 25%, 50%, 75% базового танкерного объёма затронуты.",
+        "Допущение агента: после замещения отменено 10%, 25%, 50% затронутого объёма.",
+        "Потеря как доля от базы = затронутая доля × доля отмен внутри неё.",
+        "Это сетка чувствительности, не прогноз или оценка вероятности. Базовый поток в баррелях и стоимость портфеля не оценивались."
+      ],
+      "sourceIds": [],
+      "marketCutoff": "",
+      "marketObservations": [],
+      "snapshotSha256": "",
+      "modules": [],
+      "comparisonKey": "",
+      "stressSha256": "",
+      "shockOverrides": []
+    },
+    "tankerSensitivity": {
+      "parameterBasis": "agent_illustrative",
+      "months": 1,
+      "affectedPct": [
+        25,
+        50,
+        75
+      ],
+      "cancelledWithinAffectedPct": [
+        10,
+        25,
+        50
+      ],
+      "points": [
+        {
+          "affectedPct": 25,
+          "cancelledWithinAffectedPct": 10,
+          "lostBpsOfBaseline": 250
+        },
+        {
+          "affectedPct": 25,
+          "cancelledWithinAffectedPct": 25,
+          "lostBpsOfBaseline": 625
+        },
+        {
+          "affectedPct": 25,
+          "cancelledWithinAffectedPct": 50,
+          "lostBpsOfBaseline": 1250
+        },
+        {
+          "affectedPct": 50,
+          "cancelledWithinAffectedPct": 10,
+          "lostBpsOfBaseline": 500
+        },
+        {
+          "affectedPct": 50,
+          "cancelledWithinAffectedPct": 25,
+          "lostBpsOfBaseline": 1250
+        },
+        {
+          "affectedPct": 50,
+          "cancelledWithinAffectedPct": 50,
+          "lostBpsOfBaseline": 2500
+        },
+        {
+          "affectedPct": 75,
+          "cancelledWithinAffectedPct": 10,
+          "lostBpsOfBaseline": 750
+        },
+        {
+          "affectedPct": 75,
+          "cancelledWithinAffectedPct": 25,
+          "lostBpsOfBaseline": 1875
+        },
+        {
+          "affectedPct": 75,
+          "cancelledWithinAffectedPct": 50,
+          "lostBpsOfBaseline": 3750
+        }
+      ]
+    }
+  }
+}

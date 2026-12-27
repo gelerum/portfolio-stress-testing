@@ -1,0 +1,42 @@
+{
+  "scenarioNumber": 15,
+  "environment": "local_isolated_postgresql_http",
+  "readAfterServiceRestart": true,
+  "state": "partial",
+  "report": {
+    "scenarioId": "custom-3d685e2d-388d-47bd-81f0-4c6ed322ef9b",
+    "runId": "3d685e2d-388d-47bd-81f0-4c6ed322ef9b",
+    "title": "Переводы до приостановки решения",
+    "source": "Прямо заданное условие пользовательской гипотезы",
+    "limitations": [
+      "За неделю до приостановки решения в гипотезе не проведено ни одного перевода.",
+      "Это условие, а не наблюдение. Реакция рынка и стоимость портфеля не оценивались."
+    ],
+    "series": [],
+    "positions": [],
+    "coverage": {
+      "modeledPositions": 0,
+      "totalPositions": 0,
+      "comparisonDates": 0
+    },
+    "passport": {
+      "selectionReason": "Евросоюз объявляет о разморозке части российских частных активов, а через неделю суд приостанавливает решение. За эту неделю ни одного перевода не успевают провести.",
+      "scenarioAssumptions": [
+        "За неделю до приостановки решения в гипотезе не проведено ни одного перевода.",
+        "Это условие, а не наблюдение. Реакция рынка и стоимость портфеля не оценивались."
+      ],
+      "sourceIds": [],
+      "marketCutoff": "",
+      "marketObservations": [],
+      "snapshotSha256": "",
+      "modules": [],
+      "comparisonKey": "",
+      "stressSha256": "",
+      "shockOverrides": []
+    },
+    "statedTransfers": {
+      "windowDays": 7,
+      "completedTransfers": 0
+    }
+  }
+}

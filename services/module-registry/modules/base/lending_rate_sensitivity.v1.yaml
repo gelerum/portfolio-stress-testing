@@ -1,0 +1,10 @@
+schema_version: '1'
+id: lending_rate_sensitivity
+version: 1
+definition:
+  outputs:
+    annual_gross_interest_change_rub:
+      op: multiply
+      args:
+        - {op: current, name: reference_balance_rub}
+        - {op: current, name: lending_rate_change_ratio}

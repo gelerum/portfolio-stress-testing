@@ -1,0 +1,13 @@
+{
+  "id": "regional_infrastructure_outage__base_lithium_price",
+  "version": 1,
+  "target": "base_lithium_price",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-infrastructure-outage. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-lithium-price/v1/suite.json", "sha256": "ad95f6eb05cbf510a06780fdea8c41f85f7d51d2fd6743c0d03bbbd879e54043"},
+  "drivers": {"lithium_carbonate_usd_per_t_change": {"stress": 0.17}},
+  "cases": [
+    {"name": "lithium_carbonate_usd_per_t", "field": "lithium_carbonate_usd_per_t", "expected": {"series": {"2025-03-01": 12000.0, "2025-03-02": 14040.0}}},
+    {"name": "lithium_carbonate_usd_per_t_effect", "field": "lithium_carbonate_usd_per_t", "baseline_drivers": ["lithium_carbonate_usd_per_t_change"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 2040.0}}}
+  ]
+}

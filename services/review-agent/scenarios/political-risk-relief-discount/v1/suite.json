@@ -1,0 +1,22 @@
+{
+  "id": "political_risk_relief_discount",
+  "version": 1,
+  "target": "political_risk_discount",
+  "fixture": "driver_only_v1",
+  "contract": "Discount a single cash flow with a signed, externally given change in risk premium; easing uncertainty may lower the discount rate. The fixture is synthetic.",
+  "specification": {
+    "schema_version": "1",
+    "timeline": {"start": "2026-01-06", "end": "2026-01-06"},
+    "fields": {
+      "one_year_cash_flow_rub": {"kind": "number", "unit": "RUB", "minimum": 0},
+      "base_discount_rate_ratio": {"kind": "number", "unit": "1", "minimum": 0, "maximum": 1},
+      "political_risk_premium_delta_ratio": {"kind": "number", "unit": "1", "minimum": -0.5, "maximum": 1},
+      "one_year_cash_flow_pv_rub": {"kind": "number", "unit": "RUB", "minimum": 0}
+    },
+    "drivers": {"one_year_cash_flow_rub": {"default": 110}, "base_discount_rate_ratio": {"default": 0.25}, "political_risk_premium_delta_ratio": {"default": 0, "periods": [{"start": "2026-01-06", "end": "2026-01-06", "value": -0.15}]}}
+  },
+  "cases": [
+    {"name": "lower_discount_rate_raises_pv", "field": "one_year_cash_flow_pv_rub", "expected": {"series": {"2026-01-06": 100}}},
+    {"name": "isolated_premium_relief", "field": "one_year_cash_flow_pv_rub", "baseline_drivers": ["political_risk_premium_delta_ratio"], "expected": {"series": {"2026-01-06": 12}}}
+  ]
+}

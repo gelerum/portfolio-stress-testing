@@ -9,7 +9,9 @@ service NewsParser {
 message SearchRequest {
   repeated string queries = 1;
   string as_of = 2;  // ISO 8601 with timezone
+  repeated LexicalQuery lexical_queries = 3;  // optional, aligned with queries
 }
+message LexicalQuery { repeated string terms = 1; }
 message Publication {
   string article_id = 1;
   string title = 2;

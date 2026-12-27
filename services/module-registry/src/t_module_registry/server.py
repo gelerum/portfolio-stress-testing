@@ -91,7 +91,7 @@ class RegistryService(rpc.ModuleRegistryServicer):
     def FindApproved(self, request, context):
         def search():
             return pb.FindApprovedResult(refs=[pb.ModuleRef(id=ref.id, version=ref.version, sha256=ref.sha256)
-                                               for ref in self.store.find_approved(request.module_id)])
+                                               for ref in self.store.find_approved(request.module_id, request.before_version)])
 
         return self._call(context, "coordinator", search)
 

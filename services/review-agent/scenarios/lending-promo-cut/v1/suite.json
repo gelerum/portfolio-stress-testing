@@ -1,0 +1,59 @@
+{
+  "id": "lending_promo_cut",
+  "version": 1,
+  "target": "lending_rate_sensitivity",
+  "fixture": "regional_asof_v1",
+  "contract": "Apply the given annualized rate change to the fixed reference lending balance. Exclude funding costs, changes in loan volume, and stock price.",
+  "test_observations": {},
+  "test_drivers": {
+    "reference_balance_rub": {
+      "field": {
+        "unit": "RUB",
+        "minimum": 0,
+        "maximum": 1000000000.0
+      },
+      "base": 2000000
+    },
+    "lending_rate_change_ratio": {
+      "field": {
+        "unit": "1",
+        "minimum": -0.1,
+        "maximum": 0.1
+      },
+      "base": 0,
+      "stress": -0.01
+    }
+  },
+  "test_outputs": {
+    "annual_gross_interest_change_rub": {
+      "unit": "RUB",
+      "minimum": -100000000.0,
+      "maximum": 100000000.0
+    }
+  },
+  "cases": [
+    {
+      "name": "annualized_interest_level",
+      "field": "annual_gross_interest_change_rub",
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": -20000
+        }
+      }
+    },
+    {
+      "name": "annualized_interest_effect",
+      "field": "annual_gross_interest_change_rub",
+      "baseline_drivers": [
+        "lending_rate_change_ratio"
+      ],
+      "expected": {
+        "series": {
+          "2025-03-01": 0,
+          "2025-03-02": -20000
+        }
+      }
+    }
+  ]
+}

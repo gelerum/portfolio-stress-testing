@@ -1,0 +1,15 @@
+{
+  "schema_version": "1",
+  "timeline": {"start": "2026-02-02", "end": "2026-02-02"},
+  "fields": {
+    "baseline_tanker_oil_flow": {"kind": "number", "unit": "million_bbl/day", "minimum": 0},
+    "affected_insurance_volume_share": {"kind": "number", "unit": "1", "minimum": 0, "maximum": 1},
+    "unreplaced_cancelled_volume_share": {"kind": "number", "unit": "1", "minimum": 0, "maximum": 1},
+    "retained_tanker_oil_flow": {"kind": "number", "unit": "million_bbl/day", "minimum": 0}
+  },
+  "drivers": {
+    "baseline_tanker_oil_flow": {"default": 4},
+    "affected_insurance_volume_share": {"default": 1},
+    "unreplaced_cancelled_volume_share": {"default": 1}
+  }
+}

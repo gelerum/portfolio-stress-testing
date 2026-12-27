@@ -2,10 +2,10 @@
   "schema_version": 1,
   "modules": {
     "oil_supply": [{"id": "hormuz_oil_supply", "version": 2}],
-    "oil_price": [{"id": "hormuz_oil_price", "version": 3}],
+    "oil_price": [{"id": "hormuz_oil_price", "version": 4}],
     "oil_demand": [{"id": "hormuz_oil_demand", "version": 2}],
     "asset_response": [{"id": "hormuz_asset_response", "version": 2}, {"id": "hormuz_asset_response", "version": 3}],
-    "portfolio": [{"id": "hormuz_portfolio", "version": 3}],
+    "portfolio": [{"id": "hormuz_portfolio", "version": 6}],
     "transit": [{"id": "hormuz_transit", "version": 2}],
     "equity_shock_leader": [{"id": "equity_shock_leader", "version": 1}],
     "equity_shock_followers": [{"id": "equity_shock_followers", "version": 1}],
@@ -13,7 +13,7 @@
     "pilot_issuer_positions": [{"id": "pilot_issuer_positions", "version": 1}],
     "bond_default_recovery": [{"id": "bond_default_recovery", "version": 1}],
     "fixed_bond_two_flows": [{"id": "fixed_bond_two_flows", "version": 1}],
-    "ofz_zero_coupon": [{"id": "ofz_zero_coupon", "version": 1}],
+    "ofz_zero_coupon": [{"id": "ofz_zero_coupon", "version": 2}],
     "base_brent": [{"id": "base_brent", "version": 1}],
     "base_cereal_harvest": [{"id": "base_cereal_harvest", "version": 2}],
     "base_coal_price": [{"id": "base_coal_price", "version": 1}],
@@ -63,6 +63,9 @@
     "base_timber_supply_impact": [{"id": "base_timber_supply_impact", "version": 4}],
     "base_wheat_harvest": [{"id": "base_wheat_harvest", "version": 1}],
     "base_wheat_price": [{"id": "base_wheat_price", "version": 1}],
-    "base_wheat_supply_impact": [{"id": "base_wheat_supply_impact", "version": 4}]
+    "base_wheat_supply_impact": [{"id": "base_wheat_supply_impact", "version": 4}],
+    "political_risk_discount": [{"id": "political_succession_discount", "version": 1}, {"id": "political_risk_relief_discount", "version": 1}],
+    "oil_sales_revenue": [{"id": "oil_export_embargo_revenue", "version": 1}, {"id": "oil_sales_exhaustion_revenue", "version": 1}],
+    "insured_tanker_transit": [{"id": "open_strait_insurance_withdrawal", "version": 2}, {"id": "open_canal_insurance_renewal", "version": 2}]
   }
 }

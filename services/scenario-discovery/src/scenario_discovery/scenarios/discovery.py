@@ -1,13 +1,33 @@
 """Select relevant news and build scenario proposals for a portfolio."""
 
+import logging
 from datetime import UTC, datetime
+from time import monotonic
 
 from ..input_files.portfolio import process_portfolio
 from ..input_files.validation import timestamp
 from .close_move import close_move_scenario
 from .factors import FACTORS, context_for, topics
-from .llm import QUESTION, generate_with_llm
+from .llm import generate_with_llm
+from .news_events import group_events
 from .retrieval import ranked_news
+
+LOG = logging.getLogger(__name__)
+
+
+def _generate_news_scenarios(context, selected):
+    if not selected:
+        return []
+    started = monotonic()
+    try:
+        scenarios = generate_with_llm(context, selected)
+    except Exception as exc:
+        LOG.info("Discovery generation: candidates=%d result=%s duration=%.2fs",
+                 len(selected), type(exc).__name__, monotonic() - started)
+        raise
+    LOG.info("Discovery generation: candidates=%d cards=%d duration=%.2fs",
+             len(selected), len(scenarios), monotonic() - started)
+    return scenarios
 
 
 def user_scenario(text):
@@ -18,7 +38,7 @@ def user_scenario(text):
 
 def discover(data, profile_reader=None, close_move_reader=None):
     if not isinstance(data, dict):
-        raise ValueError("Запрос должен быть объектом")
+        raise ValueError("Запрос должен быть объектом")  # noqa: TRY004 - request validation error
     custom = data.get("custom_text", "")
     if custom != "":
         text = user_scenario(custom)
@@ -38,7 +58,7 @@ def discover(data, profile_reader=None, close_move_reader=None):
         if close_move_reader and data["portfolio"].get("synthetic_holdings") is True:
             ranked = ranked_news(context, as_of, limit=144, equity_close_search=True)
             close_move = close_move_scenario({**snapshot, "synthetic_holdings": True}, ranked, close_move_reader)
-            selected = [a for a in ranked if not close_move or a["article_id"] not in close_move["source_ids"]][:8]
+            selected = group_events(ranked, excluded=close_move["source_ids"] if close_move else ())[:8]
         else:
             selected = ranked_news(context, as_of)
     elif mode == "llm" and data.get("local_vector_search"):
@@ -47,7 +67,7 @@ def discover(data, profile_reader=None, close_move_reader=None):
     else:
         selected = select_from_file(context, pack)
     if mode == "llm":
-        scenarios = generate_with_llm(context, selected) if selected else []
+        scenarios = _generate_news_scenarios(context, selected)
         if close_move:
             scenarios = [close_move, *scenarios[:1]]
     else:
@@ -64,10 +84,11 @@ def discover(data, profile_reader=None, close_move_reader=None):
             if len(scenarios) == 2:
                 break
     proposals = []
+    evidence = {row["article_id"]: row for a in selected for row in [a, *a.get("related_sources", [])]}
     for index, scenario in enumerate(scenarios, 1):
-        affected = sorted({ticker for f in context["factors"] if f["id"] in scenario["factor_ids"] for ticker in f["tickers"]})
-        condition = scenario["title"].removeprefix(QUESTION).rstrip("?")
-        scenario = {**scenario, "title": condition[:1].upper() + condition[1:]}
+        affected = affected_tickers(context["factors"], scenario, evidence)
+        title = scenario["title"]
+        scenario = {**scenario, "title": title[:1].upper() + title[1:]}
         fields = ("title", "description", "factor_ids", "source_ids", "assumptions")
         proposals.append({**{key: scenario[key] for key in fields},
                           **{key: scenario[key] for key in ("event_context", "outcomes") if key in scenario},
@@ -77,9 +98,26 @@ def discover(data, profile_reader=None, close_move_reader=None):
                           "affected_tickers": affected, "status": "requires_simulation_planning"})
     articles = [{key: value for key, value in article.items() if key != "source_url"}
                 for article in selected]
-    return {"mode": mode, "portfolio": snapshot, "context": context, "articles": articles,
+    return {"mode": mode, "portfolio": snapshot, "context": {k: v for k, v in context.items() if k != "news_instruments"}, "articles": articles,
             "scenarios": proposals, "rejected_news": pack["rejected"],
             "notice": "Discovery подбирает гипотезы для дальнейшего расчёта. " + context["mapping_notice"]}
+
+
+def affected_tickers(factors, scenario, evidence):
+    affected = set()
+    for factor in factors:
+        factor_id = factor["id"]
+        if factor_id not in scenario["factor_ids"]:
+            continue
+        matches = [evidence[src] for src in scenario["source_ids"]
+                   if src in evidence and factor_id in evidence[src]["factor_ids"]]
+        scopes = [row.get("ticker_scope", {}).get(factor_id) for row in matches]
+        if not scopes or any(scope is None for scope in scopes):
+            affected.update(factor["tickers"])
+        else:
+            scoped = {ticker for scope in scopes for ticker in scope}
+            affected.update(ticker for ticker in factor["tickers"] if ticker.upper() in scoped)
+    return sorted(affected)
 
 
 def select_from_file(context, pack):

@@ -1,0 +1,62 @@
+{
+  "scenarioNumber": 14,
+  "environment": "local_isolated_postgresql_http",
+  "readAfterServiceRestart": true,
+  "storedProtoSha256": "aeeb82d048d04f044620b7ed83a9b7d0d5c9b6328812bd18d18f865fa1c3b12d",
+  "state": "partial",
+  "report": {
+    "scenarioId": "custom-0cd744cf-7615-4c9a-a3b8-e5a7bdf308b5",
+    "runId": "0cd744cf-7615-4c9a-a3b8-e5a7bdf308b5",
+    "title": "Возврат рейсов в Панамский канал: задержка из-за контрактов",
+    "source": "Окно и группа — из текста, доли — иллюстративная сетка Scenario Agent",
+    "limitations": [
+      "Из текста: ограничения канала сняты, но контракты на обходные рейсы действуют ещё квартал.",
+      "Деноминатор: перенаправленные рейсы, которые иначе могли бы вернуться за этот квартал; каждый рейс один раз.",
+      "Иллюстративные доли рейсов, заблокированных именно контрактом: 25%, 50%, 75%.",
+      "Отсутствие договорного барьера не означает фактический возврат. График после истечения контрактов не оценивался."
+    ],
+    "series": [],
+    "positions": [],
+    "coverage": {
+      "modeledPositions": 0,
+      "totalPositions": 0,
+      "comparisonDates": 0
+    },
+    "passport": {
+      "selectionReason": "Панама снимает ограничения на проход через Панамский канал, но перевозчики не могут сразу вернуть прежние маршруты: контракты на обходные рейсы заключены ещё на квартал.",
+      "scenarioAssumptions": [
+        "Из текста: ограничения канала сняты, но контракты на обходные рейсы действуют ещё квартал.",
+        "Деноминатор: перенаправленные рейсы, которые иначе могли бы вернуться за этот квартал; каждый рейс один раз.",
+        "Иллюстративные доли рейсов, заблокированных именно контрактом: 25%, 50%, 75%.",
+        "Отсутствие договорного барьера не означает фактический возврат. График после истечения контрактов не оценивался."
+      ],
+      "sourceIds": [],
+      "marketCutoff": "",
+      "marketObservations": [],
+      "snapshotSha256": "",
+      "modules": [],
+      "comparisonKey": "",
+      "stressSha256": "",
+      "shockOverrides": []
+    },
+    "scopedQuantity": {
+      "channel": "PANAMA_CONTRACT_RETURN_ELIGIBILITY",
+      "months": 3,
+      "parameterBasis": "agent_illustrative",
+      "points": [
+        {
+          "restrictedPct": 25,
+          "notRestrictedByThisMeasurePct": 75
+        },
+        {
+          "restrictedPct": 50,
+          "notRestrictedByThisMeasurePct": 50
+        },
+        {
+          "restrictedPct": 75,
+          "notRestrictedByThisMeasurePct": 25
+        }
+      ]
+    }
+  }
+}

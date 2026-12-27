@@ -144,14 +144,14 @@ class Store:
                 raise RegistryError("ALREADY_EXISTS", "version was approved against another review")
             return _lookup(conn, ref)[0]
 
-    def find_approved(self, module_id: str) -> list[Ref]:
-        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.-]{0,63}", module_id):
-            raise RegistryError("INVALID_ARGUMENT", "invalid module id")
+    def find_approved(self, module_id: str, before_version: int = 0) -> list[Ref]:
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.-]{0,63}", module_id) or not 0 <= before_version <= 2_147_483_648:
+            raise RegistryError("INVALID_ARGUMENT", "invalid module id or version cursor")
         with self.pool.connection() as conn:
             rows = conn.execute(
                 "SELECT v.version, v.sha256 FROM module_versions v JOIN module_approvals a "
-                "USING (module_id, version) WHERE module_id = %s ORDER BY version DESC LIMIT 32",
-                (module_id,),
+                "USING (module_id, version) WHERE module_id = %s AND version < %s ORDER BY version DESC LIMIT 32",
+                (module_id, before_version or 2_147_483_648),
             ).fetchall()
         return [Ref(module_id, version, digest) for version, digest in rows]
 

@@ -10,11 +10,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/research/artifacts/rebalance-acceptance/manifest.json"
 # Values are illustrative allocations, not recommendations.
-WEIGHTS = {"SBER": 24, "T": 9, "NLMK": 10, "SNGS": 4, "GAZP": 5, "SIBN": 4, "LKOH": 8,
-           "TATN": 5, "MTSS": 8, "NVTK": 5, "TRNFP": 3, "YDEX": 15}
-BOND = {"ticker": "RU000A107RZ0", "name": "ГК Самолет БО-П13", "instrument_uid": "demo-RU000A107RZ0",
-        "instrument_type": "bond", "quantity_unit": "security", "quantity": "50",
-        "position_value_in_valuation_currency": "50000"}
+WEIGHTS = {"SBER": 16, "T": 24, "NLMK": 10, "SNGS": 4, "GAZP": 5, "SIBN": 4, "LKOH": 8,
+           "TATN": 5, "MTSS": 8, "NVTK": 5, "TRNFP": 3, "YDEX": 8}
+STOCK_BUDGET = Decimal(900_000)
+BONDS = (
+    ("RU000A107RZ0", "ГК Самолет БО-П13"),
+    ("SU26238RMFS4", "ОФЗ 26238"),
+    ("SU26243RMFS4", "ОФЗ 26243"),
+)
+BOND_VALUE = Decimal(50_000)
+BOND_LIMITATION = "Оценка облигаций условна и постоянна на графике; эти стресс-сценарии их не моделируют."
 ISSUERS = {"SBER": "Сбербанк", "T": "Т-Технологии", "NLMK": "НЛМК", "SNGS": "Сургутнефтегаз",
            "GAZP": "Газпром", "SIBN": "Газпром нефть", "LKOH": "Лукойл", "TATN": "Татнефть",
            "MTSS": "МТС", "NVTK": "НОВАТЭК", "TRNFP": "Транснефть", "YDEX": "Яндекс"}
@@ -67,7 +72,7 @@ def direct_equity_shock(item, top, shocks, tag, title):
                  description="Прямой шок цены; остальные цены и количество бумаг неизменны.",
                  source="Учебное допущение, не новость", source_ids=[f"demo:direct-{tag}"],
                  assumptions=[f"{ticker}: условное снижение цены на {round((1 - ratio) * 100)}%."
-                              for ticker, ratio in shocks.items()],
+                              for ticker, ratio in shocks.items()] + [BOND_LIMITATION],
                  bindings={}, modules=[ref for ref in entry["modules"] if ref["id"] == "portfolio"],
                  missing_modules=missing,
                  stress_drivers={f"equity_price_ratio_{ticker}": {"default": ratio}
@@ -93,7 +98,7 @@ def prepare(archive):
                     marks[day] = Decimal(str(close))
         mark = marks["2026-11-27"]
         closes[ticker] = marks
-        target = Decimal(10_000 * weight)
+        target = STOCK_BUDGET * weight / 100
         # Keep the decimal spelling stable through the two JSON contracts.
         qty = (target / mark).quantize(Decimal("0.000001"))
         positions.append({"ticker": ticker, "name": ISSUERS[ticker], "instrument_uid": f"demo-{ticker}",
@@ -102,23 +107,26 @@ def prepare(archive):
                           "position_value_in_valuation_currency": str(target), "demo_close_rub": str(mark)})
     stamp = "2026-11-28T00:00:00Z"
     shared_days = sorted(set.intersection(*(set(marks) for marks in closes.values())))[-370:]
-    # This fixed educational value is for the holdings UI only, not a quoted bond price or a stress input.
-    bond_value = Decimal(BOND["position_value_in_valuation_currency"])
+    # Fixed educational values, not quoted bond prices or stress inputs.
+    bonds = [{"ticker": ticker, "name": name, "instrument_uid": f"demo-{ticker}",
+              "instrument_type": "bond", "quantity_unit": "security", "quantity": "50",
+              "position_value_in_valuation_currency": str(BOND_VALUE)} for ticker, name in BONDS]
+    bond_value = BOND_VALUE * len(bonds)
     path = [{"date": day, "valueRub": float(bond_value + sum(Decimal(pos["quantity"]) * closes[pos["ticker"]][day]
                                                             for pos in positions).quantize(Decimal("0.01")))}
             for day in shared_days]
-    holdings = [*positions, BOND]
+    holdings = [*positions, *bonds]
     identity = hashlib.sha256(encoded([stamp, holdings, path])).hexdigest()[:24]
     portfolio = {"portfolio_snapshot_id": f"demo-diversified-{identity}", "as_of": stamp,
-                 "valuation_currency": "RUB", "total_positions_value": str(Decimal(1_000_000) + bond_value),
+                 "valuation_currency": "RUB", "total_positions_value": str(STOCK_BUDGET + bond_value),
                  "synthetic_holdings": True, "positions": holdings, "demo_value_history": path}
     raw = encoded(portfolio)
     item["portfolio_snapshot_id"] = portfolio["portfolio_snapshot_id"]
     item["portfolio_sha256"] = hashlib.sha256(raw).hexdigest()
     for pos in positions:
         item["base"]["drivers"][f"quantity_{pos['ticker']}"] = {"default": float(pos["quantity"])}
-    common = ["Учебные позиции фиксированы в обеих ветках. Цены взяты из архива.",
-              "Эластичность спроса задана равной 1; горизонт — одна сессия. Это не прогноз."]
+    common = ["Учебные позиции фиксированы в обеих ветках. Цены акций взяты из архива.",
+              BOND_LIMITATION, "Эластичность спроса задана равной 1; горизонт — одна сессия. Это не прогноз."]
     group = {"id": "brent-supply", "title": "Изменение предложения нефти",
              "description": "Как изменение предложения нефти через цену Brent влияет на позиции портфеля?"}
     item.update(scenario_id="demo-diversified-brent-cut-5", custom_oil_supply=True,

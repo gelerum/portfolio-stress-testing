@@ -94,6 +94,7 @@ class Call(Strict):
         "divide",
         "negate",
         "abs",
+        "fsum",
         "power",
         "sqrt",
         "log",

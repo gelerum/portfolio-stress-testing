@@ -1,70 +1,55 @@
 # Scenario Discovery
 
-Для учебного портфеля с SBER и настроенным `MARKET_DATA_RPC_TARGET` подборка может включать условный повтор наблюдавшегося движения. Сервис сначала ищет и ранжирует реальные публикации, затем сверяет названные в тексте изменение и цену закрытия с двумя архивными закрытиями MOEX, доступными на дату портфеля. При несовпадении карточка не создаётся. Она не доказывает причину движения и не заменяет другие гипотезы (например, об изменении ставок по кредитам).
+Discovery selects portfolio-related publications and global market hypotheses. It produces candidate descriptions with source IDs, not approved calculation plans. [Scenario Agent](../scenario-agent/README.md) handles planning only after selection.
 
-Консоль выводит две группы: до двух сценариев по портфелю из общего индекса PostgreSQL и до двух глобальных гипотез из открытых рынков Polymarket. В общий индекс входят новости и вопросы Polymarket, помеченные как гипотезы. Глобальная пара формируется один раз на запуск независимо от выбранных портфелей; без доступа к News Parser RPC она недоступна. Демо показывает учебные примеры без сети.
+## Offline example
 
-## Модель для консоли
+From the repository root:
 
-Scenario Discovery отправляет запросы только на OpenAI-совместимый LLM Gateway (`DISCOVERY_LLM_BASE_URL`, по умолчанию `http://127.0.0.1:8088/v1` на хосте). Доступ к провайдеру и выбор бэкенда задаются в корневом `.env`; модель — через `DISCOVERY_LLM_MODEL`. Учебный режим `--mode demo` работает без сети и шлюза.
-
-## Попробовать без инфраструктуры
-
-При обычном запуске без аргументов с доступной командой Docker консоль поднимает сервисы Compose и ждёт их готовности. На новом томе первые рекомендации появятся после сбора и индексирования новостей. Для настроенных внешних адресов поиска использует существующие сервисы. Без Docker при недоступном командном поиске консоль автоматически запускает обновление `services/news-parser/data/latest.json` и поиск E5 на CPU. Успешный локальный сбор переиспользуется 30 минут. При сбое сбора консоль выводит предупреждение и использует доступные данные за последние 14 суток. Демо, историческая дата и явно заданный файл новостей не запускают локальный сбор.
-
-Параметр `--full-stack` требует запущенный Docker и включает PostgreSQL/pgvector, парсер всех 70 источников, эмбеддинги Qwen и ранжировщик Qwen. Для работы LLM используется только LLM Gateway. Парсер продолжает работу после закрытия PyCharm. Параметр `--local` выбирает сбор из RSS и последних страниц Telegram без истории вложений и поиск E5. Для первого запуска на новой машине подготовьте окружение парсера командой `uv sync --project services/news-parser --locked` из корня репозитория. Для непрерывного локального обновления запустите `python services/news-parser/collect_news.py --local --watch` отдельным процессом.
-
-Из папки `services/scenario-discovery` выполните:
-
-```powershell
-uv sync --frozen
-uv run python run_scenarios.py --mode demo
+```bash
+uv run --directory services/scenario-discovery --locked python run_scenarios.py --mode demo
 ```
 
-Из корня можно собрать и выполнить одноразовый офлайн-образ: `docker compose --profile tools run --build --rm scenario-discovery` (по умолчанию `--mode demo`). Онлайн-режим не включается автоматически: ему нужны доступ к новостям и LLM и отдельная настройка окружения. Образ не является реализацией Scenario Agent RPC.
+This mode uses [sample publications](examples/news.json), example portfolios and templates without contacting news or model providers. The console displays portfolio hypotheses and illustrative global events in Russian. `docker compose -f compose.yaml --profile tools run --build --rm scenario-discovery` runs the one-shot demo image, not the Scenario Agent RPC server.
 
-В PyCharm выберите интерпретатор из `.venv`, файл `run_scenarios.py` и параметр `--mode demo`. Этот режим использует `examples/news.json`, дату снимка и учебные шаблоны. Пример портфельного сценария — «Что будет с портфелем, если добыча нефти сократится на три месяца?». Глобальная пара выводится в форме названий событий.
+## Live retrieval
 
-## Запуск с новостями и моделью
+[ScenarioDiscovery.Recommend](../../proto/discovery_rpc/v1/discovery.proto) accepts a portfolio JSON snapshot. The portfolio branch can return up to two hypotheses; the global branch selects up to two from open Polymarket questions. The console shares a global selection across portfolios in a run. Sparse inputs may produce fewer results. Discovery queries [News Parser](../news-parser/README.md) via gRPC rather than reading PostgreSQL directly.
 
-1. В корне репозитория создайте `.env` по `.env.example`, если файла ещё нет. Задайте `NEWS_DB_PASSWORD` (16+ URL-безопасных ASCII-символов), `NEWS_PARSER_RPC_TOKEN` (32+ ASCII букв/цифр) и параметры LLM Gateway. Для Codex задайте `LLM_BACKEND=codex`, `LLM_CODEX_MODEL` и пройдите вход по инструкции LLM Gateway.
-2. В примере указан `gpt-6.2-sol`. Точный идентификатор зависит от аккаунта команды. Если он отличается, установите его и в `LLM_CODEX_MODEL` шлюза, и в `DISCOVERY_LLM_MODEL` конфигурации запуска PyCharm. Для режима API параметры провайдера задаются по командному [README шлюза](../llm-gateway/README.md).
-3. Для Codex один раз выполните вход в отдельный том шлюза. Из корня репозитория выполните команды ниже и подтвердите код в браузере своего аккаунта.
+1. [Input readers](src/scenario_discovery/input_files/) validate Excel or JSON and calculate weights from total position values in portfolio currency. The sample `Portfolio` sheet has metadata in rows 1–2, headers in row 4 and holdings from row 5.
+2. [Factor mapping](src/scenario_discovery/scenarios/factors.py) uses known shares and applicable issuer profiles. Bonds contribute to a rates factor. Unmapped holdings still affect the total value denominator.
+3. [Query construction](src/scenario_discovery/scenarios/news_queries.py) combines factors, sectors and individual issuers or issues. The service uses portfolio weights to prioritize queries within a channel. Reviewed aliases and ISINs can improve lexical matching. News Parser merges vector and full-text candidates from revisions available at the cutoff.
+4. [Reranking](src/scenario_discovery/scenarios/retrieval.py) evaluates query/article pairs. A nonpositive margin is discarded before weighting. For a positive margin $m$ and query weight $w$, the score is $w/(1+e^{-m})$. Keep the best score per article. This is a ranking score, not a probability.
+5. [Event grouping](src/scenario_discovery/scenarios/news_events.py) clusters similar headlines over a short interval, keeping differing figures or recognized directions apart. Up to eight groups can reach generation. Multiple sources are not necessarily independent corroboration.
+6. [Generation](src/scenario_discovery/scenarios/llm.py) requests structured event context and conditional outcomes through the [LLM Gateway](../llm-gateway/README.md). Code validates the response and formats the public `title`. A plausible headline still does not determine the size of a price shock.
 
-```powershell
-docker compose --profile llm build llm-gateway
-docker compose --profile llm run --rm --entrypoint codex llm-gateway login --device-auth
-docker compose --profile llm --profile discovery up -d --build llm-gateway news-parser news-rpc news-ranker polymarket-parser
-docker compose logs -f news-parser
-```
+With a configured `MARKET_DATA_RPC_TARGET`, a supported SBER example can compare a reported move and price with two archived MOEX closes. [The close-move recipe](src/scenario_discovery/scenarios/close_move.py) rejects inconsistent evidence. Agreement checks the move, not its cause.
 
-4. При первом запуске сервисы Qwen скачивают веса. Дождитесь записи эмбеддингов в журнале парсера. Затем запустите `run_scenarios.py` в PyCharm без аргументов или выполните из папки модуля `uv run python run_scenarios.py`. Если у команды уже работают эти сервисы, укажите их адреса в PyCharm.
+## Configuration and console modes
 
-| Переменная для PyCharm | Локальное значение по умолчанию |
+For the [service stack](../../README.md#configure-a-local-service-stack), configure `NEWS_DB_PASSWORD` (at least 16 URL-safe ASCII characters), `NEWS_PARSER_RPC_TOKEN` (at least 32 ASCII letters or digits), `DISCOVERY_RPC_TOKEN`, model credentials and `DISCOVERY_LLM_MODEL`. Match the configured model in Codex mode. First startup may download Qwen weights; wait for indexing before evaluating retrieval.
+
+| Host variable | Default endpoint |
 | --- | --- |
 | `DISCOVERY_LLM_BASE_URL` | `http://127.0.0.1:8088/v1` |
 | `NEWS_PARSER_RPC_TARGET` | `127.0.0.1:50055` |
-| `NEWS_PARSER_RPC_TOKEN` | Значение из корневого `.env` |
 | `DISCOVERY_RANKER_URL` | `http://127.0.0.1:8095` |
 
-Команда `--full-stack` читает настройки из корневого `.env`. Из общей Docker-сети адрес LLM Gateway — `http://llm-gateway:8080/v1`.
+Compose clients use `http://llm-gateway:8080/v1`. Logs distinguish retrieval and ranking time, generation with retries, and portfolio/global branch duration.
 
-## Сервис рекомендаций
+Running the console without `--mode demo` may start Compose or local collection. `--full-stack` requires Docker, PostgreSQL/pgvector, ingestion, Qwen embeddings and reranking. `--local` uses lighter RSS/Telegram collection and E5 CPU retrieval, not the same ranking pipeline. Set up `services/news-parser` with uv first. A recent local collection can be reused for 30 minutes; on collection failure the console may use available articles from the last 14 days. The global market feed requires News Parser RPC outside demo mode.
 
-[`ScenarioDiscovery.Recommend`](../../proto/discovery_rpc/v1/discovery.proto) принимает JSON снимка портфеля и отдаёт до двух портфельных и двух глобальных гипотез с готовыми заголовками, описаниями и ID источников. Поиск по индексу и выбор открытых рынков идут через [`NewsParser`](../../proto/news_parser/v1/news.proto); у Discovery нет доступа к PostgreSQL. Формулировки готовятся в Discovery через тот же HTTP LLM Gateway. Отдельный агент для этого не требуется. Рекомендация не является ни подтверждённым событием, ни документом симуляции.
+From `services/scenario-discovery`, use these options with `uv run --locked python run_scenarios.py`:
 
-## Как подбирается событие
+- `--portfolio examples/portfolios/oil_portfolio.xlsx` selects one workbook; repeat for multiple portfolios.
+- `--as-of 2026-11-28T12:00:00+07:00` specifies the evaluation time.
+- `--news examples/news.json` selects a file; LLM mode still needs a generator.
+- `--custom "Unexpected supply disruption"` passes text through without retrieval or generation.
 
-1. `input_files/` читает Excel или JSON, проверяет валюту и стоимость позиций и рассчитывает их доли. В примерах лист `Portfolio` содержит метаданные в строках 1–2, заголовки позиций в строке 4 и позиции со строки 5. Указывается стоимость всей позиции в валюте портфеля.
-2. `scenarios/factors.py` сопоставляет известные акции с факторами. Каждая позиция типа `bond` получает фактор рыночных ставок и доходности облигаций. Его вес равен суммарной доле облигаций. Фонды и неизвестные акции учитываются в общей стоимости и попадают в список позиций без разметки.
-3. `scenarios/retrieval.py` отправляет запросы факторов в News Parser. Он запрашивает эмбеддинги и выбирает до 16 ближайших ревизий новостей на фактор за 14 суток по косинусному расстоянию в pgvector. Записи ограничены временем оценки и конфигурацией модели эмбеддингов.
-4. Командный Qwen3-Reranker оценивает связь каждой пары «фактор — публикация». Из положительных оценок модуль вычисляет вес фактора × sigmoid(оценка). Для статьи с несколькими факторами сохраняется максимальный балл. Лучшие восемь уникальных публикаций доступны генератору.
-5. `scenarios/llm.py` отправляет контекст и материалы на `POST /v1/chat/completions`, запрашивает JSON по схеме и проверяет названия, факторы и источники. Выход содержит заголовок события, описание, допущения, идентификаторы материалов и затронутые тикеры. Консоль печатает названия событий. При нехватке материалов возможен один результат или пустой список.
+Run the component suite from the repository root with the shared modules on the import path:
 
-## Аргументы PyCharm и терминала
+```bash
+PYTHONPATH="$PWD/proto:$PWD/services/company-profiler:$PWD/services/portfolio" uv run --directory services/scenario-discovery --locked --with pytest python -m pytest -q tests
+```
 
-- `--portfolio examples/portfolios/oil_portfolio.xlsx` выбирает одну книгу. Аргумент можно повторять.
-- `--as-of 2026-11-28T12:00:00+07:00` задаёт время оценки. В обычном режиме по умолчанию используется текущее время.
-- `--news examples/news.json` явно задаёт файл публикаций. В режиме `llm` используется локальный векторный поиск E5 и выбранный провайдер генерации.
-- `--custom "Закрытие Ормузского пролива"` возвращает текст дословно. Этот путь обходится без поиска новостей и генерации.
-- `uv run python -m unittest discover -s tests -v` запускает проверки модуля.
+Known test limitation: `test_gateway_to_discovery_to_news_with_normalization` currently passes a mock rather than a byte key to the Gateway's prepared-ticket path. This prevents that test from completing its integration assertions.

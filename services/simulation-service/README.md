@@ -1,30 +1,56 @@
 # Simulation Service
 
-Внутренний gRPC `Run`: получает подготовленный snapshot и точные ссылки на модули от Scenario Agent, разрешает версии через Module Registry, затем вызывает отдельный Simulation Engine по gRPC (`CompilePlan` → `ExecutePlan`). Портфельный Risk установлен как библиотека **внутри** Simulation Service: если сценарий содержит `initial.portfolio_rub` и дневной `portfolio_rub`, результат включает `worst_loss_from_initial`. Это максимум потери от стартовой стоимости одной траектории, а не VaR или сравнение с базовой веткой. В пользовательском потоке Gateway вызывает `ScenarioRunner.RunScenario` с двумя ID и хешем портфеля; Simulation Service выделяет UUID, получает план через `ScenarioPlanner.BuildScenario` и сам запускает сравнение. Для настройки см. [Scenario Agent](../scenario-agent/README.md).
+The service owns run execution, comparison and storage. It calls a separate [Engine](../simulation-engine/GUIDE.md) over gRPC and uses [Risk](../risk/README.md) as a Python library. See the [Gateway protocol](../api-gateway/README.md) for client behavior and [report interpretation](../../docs/model.md) for the numerical definitions.
 
-Внутренний [`ComparisonService.RunComparison`](../../proto/result_delivery/v1/report.proto) принимает базовый запрос, YAML стрессовой ветки, контекст и тикеры. Прямой `RunComparison` разрешает только `DEVELOPER_APPROVED` версии. Пользовательский `RunScenario` также допускает точные версии `AUTO_VERIFIED`, которые Scenario Agent создал и проверил во время этого `BuildScenario`: Registry сверяет исходный UUID. В отчёте сохраняются ссылки на созданные версии и квитанции ревью. Сервис компилирует обе ветки и сверяет псевдонимы, единицы, ряды и лаги с утверждённой конфигурацией. Один вызов `MarketData.PrepareSnapshot` даёт общий снимок и базовые значения. Если значения подставляются в спецификацию, ветки компилируются повторно с проверкой неизменности требований. Обе ветки исполняются на одинаковых байтах снимка и точных версиях модулей. Для офлайн-клиентов можно вместо `market_inputs` передать готовый `base.snapshot_json`. Сервис вычисляет разницу по датам, худший день и вклад позиций; вклад должен сходиться с итогом. До ответа сервис сохраняет полный `RunReport` (обе траектории, версии, хеши и допущения) в своей PostgreSQL. Gateway получает краткий `ScenarioReport` с `runId` для чтения через внутренний `ReportStore.GetReport`. Если БД недоступна, успешный пользовательский отчёт не возвращается. Отдельный расчёт `SimulationService.Run` не пишет отчёт, потому что не содержит сравнения двух веток.
+## Run lifecycle
 
-```sh
-uv sync --project services/simulation-service --locked
-# Для локального запуска нужен PYTHONPATH=proto и переменные окружения по корневому шаблону .env.example.
+```mermaid
+stateDiagram-v2
+    [*] --> queued: SubmitRun
+    queued --> preparing: claim lease
+    preparing --> executing: plan ready
+    preparing --> queued: defer or retry
+    executing --> queued: retry
+    preparing --> blocked: unmet prerequisite
+    executing --> blocked: missing input
+    preparing --> failed: technical failure
+    executing --> failed: technical failure
+    executing --> complete: commit full report
+    executing --> partial: commit scoped report
 ```
 
-В корневом `.env` задайте `SIMULATION_AGENT_TOKEN`, `REGISTRY_COORDINATOR_TOKEN`, `ENGINE_SERVICE_TOKEN`, `MARKET_DATA_SNAPSHOT_TOKEN`, `MARKET_DATA_PROBE_TOKEN` и `RUN_RESULTS_DB_PASSWORD` по корневому шаблону. В Compose также задайте `SIMULATION_GATEWAY_TOKEN`, `SCENARIO_PLAN_TOKEN`, `SCENARIO_AGENT_GATEWAY_TOKEN` и `PORTFOLIO_RPC_TOKEN`. Если том `run-results-data` уже инициализирован, используйте его действующий пароль: смена значения в `.env` не меняет пароль в PostgreSQL. Из корня репозитория запустите `docker compose --profile simulation up -d --build simulation-service`: Compose поднимет Registry, Engine, Market Data RPC и БД отчётов. Для запуска сервера напрямую без Compose укажите пароль в `POSTGRES_PASSWORD`, а адрес БД и пользователя — в переменных `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`.
+This is the normal portfolio path. An expired active lease can also be reclaimed directly into `preparing`, or marked failed when the attempt limit is exhausted. A scoped calculation need not run a portfolio simulation.
 
-## Отчёты блока 04
+[RunJobs and Workers](src/t_simulation_service/run_jobs.py) use PostgreSQL rather than a separate message broker. The queue and `run_reports` share the same database:
 
-На внутреннем адресе `simulation-service:50052` доступен [ReportStore](../../proto/result_delivery/v1/report.proto). Оба RPC используют `SIMULATION_AGENT_TOKEN`. Ключом служит `context.run_id` всего сценария. Обе ветки хранятся вместе и различаются полями `base` и `stress`.
+- Submission inserts a `scenario_jobs` row keyed by run UUID. A conflicting UUID triggers a comparison with the saved selection. An identical retry reads the job; different input conflicts. Accepted recommendations include the server's copy of the hypothesis.
+- Workers claim one eligible row using `FOR UPDATE SKIP LOCKED`. Separate `ready` and `agent` lanes keep long planning tasks from occupying all ready workers. Classification is a routing hint, not authorization. A ready job can move to the agent lane.
+- Each claim has a fresh lease UUID and an expiry. Updates check ownership, expiry and active state. A worker that loses the lease cannot publish a stale result. Normal transient failures allow two attempts; pending market recovery has a separate limit of 30 and a five-second requeue delay.
+- Success updates the job and inserts the deterministic protobuf in **one transaction**. This prevents a committed successful job without its report. It does not imply exactly-once execution of upstream RPCs. `blocked` describes an unmet scenario requirement; `failed` describes a technical failure. Neither represents a zero-valued result.
 
-Для новых отчётов по карточке Discovery внутренний `context.selected_recommendation_json` сохраняет точные байты выбранной гипотезы, включая контекст события и исходы. `RunScenario` проверяет совпадение с входом до вычисления; при сборке отчёта проверяется пин по байтам гипотезы и SHA портфеля. Исходный JSON не включается в публичный `ScenarioReport`. Допущения расчётного плана помечены отдельно от допущений Discovery. При развёртывании обновляйте Scenario Agent и Simulation Service вместе.
+## Comparison boundary
 
-- `SaveReport(RunReport)` сохраняет весь собранный отчёт в PostgreSQL, включая траектории, ссылки на версии модулей, допущения и итог для Gateway. Первая запись возвращает `created=true`. Повтор того же отчёта, в том числе при конкурентных запросах, возвращает `created=false`. Другой отчёт с занятым UUID получает `ALREADY_EXISTS`.
-- `GetReport(ReportKey)` читает отчёт по UUID. Неизвестный UUID даёт `NOT_FOUND`, некорректный — `INVALID_ARGUMENT`.
+The [server](src/t_simulation_service/server.py) exposes several paths. `SimulationService.Run` executes a single supplied branch and may return `worst_loss_from_initial`; it does not persist a comparison. `ScenarioRunner.RunScenario` is synchronous. `SubmitRun` and `GetRun` expose the durable workflow. Both user paths call `ScenarioPlanner.BuildScenario` with the run identity. Direct `ComparisonService.RunComparison` requires developer-approved modules.
 
-PostgreSQL хранит строки в таблице `run_reports` с первичным ключом `run_id` и полным protobuf в `payload`. Именованный том `run-results-data` сохраняет данные при пересоздании контейнеров.
+For a market-backed portfolio plan:
 
-Для [настроенного стенда Ормуза](../../docs/stage-3/block-05.md) первая команда рассчитывает две ветки, сохраняет результат и выводит прочитанный из БД отчёт. Во вторую подставьте `context.runId` из этого JSON.
+1. Check the selection, portfolio digest and generated module qualifications. Resolve exact references through Registry. Run-scoped versions are only eligible for their originating workflow.
+2. Compile both specifications. Match aliases, datasets, units and lags. Request a shared snapshot from Market Data and verify its digest. If baseline values change the documents, recompile and reject changed requirements. Direct clients may instead supply `base.snapshot_json`.
+3. Execute base and stress sequentially on the same snapshot bytes. [Result delivery](src/t_simulation_service/result_delivery.py) checks date grids, module references and position reconciliation. Eligible plans also produce a [decision comparison](src/t_simulation_service/decision.py). Historical risk can require a separate evidence snapshot.
+4. Store the full `RunReport`, including both branches for portfolio comparisons. The public summary does not expose the original recommendation JSON. The saved context retains its bytes for applicable Discovery runs. Database failure prevents a successful saved-report response.
 
-```sh
-docker compose --profile workflow-example run --rm --no-deps base-coffee-demo .venv/bin/python /app/hormuz_report.py
-docker compose --profile workflow-example run --rm --no-deps base-coffee-demo .venv/bin/python /app/hormuz_report.py --get <run_id>
+The internal [ReportStore](src/t_simulation_service/report_store.py) uses the workflow UUID, not a branch ID. `SaveReport` returns `created=false` for an identical repeat and `ALREADY_EXISTS` for different content under that UUID. `GetReport` distinguishes invalid and unknown IDs. The Gateway uses `GetSavedReport` for client-facing reads. See the [protobuf definitions](../../proto/result_delivery/v1/report.proto).
+
+## Operations
+
+Follow the [root setup](../../README.md#configure-a-local-service-stack). Compose supplies `POSTGRES_PASSWORD` from `RUN_RESULTS_DB_PASSWORD`; changing `.env` does not rotate a password in an initialized `run-results-data` volume. Direct runs also need `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, the relevant RPC credentials and `proto` on `PYTHONPATH`. Deploy compatible planner and runner contracts together.
+
+From the repository root, against a running base Compose project:
+
+```bash
+docker compose -f compose.yaml --profile simulation exec -T simulation-service .venv/bin/python -m t_simulation_service.job_summary
 ```
+
+This read-only summary groups terminal asynchronous jobs by state and code, without hypotheses or IDs. It excludes intermediate attempts, synchronous runs and requests rejected before enqueueing. `scenario_agent_unavailable` can also mean a dependency failed.
+
+For a separately provisioned Hormuz example, use the `workflow-example` profile's `base-coffee-demo` client with `/app/hormuz_report.py`, then pass `--get` and the returned `context.runId` to read it again. This requires existing data and admissions, unlike the [fixture smoke test](../../scripts/test_release_smoke.py).

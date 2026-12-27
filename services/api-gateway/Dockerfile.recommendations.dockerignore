@@ -1,5 +1,6 @@
 **
 !proto/scenario_agent/**
+!proto/market_data/**
 !proto/discovery_rpc/**
 !proto/portfolio/**
 !services/portfolio/portfolio_client.py

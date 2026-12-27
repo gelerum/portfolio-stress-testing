@@ -1,0 +1,57 @@
+{
+  "portfolioSnapshotId": "demo-diversified-9d2c806ae365c7feefe53f0a",
+  "portfolioLabel": "Учебный портфель",
+  "valuationDate": "2026-11-28",
+  "positionCount": 13,
+  "hasUnmodeledBonds": true,
+  "demoTickers": [
+    "SBER",
+    "T",
+    "NLMK",
+    "SNGS",
+    "GAZP",
+    "SIBN",
+    "LKOH",
+    "TATN"
+  ],
+  "customScenarioSupported": true,
+  "mode": "recommendations",
+  "candidates": [
+    {
+      "id": "rec-9b3a41d3557d6fa6230fe98003beacd58bb6907a2073f83926305c449e711eda",
+      "title": "Военное столкновение между НАТО и Россией к 31 декабря 2026 года",
+      "reason": "Гипотеза рынка Polymarket",
+      "endDate": "не задан",
+      "available": true,
+      "kind": "global",
+      "sourceIds": [
+        "polymarket:1090496"
+      ],
+      "assumptions": [],
+      "historyKeys": [
+        "3a558d8b2fe9e0df51a3b8e2",
+        "a744a5baaae2c877fec29956",
+        "1511a13eacee8efc6b3003ba"
+      ],
+      "planningRequired": true
+    },
+    {
+      "id": "rec-00a5cbf9c09f86416d262b189e434f5c2ee9d2b74dc5343cd38c5486a38dc072",
+      "title": "Объявление США о прекращении иранской блокады к 31 января 2027 года",
+      "reason": "Гипотеза рынка Polymarket",
+      "endDate": "не задан",
+      "available": true,
+      "kind": "global",
+      "sourceIds": [
+        "polymarket:7155713"
+      ],
+      "assumptions": [],
+      "historyKeys": [
+        "e02e8bce52750382f54b4a4d",
+        "cd76420b62e0cd34bd63a171",
+        "80eb575b0729716d40384fa1"
+      ],
+      "planningRequired": true
+    }
+  ]
+}

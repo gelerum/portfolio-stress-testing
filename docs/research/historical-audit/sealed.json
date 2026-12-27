@@ -1,0 +1,3114 @@
+{
+  "black-sea-wheat": {
+    "approved_event_path": false,
+    "fixture_runs": [
+      {
+        "cases": [
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 6500.0,
+                "2025-03-02": 6500.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 6500,
+                "2025-03-02": 6500
+              }
+            },
+            "field": "wheat_harvest_europe_ex_russia",
+            "name": "wheat_harvest_europe_ex_russia",
+            "passed": true,
+            "snapshot_sha256": "34cc4da1a161130025030eb08455eed51b7f3a87a86348f9d3a42da7cc3e8576",
+            "specification_sha256": "452fddf7651291506df11cbdc337809d0a90cad60dc34eca0242ef8b675f21d6"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 9100.0,
+                "2025-03-02": 9100.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 9100,
+                "2025-03-02": 9100
+              }
+            },
+            "field": "wheat_harvest_asia",
+            "name": "wheat_harvest_asia",
+            "passed": true,
+            "snapshot_sha256": "34cc4da1a161130025030eb08455eed51b7f3a87a86348f9d3a42da7cc3e8576",
+            "specification_sha256": "452fddf7651291506df11cbdc337809d0a90cad60dc34eca0242ef8b675f21d6"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 7000.0,
+                "2025-03-02": 7000.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 7000,
+                "2025-03-02": 7000
+              }
+            },
+            "field": "wheat_harvest_americas",
+            "name": "wheat_harvest_americas",
+            "passed": true,
+            "snapshot_sha256": "34cc4da1a161130025030eb08455eed51b7f3a87a86348f9d3a42da7cc3e8576",
+            "specification_sha256": "452fddf7651291506df11cbdc337809d0a90cad60dc34eca0242ef8b675f21d6"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 1000.0,
+                "2025-03-02": 1000.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 1000,
+                "2025-03-02": 1000
+              }
+            },
+            "field": "wheat_harvest_africa",
+            "name": "wheat_harvest_africa",
+            "passed": true,
+            "snapshot_sha256": "34cc4da1a161130025030eb08455eed51b7f3a87a86348f9d3a42da7cc3e8576",
+            "specification_sha256": "452fddf7651291506df11cbdc337809d0a90cad60dc34eca0242ef8b675f21d6"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 4000.0,
+                "2025-03-02": 4000.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 4000,
+                "2025-03-02": 4000
+              }
+            },
+            "field": "wheat_harvest_russia",
+            "name": "wheat_harvest_russia",
+            "passed": true,
+            "snapshot_sha256": "34cc4da1a161130025030eb08455eed51b7f3a87a86348f9d3a42da7cc3e8576",
+            "specification_sha256": "452fddf7651291506df11cbdc337809d0a90cad60dc34eca0242ef8b675f21d6"
+          }
+        ],
+        "dependencies": [],
+        "module": {
+          "id": "base_wheat_harvest",
+          "sha256": "6ef6178b40ef0a70ca879ddc89343c5301fb34278bfe94dad917e855e63dbb37",
+          "version": 1
+        },
+        "passed": true,
+        "suite": "base_wheat_harvest",
+        "suite_sha256": "2f30a62dd054d93808e3069d5a7cf178f73d236afab8c0de8d5ee16c8db66ae9",
+        "version": 1
+      },
+      {
+        "cases": [
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 250.0,
+                "2025-03-02": 250.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 250,
+                "2025-03-02": 250
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "unchanged_wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "b19bc17a0046f35ee512955cff87f12f1363d5210b86d4a96f4e70afa11c7f29"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 257.5,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_europe_ex_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 257.5,
+                "2025-03-02": 250
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "loss_europe_ex_russia_wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "79aab2b3fbe55ecef985899df021f57d5ae7ce6068d54a9cd0800f8567339b92"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 242.5,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_europe_ex_russia": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 242.5,
+                "2025-03-02": 250
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "growth_europe_ex_russia_wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "b4967635e97d154fe5d8fcdc5a3d63cba3c2ce822a29a343f643e33ad6800026"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 281.25,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_asia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 281.25,
+                "2025-03-02": 250
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "loss_asia_wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "56bb60b53cf5831faa6b326bfd5442fb6b03e2cb123b11d921156244c86cd1c5"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 218.75,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_asia": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 218.75,
+                "2025-03-02": 250
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "growth_asia_wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "cb178608417c1f0573c02df3657d71792c855546158f9e7f33a77cf525781966"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 287.5,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_americas": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 287.5,
+                "2025-03-02": 250
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "loss_americas_wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "cda5f5362490d30abe6c821c67edf346fd3bf29f24ddb78f295af33c4ec44be4"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 212.5,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_americas": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 212.5,
+                "2025-03-02": 250
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "growth_americas_wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "23968981efe3cd2557bead198d2b10dbe5f503aae400ef598909634949772f5a"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 268.75,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_africa": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 268.75,
+                "2025-03-02": 250
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "loss_africa_wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "18242bb79474edb59e86d69fc8bb872befd940c85cd1e52dca14327e9aa46c43"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 231.25,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_africa": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 231.25,
+                "2025-03-02": 250
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "growth_africa_wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "41a8f527039aef8818f5d2e4a0de747a8fcf6492b6fa57a2a0cf285de3ddeb2c"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 275.0,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 275.0,
+                "2025-03-02": 250
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "loss_russia_wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "85c1e7280ff1e9b76f7c00dc8177643e943abc3cc3d96abb66e6b5eed7d6c15f"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 225.0,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_russia": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 225.0,
+                "2025-03-02": 250
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "growth_russia_wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "ea48ea5ddc85416b470b3b07bd7583f9a086456a13b9287eee1ef27386700914"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 255.0,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_other_regions": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 255.0,
+                "2025-03-02": 250
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "loss_other_regions_wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "45a811b1db6713e3771d8914f772dcc9c8fb56c197041dd2e20ad11bfd113990"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 245.0,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_other_regions": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 245.0,
+                "2025-03-02": 250
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "growth_other_regions_wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "a60449bbce14285c7491f3cea03fd8790a01032f4f48b9134ba43ebec35fbb42"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 250.0,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_asia": 0.2,
+              "wheat_output_change_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 250,
+                "2025-03-02": 250
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "offset_wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "9cecfe6e9647154545613cbfc1f83fff660117e37cf573e8d81c7c7424474c72"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 0.0,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_americas": 2
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 0,
+                "2025-03-02": 250
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "floor_wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "a9e42594002e5b95a865da2ead15b13e9188af7783232b8139207c608eca15c3"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 250.0,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_russia": -0.25,
+              "wheat_us_hrw_usd_per_t_sensitivity": 0
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 250,
+                "2025-03-02": 250
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "zero_sensitivity_wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "e75f70226563a8717db140eaac9bb4f598801223c1ec6b323613d6e927348c07"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 1000.0,
+                "2025-03-02": 1000.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 1000,
+                "2025-03-02": 1000
+              }
+            },
+            "field": "wheat_world_output",
+            "name": "russian_loss_wheat_world_output",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "85c1e7280ff1e9b76f7c00dc8177643e943abc3cc3d96abb66e6b5eed7d6c15f"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": -50.0,
+                "2025-03-02": 0.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": -50,
+                "2025-03-02": 0
+              }
+            },
+            "field": "wheat_world_output_delta",
+            "name": "russian_loss_wheat_world_output_delta",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "85c1e7280ff1e9b76f7c00dc8177643e943abc3cc3d96abb66e6b5eed7d6c15f"
+          },
+          {
+            "actual": {
+              "error": "out_of_range"
+            },
+            "driver_values": {
+              "wheat_output_change_africa": -1.01
+            },
+            "exact": false,
+            "expected": {
+              "error": "out_of_range"
+            },
+            "name": "loss_beyond_available_output",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "2ac563b5a0b78cf21cfbd2ef7a1315ccfbee78e79564d2659d6e3b064f3e5764"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 1.0,
+                "2025-03-02": 0.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_americas": 1,
+              "wheat_output_change_asia": 1,
+              "wheat_output_change_europe_ex_russia": -1
+            },
+            "exact": true,
+            "expected": {
+              "series": {
+                "2025-03-01": 1,
+                "2025-03-02": 0
+              }
+            },
+            "field": "wheat_world_output_delta",
+            "name": "small_change_between_opposite_large_flows",
+            "observation_values": {
+              "ref_wheat_harvest_africa": 0,
+              "ref_wheat_harvest_americas": 1e+16,
+              "ref_wheat_harvest_asia": 1,
+              "ref_wheat_harvest_europe_ex_russia": 1e+16,
+              "ref_wheat_harvest_other_regions": 0,
+              "ref_wheat_harvest_russia": 0
+            },
+            "passed": true,
+            "snapshot_sha256": "194526452aeb787b1dd5fba911bff633e6f51b1f63bd4cd090e568684a16a2d0",
+            "specification_sha256": "3617a09b7e10687e759828588122f82bde3a9986f60cca494bbb34d366de6875"
+          },
+          {
+            "actual": {
+              "error": "numeric_domain"
+            },
+            "exact": false,
+            "expected": {
+              "error": "numeric_domain"
+            },
+            "name": "reject_subnormal_production",
+            "observation_values": {
+              "ref_wheat_harvest_europe_ex_russia": 5e-324
+            },
+            "passed": true,
+            "snapshot_sha256": "745d30e3e8130d8fcfce3e1afd636faeb0c62442ffb153282f77c8f7e685cc29",
+            "specification_sha256": "b19bc17a0046f35ee512955cff87f12f1363d5210b86d4a96f4e70afa11c7f29"
+          },
+          {
+            "actual": {
+              "error": "numeric_domain"
+            },
+            "exact": false,
+            "expected": {
+              "error": "numeric_domain"
+            },
+            "name": "reject_production_above_domain",
+            "observation_values": {
+              "ref_wheat_harvest_europe_ex_russia": 1e+308
+            },
+            "passed": true,
+            "snapshot_sha256": "cf6f94539cc4c7d1c8fa2a1159753e2ff3a68cddeebcbc55aa1d2e11441b3a7e",
+            "specification_sha256": "b19bc17a0046f35ee512955cff87f12f1363d5210b86d4a96f4e70afa11c7f29"
+          },
+          {
+            "actual": {
+              "error": "numeric_domain"
+            },
+            "driver_values": {
+              "wheat_output_change_russia": -1e-12
+            },
+            "exact": false,
+            "expected": {
+              "error": "numeric_domain"
+            },
+            "name": "reject_tiny_signed_change",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "ac55c7717218ff0d23965b0d6804584bc9fe64e49543dfd221d26e8fa6588869"
+          },
+          {
+            "actual": {
+              "error": "numeric_domain"
+            },
+            "driver_values": {
+              "wheat_output_change_russia": 101
+            },
+            "exact": false,
+            "expected": {
+              "error": "numeric_domain"
+            },
+            "name": "reject_unbounded_growth",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "cf872d3daabda3a39bdc522ce978330cdd321f947948a4e5e7c5f6d608434483"
+          },
+          {
+            "actual": {
+              "error": "numeric_domain"
+            },
+            "driver_values": {
+              "wheat_us_hrw_usd_per_t_sensitivity": 100000000.0
+            },
+            "exact": false,
+            "expected": {
+              "error": "numeric_domain"
+            },
+            "name": "reject_unbounded_sensitivity",
+            "passed": true,
+            "snapshot_sha256": "99834b6a80ccdc92af5b229a3e3cc1efc1ce1116333340fbb15acf1b139a0721",
+            "specification_sha256": "5457a1e75c858569b46ec3805a4987a47c3a19819bdc5cd24a9dc89267af9bed"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": -1.0,
+                "2025-03-02": 0.0
+              }
+            },
+            "driver_values": {
+              "wheat_output_change_africa": -1,
+              "wheat_output_change_americas": -1,
+              "wheat_output_change_asia": -1,
+              "wheat_output_change_europe_ex_russia": -1,
+              "wheat_output_change_other_regions": -1,
+              "wheat_output_change_russia": -1
+            },
+            "exact": true,
+            "expected": {
+              "series": {
+                "2025-03-01": -1,
+                "2025-03-02": 0
+              }
+            },
+            "field": "wheat_world_output_change",
+            "name": "complete_shutdown_with_unequal_scales",
+            "observation_values": {
+              "ref_wheat_harvest_africa": 1,
+              "ref_wheat_harvest_americas": 0,
+              "ref_wheat_harvest_asia": 1,
+              "ref_wheat_harvest_europe_ex_russia": 1e+16,
+              "ref_wheat_harvest_other_regions": 0,
+              "ref_wheat_harvest_russia": 0
+            },
+            "passed": true,
+            "snapshot_sha256": "3a5397edf06ddcf0888c886ab3fbe57d10988d7e5f5ca9688dce56509097ff3e",
+            "specification_sha256": "96ed293e8dae425cd0fc3784e88ab05db5970e4b17abc1587e1170980dacd4a6"
+          }
+        ],
+        "dependencies": [
+          {
+            "id": "base_wheat_harvest",
+            "library": "base",
+            "sha256": "6ef6178b40ef0a70ca879ddc89343c5301fb34278bfe94dad917e855e63dbb37",
+            "version": 1
+          },
+          {
+            "id": "base_wheat_price",
+            "library": "base",
+            "sha256": "e05fac09badb1a5ed8e67c3aa6fc1071d2c3889e4f67063c093687ff5e1e546a",
+            "version": 1
+          }
+        ],
+        "module": {
+          "id": "base_wheat_supply_impact",
+          "sha256": "4737201f8e47f2e614ca87a827b0a7a3882a7d2c39b7bd3733c1240822e94f67",
+          "version": 4
+        },
+        "passed": true,
+        "suite": "base_wheat_supply_impact",
+        "suite_sha256": "0987511ea758c120f91f2c32892569c6806bc4644576638a24bbda6816b9129b",
+        "version": 4
+      },
+      {
+        "cases": [
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 250.0,
+                "2025-03-02": 218.75
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 250,
+                "2025-03-02": 218.75
+              }
+            },
+            "field": "wheat_us_hrw_usd_per_t",
+            "name": "wheat_us_hrw_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "7fecd3431fad8a80b0d81e6aef13e795d01cd0e03d82367c9a4bd98cfc50c0c3",
+            "specification_sha256": "ac82fdba889f5f43c15bb5af23b308626cea51e9303a469def34f09a57a4913b"
+          }
+        ],
+        "dependencies": [],
+        "module": {
+          "id": "base_wheat_price",
+          "sha256": "e05fac09badb1a5ed8e67c3aa6fc1071d2c3889e4f67063c093687ff5e1e546a",
+          "version": 1
+        },
+        "passed": true,
+        "suite": "base_wheat_price",
+        "suite_sha256": "7d36c096e1920a419ad93288707fa01438ebbde2a79c58c4d5b699c76c9af963",
+        "version": 1
+      }
+    ],
+    "missing_mechanism": "Доступный экспорт и его передача в ZW. Текущая цепочка связывает урожай с месячной ценой HRW в USD/т."
+  },
+  "boj-hike-usdjpy": {
+    "anchor": 153.86,
+    "anchor_day": "2024-07-26",
+    "approved_event_path": false,
+    "catalog_anchor_available": false,
+    "fixture_runs": [],
+    "future_target_input_ignored": true,
+    "hold": {
+      "prices": {
+        "2024-07-31": 153.86,
+        "2024-08-01": 153.86,
+        "2024-08-02": 153.86,
+        "2024-08-03": 153.86,
+        "2024-08-04": 153.86,
+        "2024-08-05": 153.86,
+        "2024-08-06": 153.86,
+        "2024-08-07": 153.86,
+        "2024-08-08": 153.86,
+        "2024-08-09": 153.86,
+        "2024-08-10": 153.86,
+        "2024-08-11": 153.86,
+        "2024-08-12": 153.86,
+        "2024-08-13": 153.86,
+        "2024-08-14": 153.86
+      },
+      "snapshot": {
+        "cutoff": "2024-07-31T00:00:00Z",
+        "schema_version": "1",
+        "series": {},
+        "version": "audited-anchor:28d6e85ed13d48ed956c3839c2af2923e824a518ea1f340547160c5921aaecab"
+      },
+      "snapshot_sha256": "d36e5b84c1f65a9d22a7ae9705e625eac43d7e402ceba4b3574cd58d3ad17e7c",
+      "specification": {
+        "drivers": {
+          "beta": {
+            "default": 0
+          },
+          "shock": {
+            "default": 0
+          },
+          "start_mark": {
+            "default": 153.86
+          }
+        },
+        "fields": {
+          "beta": {
+            "kind": "number",
+            "unit": "1"
+          },
+          "mark": {
+            "kind": "number",
+            "minimum": 0,
+            "unit": "JPY/USD"
+          },
+          "shock": {
+            "kind": "number",
+            "unit": "1"
+          },
+          "start_mark": {
+            "kind": "number",
+            "minimum": 0,
+            "unit": "JPY/USD"
+          }
+        },
+        "modules": {
+          "research_mark": {
+            "outputs": {
+              "mark": {
+                "args": [
+                  {
+                    "name": "start_mark",
+                    "op": "current"
+                  },
+                  {
+                    "args": [
+                      {
+                        "op": "literal",
+                        "unit": "1",
+                        "value": 1
+                      },
+                      {
+                        "args": [
+                          {
+                            "name": "beta",
+                            "op": "current"
+                          },
+                          {
+                            "name": "shock",
+                            "op": "current"
+                          }
+                        ],
+                        "op": "multiply"
+                      }
+                    ],
+                    "op": "add"
+                  }
+                ],
+                "op": "multiply"
+              }
+            }
+          }
+        },
+        "observed": {},
+        "schema_version": "1",
+        "timeline": {
+          "end": "2024-08-14",
+          "start": "2024-07-31"
+        }
+      },
+      "specification_sha256": "3a6e8984a5c6ff2ff9e84b765f8a6a9cfa20b51777f0e5a278a6a34a45739525"
+    },
+    "missing_mechanism": "Курсовой отклик на дифференциал ставок.",
+    "research_fx": {
+      "fit": {
+        "beta": 4.186216728641406,
+        "intercept_not_used": 0.00015176543551901456,
+        "n": 1458,
+        "r2": 0.2040463012112822,
+        "range": [
+          "2018-01-05",
+          "2024-07-26"
+        ]
+      },
+      "jgb_last_day": "2024-07-30",
+      "jgb_original_archive_sha256": "d327abd86fe879f48775a7be025c1dc76e66c4968380e734932f6a2b59079ee4",
+      "jgb_pre_cutoff_extract_sha256": "30a45c29b8a12c4d2e27e7509387400051f8750db73a0b6365200e5e3e577202",
+      "jgb_source": "https://www.mof.go.jp/jgbs/reference/interest_rate/data/jgbcm_all.csv",
+      "jgb_vintage_verified": false,
+      "path": {
+        "prices": {
+          "2024-07-31": 152.2497717353281,
+          "2024-08-01": 152.2497717353281,
+          "2024-08-02": 152.2497717353281,
+          "2024-08-03": 152.2497717353281,
+          "2024-08-04": 152.2497717353281,
+          "2024-08-05": 152.2497717353281,
+          "2024-08-06": 152.2497717353281,
+          "2024-08-07": 152.2497717353281,
+          "2024-08-08": 152.2497717353281,
+          "2024-08-09": 152.2497717353281,
+          "2024-08-10": 152.2497717353281,
+          "2024-08-11": 152.2497717353281,
+          "2024-08-12": 152.2497717353281,
+          "2024-08-13": 152.2497717353281,
+          "2024-08-14": 152.2497717353281
+        },
+        "snapshot": {
+          "cutoff": "2024-07-31T00:00:00Z",
+          "schema_version": "1",
+          "series": {},
+          "version": "audited-anchor:28d6e85ed13d48ed956c3839c2af2923e824a518ea1f340547160c5921aaecab"
+        },
+        "snapshot_sha256": "d36e5b84c1f65a9d22a7ae9705e625eac43d7e402ceba4b3574cd58d3ad17e7c",
+        "specification": {
+          "drivers": {
+            "beta": {
+              "default": 4.186216728641406
+            },
+            "shock": {
+              "default": -0.0025
+            },
+            "start_mark": {
+              "default": 153.86
+            }
+          },
+          "fields": {
+            "beta": {
+              "kind": "number",
+              "unit": "1"
+            },
+            "mark": {
+              "kind": "number",
+              "minimum": 0,
+              "unit": "JPY/USD"
+            },
+            "shock": {
+              "kind": "number",
+              "unit": "1"
+            },
+            "start_mark": {
+              "kind": "number",
+              "minimum": 0,
+              "unit": "JPY/USD"
+            }
+          },
+          "modules": {
+            "research_mark": {
+              "outputs": {
+                "mark": {
+                  "args": [
+                    {
+                      "name": "start_mark",
+                      "op": "current"
+                    },
+                    {
+                      "args": [
+                        {
+                          "op": "literal",
+                          "unit": "1",
+                          "value": 1
+                        },
+                        {
+                          "args": [
+                            {
+                              "name": "beta",
+                              "op": "current"
+                            },
+                            {
+                              "name": "shock",
+                              "op": "current"
+                            }
+                          ],
+                          "op": "multiply"
+                        }
+                      ],
+                      "op": "add"
+                    }
+                  ],
+                  "op": "multiply"
+                }
+              }
+            }
+          },
+          "observed": {},
+          "schema_version": "1",
+          "timeline": {
+            "end": "2024-08-14",
+            "start": "2024-07-31"
+          }
+        },
+        "specification_sha256": "d8703168353a860497004735e2f555f0299348d1817fb822d3553884ed07d94f"
+      },
+      "review_registry_admitted": false,
+      "shock_bp_us_minus_jp": -25,
+      "us_result_last_day": "2024-07-29",
+      "us_source": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS2&cosd=2018-01-01&coed=2024-07-30&vintage_date=2024-07-30",
+      "us_vintage_sha256": "b7d2e438f77e1a0eb509340e3aa9e662b5fc93b64ee5906b1491d54f05fddfcd"
+    },
+    "target_pit_sha256": "357c1f9caa128701044cf5a2544064fc76e74f6e9e4ce386ae7bc82719b3f259",
+    "target_pit_source": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DEXJPUS&cosd=2018-01-01&coed=2024-07-30&vintage_date=2024-07-30"
+  },
+  "china-rare-earth-mp": {
+    "approved_event_path": false,
+    "fixture_runs": [
+      {
+        "cases": [
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 30.0,
+                "2025-03-02": 30.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 30,
+                "2025-03-02": 30
+              }
+            },
+            "field": "rare_earth_mine_output_europe_ex_russia",
+            "name": "rare_earth_mine_output_europe_ex_russia",
+            "passed": true,
+            "snapshot_sha256": "49e692aa6431b4c93d7e3534a18b6320076fe15d9037e7d9673db92944f6d2d1",
+            "specification_sha256": "c8aa70b25d57e2e64825409da38d18ae4775ec73e0a874e508fa99c44633eac9"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 300000.0,
+                "2025-03-02": 300000.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 300000,
+                "2025-03-02": 300000
+              }
+            },
+            "field": "rare_earth_mine_output_asia",
+            "name": "rare_earth_mine_output_asia",
+            "passed": true,
+            "snapshot_sha256": "49e692aa6431b4c93d7e3534a18b6320076fe15d9037e7d9673db92944f6d2d1",
+            "specification_sha256": "c8aa70b25d57e2e64825409da38d18ae4775ec73e0a874e508fa99c44633eac9"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 45000.0,
+                "2025-03-02": 45000.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 45000,
+                "2025-03-02": 45000
+              }
+            },
+            "field": "rare_earth_mine_output_americas",
+            "name": "rare_earth_mine_output_americas",
+            "passed": true,
+            "snapshot_sha256": "49e692aa6431b4c93d7e3534a18b6320076fe15d9037e7d9673db92944f6d2d1",
+            "specification_sha256": "c8aa70b25d57e2e64825409da38d18ae4775ec73e0a874e508fa99c44633eac9"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 220.0,
+                "2025-03-02": 220.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 220,
+                "2025-03-02": 220
+              }
+            },
+            "field": "rare_earth_mine_output_africa",
+            "name": "rare_earth_mine_output_africa",
+            "passed": true,
+            "snapshot_sha256": "49e692aa6431b4c93d7e3534a18b6320076fe15d9037e7d9673db92944f6d2d1",
+            "specification_sha256": "c8aa70b25d57e2e64825409da38d18ae4775ec73e0a874e508fa99c44633eac9"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 70.0,
+                "2025-03-02": 70.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 70,
+                "2025-03-02": 70
+              }
+            },
+            "field": "rare_earth_mine_output_russia",
+            "name": "rare_earth_mine_output_russia",
+            "passed": true,
+            "snapshot_sha256": "49e692aa6431b4c93d7e3534a18b6320076fe15d9037e7d9673db92944f6d2d1",
+            "specification_sha256": "c8aa70b25d57e2e64825409da38d18ae4775ec73e0a874e508fa99c44633eac9"
+          }
+        ],
+        "dependencies": [],
+        "module": {
+          "id": "base_rare_earth_mine_output",
+          "sha256": "fb689796d38ec3501d163b7b23d87d1d7611208ef049c3e6fbc2fba5600a4531",
+          "version": 2
+        },
+        "passed": true,
+        "suite": "base_rare_earth_mine_output",
+        "suite_sha256": "2699defc9a4b5a0e426a797ece9ebc5aac2b927965cb82692721f0f5c1536cf2",
+        "version": 2
+      },
+      {
+        "cases": [
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 50.0,
+                "2025-03-02": 50.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 50,
+                "2025-03-02": 50
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "unchanged_neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "613a5906ce2b2497ff9949c360728b1b849bdfdbfe7b97a01f37f5d61e402157"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 51.5,
+                "2025-03-02": 50.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_europe_ex_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 51.5,
+                "2025-03-02": 50
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "loss_europe_ex_russia_neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "afa6a78bad3716c4b8a031f18732c05812e89327d246d81aff9d76a4609c2e2c"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 48.5,
+                "2025-03-02": 50.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_europe_ex_russia": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 48.5,
+                "2025-03-02": 50
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "growth_europe_ex_russia_neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "32010447d15e47bb826b885a2ef2c73f6b94934005ffd3d29ff34e224d43e5f3"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 56.25,
+                "2025-03-02": 50.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_asia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 56.25,
+                "2025-03-02": 50
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "loss_asia_neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "99180d8acca485708822302b03dbf745d62e82814890eb909ada4dbd8e228f02"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 43.75,
+                "2025-03-02": 50.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_asia": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 43.75,
+                "2025-03-02": 50
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "growth_asia_neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "d32827057c8bf616abdbc8eed43c5c5cb3aa5483364475962fe1c9783afda634"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 57.49999999999999,
+                "2025-03-02": 50.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_americas": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 57.49999999999999,
+                "2025-03-02": 50
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "loss_americas_neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "82d88e309f6aadbc4c4d75f6b34fdeaf8a7245aa15eab777253bdaea2026ec85"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 42.5,
+                "2025-03-02": 50.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_americas": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 42.5,
+                "2025-03-02": 50
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "growth_americas_neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "c2df3da7ed09126e88e0256e468ec7a700242471a98800299580f781c44a7334"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 53.75,
+                "2025-03-02": 50.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_africa": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 53.75,
+                "2025-03-02": 50
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "loss_africa_neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "9c4650bc8039c5eb994744472140a78119a1b499fb59a37e8d89d2b5d387ca98"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 46.25,
+                "2025-03-02": 50.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_africa": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 46.25,
+                "2025-03-02": 50
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "growth_africa_neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "513d78e135ddc15939fe651b1fe49f82796b2780107962a3ef0aa5d7bf6aea0a"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 55.00000000000001,
+                "2025-03-02": 50.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 55.00000000000001,
+                "2025-03-02": 50
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "loss_russia_neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "f72fd553dc9d8fa9cbcd796a2f20f8d46b4b85914651f99ace7f558765533529"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 45.0,
+                "2025-03-02": 50.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_russia": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 45.0,
+                "2025-03-02": 50
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "growth_russia_neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "56b437b5ee4ff1ec0f9f8059aa8b07885c6d26968b109b3747de23b92a97df37"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 51.0,
+                "2025-03-02": 50.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_other_regions": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 51.0,
+                "2025-03-02": 50
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "loss_other_regions_neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "ff078c2c6f39db560aab37ccfc2f1e716adff198e5b03da7ab3707a4dfdb50bc"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 49.0,
+                "2025-03-02": 50.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_other_regions": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 49.0,
+                "2025-03-02": 50
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "growth_other_regions_neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "f2d7033dba77ccf18197a2b2b7d8117340bbfc26f242aea383b50a1c08cba936"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 50.0,
+                "2025-03-02": 50.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_asia": 0.2,
+              "rare_earth_output_change_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 50,
+                "2025-03-02": 50
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "offset_neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "6434de6a237382674ae642dc4f9b069c3edebf70c298f9fd9612382e3f24a31d"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 0.0,
+                "2025-03-02": 50.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_americas": 2
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 0,
+                "2025-03-02": 50
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "floor_neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "54b3cc20fe5d1b164eadaf8ac9cb64cf0116f95468aee1235d1556946a981e8e"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 50.0,
+                "2025-03-02": 50.0
+              }
+            },
+            "driver_values": {
+              "neodymium_oxide_usd_per_kg_sensitivity": 0,
+              "rare_earth_output_change_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 50,
+                "2025-03-02": 50
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "zero_sensitivity_neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "6795e1436f478f9ec27a1a0bd2a58892441ace431d0c1f24d6714d8d52e7aadc"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 250.0,
+                "2025-03-02": 250.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 250,
+                "2025-03-02": 250
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "unchanged_dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "613a5906ce2b2497ff9949c360728b1b849bdfdbfe7b97a01f37f5d61e402157"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 261.25,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_europe_ex_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 261.25,
+                "2025-03-02": 250
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "loss_europe_ex_russia_dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "afa6a78bad3716c4b8a031f18732c05812e89327d246d81aff9d76a4609c2e2c"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 238.75,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_europe_ex_russia": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 238.75,
+                "2025-03-02": 250
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "growth_europe_ex_russia_dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "32010447d15e47bb826b885a2ef2c73f6b94934005ffd3d29ff34e224d43e5f3"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 296.875,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_asia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 296.875,
+                "2025-03-02": 250
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "loss_asia_dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "99180d8acca485708822302b03dbf745d62e82814890eb909ada4dbd8e228f02"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 203.125,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_asia": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 203.125,
+                "2025-03-02": 250
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "growth_asia_dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "d32827057c8bf616abdbc8eed43c5c5cb3aa5483364475962fe1c9783afda634"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 306.25,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_americas": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 306.25,
+                "2025-03-02": 250
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "loss_americas_dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "82d88e309f6aadbc4c4d75f6b34fdeaf8a7245aa15eab777253bdaea2026ec85"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 193.75,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_americas": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 193.75,
+                "2025-03-02": 250
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "growth_americas_dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "c2df3da7ed09126e88e0256e468ec7a700242471a98800299580f781c44a7334"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 278.125,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_africa": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 278.125,
+                "2025-03-02": 250
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "loss_africa_dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "9c4650bc8039c5eb994744472140a78119a1b499fb59a37e8d89d2b5d387ca98"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 221.875,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_africa": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 221.875,
+                "2025-03-02": 250
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "growth_africa_dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "513d78e135ddc15939fe651b1fe49f82796b2780107962a3ef0aa5d7bf6aea0a"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 287.5,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 287.5,
+                "2025-03-02": 250
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "loss_russia_dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "f72fd553dc9d8fa9cbcd796a2f20f8d46b4b85914651f99ace7f558765533529"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 212.5,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_russia": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 212.5,
+                "2025-03-02": 250
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "growth_russia_dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "56b437b5ee4ff1ec0f9f8059aa8b07885c6d26968b109b3747de23b92a97df37"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 257.5,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_other_regions": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 257.5,
+                "2025-03-02": 250
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "loss_other_regions_dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "ff078c2c6f39db560aab37ccfc2f1e716adff198e5b03da7ab3707a4dfdb50bc"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 242.5,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_other_regions": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 242.5,
+                "2025-03-02": 250
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "growth_other_regions_dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "f2d7033dba77ccf18197a2b2b7d8117340bbfc26f242aea383b50a1c08cba936"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 250.0,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_asia": 0.2,
+              "rare_earth_output_change_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 250,
+                "2025-03-02": 250
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "offset_dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "6434de6a237382674ae642dc4f9b069c3edebf70c298f9fd9612382e3f24a31d"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 0.0,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_americas": 2
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 0,
+                "2025-03-02": 250
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "floor_dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "54b3cc20fe5d1b164eadaf8ac9cb64cf0116f95468aee1235d1556946a981e8e"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 250.0,
+                "2025-03-02": 250.0
+              }
+            },
+            "driver_values": {
+              "dysprosium_oxide_usd_per_kg_sensitivity": 0,
+              "rare_earth_output_change_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 250,
+                "2025-03-02": 250
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "zero_sensitivity_dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "d9f4dd2c938fedb9aee161bf9a2796ee9b8dd6110155799baa79654718c3831e"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 1000.0,
+                "2025-03-02": 1000.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 1000,
+                "2025-03-02": 1000
+              }
+            },
+            "field": "rare_earth_world_output",
+            "name": "russian_loss_rare_earth_world_output",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "f72fd553dc9d8fa9cbcd796a2f20f8d46b4b85914651f99ace7f558765533529"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": -50.0,
+                "2025-03-02": 0.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": -50,
+                "2025-03-02": 0
+              }
+            },
+            "field": "rare_earth_world_output_delta",
+            "name": "russian_loss_rare_earth_world_output_delta",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "f72fd553dc9d8fa9cbcd796a2f20f8d46b4b85914651f99ace7f558765533529"
+          },
+          {
+            "actual": {
+              "error": "out_of_range"
+            },
+            "driver_values": {
+              "rare_earth_output_change_africa": -1.01
+            },
+            "exact": false,
+            "expected": {
+              "error": "out_of_range"
+            },
+            "name": "loss_beyond_available_output",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "595b0df586631adfdda1600025d93567dac171a18cc5c41e9e670ed5324fb18c"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 1.0,
+                "2025-03-02": 0.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_americas": 1,
+              "rare_earth_output_change_asia": 1,
+              "rare_earth_output_change_europe_ex_russia": -1
+            },
+            "exact": true,
+            "expected": {
+              "series": {
+                "2025-03-01": 1,
+                "2025-03-02": 0
+              }
+            },
+            "field": "rare_earth_world_output_delta",
+            "name": "small_change_between_opposite_large_flows",
+            "observation_values": {
+              "ref_rare_earth_mine_output_africa": 0,
+              "ref_rare_earth_mine_output_americas": 1e+16,
+              "ref_rare_earth_mine_output_asia": 1,
+              "ref_rare_earth_mine_output_europe_ex_russia": 1e+16,
+              "ref_rare_earth_mine_output_other_regions": 0,
+              "ref_rare_earth_mine_output_russia": 0
+            },
+            "passed": true,
+            "snapshot_sha256": "953d5d7a770b9c1ac9f4977d32c2bb59ccc731de2686c37130c6577698d229f2",
+            "specification_sha256": "229bfac64c345a07e2b96830f2b34a6d0216ed9150da4799b95cc3be81472bdc"
+          },
+          {
+            "actual": {
+              "error": "numeric_domain"
+            },
+            "exact": false,
+            "expected": {
+              "error": "numeric_domain"
+            },
+            "name": "reject_subnormal_production",
+            "observation_values": {
+              "ref_rare_earth_mine_output_europe_ex_russia": 5e-324
+            },
+            "passed": true,
+            "snapshot_sha256": "0ec4492391e8fc4c94e3c5b755cb38c7c16c228d9e40ca0f3e53cac7f59aa8f6",
+            "specification_sha256": "613a5906ce2b2497ff9949c360728b1b849bdfdbfe7b97a01f37f5d61e402157"
+          },
+          {
+            "actual": {
+              "error": "numeric_domain"
+            },
+            "exact": false,
+            "expected": {
+              "error": "numeric_domain"
+            },
+            "name": "reject_production_above_domain",
+            "observation_values": {
+              "ref_rare_earth_mine_output_europe_ex_russia": 1e+308
+            },
+            "passed": true,
+            "snapshot_sha256": "a7c4a62fed02f71feae0ca59f28a61fecbbceebe21eba406a6ee9dae63bb416d",
+            "specification_sha256": "613a5906ce2b2497ff9949c360728b1b849bdfdbfe7b97a01f37f5d61e402157"
+          },
+          {
+            "actual": {
+              "error": "numeric_domain"
+            },
+            "driver_values": {
+              "rare_earth_output_change_russia": -1e-12
+            },
+            "exact": false,
+            "expected": {
+              "error": "numeric_domain"
+            },
+            "name": "reject_tiny_signed_change",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "a8fe5b76601e029cf66a7b6114811a64a97778b07336c29f29c7c5f936e6d9a8"
+          },
+          {
+            "actual": {
+              "error": "numeric_domain"
+            },
+            "driver_values": {
+              "rare_earth_output_change_russia": 101
+            },
+            "exact": false,
+            "expected": {
+              "error": "numeric_domain"
+            },
+            "name": "reject_unbounded_growth",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "4eea669856b670585e804cd131838af202b00adfea3a49b15787b8ae3e70f206"
+          },
+          {
+            "actual": {
+              "error": "numeric_domain"
+            },
+            "driver_values": {
+              "neodymium_oxide_usd_per_kg_sensitivity": 100000000.0
+            },
+            "exact": false,
+            "expected": {
+              "error": "numeric_domain"
+            },
+            "name": "reject_unbounded_sensitivity",
+            "passed": true,
+            "snapshot_sha256": "e81a5f4ac2dda7c259d051973970e5496da0b06d8bb3688688b279c41fb0951a",
+            "specification_sha256": "724920351906eb11ceac10783ebd3586d28e26149b38f8c073116c86d2dbcb92"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": -1.0,
+                "2025-03-02": 0.0
+              }
+            },
+            "driver_values": {
+              "rare_earth_output_change_africa": -1,
+              "rare_earth_output_change_americas": -1,
+              "rare_earth_output_change_asia": -1,
+              "rare_earth_output_change_europe_ex_russia": -1,
+              "rare_earth_output_change_other_regions": -1,
+              "rare_earth_output_change_russia": -1
+            },
+            "exact": true,
+            "expected": {
+              "series": {
+                "2025-03-01": -1,
+                "2025-03-02": 0
+              }
+            },
+            "field": "rare_earth_world_output_change",
+            "name": "complete_shutdown_with_unequal_scales",
+            "observation_values": {
+              "ref_rare_earth_mine_output_africa": 1,
+              "ref_rare_earth_mine_output_americas": 0,
+              "ref_rare_earth_mine_output_asia": 1,
+              "ref_rare_earth_mine_output_europe_ex_russia": 1e+16,
+              "ref_rare_earth_mine_output_other_regions": 0,
+              "ref_rare_earth_mine_output_russia": 0
+            },
+            "passed": true,
+            "snapshot_sha256": "e9dea258301fce2d0696c0de2e14b56edda712fa5c0b3b1c861a50e45fb903da",
+            "specification_sha256": "945ccd3a48fdaf2beadba923d93f0746d65985503c7335977186791702265666"
+          }
+        ],
+        "dependencies": [
+          {
+            "id": "base_rare_earth_mine_output",
+            "library": "base",
+            "sha256": "fb689796d38ec3501d163b7b23d87d1d7611208ef049c3e6fbc2fba5600a4531",
+            "version": 2
+          },
+          {
+            "id": "base_rare_earth_prices",
+            "library": "base",
+            "sha256": "fc421f8d45443a242740309b34e7d3048de82bb7c7f6cbc590005423c0ee30b5",
+            "version": 1
+          }
+        ],
+        "module": {
+          "id": "base_rare_earth_supply_impact",
+          "sha256": "e568fc610ca622b559b3825b3437eedc26ff43d3e49b66229151bbbcb7f077c8",
+          "version": 4
+        },
+        "passed": true,
+        "suite": "base_rare_earth_supply_impact",
+        "suite_sha256": "5ec90788953cd8e2f8551afb1392db48b89030afb63688e7a201bcee39db2bde",
+        "version": 4
+      },
+      {
+        "cases": [
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 50.0,
+                "2025-03-02": 56.25
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 50,
+                "2025-03-02": 56.25
+              }
+            },
+            "field": "neodymium_oxide_usd_per_kg",
+            "name": "neodymium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "14ecdb1c94131d72b4128adaa2f5869398702cfa08e4f3d29cc32f3b7d97d6e8",
+            "specification_sha256": "9b352d136dfacd8a59dd4dd0373211afee709cc312ee981a0a48f8e5517a8372"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 250.0,
+                "2025-03-02": 187.5
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 250,
+                "2025-03-02": 187.5
+              }
+            },
+            "field": "dysprosium_oxide_usd_per_kg",
+            "name": "dysprosium_oxide_usd_per_kg",
+            "passed": true,
+            "snapshot_sha256": "14ecdb1c94131d72b4128adaa2f5869398702cfa08e4f3d29cc32f3b7d97d6e8",
+            "specification_sha256": "9b352d136dfacd8a59dd4dd0373211afee709cc312ee981a0a48f8e5517a8372"
+          }
+        ],
+        "dependencies": [],
+        "module": {
+          "id": "base_rare_earth_prices",
+          "sha256": "fc421f8d45443a242740309b34e7d3048de82bb7c7f6cbc590005423c0ee30b5",
+          "version": 1
+        },
+        "passed": true,
+        "suite": "base_rare_earth_prices",
+        "suite_sha256": "c518fb5eddbd5ffa71bb6f65ee345a09b9ffa27995e12e1339fa0572d6e07d75",
+        "version": 1
+      }
+    ],
+    "missing_mechanism": "Ограничение экспорта конкретных продуктов и передача изменения цен в стоимость акции MP."
+  },
+  "deepseek-nvda": {
+    "approved_event_path": false,
+    "fixture_runs": [],
+    "missing_mechanism": "Отклик NVDA на технологический шок с учётом рыночного фактора."
+  },
+  "indonesia-nickel-quota": {
+    "approved_event_path": false,
+    "fixture_runs": [
+      {
+        "cases": [
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 120.0,
+                "2025-03-02": 120.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 120,
+                "2025-03-02": 120
+              }
+            },
+            "field": "mined_nickel_europe_ex_russia",
+            "name": "mined_nickel_europe_ex_russia",
+            "passed": true,
+            "snapshot_sha256": "637dcaf81c26ded5ffbc7470c8507a81d5baf3e1f3faf151fc4dd5eb5252a075",
+            "specification_sha256": "2824ab6b1cf5246741c818c2af5ce03594a93af844f2999b91ab6a8af3dd874a"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 500.0,
+                "2025-03-02": 500.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 500,
+                "2025-03-02": 500
+              }
+            },
+            "field": "mined_nickel_asia",
+            "name": "mined_nickel_asia",
+            "passed": true,
+            "snapshot_sha256": "637dcaf81c26ded5ffbc7470c8507a81d5baf3e1f3faf151fc4dd5eb5252a075",
+            "specification_sha256": "2824ab6b1cf5246741c818c2af5ce03594a93af844f2999b91ab6a8af3dd874a"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 310.0,
+                "2025-03-02": 310.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 310,
+                "2025-03-02": 310
+              }
+            },
+            "field": "mined_nickel_americas",
+            "name": "mined_nickel_americas",
+            "passed": true,
+            "snapshot_sha256": "637dcaf81c26ded5ffbc7470c8507a81d5baf3e1f3faf151fc4dd5eb5252a075",
+            "specification_sha256": "2824ab6b1cf5246741c818c2af5ce03594a93af844f2999b91ab6a8af3dd874a"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 180.0,
+                "2025-03-02": 180.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 180,
+                "2025-03-02": 180
+              }
+            },
+            "field": "mined_nickel_africa",
+            "name": "mined_nickel_africa",
+            "passed": true,
+            "snapshot_sha256": "637dcaf81c26ded5ffbc7470c8507a81d5baf3e1f3faf151fc4dd5eb5252a075",
+            "specification_sha256": "2824ab6b1cf5246741c818c2af5ce03594a93af844f2999b91ab6a8af3dd874a"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 270.0,
+                "2025-03-02": 270.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 270,
+                "2025-03-02": 270
+              }
+            },
+            "field": "mined_nickel_russia",
+            "name": "mined_nickel_russia",
+            "passed": true,
+            "snapshot_sha256": "637dcaf81c26ded5ffbc7470c8507a81d5baf3e1f3faf151fc4dd5eb5252a075",
+            "specification_sha256": "2824ab6b1cf5246741c818c2af5ce03594a93af844f2999b91ab6a8af3dd874a"
+          }
+        ],
+        "dependencies": [],
+        "module": {
+          "id": "base_mined_nickel",
+          "sha256": "c0235f9fd50902715ef14966e64210d849acf0cb14033da3957c3135043ba1ce",
+          "version": 1
+        },
+        "passed": true,
+        "suite": "base_mined_nickel",
+        "suite_sha256": "37f2aae495a50c0d4468842e85d4f17f2c3c6bffe6274ada2b70bba0bd36b55e",
+        "version": 1
+      },
+      {
+        "cases": [
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 15000.0,
+                "2025-03-02": 15000.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 15000,
+                "2025-03-02": 15000
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "unchanged_nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "f6c37548461fd2b21b915aba43ad8ef9d8aeb8f0f2e5e1d1f4b4df7915b4cdb3"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 15450.0,
+                "2025-03-02": 15000.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_europe_ex_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 15450.0,
+                "2025-03-02": 15000
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "loss_europe_ex_russia_nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "653df0a57ca69e864b407c5d3a98517adaa9023da5ad1a9a397facbfc5473d0c"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 14550.0,
+                "2025-03-02": 15000.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_europe_ex_russia": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 14550.0,
+                "2025-03-02": 15000
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "growth_europe_ex_russia_nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "748656f495bf4198d0c87fd3e6bfeb03ae1392e82d03777f6af640fc5d5c6ee9"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 16875.0,
+                "2025-03-02": 15000.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_asia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 16875.0,
+                "2025-03-02": 15000
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "loss_asia_nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "6373b23e5d44f7a6f74ab7d821c0e508c916b4e3713d1d973484db8afa1060e4"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 13125.0,
+                "2025-03-02": 15000.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_asia": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 13125.0,
+                "2025-03-02": 15000
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "growth_asia_nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "8452b4a7bfc01a4e7a88f9a46416716737bf02b5786cc467d90d74c88938b824"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 17250.0,
+                "2025-03-02": 15000.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_americas": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 17250.0,
+                "2025-03-02": 15000
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "loss_americas_nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "400e5864646a3a55a108fcceca197fd23fcc37eb7a56be77cef74fa88c214d6b"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 12750.0,
+                "2025-03-02": 15000.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_americas": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 12750.0,
+                "2025-03-02": 15000
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "growth_americas_nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "b3adb3628022f54795dc67800f0780623c0fcf20726c4dcf3425636a2f8fb09d"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 16125.0,
+                "2025-03-02": 15000.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_africa": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 16125.0,
+                "2025-03-02": 15000
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "loss_africa_nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "a25023759b9b20e37795cfe8c1c06d703928301178a6df432f2a77d0b4694472"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 13875.0,
+                "2025-03-02": 15000.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_africa": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 13875.0,
+                "2025-03-02": 15000
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "growth_africa_nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "13594aa52f8e0b097bd8373c277e66101d3c316a9b32e5cb915aa9bfe6c861fc"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 16500.0,
+                "2025-03-02": 15000.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 16500.0,
+                "2025-03-02": 15000
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "loss_russia_nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "d16dbd11dcfb3bbef71e214a821c378517362085567b8fb22906e299584e51d9"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 13500.0,
+                "2025-03-02": 15000.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_russia": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 13500.0,
+                "2025-03-02": 15000
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "growth_russia_nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "dcd2306ce2a1d2db71fc65e1180c806e37378ba75b52337d6851165172cb4f3e"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 15300.0,
+                "2025-03-02": 15000.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_other_regions": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 15300.0,
+                "2025-03-02": 15000
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "loss_other_regions_nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "96a807588a78d13820c9e10de56ef70af620bad5c6b7709ddb0474d0a03ca884"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 14700.0,
+                "2025-03-02": 15000.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_other_regions": 0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 14700.0,
+                "2025-03-02": 15000
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "growth_other_regions_nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "70156c47b87aa9a0c6248f67e27114bef6857d7b5db3e021c9f0c12982a9fde5"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 15000.0,
+                "2025-03-02": 15000.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_asia": 0.2,
+              "nickel_output_change_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 15000,
+                "2025-03-02": 15000
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "offset_nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "3fce8803dc1bf87503069d5e0b938f1f5dbeee1d1a925c9857b2036fd9abe9ed"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 0.0,
+                "2025-03-02": 15000.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_americas": 2
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 0,
+                "2025-03-02": 15000
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "floor_nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "6d742ff185ed36a5fb9a85e03d91e51e1030fe468caf07ea296ffa18f3cce8c5"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 15000.0,
+                "2025-03-02": 15000.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_russia": -0.25,
+              "nickel_usd_per_t_sensitivity": 0
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 15000,
+                "2025-03-02": 15000
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "zero_sensitivity_nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "ba9b63e96df9efc77ef62cc745c34cd31083f4805c1cf0874d8b1565b4d1126c"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 1000.0,
+                "2025-03-02": 1000.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 1000,
+                "2025-03-02": 1000
+              }
+            },
+            "field": "nickel_world_output",
+            "name": "russian_loss_nickel_world_output",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "d16dbd11dcfb3bbef71e214a821c378517362085567b8fb22906e299584e51d9"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": -50.0,
+                "2025-03-02": 0.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_russia": -0.25
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": -50,
+                "2025-03-02": 0
+              }
+            },
+            "field": "nickel_world_output_delta",
+            "name": "russian_loss_nickel_world_output_delta",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "d16dbd11dcfb3bbef71e214a821c378517362085567b8fb22906e299584e51d9"
+          },
+          {
+            "actual": {
+              "error": "out_of_range"
+            },
+            "driver_values": {
+              "nickel_output_change_africa": -1.01
+            },
+            "exact": false,
+            "expected": {
+              "error": "out_of_range"
+            },
+            "name": "loss_beyond_available_output",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "1c423b71c55e3f4c38216fefd1738db08b33c14c3318e718d63a9bd519a04ddf"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 1.0,
+                "2025-03-02": 0.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_americas": 1,
+              "nickel_output_change_asia": 1,
+              "nickel_output_change_europe_ex_russia": -1
+            },
+            "exact": true,
+            "expected": {
+              "series": {
+                "2025-03-01": 1,
+                "2025-03-02": 0
+              }
+            },
+            "field": "nickel_world_output_delta",
+            "name": "small_change_between_opposite_large_flows",
+            "observation_values": {
+              "ref_mined_nickel_africa": 0,
+              "ref_mined_nickel_americas": 1e+16,
+              "ref_mined_nickel_asia": 1,
+              "ref_mined_nickel_europe_ex_russia": 1e+16,
+              "ref_mined_nickel_other_regions": 0,
+              "ref_mined_nickel_russia": 0
+            },
+            "passed": true,
+            "snapshot_sha256": "5a2472dc18a6f0481f9aa92d0ff940b3f1c557ef6e92f038b67fa6116af5e613",
+            "specification_sha256": "637b615a10f6d591cf73aefd98b0a9f2c006c8e96f71b8f667da79c58f656041"
+          },
+          {
+            "actual": {
+              "error": "numeric_domain"
+            },
+            "exact": false,
+            "expected": {
+              "error": "numeric_domain"
+            },
+            "name": "reject_subnormal_production",
+            "observation_values": {
+              "ref_mined_nickel_europe_ex_russia": 5e-324
+            },
+            "passed": true,
+            "snapshot_sha256": "5b274016b8d7507570c5482263acb624243a97b4805ff7a5e0d838bb855c0f8d",
+            "specification_sha256": "f6c37548461fd2b21b915aba43ad8ef9d8aeb8f0f2e5e1d1f4b4df7915b4cdb3"
+          },
+          {
+            "actual": {
+              "error": "numeric_domain"
+            },
+            "exact": false,
+            "expected": {
+              "error": "numeric_domain"
+            },
+            "name": "reject_production_above_domain",
+            "observation_values": {
+              "ref_mined_nickel_europe_ex_russia": 1e+308
+            },
+            "passed": true,
+            "snapshot_sha256": "79599463c282434886a612dcf022a94ba8b97d9f94288b8d466eef440648d922",
+            "specification_sha256": "f6c37548461fd2b21b915aba43ad8ef9d8aeb8f0f2e5e1d1f4b4df7915b4cdb3"
+          },
+          {
+            "actual": {
+              "error": "numeric_domain"
+            },
+            "driver_values": {
+              "nickel_output_change_russia": -1e-12
+            },
+            "exact": false,
+            "expected": {
+              "error": "numeric_domain"
+            },
+            "name": "reject_tiny_signed_change",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "d799b3673be076f727182dddfa1d9a43bd0099e4607fc728b84a460273f215e9"
+          },
+          {
+            "actual": {
+              "error": "numeric_domain"
+            },
+            "driver_values": {
+              "nickel_output_change_russia": 101
+            },
+            "exact": false,
+            "expected": {
+              "error": "numeric_domain"
+            },
+            "name": "reject_unbounded_growth",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "587579a0f8121fbd47ebb2e685c19339f5be22aaaafff17d0ad3246a7d0d036a"
+          },
+          {
+            "actual": {
+              "error": "numeric_domain"
+            },
+            "driver_values": {
+              "nickel_usd_per_t_sensitivity": 100000000.0
+            },
+            "exact": false,
+            "expected": {
+              "error": "numeric_domain"
+            },
+            "name": "reject_unbounded_sensitivity",
+            "passed": true,
+            "snapshot_sha256": "b211f73d8e0c45d12ab8d3b38a449056a0dd8cdd5ae6aeab11f306024d003217",
+            "specification_sha256": "51ee0d843c41e36d8d5eba55377f13ea6cf144dccfb1d846dc9f0bb6bc700852"
+          },
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": -1.0,
+                "2025-03-02": 0.0
+              }
+            },
+            "driver_values": {
+              "nickel_output_change_africa": -1,
+              "nickel_output_change_americas": -1,
+              "nickel_output_change_asia": -1,
+              "nickel_output_change_europe_ex_russia": -1,
+              "nickel_output_change_other_regions": -1,
+              "nickel_output_change_russia": -1
+            },
+            "exact": true,
+            "expected": {
+              "series": {
+                "2025-03-01": -1,
+                "2025-03-02": 0
+              }
+            },
+            "field": "nickel_world_output_change",
+            "name": "complete_shutdown_with_unequal_scales",
+            "observation_values": {
+              "ref_mined_nickel_africa": 1,
+              "ref_mined_nickel_americas": 0,
+              "ref_mined_nickel_asia": 1,
+              "ref_mined_nickel_europe_ex_russia": 1e+16,
+              "ref_mined_nickel_other_regions": 0,
+              "ref_mined_nickel_russia": 0
+            },
+            "passed": true,
+            "snapshot_sha256": "5ac16e6dd4aa63421db5972cf1df6546eda20efcfbc42db1f27269f60218fb54",
+            "specification_sha256": "3fe75b35698c0300db6a6ff7fca759675f41c4dd115fb4f917dc08363e36ef43"
+          }
+        ],
+        "dependencies": [
+          {
+            "id": "base_mined_nickel",
+            "library": "base",
+            "sha256": "c0235f9fd50902715ef14966e64210d849acf0cb14033da3957c3135043ba1ce",
+            "version": 1
+          },
+          {
+            "id": "base_nickel_price",
+            "library": "base",
+            "sha256": "a58886b6fcf85b75942f1d4e99bdaaff772f2ec209aabecdcb93a632ea624dcc",
+            "version": 1
+          }
+        ],
+        "module": {
+          "id": "base_nickel_supply_impact",
+          "sha256": "c0f57dbed0ee487e94176400a88df06417fe4115371fcdfdc9ccef47acaa880c",
+          "version": 4
+        },
+        "passed": true,
+        "suite": "base_nickel_supply_impact",
+        "suite_sha256": "972ebdcfb52a16ec4efc189e3cbb7e80bc106734dfaaaf2a3862d8f131735dad",
+        "version": 4
+      },
+      {
+        "cases": [
+          {
+            "actual": {
+              "series": {
+                "2025-03-01": 15000.0,
+                "2025-03-02": 13125.0
+              }
+            },
+            "exact": false,
+            "expected": {
+              "series": {
+                "2025-03-01": 15000,
+                "2025-03-02": 13125.0
+              }
+            },
+            "field": "nickel_usd_per_t",
+            "name": "nickel_usd_per_t",
+            "passed": true,
+            "snapshot_sha256": "5b81a341d522d56234db95f78747fca60228d8433f84ef46b2f070b79527e176",
+            "specification_sha256": "f13a37ed57c1a4da7b0f9bf7351d54be82a1b6347bf111357f9681b4e2dfd6c0"
+          }
+        ],
+        "dependencies": [],
+        "module": {
+          "id": "base_nickel_price",
+          "sha256": "a58886b6fcf85b75942f1d4e99bdaaff772f2ec209aabecdcb93a632ea624dcc",
+          "version": 1
+        },
+        "passed": true,
+        "suite": "base_nickel_price",
+        "suite_sha256": "eb4c37bcedd07c9ea7b3311328a3ee1e15d8a271c7bd48fcdbec1815e122651c",
+        "version": 1
+      }
+    ],
+    "missing_mechanism": "Квота страны → изменение регионального выпуска с задержкой. Для дневной цены требуется модель точного ориентира LME Cash."
+  },
+  "red-sea-maersk": {
+    "approved_event_path": false,
+    "fixture_runs": [],
+    "missing_mechanism": "Экономика контейнерного маршрута и отклик оценки перевозчика."
+  },
+  "spot-etf-bitcoin": {
+    "anchor": 46103.0,
+    "anchor_day": "2024-01-09",
+    "approved_event_path": false,
+    "catalog_anchor_available": true,
+    "fixture_runs": [],
+    "future_target_input_ignored": true,
+    "hold": {
+      "prices": {
+        "2024-01-10": 46103.0,
+        "2024-01-11": 46103.0,
+        "2024-01-12": 46103.0,
+        "2024-01-13": 46103.0,
+        "2024-01-14": 46103.0,
+        "2024-01-15": 46103.0,
+        "2024-01-16": 46103.0,
+        "2024-01-17": 46103.0,
+        "2024-01-18": 46103.0,
+        "2024-01-19": 46103.0,
+        "2024-01-20": 46103.0,
+        "2024-01-21": 46103.0,
+        "2024-01-22": 46103.0,
+        "2024-01-23": 46103.0,
+        "2024-01-24": 46103.0,
+        "2024-01-25": 46103.0,
+        "2024-01-26": 46103.0,
+        "2024-01-27": 46103.0,
+        "2024-01-28": 46103.0,
+        "2024-01-29": 46103.0,
+        "2024-01-30": 46103.0,
+        "2024-01-31": 46103.0,
+        "2024-02-01": 46103.0,
+        "2024-02-02": 46103.0,
+        "2024-02-03": 46103.0,
+        "2024-02-04": 46103.0,
+        "2024-02-05": 46103.0,
+        "2024-02-06": 46103.0,
+        "2024-02-07": 46103.0,
+        "2024-02-08": 46103.0,
+        "2024-02-09": 46103.0,
+        "2024-02-10": 46103.0,
+        "2024-02-11": 46103.0,
+        "2024-02-12": 46103.0,
+        "2024-02-13": 46103.0,
+        "2024-02-14": 46103.0,
+        "2024-02-15": 46103.0,
+        "2024-02-16": 46103.0,
+        "2024-02-17": 46103.0,
+        "2024-02-18": 46103.0,
+        "2024-02-19": 46103.0,
+        "2024-02-20": 46103.0,
+        "2024-02-21": 46103.0,
+        "2024-02-22": 46103.0,
+        "2024-02-23": 46103.0,
+        "2024-02-24": 46103.0,
+        "2024-02-25": 46103.0,
+        "2024-02-26": 46103.0,
+        "2024-02-27": 46103.0,
+        "2024-02-28": 46103.0,
+        "2024-02-29": 46103.0,
+        "2024-03-01": 46103.0,
+        "2024-03-02": 46103.0,
+        "2024-03-03": 46103.0,
+        "2024-03-04": 46103.0,
+        "2024-03-05": 46103.0,
+        "2024-03-06": 46103.0,
+        "2024-03-07": 46103.0,
+        "2024-03-08": 46103.0,
+        "2024-03-09": 46103.0,
+        "2024-03-10": 46103.0,
+        "2024-03-11": 46103.0,
+        "2024-03-12": 46103.0,
+        "2024-03-13": 46103.0,
+        "2024-03-14": 46103.0,
+        "2024-03-15": 46103.0,
+        "2024-03-16": 46103.0,
+        "2024-03-17": 46103.0,
+        "2024-03-18": 46103.0,
+        "2024-03-19": 46103.0,
+        "2024-03-20": 46103.0,
+        "2024-03-21": 46103.0,
+        "2024-03-22": 46103.0,
+        "2024-03-23": 46103.0,
+        "2024-03-24": 46103.0,
+        "2024-03-25": 46103.0,
+        "2024-03-26": 46103.0,
+        "2024-03-27": 46103.0,
+        "2024-03-28": 46103.0,
+        "2024-03-29": 46103.0,
+        "2024-03-30": 46103.0,
+        "2024-03-31": 46103.0,
+        "2024-04-01": 46103.0,
+        "2024-04-02": 46103.0,
+        "2024-04-03": 46103.0,
+        "2024-04-04": 46103.0,
+        "2024-04-05": 46103.0,
+        "2024-04-06": 46103.0,
+        "2024-04-07": 46103.0,
+        "2024-04-08": 46103.0,
+        "2024-04-09": 46103.0,
+        "2024-04-10": 46103.0
+      },
+      "snapshot": {
+        "cutoff": "2024-01-10T00:00:00Z",
+        "schema_version": "1",
+        "series": {},
+        "version": "audited-anchor:bbd57137c9bfe3c5aa5cd130d5488da901847733c4e7bbf6afd1ba29b065d4d7"
+      },
+      "snapshot_sha256": "fde8d7e088f376224d0f9f868ffdc18432a557256f321ea011528faeb985fb8e",
+      "specification": {
+        "drivers": {
+          "beta": {
+            "default": 0
+          },
+          "shock": {
+            "default": 0
+          },
+          "start_mark": {
+            "default": 46103.0
+          }
+        },
+        "fields": {
+          "beta": {
+            "kind": "number",
+            "unit": "1"
+          },
+          "mark": {
+            "kind": "number",
+            "minimum": 0,
+            "unit": "USD/BTC"
+          },
+          "shock": {
+            "kind": "number",
+            "unit": "1"
+          },
+          "start_mark": {
+            "kind": "number",
+            "minimum": 0,
+            "unit": "USD/BTC"
+          }
+        },
+        "modules": {
+          "research_mark": {
+            "outputs": {
+              "mark": {
+                "args": [
+                  {
+                    "name": "start_mark",
+                    "op": "current"
+                  },
+                  {
+                    "args": [
+                      {
+                        "op": "literal",
+                        "unit": "1",
+                        "value": 1
+                      },
+                      {
+                        "args": [
+                          {
+                            "name": "beta",
+                            "op": "current"
+                          },
+                          {
+                            "name": "shock",
+                            "op": "current"
+                          }
+                        ],
+                        "op": "multiply"
+                      }
+                    ],
+                    "op": "add"
+                  }
+                ],
+                "op": "multiply"
+              }
+            }
+          }
+        },
+        "observed": {},
+        "schema_version": "1",
+        "timeline": {
+          "end": "2024-04-10",
+          "start": "2024-01-10"
+        }
+      },
+      "specification_sha256": "eda8272aad66fe97b67d893cb2494c50bc796c646bea05327b7d4a0da98397f0"
+    },
+    "missing_mechanism": "Отклик BTC на приток капитала через ETF.",
+    "target_pit_sha256": "2cc58fb40647cdca7276302a2b7e414426054a2ee596ac5e169ec17734647bee",
+    "target_pit_source": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CBBTCUSD&cosd=2018-01-01&coed=2024-01-09&vintage_date=2024-01-09"
+  },
+  "svb-kre": {
+    "approved_event_path": false,
+    "fixture_runs": [],
+    "missing_mechanism": "Отклик банковского ETF на стресс фондирования."
+  }
+}

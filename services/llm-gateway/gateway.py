@@ -1,17 +1,33 @@
 """Internal, non-streaming OpenAI-compatible Chat Completions proxy."""
 
 import json
+import logging
 import os
+import re
 import socket
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from logging.handlers import RotatingFileHandler
 
 from codex_backend import BackendError, CodexBackend
 
 MAX_BODY = 256 * 1024
 MAX_RESPONSE = 2 * 1024 * 1024
+LOGGER = logging.getLogger("llm_gateway")
+TOKEN_FIELDS = ("prompt_tokens", "completion_tokens", "total_tokens")
+AGENT_NAME = re.compile(r"[a-z][a-z0-9-]{0,62}")
+
+
+def token_counts(usage):
+    usage = usage if isinstance(usage, dict) else {}
+    counts = {}
+    for key in TOKEN_FIELDS:
+        value = usage.get(key)
+        counts[key] = value if type(value) is int and value >= 0 else None
+    return counts
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -32,6 +48,7 @@ def handler_for(base_url=None, api_key="", timeout=30, *, codex=None):
     if not 0 < timeout <= 120:
         raise ValueError("LLM_UPSTREAM_TIMEOUT must be between 0 and 120 seconds")
     opener = urllib.request.build_opener(NoRedirect())
+    backend = "codex" if codex is not None else "openai"
 
     class Handler(BaseHTTPRequestHandler):
         def setup(self):
@@ -44,6 +61,7 @@ def handler_for(base_url=None, api_key="", timeout=30, *, codex=None):
 
         def reply(self, status, payload):
             body = json.dumps(payload, ensure_ascii=True).encode()
+            self.response_status = status
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(body)))
@@ -63,6 +81,23 @@ def handler_for(base_url=None, api_key="", timeout=30, *, codex=None):
         def do_POST(self):
             if self.path != "/v1/chat/completions":
                 return self.error(404, "not_found")
+            started = time.monotonic()
+            names = self.headers.get_all("X-LLM-Agent", [])
+            agent = names[0] if len(names) == 1 and AGENT_NAME.fullmatch(names[0]) else "unknown"
+            self.response_status = 500
+            self.request_bytes = None
+            self.usage = {}
+            try:
+                self.chat_completion()
+            finally:
+                LOGGER.info("%s", json.dumps({
+                    "event": "llm_request", "agent": agent, "backend": backend,
+                    "status": self.response_status, "request_bytes": self.request_bytes,
+                    "latency_ms": round((time.monotonic() - started) * 1000, 3),
+                    **token_counts(self.usage),
+                }))
+
+        def chat_completion(self):
             if self.headers.get("Transfer-Encoding"):
                 return self.error(400, "unsupported_transfer_encoding")
             try:
@@ -73,6 +108,7 @@ def handler_for(base_url=None, api_key="", timeout=30, *, codex=None):
                 return self.error(413, "invalid_body_size")
             try:
                 raw = self.rfile.read(size)
+                self.request_bytes = len(raw)
                 if len(raw) != size:
                     return self.error(400, "incomplete_body")
                 payload = json.loads(raw)
@@ -89,7 +125,7 @@ def handler_for(base_url=None, api_key="", timeout=30, *, codex=None):
                 return self.error(400, "streaming_not_supported")
             if codex is not None:
                 try:
-                    reply = codex.complete(payload)
+                    reply = codex.complete(payload, usage=self.usage)
                 except BackendError as error:
                     return self.error(error.status, error.code)
                 return self.reply(200, reply)
@@ -103,6 +139,8 @@ def handler_for(base_url=None, api_key="", timeout=30, *, codex=None):
                 if len(data) > MAX_RESPONSE:
                     return self.error(502, "upstream_response_too_large")
                 result = json.loads(data)
+                if isinstance(result, dict):
+                    self.usage = result.get("usage")
                 if not isinstance(result, dict) or not isinstance(result.get("choices"), list):
                     return self.error(502, "invalid_upstream_response")
             except urllib.error.HTTPError as error:
@@ -121,7 +159,16 @@ def handler_for(base_url=None, api_key="", timeout=30, *, codex=None):
     return Handler
 
 
+def configure_logging(log_path):
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    if log_path:
+        log_file = RotatingFileHandler(log_path, maxBytes=10 * 1024 * 1024, backupCount=5, encoding="utf-8")
+        log_file.setFormatter(logging.Formatter("%(message)s"))
+        LOGGER.addHandler(log_file)
+
+
 def main():
+    configure_logging(os.environ.get("LLM_REQUEST_LOG_PATH"))
     mode = os.environ.get("LLM_BACKEND", "openai")
     timeout = float(os.environ.get("LLM_UPSTREAM_TIMEOUT", "30"))
     if mode == "openai":

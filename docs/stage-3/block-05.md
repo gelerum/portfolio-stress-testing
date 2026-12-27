@@ -1,62 +1,40 @@
-# Блок 05. Разработка и допуск расчётных модулей
+# Block 05: developing and admitting calculation modules
 
-Блок 05 поставляет сценарному агенту **проверяемое правило расчёта с точной версией**. Например, один модуль переводит потери урожая в изменение мирового предложения кофе. Конкретный регион, величину потери, даты и чувствительность цены задаёт автор сценария в блоке 01. Числовой результат по дням рассчитывает движок блока 02 на предоставленном снимке данных.
+A module provides a versioned rule, not a complete scenario. For example, a module can convert a regional coffee harvest loss into a world supply change. The scenario supplies the region, timing, magnitude and price sensitivity. The Engine computes the trajectory using a supplied snapshot.
 
-| Компонент | Что получает | Что выдаёт |
+## Interfaces
+
+| Component | Input | Output |
 | --- | --- | --- |
-| Библиотека модулей | Формулы с именованными входами, наборами данных, единицами и выходами | Версионированные YAML. Все расчёты (в том числе Brent) находятся в [общей библиотеке](../../services/module-registry/modules/README.md). [Ормуз](../../services/review-agent/scenarios/HORMUZ.md) — один из сценариев, использующих эти модули. |
-| Module Builder | UUID исходного прогона, ID и версия нового модуля, постановка с доступными данными и единицами, ожидаемые выходы и вклады в поля сценария | Генерирует YAML через LLM Gateway, проверяет структуру и имена полей, регистрирует черновик. Возвращает точную ссылку `ModuleRef(id, version, sha256)`. [Контракт Build](../../proto/module_builder/v1/builder.proto) |
-| Библиотека тестовых сценариев и Scenario Test Runner | Байты кандидата, выбранный набор тестов с номером версии, снимок, параметры, ожидаемые значения или ошибки. Для составных сценариев — зависимости с хешами | Запускает настоящий движок, сравнивает результаты по дням, выдаёт отчёт с фактическими значениями и результатом каждой проверки. [Runner](../../services/review-agent/scenario_runner.py) |
-| Review Agent | Только точная ссылка на черновик | Получает YAML через `GetForReview` и запускает все наборы из [политики ревью](../../services/review-agent/scenarios/review-policy.json) для ID роли. Первое расхождение даёт конкретную причину отказа. После успешных тестов модель проверяет формулу по контрактам роли. Завершённое решение записывается через `RecordReview`. Ответ содержит `review_id`, `PASSED` или `FAILED` и причину. [Контракт Review](../../proto/review_agent/v1/review.proto) |
-| Module Registry | YAML, UUID прогона, результаты ревью, решение разработчика | Хранит неизменяемую версию и историю решений. По точной ссылке и UUID прогона `Resolve` выдаёт разрешённый YAML со статусом допуска. [Контракт Registry](../../proto/module_registry/v1/registry.proto) |
+| [Shared library](../../services/module-registry/modules/README.md) | Named fields, units, observations and expressions | Versioned YAML. [Hormuz](../../services/review-agent/scenarios/HORMUZ.en.md) is a use case, not a separate library. |
+| [Builder](../../proto/module_builder/v1/builder.proto) | Run UUID, role ID, version, requirements, expected outputs and contributions | A validated draft registered as `ModuleRef(id, version, sha256)`. |
+| [Scenario runner](../../services/review-agent/scenario_runner.py) | Candidate bytes, pinned fixtures and dependencies, expected values or errors | Actual daily results and per-case checks using the Engine. |
+| [Review](../../proto/review_agent/v1/review.proto) | Exact candidate reference | Independently selected checks, then semantic review if eligible. A recorded decision includes `review_id`, verdict and reason. |
+| [Registry](../../proto/module_registry/v1/registry.proto) | Version bytes, run identity, review evidence and explicit approvals | Admission history and exact YAML for authorized `Resolve` requests. |
 
-## От события до расчёта
+## From a hypothesis to execution
 
-1. Блок 01 интерпретирует, например, «из-за засухи урожай кофе в Америке упал на 10%». Он выбирает географию, период шока, данные и расчёты. Если версия уже известна и допущена, workflow запрашивает её через `Resolve`.
-2. Для недостающего расчёта workflow передаёт Builder конкретное правило. Новый черновик получает `UNVERIFIED`. Для его ревью нужен подходящий набор тестов. Сейчас наборы написаны и версионированы в репозитории.
-3. Успешное ревью даёт новой версии `AUTO_VERIFIED` для исходного прогона. Разработчик может вызвать `Approve` по успешному ревью и дать версии статус `DEVELOPER_APPROVED` для других прогонов. Отказ сохраняется вместе с причиной. История предыдущих допусков той же версии сохраняется.
-4. Блок 01 передаёт движку формулы разрешённых модулей и спецификацию с нужными полями и параметрами. В примере с кофе движок связывает выход урожая со входом расчёта недобора, а выход изменения цены — со входом формулы цены.
+1. The planner selects applicable roles and data. A 10% loss of coffee output in the Americas is an explicit assumption, not a prediction inferred from drought headlines.
+2. For a [missing role](../../services/scenario-agent/README.md#missing-modules), Builder can submit an `UNVERIFIED` candidate. The [review policy](../../services/review-agent/README.md) requires applicable versioned checks maintained separately from generation. A newly invented role without tests is not self-approving.
+3. A passed review permits `AUTO_VERIFIED` use in the originating run. Reuse requires explicit `Approve` tied to a passing review of the exact version. Later failures do not erase earlier records.
+4. Simulation Service resolves references and sends the assembled specification to Engine. Field dependencies connect harvest, supply change and price. See the [workflow client](../../examples/module_workflow.py), [base-library tests](../../services/review-agent/tests/test_base_library.py) and [earlier version checks](module-development-check.md).
 
-## Что уже подключено
+The [catalog](../../services/module-registry/modules/catalog.json) describes local contracts, not the contents of a deployment's Registry. The [operator client](../../examples/local_library.py) separates `register`, `review`, `approve` and `resolve`. Review the exact version, digest and evidence before any approval. Successful offline fixtures do not populate Registry.
 
-Связка `Build → Review → Resolve` показана в [клиентском примере для блока 01](../../examples/module_workflow.py). В рабочем контуре [Scenario Agent](../../services/scenario-agent/README.md#недостающий-модуль) автоматически строит и отправляет недостающую версию на независимое ревью. Текущий прогон не ждёт разработчика; ручной допуск и закрепление ref нужны только для будущего переиспользования. У Registry есть RPC для получения версии по известной ссылке. Подбор модулей по свободному тексту и автоматическое составление нового набора тестов остаются задачами интеграции. Файлы библиотеки являются кандидатами для регистрации. Состояние допуска конкретного развёртывания хранится в его Registry.
+## Examples
 
-Для нового базового пула предусмотрены отдельные проверки каждого из 50 модулей. Сквозные сценарии проверяют связи выпуска с ценами для всех 15 товарных групп, а также долю военных расходов в ВВП. Дополнительно тестируется совместимость базовой Brent с существующим сценарием Ормуза. [Тесты базовой библиотеки](../../services/review-agent/tests/test_base_library.py) · [Результаты прежних проверок версий Ормуза](module-development-check.md)
+Start with the [offline coffee and nickel examples](../../services/module-registry/modules/base/REFERENCE.md#reproduce-a-synthetic-chain). In the second coffee fixture a loss of 200,000 tonnes in Africa raises the synthetic price from 200 to 208 US cents/lb. The [service example](../../examples/base_coffee_demo.py) additionally requires the three coffee modules admitted in the same Registry, a built client image and [configured services](../../services/simulation-service/README.md).
 
-## Использование на локальном стенде
+The [electricity fixture](../../services/review-agent/scenarios/base-electricity-supply-impact/v3/suite.json) applies −25% to 60 TWh/year in Europe excluding Russia and +25% to 250 TWh/year in Asia. With local coefficient 0.4, prices become 86 and −35 USD/MWh. The Americas, Africa and Russia stay at 50, 45 and 33. The changes end on the second day. A negative electricity price is permitted; that domain must not be copied to Brent.
 
-Планировщик выбирает точные ссылки в [едином каталоге модулей](../../services/module-registry/modules/catalog.json). В нём указаны версии, SHA-256, наблюдаемые ряды, поля сценария и их единицы. Включение в каталог описывает контракт. За разрешение на выполнение отвечает Registry данного стенда.
+The [oil chain](../../services/review-agent/scenarios/base-oil-supply-impact/v4/suite.json) requires a supply ratio of 0.01–100 and elasticity of 0.1–10. The [timber fixture](../../services/review-agent/scenarios/base-timber-price/v2/suite.json) illustrates separate bounds for an initial mark and its relative change.
 
-Для администратора предусмотрен [клиент локальной библиотеки](../../examples/local_library.py). Из корня репозитория после запуска сервисов можно выполнить следующие команды. В команду одобрения подставить ID успешного ревью этой версии.
+From the repository root, against a **provisioned test environment** with the corresponding exact versions admitted:
 
-```sh
-python examples/local_library.py register base_coffee_price
-python examples/local_library.py review base_coffee_price
-python examples/local_library.py approve base_coffee_price --review-id <review-id>
-python examples/local_library.py resolve base_coffee_price
+```bash
+docker compose -f compose.yaml --profile workflow-example run --rm --no-deps base-coffee-demo
+docker compose -f compose.yaml --profile workflow-example run --rm --no-deps base-coffee-demo .venv/bin/python /app/base_coffee_demo.py --scenario hormuz
+docker compose -f compose.yaml --profile workflow-example run --rm --no-deps base-coffee-demo .venv/bin/python /app/hormuz_report.py
 ```
 
-[Сквозной пример кофе](../../examples/base_coffee_demo.py) вызывает `SimulationService.Run` по адресу `simulation-service:50052` и сверяет результат с эталоном. Simulation Service получает одобренные версии из Registry и вызывает Engine по gRPC. Для примера нужны собранный образ Review Agent, одобренные версии трёх кофейных модулей в том же Registry и настройки в корневом `.env`. [Настройка сервисов](../../services/simulation-service/README.md)
-
-```sh
-docker compose --profile registry --profile simulation up -d module-registry simulation-engine simulation-service
-docker compose --profile workflow-example run --rm --no-deps base-coffee-demo
-```
-
-Синтетический сценарий при африканском недоборе 200 тыс. тонн даёт цены 200 и 208 центов за фунт. Пример исполняет спецификацию сценария, подготовленную клиентом блока 01. Подготовка рабочих исторических снимков остаётся у поставщика данных.
-
-В [региональном сценарии электроэнергии](../../services/review-agent/scenarios/base-electricity-supply-impact/v3/suite.json) выработка в Европе без России падает на 25%, а в Азии растёт на 25%. При местном коэффициенте 0,4 и исходной выработке 60 и 250 ТВт·ч/год модель даёт цены 86 и −35 USD/МВт·ч. В Америке, Африке и России цены остаются 50, 45 и 33. На второй день оба изменения сняты.
-
-Для [нефтяной цепочки](../../services/review-agent/scenarios/base-oil-supply-impact/v4/suite.json) планировщик учитывает рабочий диапазон модели Brent. Отношение доступного предложения к исходному должно лежать в пределах от 0,01 до 100, эластичность — от 0,1 до 10. Для [цены древесины](../../services/review-agent/scenarios/base-timber-price/v2/suite.json) в спецификацию передаются границы исходного наблюдения и относительного изменения из каталога. Движок проверяет их до расчёта.
-
-Сквозной прогон пяти модулей Ормуза проверяет по всем пяти датам цену Brent, спрос и стоимость портфеля. Команда из корня репозитория использует тот же демонстрационный контейнер и локальный реестр.
-
-```sh
-docker compose --profile workflow-example run --rm --no-deps base-coffee-demo .venv/bin/python /app/base_coffee_demo.py --scenario hormuz
-```
-
-Для проверки блока 04 на общем синтетическом снимке запустите обе ветки и сборку отчёта. В базовой ветке пролив открыт все пять дней, в стрессовой — закрыт с 27 февраля по 1 марта. Каждая ветка получает отдельный UUID. Пример сверяет обе траектории, худшее отставание и вклады 13 позиций с тестовой оценкой риска и выводит JSON отчёта.
-
-```sh
-docker compose --profile workflow-example run --rm --no-deps base-coffee-demo .venv/bin/python /app/hormuz_report.py
-```
+The first two clients exercise single-branch `Run`. The Hormuz chain checks Brent, demand and portfolio value on five dates. The [report example](../../services/simulation-service/examples/hormuz_report.py) compares an open strait with a closure from February 27 through March 1 on a common synthetic snapshot. It uses separate branch IDs, checks the shortfall and 13 contributions, and saves a comparison report. These clients do not prepare historical provider data.

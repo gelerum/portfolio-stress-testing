@@ -2,7 +2,7 @@ from contextlib import nullcontext
 from unittest.mock import Mock
 
 import psycopg
-from news_rpc import _nearby_publications
+from news_rpc import _merge_candidates, _nearby_publications
 
 
 def test_invalid_revision_does_not_hide_other_search_results():
@@ -20,4 +20,12 @@ def test_invalid_revision_does_not_hide_other_search_results():
     assert _nearby_publications(db, {}) == [clean.fetchone.return_value]
     assert db.transaction.call_count == 3
     assert db.execute.call_args.args[1] == {'article_id': 'clean', 'content_version': 2}
+
+
+def test_union_keeps_candidates_from_both_channels_without_repeats():
+    def row(key):
+        return {'article_id': key}
+
+    assert _merge_candidates([row('vector'), row('shared')], [row('shared'), row('lexical')]) == [
+        row('vector'), row('shared'), row('lexical')]
 

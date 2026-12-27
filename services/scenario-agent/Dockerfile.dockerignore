@@ -12,5 +12,9 @@
 !services/scenario-agent/pyproject.toml
 !services/scenario-agent/uv.lock
 !services/scenario-agent/scenario_workflow.py
+!services/scenario-agent/semantic_planner.py
+!services/scenario-agent/price_level.py
+!services/scenario-agent/issuer_interest.py
+!services/scenario-agent/tanker_flow_intake.py
 !services/portfolio/portfolio_snapshot.py
 **/__pycache__

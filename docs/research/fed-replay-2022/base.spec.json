@@ -1,0 +1,94 @@
+{
+  "drivers": {
+    "index_yield_beta": {
+      "default": 10.945471371624443
+    },
+    "starting_index_points": {
+      "default": 13458.56
+    },
+    "yield_shock_ratio": {
+      "default": 0
+    }
+  },
+  "fields": {
+    "index_yield_beta": {
+      "kind": "number",
+      "maximum": 100,
+      "minimum": -100,
+      "unit": "1"
+    },
+    "starting_index_points": {
+      "kind": "number",
+      "maximum": 10000000.0,
+      "minimum": 1,
+      "unit": "index_points"
+    },
+    "stressed_index_points": {
+      "kind": "number",
+      "maximum": 15000000.0,
+      "minimum": 0.5,
+      "unit": "index_points"
+    },
+    "yield_shock_ratio": {
+      "kind": "number",
+      "maximum": 0.005,
+      "minimum": -0.005,
+      "unit": "1"
+    }
+  },
+  "initial": {},
+  "modules": {
+    "index_yield_response": {
+      "outputs": {
+        "stressed_index_points": {
+          "args": [
+            {
+              "name": "starting_index_points",
+              "op": "current"
+            },
+            {
+              "args": [
+                {
+                  "op": "literal",
+                  "unit": "1",
+                  "value": 1.0
+                },
+                {
+                  "args": [
+                    {
+                      "name": "index_yield_beta",
+                      "op": "current"
+                    },
+                    {
+                      "name": "yield_shock_ratio",
+                      "op": "current"
+                    }
+                  ],
+                  "op": "multiply"
+                }
+              ],
+              "op": "add"
+            }
+          ],
+          "op": "multiply"
+        }
+      }
+    }
+  },
+  "observed": {
+    "index_history": {
+      "kind": "number",
+      "minimum": 1,
+      "unit": "index_points"
+    },
+    "yield_history": {
+      "kind": "number",
+      "unit": "1"
+    }
+  },
+  "schema_version": "1",
+  "timeline": {
+    "end": "2022-09-16",
+    "start": "2022-03-16"
+  }
+}

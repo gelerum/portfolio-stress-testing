@@ -1,0 +1,13 @@
+schema_version: '1'
+id: transit
+version: 1
+definition:
+  inputs:
+    flow: {dataset: eia.hormuz_oil_flow, kind: number, unit: million_bbl/day}
+  outputs:
+    transit_flow:
+      op: if
+      args:
+        - {op: current, name: closed}
+        - {op: literal, value: 0, unit: million_bbl/day}
+        - {op: observed, name: flow, days: 1}

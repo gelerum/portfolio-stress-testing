@@ -1,0 +1,13 @@
+{
+  "id": "regional_infrastructure_outage__base_wheat_price",
+  "version": 1,
+  "target": "base_wheat_price",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-infrastructure-outage. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-wheat-price/v1/suite.json", "sha256": "7d36c096e1920a419ad93288707fa01438ebbde2a79c58c4d5b699c76c9af963"},
+  "drivers": {"wheat_us_hrw_usd_per_t_change": {"stress": 0.17}},
+  "cases": [
+    {"name": "wheat_us_hrw_usd_per_t", "field": "wheat_us_hrw_usd_per_t", "expected": {"series": {"2025-03-01": 250.0, "2025-03-02": 292.5}}},
+    {"name": "wheat_us_hrw_usd_per_t_effect", "field": "wheat_us_hrw_usd_per_t", "baseline_drivers": ["wheat_us_hrw_usd_per_t_change"], "expected": {"series": {"2025-03-01": 0, "2025-03-02": 42.5}}}
+  ]
+}

@@ -34,6 +34,8 @@ const instruments: Record<string, readonly [name: string, sector: string, mark: 
   TRNFP: ['Транснефть, привилегированная', 'Нефтегаз', 'ТР', '#383e78'],
   YDEX: ['Яндекс', 'Технологии', 'Я', '#a13229'],
   RU000A107RZ0: ['ГК Самолет БО-П13', 'Облигации', 'С', '#007cf0'],
+  SU26238RMFS4: ['ОФЗ 26238', 'Облигации', 'ОФЗ', '#34629b'],
+  SU26243RMFS4: ['ОФЗ 26243', 'Облигации', 'ОФЗ', '#34629b'],
 };
 const screenshotIcons = new Set(['NLMK', 'GAZP', 'MTSS', 'T', 'SBER', 'SIBN', 'TATN', 'NVTK', 'TRNFP', 'YDEX', 'LKOH', 'RU000A107RZ0']);
 function InstrumentIcon({ ticker }: { ticker: string }) {
@@ -336,7 +338,8 @@ export function ReferenceScreen({
       : portfolioStatus === 'unsupported' ? 'В этом режиме состав портфеля не подключён.' : 'Учебный портфель недоступен.';
   const statusLine = <><small className="dim" role="status">{status}</small>
     {portfolioStatus === 'error' && <button type="button" className="link retry-portfolio" onClick={retryPortfolio}>Повторить загрузку</button>}</>;
-  const holdings = (screen === 'home' ? portfolio?.positions.slice(0, 3) : portfolio?.positions)?.map(item => {
+  const rankedPositions = [...(portfolio?.positions ?? [])].sort((a, b) => b.valueRub - a.valueRub);
+  const holdings = (screen === 'home' ? rankedPositions.slice(0, 3) : rankedPositions).map(item => {
     const id = `${screen}-position-${item.ticker}`;
     const company = instruments[item.ticker];
     return <Row key={item.ticker} id={id} icon={<InstrumentIcon ticker={item.ticker} />} title={company?.[0] ?? item.ticker}
@@ -388,7 +391,7 @@ export function ReferenceScreen({
         <section className="app-card home-balance">
           <span className="home-currency" aria-hidden="true">$</span>
           <strong className="app-sum">{balance}</strong>
-          {statusLine}
+          {!portfolio && statusLine}
           <div className="app-actions four">
             <Action icon="+" name="Пополнить" />
             <Action icon="◷" name="Операции" />

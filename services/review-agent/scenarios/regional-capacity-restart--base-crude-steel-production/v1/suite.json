@@ -1,0 +1,16 @@
+{
+  "id": "regional_capacity_restart__base_crude_steel_production",
+  "version": 1,
+  "target": "base_crude_steel_production",
+  "fixture": "regional_event_v1",
+  "contract": "Synthetic offline fixture for regional-capacity-restart. Expectations are from independently specified inputs and the role contract, not the candidate output.",
+  "fixture_base": {"file": "../../base-crude-steel-production/v1/suite.json", "sha256": "eaaf97b1aa6f68db4c46d17d4116d7d5518a3d7fd4b21c9791961375fe5c01cc"},
+  "observations": {"ref_crude_steel_production_europe_ex_russia": 960.0, "ref_crude_steel_production_asia": 1573.0, "ref_crude_steel_production_americas": 732.0, "ref_crude_steel_production_africa": 369.0, "ref_crude_steel_production_russia": 496.0},
+  "cases": [
+    {"name": "crude_steel_production_europe_ex_russia", "field": "crude_steel_production_europe_ex_russia", "expected": {"series": {"2025-03-01": 960.0, "2025-03-02": 960.0}}},
+    {"name": "crude_steel_production_asia", "field": "crude_steel_production_asia", "expected": {"series": {"2025-03-01": 1573.0, "2025-03-02": 1573.0}}},
+    {"name": "crude_steel_production_americas", "field": "crude_steel_production_americas", "expected": {"series": {"2025-03-01": 732.0, "2025-03-02": 732.0}}},
+    {"name": "crude_steel_production_africa", "field": "crude_steel_production_africa", "expected": {"series": {"2025-03-01": 369.0, "2025-03-02": 369.0}}},
+    {"name": "crude_steel_production_russia", "field": "crude_steel_production_russia", "expected": {"series": {"2025-03-01": 496.0, "2025-03-02": 496.0}}}
+  ]
+}

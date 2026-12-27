@@ -264,6 +264,39 @@ def test_run_across_services_with_internal_risk(use_market):
                             runner.GetSavedReport(saved_request, metadata=token, timeout=5)
                         assert error.value.code() == grpc.StatusCode.NOT_FOUND
                         store.save.assert_called_once()
+
+                        # A selected horizon must be honored by both the planner and the real Engine.
+                        registry.status = registry_pb.DEVELOPER_APPROVED
+                        dated = scenario_pb.RunScenarioRequest(scenario_id='fixture', portfolio_snapshot_id='p1',
+                                                               portfolio_sha256=digest, end_date='2026-01-10')
+                        shortened = False
+
+                        def build_dated(job, **kwargs):
+                            assert job.selection == dated
+                            prepared = report_pb.ComparisonRequest()
+                            prepared.CopyFrom(comparison_request)
+                            prepared.context.run_id = prepared.base.run_id = job.run_id
+                            if shortened:
+                                def prefix(payload):
+                                    spec = json.loads(payload)
+                                    spec['timeline']['end'] = dated.end_date
+                                    spec['drivers']['base'].pop('periods', None)
+                                    return json.dumps(spec).encode()
+                                prepared.base.scenario_yaml = prefix(prepared.base.scenario_yaml)
+                                prepared.stress_scenario_yaml = prefix(prepared.stress_scenario_yaml)
+                            return report_pb.PlannedScenario(comparison=prepared)
+
+                        planner.BuildScenario.side_effect = build_dated
+                        store.save.reset_mock()
+                        with pytest.raises(grpc.RpcError) as error:
+                            runner.RunScenario(dated, metadata=token, timeout=5)
+                        assert error.value.code() == grpc.StatusCode.INTERNAL
+                        store.save.assert_not_called()
+                        shortened = True
+                        dated_report = runner.RunScenario(dated, metadata=token, timeout=5)
+                        assert [point.date for point in dated_report.series] == [dated.end_date]
+                        assert dated_report.series[0].delta_rub == 0
+                        store.save.assert_called_once()
             finally:
                 service.stop(grace=0).wait()
     finally:

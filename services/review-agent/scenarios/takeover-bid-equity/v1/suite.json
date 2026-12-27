@@ -1,0 +1,30 @@
+{
+  "id": "takeover_bid_equity",
+  "version": 1,
+  "target": "equity_price_level",
+  "fixture": "equity_event_v1",
+  "contract": "After the event, apply the independently specified price ratio to each starting price. No feedback, prediction of the ratio, or compounding.",
+  "price_ratio": 1.25,
+  "cases": [
+    {
+      "mark": 120,
+      "price": 150,
+      "effect": 30
+    },
+    {
+      "mark": 800,
+      "price": 1000,
+      "effect": 200
+    },
+    {
+      "mark": 24,
+      "price": 30,
+      "effect": 6
+    },
+    {
+      "mark": 2000,
+      "price": 2500,
+      "effect": 500
+    }
+  ]
+}

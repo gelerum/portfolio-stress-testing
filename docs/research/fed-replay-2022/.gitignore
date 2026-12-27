@@ -1,0 +1,4 @@
+# Keep only the three immutable source files for this replay.
+!/DGS2.csv
+!/NASDAQ100.csv
+!/observed.csv

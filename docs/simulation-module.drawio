@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="pi-drawio" agent="pi" version="24.0.0">
+<diagram id="page-1" name="Что такое модуль симулятора">
+<mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1010" pageHeight="490" math="0" shadow="0">
+  <root>
+<mxCell id="0" />
+<mxCell id="1" parent="0" />
+<mxCell id="title" value="Что такое модуль симулятора" style="text;html=1;align=left;verticalAlign=middle;fontSize=30;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1"><mxGeometry x="30" y="20" width="940" height="46" as="geometry" /></mxCell>
+<mxCell id="subtitle" value="Сценарий задаёт, что меняется. Модуль считает, к чему это приводит." style="text;html=1;align=left;verticalAlign=middle;fontSize=17;fontColor=#475569;" vertex="1" parent="1"><mxGeometry x="30" y="68" width="940" height="32" as="geometry" /></mxCell>
+<mxCell id="scenario" value="Сценарий&#xa;Даты и величина шока" style="rounded=1;whiteSpace=wrap;html=0;fontSize=15;fillColor=#E0E7FF;strokeColor=#6366F1;" vertex="1" parent="1"><mxGeometry x="30" y="128" width="238" height="64" as="geometry" /></mxCell>
+<mxCell id="snapshot" value="Снимок данных&#xa;История на заданный момент" style="rounded=1;whiteSpace=wrap;html=0;fontSize=15;fillColor=#DBEAFE;strokeColor=#3B82F6;" vertex="1" parent="1"><mxGeometry x="30" y="213" width="238" height="64" as="geometry" /></mxCell>
+<mxCell id="upstream" value="Другие модули&#xa;Результаты текущего дня" style="rounded=1;whiteSpace=wrap;html=0;fontSize=15;fillColor=#EDE9FE;strokeColor=#8B5CF6;" vertex="1" parent="1"><mxGeometry x="30" y="298" width="238" height="64" as="geometry" /></mxCell>
+<mxCell id="module" value="Модуль · YAML&#xa;&#xa;Имя и версия&#xa;Параметры и формулы&#xa;Выходы и/или вклады" style="rounded=1;whiteSpace=wrap;html=0;fontColor=#2E1065;fontSize=19;arcSize=12;fillColor=#EDE9FE;strokeColor=#8B5CF6;" vertex="1" parent="1"><mxGeometry x="346" y="128" width="300" height="234" as="geometry" /></mxCell>
+<mxCell id="outputs" value="Результат за день&#xa;Например, цена Brent" style="rounded=1;whiteSpace=wrap;html=0;fontSize=15;fillColor=#FCE7F3;strokeColor=#EC4899;" vertex="1" parent="1"><mxGeometry x="734" y="212" width="244" height="68" as="geometry" /></mxCell>
+<mxCell id="downstream" value="Следующий модуль или отчёт" style="rounded=1;whiteSpace=wrap;html=0;fontSize=15;fillColor=#FCE7F3;strokeColor=#EC4899;" vertex="1" parent="1"><mxGeometry x="734" y="298" width="244" height="64" as="geometry" /></mxCell>
+<mxCell id="engine" value="Simulation Engine проверяет зависимости и выполняет модули в нужном порядке на каждый день." style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=16;fontColor=#0F172A;fillColor=#CFFAFE;strokeColor=#06B6D4;" vertex="1" parent="1"><mxGeometry x="30" y="402" width="948" height="58" as="geometry" /></mxCell>
+<mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.137;endArrow=block;endFill=1;strokeColor=#64748B;" edge="1" parent="1" source="scenario" target="module"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeColor=#64748B;" edge="1" parent="1" source="snapshot" target="module"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.863;endArrow=block;endFill=1;strokeColor=#64748B;" edge="1" parent="1" source="upstream" target="module"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeColor=#64748B;" edge="1" parent="1" source="module" target="outputs"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeColor=#64748B;" edge="1" parent="1" source="outputs" target="downstream"><mxGeometry relative="1" as="geometry" /></mxCell>
+  </root>
+</mxGraphModel>
+</diagram>
+</mxfile>

@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package scenario_agent.v1;
 
+import "market_data/v1/market.proto";
+
 // Gateway lists eligible scenarios here. RunScenario is retained for direct legacy callers.
 service ScenarioAgent {
   rpc RunScenario(RunScenarioRequest) returns (ScenarioReport);
@@ -12,6 +14,22 @@ service ScenarioAgent {
 service ScenarioRunner {
   rpc RunScenario(RunScenarioRequest) returns (ScenarioReport);
   rpc GetSavedReport(SavedReportRequest) returns (ScenarioReport);
+  rpc SubmitRun(SubmitRunRequest) returns (RunStatus);
+  rpc GetRun(SavedReportRequest) returns (RunStatus);
+}
+
+message SubmitRunRequest {
+  string idempotency_key = 1;
+  RunScenarioRequest selection = 2;
+}
+
+message RunStatus {
+  string run_id = 1;
+  string state = 2; // queued, preparing, executing, complete, partial, blocked, failed
+  string code = 3;
+  string detail = 4;
+  uint32 attempt = 5;
+  string lane = 6; // ready or agent
 }
 
 message SavedReportRequest {
@@ -22,6 +40,7 @@ message SavedReportRequest {
 message SupportedRequest {
   string portfolio_snapshot_id = 1;
   bytes portfolio_sha256 = 2;
+  bool prepared_only = 3; // Exclude entries that require module generation.
 }
 
 message SupportedResponse {
@@ -44,6 +63,9 @@ message SupportedScenario {
   string group_title = 10;
   string group_description = 11;
   string variant_label = 12;
+  bool prepared = 13; // No module generation required; admission is still checked at run time.
+  bool limited_portfolio_coverage = 14; // Some or all positions are outside the calculation scope.
+  repeated string selectable_end_dates = 15; // Sorted ISO dates within the vetted plan; empty means fixed.
 }
 
 message RunScenarioRequest {
@@ -52,6 +74,7 @@ message RunScenarioRequest {
   bytes portfolio_sha256 = 3; // SHA-256 of the exact snapshot read by Gateway.
   string custom_description = 4; // Mutually exclusive with scenario_id.
   bytes recommendation_json = 5; // Exact server-issued Discovery hypothesis, not a plan.
+  string end_date = 6; // Optional ISO date; only a published selectable_end_dates value.
 }
 
 message ComparisonPoint {
@@ -71,6 +94,42 @@ message Coverage {
   uint32 modeled_positions = 1;
   uint32 total_positions = 2;
   uint32 comparison_dates = 3;
+  optional double end_base_value_share = 4; // Ratio; absent unless the end-date holdings reconcile to a complete base value.
+}
+
+// Change in annualized gross interest on a hypothetical reference balance.
+// This is not a forecast of the issuer's income or a position value.
+message IssuerInterestScope {
+  string ticker = 1;
+  uint32 reference_balance_rub = 2;
+  double quoted_rate_delta_pp = 3;
+}
+
+// Conditional oil and oil-product tanker volume at an open Strait of Hormuz.
+// Shares are fractions, not percentages of the number of ships.
+message TankerFlowScope {
+  string start_date = 1; // First day of the assumed calendar month.
+  double baseline_mbd = 2;
+  double affected_share = 3; // Of baseline tanker volume.
+  double cancelled_share_of_affected = 4; // After replacement, of the originally affected volume.
+}
+
+message TankerFlowPoint {
+  string date = 1;
+  double baseline_mbd = 2;
+  double retained_mbd = 3;
+}
+
+message TankerFlowResult {
+  TankerFlowScope scope = 1;
+  repeated TankerFlowPoint days = 2;
+  double lost_million_bbl = 3;
+}
+
+// Count explicitly stipulated by the hypothesis, not a financial observation.
+message StatedTransferOutcome {
+  uint32 window_days = 1;
+  optional uint32 completed_transfers = 2; // Must be present even when explicitly zero.
 }
 
 message ScenarioReport {
@@ -87,6 +146,118 @@ message ScenarioReport {
   string run_id = 10; // UUID of the saved RunReport.
   DecisionComparison decision = 11; // Absent for scenarios without a vetted rebalance.
   ReportPassport passport = 12;
+  IssuerInterestScope issuer_interest = 13; // When set, series refers to annualized interest change, never portfolio value.
+  TankerFlowResult tanker_flow = 14; // Physical result; series, worst and positions are empty.
+  StatedTransferOutcome stated_transfers = 15; // Relative window and count; no valuation or simulated daily series.
+  GasCapacityOutcome gas_capacity = 16; // Technical reference alternatives, not actual deliveries.
+  TankerSensitivity tanker_sensitivity = 17; // Normalized by baseline volume, not an absolute flow model.
+  FixedBaseCostSensitivity fixed_base_cost = 18; // Local currency units per normalized exposure, not portfolio P&L.
+  ScopedQuantitySensitivity scoped_quantity = 19; // Shares of a named cohort during a relative window.
+  ConditionalMetric conditional_metric = 21; // Normalized model, not position valuation.
+  CohortSensitivity cohort_sensitivity = 20; // Conditional incremental effect, normalized to the named base.
+}
+
+enum ConditionalChannel {
+  CONDITIONAL_CHANNEL_UNSPECIFIED = 0;
+  BANK_CAPITAL_BUFFER = 1;
+  LNG_REPLACEMENT_MARGIN = 2;
+  BRENT_PRICE_INDEX = 3;
+  CONTRACT_PAYMENT = 4;
+}
+
+message ConditionalMetric {
+  ConditionalChannel channel = 1;
+  string parameter_basis = 2;
+  string input_label = 3;
+  string output_label = 4;
+  repeated ConditionalPoint points = 5;
+}
+
+message ConditionalPoint {
+  sint32 input_bps = 1;
+  double value = 2;
+}
+
+enum CohortChannel {
+  COHORT_CHANNEL_UNSPECIFIED = 0;
+  UKRAINE_MOLDOVA_FREIGHT = 1;
+  TURKEY_ARMENIA_FREIGHT = 2;
+  SERBIA_INFRASTRUCTURE_FINANCING = 3;
+  EU_CIVILIAN_TRADE_ELIGIBILITY = 4;
+  CHINA_TAIWAN_DIRECT_FREIGHT = 5;
+  ELECTRONICS_TARIFF_SAVINGS = 6;
+  PHILIPPINES_RICE_DEMAND_COVERAGE = 7;
+}
+
+message CohortSensitivity {
+  CohortChannel channel = 1;
+  string parameter_basis = 2;
+  string grid_version = 3;
+  string denominator = 4;
+  string first_axis = 5;
+  string second_axis = 6;
+  repeated CohortPoint points = 7;
+}
+
+message CohortPoint {
+  uint32 cohort_share_pct = 1;
+  uint32 within_cohort_pct = 2;
+  uint32 effect_bps_of_base = 3;
+}
+
+enum ScopedQuantityChannel {
+  SCOPED_QUANTITY_CHANNEL_UNSPECIFIED = 0;
+  BOSPORUS_OIL_TANKER_FLOW = 1; // Fraction of otherwise expected tanker cargo volume, not ship count.
+  PANAMA_CONTRACT_RETURN_ELIGIBILITY = 2; // Fraction of otherwise eligible diverted voyages, not realized returns.
+  EU_RUSSIAN_LNG_CONTRACT_ELIGIBILITY = 3; // By contract count, not LNG cargo or deliverability.
+  OPEC_PLUS_QUOTA_REDUCTION = 4; // Quota on the affected group, not realized crude output.
+}
+
+message ScopedQuantitySensitivity {
+  ScopedQuantityChannel channel = 1;
+  uint32 months = 2;
+  string parameter_basis = 3;
+  repeated ScopedQuantityPoint points = 4;
+  string relative_end = 5; // Alternative to a known month count; do not infer a calendar date.
+  string relative_start = 6; // A delayed effect measured at onset, not a calendar date or duration.
+}
+
+message ScopedQuantityPoint {
+  uint32 restricted_pct = 1;
+  uint32 not_restricted_by_this_measure_pct = 2;
+}
+
+message FixedBaseCostSensitivity {
+  string channel = 1;
+  string parameter_basis = 2;
+  uint32 exposure_units = 3;
+  repeated FixedBaseCostPoint points = 4;
+}
+
+message FixedBaseCostPoint {
+  uint32 rate_decrease_bps = 1;
+  double savings_units = 2;
+}
+
+message TankerSensitivity {
+  string parameter_basis = 1;
+  uint32 months = 2;
+  repeated uint32 affected_pct = 3;
+  repeated uint32 cancelled_within_affected_pct = 4;
+  repeated TankerSensitivityPoint points = 5; // Computed only on the report, never supplied by the planner.
+}
+
+message TankerSensitivityPoint {
+  uint32 affected_pct = 1;
+  uint32 cancelled_within_affected_pct = 2;
+  uint32 lost_bps_of_baseline = 3;
+}
+
+message GasCapacityOutcome {
+  market_data.v1.ReferenceCapacityResult reference = 1;
+  uint32 months = 2;
+  double utilization = 3;
+  repeated double volume_bcm = 4; // One result per edition, in the same order.
 }
 
 message ReportPassport {
@@ -122,6 +293,24 @@ message DecisionComparison {
   DecisionWorld stress = 11;
   repeated SensitivityPoint sensitivity = 12;
   repeated string limitations = 13;
+  TargetAllocation target_allocation = 14; // Absent for legacy pair trades.
+  DecisionRisk historical_risk = 15; // Optional, separate from deterministic scenario paths.
+}
+
+message TargetAllocation {
+  string id = 1;
+  uint32 version = 2;
+  string policy_sha256 = 3;
+  string execution_sha256 = 4;
+  uint32 cash_weight_bp = 5;
+  repeated TargetWeight weights = 6;
+  bool educational = 7;
+}
+
+message TargetWeight {
+  string ticker = 1;
+  uint32 weight_bp = 2;
+  uint32 lot = 3;
 }
 
 message DecisionExecution {
@@ -146,6 +335,18 @@ message DecisionPoint {
   double hold_rub = 2;
   double rebalance_rub = 3;
   double delta_rub = 4;
+  repeated double asset_prices_rub = 5; // In DecisionExecution.positions order.
+}
+
+message DecisionRisk {
+  uint32 horizon_sessions = 1;
+  uint32 confidence_pct = 2;
+  uint32 samples = 3;
+  double hold_var_rub = 4;
+  double rebalance_var_rub = 5;
+  string first_close = 6;
+  string last_close = 7;
+  string snapshot_sha256 = 8;
 }
 
 message DecisionWorld {

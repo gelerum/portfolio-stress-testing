@@ -121,10 +121,25 @@ def test_release_workflow(tmp_path):
     with stack() as (request, store):
         status, catalog = request('scenarios/prepared')
         assert status == 200 and [c['limitedPortfolioCoverage'] for c in catalog['candidates']] == [False, True]
+        status, initial = request('scenarios')
+        assert status == 200 and initial['portfolioRevision'] == catalog['portfolioRevision']
+        card, = (item for item in initial['candidates'] if item['id'] == 'vetted')
+
+        # Reading the catalog does not trigger Discovery. Refresh it explicitly.
+        status, refresh = request('scenarios/refreshes', {})
+        assert status == 202, refresh
+        deadline = monotonic() + 10
+        while True:
+            status, result = request('scenarios/refreshes/' + refresh['id'])
+            assert status == 200, result
+            if result['state'] != 'running':
+                break
+            assert monotonic() < deadline, result
+            sleep(.05)
+        assert result['state'] == 'completed', result
         status, fresh = request('scenarios')
         assert status == 200 and fresh['portfolioRevision'] == catalog['portfolioRevision']
-        card, = catalog['candidates'][:1]
-        unsupported, = fresh['candidates']
+        unsupported, = (item for item in fresh['candidates'] if item.get('sourceIds') == ['fixture:unsupported'])
         saved = []
         refused = []
         for selection, expected, modeled, delta in (

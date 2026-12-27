@@ -34,6 +34,8 @@
 !docs
 !docs/stage-3
 !docs/stage-3/geopolitical-stress-scenarios.md
+!docs/stage-3/artifacts
+!docs/stage-3/artifacts/geopolitical-all15-local-acceptance.json
 !scripts
 !scripts/test_release_smoke.py
 !scripts/test_tanker_workflow.py

@@ -28,6 +28,13 @@ services/market-data/*.egg-info/
 *.safetensors
 legacy/alpha/bank-materials-source/materials/
 
+# Local tool state, browser captures and request logs
+/.serena/
+/.playwright-mcp/
+/llm-gateway-requests.jsonl*
+/0
+/unset
+
 # Editor backups
 *.bkp
 *.bak

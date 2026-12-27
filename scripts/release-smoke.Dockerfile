@@ -13,6 +13,7 @@ COPY services/api-gateway/tests/test_*.py services/api-gateway/tests/
 COPY services/scenario-agent/*.py services/scenario-agent/
 COPY services/portfolio/portfolio_snapshot.py services/portfolio/portfolio_client.py services/portfolio/
 COPY docs/stage-3/geopolitical-stress-scenarios.md docs/stage-3/geopolitical-stress-scenarios.md
+COPY docs/stage-3/artifacts/geopolitical-all15-local-acceptance.json docs/stage-3/artifacts/
 COPY services/module-registry/modules/base/insured_tanker_transit.v1.yaml services/module-registry/modules/base/
 COPY scripts/probe_geopolitical_scenarios.py scripts/test_probe_geopolitical_scenarios.py scripts/test_release_smoke.py scripts/test_tanker_workflow.py scripts/
 RUN uv sync --locked --project services/simulation-service && uv sync --locked --project services/api-gateway

@@ -1,4 +1,4 @@
-# t-simulation
+# Portfolio Stress Testing
 
 A portfolio stress-testing prototype that compares a baseline with a specified shock on the same market snapshot. For supported portfolios, it also compares holding the original positions with a single rebalance **before** the shock.
 
